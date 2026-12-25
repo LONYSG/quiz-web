@@ -1,0 +1,2174 @@
+{
+ "rev": "r4",
+ "batch": "arb-07",
+ "cards": [
+  {
+   "id": 13895,
+   "card": {
+    "question": "유럽의 길드에서 장인 자격을 얻으려고 실력을 입증할 작품을 만들어 내던 데서 비롯된 영어 표현은 무엇일까요?",
+    "answer": "마스터피스",
+    "also": [
+     "걸작"
+    ],
+    "hint": "오늘날에는 예술가의 작품 가운데 특히 찬사를 받는 대표작을 이렇게 부릅니다.",
+    "explain": "16세기 독일 뉘른베르크에서 금세공 장인이 되려면 마스터피스로 매발톱꽃 모양의 잔과 도장 틀, 보석을 박은 금반지를 만들어야 했습니다. 심사를 통과하면 길드가 그 작품을 보관했죠.",
+    "path": "인문·사회 > 서양사 > 중세 유럽",
+    "grade": 2
+   },
+   "blind": [
+    "마스터피스",
+    "마스터피스"
+   ],
+   "asks": [
+    {
+     "n": "x244",
+     "k": "also",
+     "kind": "doubt",
+     "t": "걸작",
+     "why": "빼기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 질문이 '영어 표현'을 물었는데 우리말이라 묻는 꼴과 어긋남",
+      "B: 질문은 영어 표현을 물었는데 우리말 뜻이다"
+     ],
+     "line": {
+      "t": "걸작",
+      "v": "remove",
+      "rule": "A5",
+      "why": "질문이 영어 표현을 물었는데 걸작은 우리말 뜻풀이라 묻는 꼴과 어긋남",
+      "counter": "위키백과가 마스터피스를 영어로 걸작을 의미한다고 적어 뜻은 같음. 다만 걸작은 길드 유래의 영어 표현이 아님",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x244"
+     }
+    },
+    {
+     "n": "x245",
+     "k": "also",
+     "kind": "candidate",
+     "t": "masterpiece",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 영어 표현을 직접 물어 철자로 칠 수 있다"
+     ],
+     "line": {
+      "t": "masterpiece",
+      "v": "add",
+      "rule": "A5",
+      "why": "질문이 영어 표현을 물어 영어 철자가 곧 답",
+      "url": "https://en.wikipedia.org/w/index.php?title=Masterpiece&action=raw",
+      "quote": "Originally, the term ''masterpiece'' referred to a piece of work produced by an [[apprentice]] or [[journeyman]] aspiring to become a [[master craftsman]]",
+      "same": "마스터피스의 원래 철자이며 길드 유래도 같음",
+      "counter": "magnum opus·chef-d'œuvre와 견줌 — 각각 라틴어·프랑스어라 '영어 표현'이 아님. masterpiece는 노래·음반 이름이기도 하나 질문의 뜻과 같은 낱말",
+      "by": [
+       "B"
+      ],
+      "n": "x245"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2055,
+   "card": {
+    "question": "곤충의 다리는 여섯 개입니다. 거미의 걷는 다리는 모두 몇 개일까요?",
+    "answer": "8",
+    "also": [
+     "여덟",
+     "여덟 개",
+     "8개",
+     "네 쌍",
+     "4쌍"
+    ],
+    "hint": "걷는 다리와 별도로 입 근처에 더듬이다리가 있습니다.",
+    "explain": "거미는 곤충과 달리 몸이 머리가슴과 배 두 부분으로 나뉘며, 겹눈 없이 홑눈을 지닙니다.",
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "grade": 1
+   },
+   "blind": [
+    "8개",
+    "8개"
+   ],
+   "asks": [
+    {
+     "n": "x246",
+     "k": "also",
+     "kind": "candidate",
+     "t": "팔",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "팔",
+      "v": "add",
+      "rule": "A3",
+      "why": "8을 한자 소리로 읽은 수",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%8C%94",
+      "quote": "칠에 일을 더한 수. 아라비아 숫자로는 ‘8’",
+      "same": "아라비아 숫자 8과 같은 수를 가리킴",
+      "counter": "몸의 '팔'과 견줌 — 질문이 다리 개수를 수로 물어 여기서 '팔'은 8로 읽힘. 다른 수를 가리키지 않음",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x246"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2053,
+   "card": {
+    "question": "곤충이나 갑각류의 몸 바깥을 감싸 형태를 받치고 장기를 보호하는 단단한 골격은 무엇일까요?",
+    "answer": "외골격",
+    "also": [
+     "바깥뼈대"
+    ],
+    "hint": "절지동물이 자라면서 탈피를 통해 바꾸는 구조입니다.",
+    "explain": "절지동물에서는 키틴질로 이루어집니다. 새우 같은 큰 갑각류는 여기에 석회질이 더해져 껍데기가 보강됩니다.",
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "grade": 3
+   },
+   "blind": [
+    "외골격",
+    "외골격"
+   ],
+   "asks": [
+    {
+     "n": "x247",
+     "k": "also",
+     "kind": "candidate",
+     "t": "겉뼈대",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 외골격을 우리말로 푼 다른 꼴"
+     ],
+     "line": {
+      "t": "겉뼈대",
+      "v": "add",
+      "rule": "A4",
+      "why": "외골격의 우리말 이름",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%99%B8%EA%B3%A8%EA%B2%A9",
+      "quote": "연체동물의 껍데기, 절지동물의 키틴질의 표층 따위가 있다.≒겉뼈대.",
+      "same": "외골격 표제어의 ≒",
+      "counter": "갑각(껍데기)·큐티클과 견줌 — 이들은 일부이지만 겉뼈대는 사전이 외골격과 같은 말로 올림",
+      "by": [
+       "A"
+      ],
+      "n": "x247"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8701,
+   "card": {
+    "question": "배 끝에 실을 뽑아내는 돌기가 있는 절지동물은 무엇일까요?",
+    "answer": "거미",
+    "also": [],
+    "hint": "곤충으로 분류되지 않습니다.",
+    "explain": "거미를 곤충과 구별하는 데는 몸이 몇 부분으로 나뉘는지를 보면 됩니다. 곤충은 머리와 가슴과 배로 나뉘지만, 거미는 머리가슴과 배 두 부분으로 나뉩니다.",
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "grade": 1
+   },
+   "blind": [
+    "거미",
+    "거미"
+   ],
+   "asks": [
+    {
+     "n": "x248",
+     "k": "also",
+     "kind": "candidate",
+     "t": "지주",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "지주",
+      "v": "hold",
+      "why": "표준국어대사전 거미 표제어가 ≒지주라 하나 땅 주인·기둥 뜻이 먼저 떠오름",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x248"
+     }
+    },
+    {
+     "n": "x249",
+     "k": "also",
+     "kind": "candidate",
+     "t": "거미목",
+     "why": "보류",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "거미목",
+      "v": "hold",
+      "why": "위키백과가 거미를 거미목 절지동물로 적어 범위는 같으나 분류 단위 이름을 답으로 받을지 혼자 못 정함",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x249"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6140,
+   "card": {
+    "question": "흰 배와 어깨깃, 긴 꼬리를 지닌 까마귀과 새로, 아침에 울면 반가운 손님이 온다는 길조로 여기는 새는 무엇일까요?",
+    "answer": "까치",
+    "also": [],
+    "hint": "반짝이는 물건을 좋아한다는 통념과 달리, 2014년 연구에서는 그런 물건을 무시하거나 피했습니다.",
+    "explain": "2008년 유럽의 이 새를 대상으로 한 실험에서는 거울을 본 뒤 목의 색 스티커를 긁었습니다. 다만 2020년 더 많은 개체로 되풀이한 연구에서는 그 결과가 확인되지 않았습니다.",
+    "path": "자연과학 > 동물 > 동물의 습성·생태",
+    "grade": 2
+   },
+   "blind": [
+    "까치",
+    "까치"
+   ],
+   "asks": [
+    {
+     "n": "x250",
+     "k": "also",
+     "kind": "candidate",
+     "t": "희작",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "희작",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 까치 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B9%8C%EC%B9%98",
+      "quote": "사람의 집 근처에 사는데 한국, 일본, 중국, 유럽 등지에 분포한다.≒희작.",
+      "same": "까치 표제어의 ≒, 희작 표제어의 =까치",
+      "counter": "장난삼아 지은 글 '희작(戲作)'과 견줌 — 새를 묻는 질문에서는 섞이지 않고 다른 새를 가리키지 않음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x250"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1901,
+   "card": {
+    "question": "왕자로 태어나 생로병사의 고통에서 벗어나려고 출가해 깨달음을 얻었다고 전하는 불교의 창시자는 누구일까요?",
+    "answer": "석가모니",
+    "also": [
+     "싯다르타",
+     "고타마 싯다르타",
+     "석가",
+     "샤카무니",
+     "석가모니 부처",
+     "부처",
+     "부처님",
+     "붓다",
+     "석가여래",
+     "석존",
+     "세존",
+     "가우타마 붓다",
+     "고타마",
+     "고타마 붓다"
+    ],
+    "hint": "부다가야의 보리수 아래에서 수행해 서른다섯 살에 깨달음을 얻었습니다.",
+    "explain": "이름은 '샤카족의 성자'라는 뜻이며, 본명은 싯다르타 가우타마입니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 1
+   },
+   "blind": [
+    "석가모니",
+    "석가모니"
+   ],
+   "asks": [
+    {
+     "n": "x251",
+     "k": "also",
+     "kind": "candidate",
+     "t": "석가세존",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 석가와 세존을 붙여 흔히 부른다"
+     ],
+     "line": {
+      "t": "석가세존",
+      "v": "add",
+      "rule": "A2",
+      "why": "석가모니의 높임말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9D%EA%B0%80%EC%84%B8%EC%A1%B4",
+      "quote": "‘석가모니’를 높여 이르는 말.",
+      "same": "사전이 같은 인물의 높임말로 적음",
+      "counter": "다른 부처를 '석가세존'이라 부르는지 견줌 — 석가를 붙여 석가모니로 한정됨",
+      "by": [
+       "A"
+      ],
+      "n": "x251"
+     }
+    },
+    {
+     "n": "x252",
+     "k": "also",
+     "kind": "candidate",
+     "t": "능인적묵",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "능인적묵",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 석가모니의 같은 말로 올림",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9D%EA%B0%80%EB%AA%A8%EB%8B%88",
+      "quote": "≒능인적묵, 모니, 박가범, 불씨, 석가, 석가문, 석씨.",
+      "same": "석가모니 표제어의 ≒ 목록에 든 말",
+      "counter": "다른 부처 이름과 견줌 — 사전이 이 인물의 이름으로만 적음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x252"
+     }
+    },
+    {
+     "n": "x253",
+     "k": "also",
+     "kind": "candidate",
+     "t": "석가문",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "석가문",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 석가모니의 같은 말로 올림",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9D%EA%B0%80%EB%AA%A8%EB%8B%88",
+      "quote": "≒능인적묵, 모니, 박가범, 불씨, 석가, 석가문, 석씨.",
+      "same": "석가모니 표제어의 ≒ 목록에 든 말",
+      "counter": "문수보살 등 비슷한 글자의 이름과 견줌 — 사전이 석가모니로만 풀이",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x253"
+     }
+    },
+    {
+     "n": "x254",
+     "k": "also",
+     "kind": "candidate",
+     "t": "박가범",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "박가범",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 석가모니의 같은 말로 올림",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9D%EA%B0%80%EB%AA%A8%EB%8B%88",
+      "quote": "≒능인적묵, 모니, 박가범, 불씨, 석가, 석가문, 석씨.",
+      "same": "석가모니 표제어의 ≒ 목록에 든 말",
+      "counter": "부처 일반을 높이는 산스크리트 음역일 수 있음을 견줌 — 표준국어대사전은 석가모니의 같은 말 '인명'으로 적음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x254"
+     }
+    },
+    {
+     "n": "x255",
+     "k": "also",
+     "kind": "candidate",
+     "t": "모니",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "모니",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 석가모니의 같은 말로 올림",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%9D%EA%B0%80%EB%AA%A8%EB%8B%88",
+      "quote": "≒능인적묵, 모니, 박가범, 불씨, 석가, 석가문, 석씨.",
+      "same": "석가모니 표제어의 ≒ 목록에 든 말",
+      "counter": "산스크리트의 성자 뜻과 견줌 — 표준국어대사전은 석가모니의 같은 말 '인명'으로 적음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x255"
+     }
+    },
+    {
+     "n": "x256",
+     "k": "also",
+     "kind": "candidate",
+     "t": "불타",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "불타",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 석가모니의 다른 이름으로 적음",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B6%88%ED%83%80",
+      "quote": "‘석가모니’의 다른 이름.=부처.",
+      "same": "게임이 이미 받는 '부처'·'붓다'와 같은 말",
+      "counter": "'불타다'의 꼴과 견줌 — 인물 이름을 묻는 질문에서는 섞이지 않고 게임이 이미 '부처'를 받음",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x256"
+     }
+    },
+    {
+     "n": "x257",
+     "k": "also",
+     "kind": "candidate",
+     "t": "불씨",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "불씨",
+      "v": "hold",
+      "why": "사전은 석가모니의 같은 말이라 하나 불씨(火) 뜻이 먼저 떠오름",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x257"
+     }
+    },
+    {
+     "n": "x258",
+     "k": "also",
+     "kind": "candidate",
+     "t": "석씨",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "석씨",
+      "v": "hold",
+      "why": "사전은 석가모니의 같은 말이라 하나 승려 일반이나 성씨로도 읽혀 범위를 혼자 못 정함",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x258"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5131,
+   "card": {
+    "question": "'색즉시공 공즉시색'으로 알려졌으며, 관세음보살이 사리불에게 모든 현상의 공을 설명하는 경전은 무엇일까요?",
+    "answer": "반야심경",
+    "also": [
+     "반야바라밀다심경",
+     "마하반야바라밀다심경"
+    ],
+    "hint": "현장이 한문으로 옮긴 표준본은 260자로 된 짧은 불교 경전입니다.",
+    "explain": "현장이 옮긴 짧은 판본은 동아시아 불교 신자들 사이에서 가장 널리 쓰입니다. 판본에 따라 262자인 경우도 있습니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 2
+   },
+   "blind": [
+    "반야심경",
+    "반야심경"
+   ],
+   "asks": [
+    {
+     "n": "x259",
+     "k": "also",
+     "kind": "candidate",
+     "t": "심경",
+     "why": "보류",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 불경 문맥에서 줄여 부르는 이름"
+     ],
+     "line": {
+      "t": "심경",
+      "v": "hold",
+      "why": "표준국어대사전이 =반야심경이라 하나 마음 상태(心境)와 진덕수의 《심경》이 있어 혼자 못 정함",
+      "by": [
+       "A"
+      ],
+      "n": "x259"
+     }
+    },
+    {
+     "n": "x260",
+     "k": "also",
+     "kind": "candidate",
+     "t": "대반야바라밀다심경",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "대반야바라밀다심경",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 반야심경 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%98%EC%95%BC%EC%8B%AC%EA%B2%BD",
+      "quote": "≒대반야바라밀다심경",
+      "same": "반야심경 표제어의 ≒",
+      "counter": "600권 《대반야바라밀다경》과 견줌 — 끝이 '심경'이라 요점을 추린 짧은 경전을 가리킴",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x260"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1904,
+   "card": {
+    "question": "불교에서 사람의 번뇌를 헤아린 수로, 염주 알이나 번뇌를 닦는 절의 횟수에 쓰이는 수는 무엇일까요?",
+    "answer": "108",
+    "also": [
+     "백팔",
+     "108개",
+     "백여덟"
+    ],
+    "hint": "야구공의 붉은 실밥 땀 수와도 같습니다.",
+    "explain": "여섯 감각과 그에 대한 느낌, 시간의 조합으로 헤아린 것이라는 설명이 전합니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 2
+   },
+   "blind": [
+    "108",
+    "108"
+   ],
+   "asks": [
+    {
+     "n": "x261",
+     "k": "also",
+     "kind": "candidate",
+     "t": "일백팔",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 숫자를 읽는 다른 꼴"
+     ],
+     "line": {
+      "t": "일백팔",
+      "v": "reject",
+      "why": "쓰임 미확인 — 사전 표제어가 없고 문서에서 이 읽기로 쓴 대목을 못 찾음",
+      "split": true,
+      "by": [
+       "A"
+      ],
+      "n": "x261"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13330,
+   "card": {
+    "question": "새끼를 병아리라고 부르는 가축은 무엇일까요?",
+    "answer": "닭",
+    "also": [],
+    "hint": "어미가 알을 품은 지 21일쯤 지나면 새끼가 깨어납니다.",
+    "explain": "닭의 볏과 부리 아래 늘어진 살은 피가 많이 흘러 붉게 보입니다. 닭은 땀을 흘리는 대신 이 부위로 체온을 조절하죠.",
+    "path": "자연과학 > 동물 > 조류",
+    "grade": 1
+   },
+   "blind": [
+    "닭",
+    "닭"
+   ],
+   "asks": [
+    {
+     "n": "x262",
+     "k": "also",
+     "kind": "candidate",
+     "t": "덕금",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "덕금",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 닭 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%8B%AD",
+      "quote": "가금으로 가장 많이 사육한다. 원종은 인도, 말레이시아 등지의 들꿩이다.≒덕금.",
+      "same": "닭 표제어의 ≒, 덕금 표제어의 =닭",
+      "counter": "'덕'이 붙은 다른 새 이름과 견줌 — 사전이 닭으로만 풀이",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x262"
+     }
+    },
+    {
+     "n": "x263",
+     "k": "also",
+     "kind": "candidate",
+     "t": "꼬꼬",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "꼬꼬",
+      "v": "add",
+      "rule": "A4",
+      "why": "어린아이 말로 닭을 부르는 이름",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%BC%AC%EA%BC%AC",
+      "quote": "어린아이의 말로, ‘닭’을 이르는 말.",
+      "same": "사전이 닭을 이르는 말로 적음",
+      "counter": "닭 울음 흉내말·병아리와 견줌 — 명사 표제어는 닭 자체를 가리킴",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x263"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13329,
+   "card": {
+    "question": "우리나라 500원짜리 동전에 날아가는 모습이 새겨진 새는 무엇일까요?",
+    "answer": "두루미",
+    "also": [
+     "학",
+     "단정학"
+    ],
+    "hint": "정수리에 붉은 맨살이 드러나 있습니다.",
+    "explain": "두루미는 한국에서 장수를 상징하고 일본에서는 천 년을 산다는 이야기도 전해집니다. 실제 수명은 정확히 알려지지 않았지만 야생에서는 20~30년 정도로 추정합니다.",
+    "path": "자연과학 > 동물 > 조류",
+    "grade": 1
+   },
+   "blind": [
+    "학(두루미)",
+    "학(두루미)"
+   ],
+   "asks": [
+    {
+     "n": "x264",
+     "k": "also",
+     "kind": "candidate",
+     "t": "선학",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "선학",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 =두루미로 올린 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%A0%ED%95%99",
+      "quote": "선학 1 (仙鶴) 「명사」 『동물』 두루밋과의 새.",
+      "same": "머리 위 붉은 살 등 같은 새를 풀이하고 =두루미",
+      "counter": "선배 학자 뜻의 선학(先學)과 견줌 — 새를 묻는 질문에서는 섞이지 않음. 재두루미 같은 다른 종을 가리키는 쓰임은 못 봄",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x264"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7009,
+   "card": {
+    "question": "육체적 관계보다 마음과 정신으로 이어지는 사랑을 가리키며, 고대 그리스 철학자의 이름에서 온 표현은 무엇일까요?",
+    "answer": "플라토닉 러브",
+    "also": [
+     "플라토닉 사랑",
+     "플라톤적 사랑",
+     "플라토닉"
+    ],
+    "hint": "대화편 '향연'에서 아름다움 그 자체를 사랑하는 데로 나아가야 한다고 본 철학자와 관련됩니다.",
+    "explain": "15세기 이탈리아 학자 피치노가 라틴어 이름을 지었고, 영어에는 1630년대에 들어왔습니다.",
+    "path": "인문·사회 > 철학·사상 > 고대 철학",
+    "grade": 2
+   },
+   "blind": [
+    "플라토닉 러브",
+    "플라토닉 러브"
+   ],
+   "asks": [
+    {
+     "n": "x265",
+     "k": "also",
+     "kind": "candidate",
+     "t": "플라톤 사랑",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 우리 백과 첫머리가 나란히 적은 이름",
+      "B: 한국어판 첫 줄에 같은 말로 나란히 적혀 있다"
+     ],
+     "line": {
+      "t": "플라톤 사랑",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과 첫머리가 나란히 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%8C%EB%9D%BC%ED%86%A0%EB%8B%89%20%EB%9F%AC%EB%B8%8C&action=raw",
+      "quote": "'''플라토닉 러브'''(platonic love), '''플라톤 사랑'''은 순수하고 강한 형태의 비성적(非性的)인 [[사랑]]을 말한다.",
+      "same": "비성적·정신적 사랑이라는 같은 개념",
+      "counter": "정신적 사랑(풀이말)·에로스(반대 갈래)와 견줬다. 이 말은 그 개념만 가리킨다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x265"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13323,
+   "card": {
+    "question": "커다란 겹눈 한 쌍과 투명한 날개 두 쌍을 갖고 몸이 길쭉한 곤충은 무엇일까요?",
+    "answer": "잠자리",
+    "also": [],
+    "hint": "가을 하늘을 나는 빨간 곤충을 채로 잡던 장면을 떠올려 보세요.",
+    "explain": "잠자리는 앞으로 날 때 1초에 몸길이의 100배나 되는 거리를 갈 수 있습니다. 뒤로도 날 수 있는데 이때는 1초에 몸길이의 세 배 정도를 갑니다.",
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "grade": 1
+   },
+   "blind": [
+    "잠자리",
+    "잠자리"
+   ],
+   "asks": [
+    {
+     "n": "x266",
+     "k": "also",
+     "kind": "candidate",
+     "t": "청령",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "청령",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 잠자리와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%AD%EB%A0%B9",
+      "quote": "전 세계에 널리 분포한다.=잠자리.",
+      "same": "잠자리목 곤충을 이르는 한자말",
+      "counter": "聽令(명령을 들음)·官令과 견줬다. 둘 다 일상에서 거의 안 쓰는 말이고 곤충 뜻은 잠자리뿐이다",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x266"
+     }
+    },
+    {
+     "n": "x267",
+     "k": "also",
+     "kind": "candidate",
+     "t": "청낭자",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "청낭자",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 잠자리와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%AD%EB%82%AD%EC%9E%90",
+      "quote": "전 세계에 널리 분포한다.=잠자리.",
+      "same": "잠자리를 이르는 다른 이름",
+      "counter": "다른 표제어 뜻이 없다. 실잠자리 한 종류만이 아니라 잠자리목 통칭이다",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x267"
+     }
+    },
+    {
+     "n": "x268",
+     "k": "also",
+     "kind": "candidate",
+     "t": "청정",
+     "why": "보류",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "청정",
+      "v": "hold",
+      "why": "사전 청정(蜻蜓)=잠자리이나 글자가 같은 흔한 말(淸淨)이 먼저 떠오른다",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x268"
+     }
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "card": {
+    "question": "창세기 첫 창조 이야기에서 신이 일곱째 날 쉬기 전까지 세상을 만드는 데 걸린 날수는 며칠일까요?",
+    "answer": "6",
+    "also": [
+     "6일",
+     "육일",
+     "엿새",
+     "6일간",
+     "여섯",
+     "여섯 날",
+     "6일 동안"
+    ],
+    "hint": "땅의 짐승과 사람을 만든 날이 창조의 마지막 날입니다.",
+    "explain": "창세기의 창조 이야기에서는 빛이 첫날에 생깁니다. 빛을 내는 해와 달은 그보다 뒤인 넷째 날에 만들어집니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "grade": 2
+   },
+   "blind": [
+    "6일",
+    "6일"
+   ],
+   "asks": [
+    {
+     "n": "x269",
+     "k": "also",
+     "kind": "candidate",
+     "t": "육",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "육",
+      "v": "add",
+      "rule": "A4",
+      "why": "날수 6을 한자어 수사로 읽은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A1",
+      "quote": "오에 일을 더한 수. 아라비아 숫자로는 ‘6’",
+      "same": "카드 정답 6을 우리말로 읽은 같은 수",
+      "counter": "肉·陸(성)과 견줬다. 날수를 묻는 질문에 내는 육은 수 6이고 사전이 6으로 적었다",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x269"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1902,
+   "card": {
+    "question": "석가모니가 그 아래에서 깨달음을 얻었다고 전해져 불교에서 신성하게 여기는 나무는 무엇일까요?",
+    "answer": "보리수",
+    "also": [
+     "인도보리수",
+     "보리수나무",
+     "인도보리수나무"
+    ],
+    "hint": "잎이 하트 모양이고 끝이 길게 늘어져 있습니다.",
+    "explain": "인도 부다가야에 지금 서 있는 나무는 1881년에 심은 것입니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 2
+   },
+   "blind": [
+    "보리수",
+    "보리수"
+   ],
+   "asks": [
+    {
+     "n": "x270",
+     "k": "also",
+     "kind": "candidate",
+     "t": "각수",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "각수",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 보리수의 다른 이름으로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%81%EC%88%98",
+      "quote": "‘보리수’를 달리 이르는 말. 석가모니가 그 아래에서 깨달음을 얻은 나무라는 뜻이다.",
+      "same": "석가모니가 깨달음을 얻은 나무",
+      "counter": "刻手·角宿와 견줬다. 나무를 가리키는 뜻은 이 나무 하나뿐이다",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x270"
+     }
+    },
+    {
+     "n": "x271",
+     "k": "also",
+     "kind": "candidate",
+     "t": "보제수",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "보제수",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 보리수(菩提樹)와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B3%B4%EB%A6%AC%EC%88%98",
+      "quote": "≒도수, 보제수, 불수, 사유수, 용화수.",
+      "same": "菩提를 달리 읽은 같은 나무",
+      "counter": "보리수나무과 관목과 견줬다. 이 말은 그 관목에 쓰이지 않는다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x271"
+     }
+    },
+    {
+     "n": "x272",
+     "k": "also",
+     "kind": "candidate",
+     "t": "사유수",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "사유수",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 보리수(菩提樹)와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B3%B4%EB%A6%AC%EC%88%98",
+      "quote": "≒도수, 보제수, 불수, 사유수, 용화수.",
+      "same": "깨달음을 얻은 나무의 다른 이름",
+      "counter": "다른 식물 이름으로 쓰인 것을 떠올리지 못했다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x272"
+     }
+    },
+    {
+     "n": "x273",
+     "k": "also",
+     "kind": "candidate",
+     "t": "도수",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "도수",
+      "v": "hold",
+      "why": "사전 비슷한말이나 度數(알코올 도수)가 먼저 떠오른다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x273"
+     }
+    },
+    {
+     "n": "x274",
+     "k": "also",
+     "kind": "candidate",
+     "t": "불수",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "불수",
+      "v": "hold",
+      "why": "사전 비슷한말이나 不隨 등 다른 뜻의 같은 글자가 있다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x274"
+     }
+    },
+    {
+     "n": "x275",
+     "k": "also",
+     "kind": "candidate",
+     "t": "용화수",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "용화수",
+      "v": "reject",
+      "ask": 2,
+      "why": "미륵이 그 아래에서 성불한다는 나무로 석가모니의 보리수와 다른 대상",
+      "split": true,
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x275"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10956,
+   "card": {
+    "question": "모래에 깔때기 모양의 구덩이를 파서 개미 같은 작은 곤충을 잡는 애벌레는 무엇일까요?",
+    "answer": "개미지옥",
+    "also": [
+     "개미귀신",
+     "명주잠자리 애벌레"
+    ],
+    "hint": "곤충 가운데 드물게 애벌레 시기에 항문이 없습니다.",
+    "explain": "개미지옥의 함정 가장자리에 들어선 작은 곤충은 발을 디딜 자리가 불안정해집니다. 함정을 놓던 애벌레가 성충이 되면 주로 해 질 무렵이나 어두워진 직후에 날아다닙니다.",
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "grade": 1
+   },
+   "blind": [
+    "개미귀신",
+    "개미귀신"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "rel",
+     "key": "rel2",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "개미지옥은 애벌레가 아니라 애벌레가 판 구덩이",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%AF%B8%EC%A7%80%EC%98%A5",
+       "quote": "파 놓은 깔때기 모양의 구멍"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "개미지옥은 애벌레가 아니라 애벌레가 파 놓은 구멍",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%AF%B8%EC%A7%80%EC%98%A5",
+       "quote": "개미귀신이 마루 밑이나 양지바른 모래땅에 파 놓은 깔때기 모양의 구멍"
+      }
+     ],
+     "n": "g36"
+    },
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "exp",
+     "key": "exp6",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "\"개미지옥의 함정\"·\"애벌레\"를 개미지옥으로 부름",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%AF%B8%EA%B7%80%EC%8B%A0",
+       "quote": "모래톱에 개미지옥을 파고 숨어 있다가"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "함정을 개미지옥의 함정이라 부름(개미지옥이 곧 함정)",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%AF%B8%EC%A7%80%EC%98%A5",
+       "quote": "개미귀신이 마루 밑이나 양지바른 모래땅에 파 놓은 깔때기 모양의 구멍"
+      }
+     ],
+     "n": "g37"
+    },
+    {
+     "k": "unique",
+     "why": "둘 다 답의 범위가 어긋난다고 봄",
+     "A": {
+      "v": [
+       "kind"
+      ],
+      "kind": "곤충의 애벌레",
+      "rival": "길앞잡이 애벌레",
+      "block": "깔때기 모양의 구덩이",
+      "why": "애벌레를 묻는데 대표 정답 \"개미지옥\"은 표준국어대사전에서 애벌레가 판 구덩이의 이름이다"
+     },
+     "B": {
+      "v": [
+       "kind"
+      ],
+      "kind": "애벌레",
+      "rival": "개미귀신",
+      "why": "애벌레를 물었는데 대표 정답 개미지옥은 사전에서 그 애벌레가 파는 구멍이다"
+     },
+     "n": "g38"
+    },
+    {
+     "k": "spelling",
+     "why": "둘 다 같은 표기를 권함",
+     "A": {
+      "v": "rename",
+      "to": "개미귀신",
+      "why": "질문은 애벌레를 묻고 애벌레의 이름은 개미귀신이다. 개미지옥은 그 구덩이다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%AF%B8%EA%B7%80%EC%8B%A0"
+     },
+     "B": {
+      "v": "rename",
+      "to": "개미귀신",
+      "why": "사전에서 애벌레는 개미귀신, 개미지옥은 구멍이다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%9C%EB%AF%B8%EA%B7%80%EC%8B%A0"
+     },
+     "n": "g39"
+    },
+    {
+     "n": "x276",
+     "k": "also",
+     "kind": "candidate",
+     "t": "명주잠자리 유충",
+     "why": "보류",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 애벌레를 유충이라고도 한다"
+     ],
+     "line": {
+      "t": "명주잠자리 유충",
+      "v": "hold",
+      "rule": "A4",
+      "why": "명주잠자리의 애벌레를 유충이라 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%91%90%EB%93%A4%EB%B2%84%EA%B7%B8&action=raw",
+      "quote": "[[명주잠자리과|명주잠자리]]의 유충",
+      "same": "이미 받는 명주잠자리 애벌레와 같은 대상",
+      "counter": "성충 명주잠자리와 견줬다. 유충을 붙이면 애벌레만 가리킨다",
+      "demoted": "인용에 그 이름이 없음",
+      "by": [
+       "A"
+      ],
+      "n": "x276"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7392,
+   "card": {
+    "question": "집에 들어서면 신발을 벗어 두는 출입구 자리를 무엇이라고 할까요?",
+    "answer": "현관",
+    "also": [],
+    "hint": "본래 도교와 선의 용어로, ‘현묘한 도에 드는 관문’이라는 뜻이었습니다.",
+    "explain": "일본에서는 선종 절 방장의 입구를 가리키던 말이었습니다. 메이지 유신 뒤 집 짓기에 관한 금령이 없어지자 서민의 집에도 다투어 이 공간을 냈습니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 1
+   },
+   "blind": [
+    "현관",
+    "현관"
+   ],
+   "asks": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "불교 용어에서 온 말이지만 질문은 집의 공간을 묻는다"
+     },
+     "B": {
+      "v": "unsure",
+      "why": "불교 용어에서 온 말이지만 질문은 집의 출입구를 묻는다"
+     },
+     "n": "g40"
+    }
+   ]
+  },
+  {
+   "id": 6830,
+   "card": {
+    "question": "금슬 좋은 부부를 빗대는 새로, 나무로 깎은 한 쌍을 전통 혼례 선물로 주기도 하는 물새는 무엇일까요?",
+    "answer": "원앙",
+    "also": [
+     "원앙새"
+    ],
+    "hint": "수컷은 붉은 부리와 눈 위의 큰 흰 초승달 무늬가 특징입니다.",
+    "explain": "실제 수컷은 알을 품지 않고 새끼가 깨어나기 전에 떠납니다. 짝짓기 철이 지나면 털갈이를 해 깃도 수수해집니다.",
+    "path": "자연과학 > 동물 > 조류",
+    "grade": 1
+   },
+   "blind": [
+    "원앙",
+    "원앙"
+   ],
+   "asks": [
+    {
+     "n": "x277",
+     "k": "also",
+     "kind": "candidate",
+     "t": "파라가",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "파라가",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 원앙과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9B%90%EC%95%99",
+      "quote": "≒원앙새, 인제, 파라가, 필조.",
+      "same": "원앙(鴛鴦)의 다른 이름",
+      "counter": "다른 새 이름으로 쓰인 것을 떠올리지 못했다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x277"
+     }
+    },
+    {
+     "n": "x278",
+     "k": "also",
+     "kind": "candidate",
+     "t": "필조",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "필조",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 원앙과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9B%90%EC%95%99",
+      "quote": "≒원앙새, 인제, 파라가, 필조.",
+      "same": "원앙(鴛鴦)의 다른 이름",
+      "counter": "다른 새 이름으로 쓰인 것을 떠올리지 못했다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x278"
+     }
+    },
+    {
+     "n": "x279",
+     "k": "also",
+     "kind": "candidate",
+     "t": "인제",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "인제",
+      "v": "hold",
+      "why": "사전 비슷한말이나 부사·지명 인제가 먼저 떠오른다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x279"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2684,
+   "card": {
+    "question": "철새가 해와 별 외에 방향을 찾는 데 이용하며, 나침반 바늘도 따르게 하는 지구의 무엇일까요?",
+    "answer": "자기장",
+    "also": [
+     "지구 자기장",
+     "지자기"
+    ],
+    "hint": "태양풍과 우주선의 전하를 띤 입자로부터 지구를 보호합니다.",
+    "explain": "철새 눈의 크립토크롬 단백질로 이를 느낀다는 실험 증거가 있습니다. 반면 비둘기 부리에서 수용체로 여겼던 것은 뒤 연구에서 대식세포로 밝혀졌습니다.",
+    "path": "자연과학 > 동물 > 동물의 습성·생태",
+    "grade": 2
+   },
+   "blind": [
+    "지구 자기장",
+    "지구 자기장"
+   ],
+   "asks": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "정답은 지구과학 개념이나 질문은 철새의 습성에서 출발한다"
+     },
+     "B": {
+      "v": "ok"
+     },
+     "n": "g41"
+    },
+    {
+     "n": "x280",
+     "k": "also",
+     "kind": "candidate",
+     "t": "지자기장",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 우리 백과가 첫머리에 적은 이름",
+      "B: 한국어판이 지구 자기장과 같은 말로 첫머리에 적었다"
+     ],
+     "line": {
+      "t": "지자기장",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과 첫머리가 나란히 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%9E%90%EA%B8%B0&action=raw",
+      "quote": "'''지자기장'''(地磁氣場, {{llang|en|magnetic field of the Earth}}) 또는 '''지구 자기장'''",
+      "same": "이미 받는 지구 자기장과 같은 것",
+      "counter": "지자기 북극·자기권과 견줬다. 이 말은 장 자체를 가리킨다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x280"
+     }
+    },
+    {
+     "n": "x281",
+     "k": "also",
+     "kind": "candidate",
+     "t": "자장",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "자장",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 자기장과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EA%B8%B0%EC%9E%A5",
+      "quote": "≒자계, 자기 마당, 자장.",
+      "same": "자석·전류·지구 주위의 자기 작용 공간",
+      "counter": "자력선·자속 밀도와 견줬다. 그 둘은 다른 양이고 이 말은 공간 자체를 가리킨다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x281"
+     }
+    },
+    {
+     "n": "x282",
+     "k": "also",
+     "kind": "candidate",
+     "t": "자계",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "자계",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 자기장과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EA%B8%B0%EC%9E%A5",
+      "quote": "≒자계, 자기 마당, 자장.",
+      "same": "자석·전류·지구 주위의 자기 작용 공간",
+      "counter": "자력선·자속 밀도와 견줬다. 그 둘은 다른 양이고 이 말은 공간 자체를 가리킨다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x282"
+     }
+    },
+    {
+     "n": "x283",
+     "k": "also",
+     "kind": "candidate",
+     "t": "자기 마당",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "자기 마당",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 자기장과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EA%B8%B0%EC%9E%A5",
+      "quote": "≒자계, 자기 마당, 자장.",
+      "same": "자석·전류·지구 주위의 자기 작용 공간",
+      "counter": "자력선·자속 밀도와 견줬다. 그 둘은 다른 양이고 이 말은 공간 자체를 가리킨다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x283"
+     }
+    }
+   ]
+  },
+  {
+   "id": 325,
+   "card": {
+    "question": "동요의 '보일 듯이 보일 듯이 보이지 않는' 새로, 복원 사업 뒤 우포늪에 다시 놓아준 새는 무엇일까요?",
+    "answer": "따오기",
+    "also": [],
+    "hint": "얼굴이 붉고 뒤통수에 깃이 난 흰 새입니다.",
+    "explain": "국내에서는 1979년 이후 관찰되지 않다가 중국에서 들여와 증식했고, 2019년부터 야생에 놓아주고 있습니다.",
+    "path": "자연과학 > 동물 > 조류",
+    "grade": 2
+   },
+   "blind": [
+    "따오기",
+    "따오기"
+   ],
+   "asks": [
+    {
+     "n": "x284",
+     "k": "also",
+     "kind": "candidate",
+     "t": "따옥새",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 표준국어대사전이 같은 말로 적었다"
+     ],
+     "line": {
+      "t": "따옥새",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 따오기와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%94%B0%EC%98%A5%EC%83%88",
+      "quote": "우리나라 천연기념물이다.=따오기.",
+      "same": "따옥 하고 우는 저어샛과의 같은 새",
+      "counter": "백로·저어새와 견줬다. 이 말은 따오기만 가리킨다",
+      "by": [
+       "A"
+      ],
+      "n": "x284"
+     }
+    },
+    {
+     "n": "x285",
+     "k": "also",
+     "kind": "candidate",
+     "t": "주로",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "주로",
+      "v": "hold",
+      "why": "사전 비슷한말(朱鷺)이나 부사 주로가 먼저 떠오른다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x285"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13455,
+   "card": {
+    "question": "가톨릭교회 전체의 영적 지도자이자 바티칸 시국의 국가원수는 누구일까요?",
+    "answer": "교황",
+    "also": [
+     "교종"
+    ],
+    "hint": "새 지도자가 뽑히면 하얀 연기로 알립니다.",
+    "explain": "역대 교황이 즉위하면서 가장 많이 선택한 이름은 ‘요한’입니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "grade": 1
+   },
+   "blind": [
+    "교황",
+    "교황"
+   ],
+   "asks": [
+    {
+     "n": "x286",
+     "k": "also",
+     "kind": "candidate",
+     "t": "로마 교황",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 흔히 붙여 부르는 꼴",
+      "B: 같은 직위를 흔히 이렇게도 부른다"
+     ],
+     "line": {
+      "t": "로마 교황",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 교황과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%ED%99%A9",
+      "quote": "≒교화황, 로마 교황, 로마 법왕, 법왕, 법황, 포프.",
+      "same": "가톨릭교회 최고위 성직자를 가리키는 다른 이름",
+      "counter": "비잔티움·콥트 교회의 교황 칭호와 견줬다. 로마를 붙이면 질문의 대상 그대로다",
+      "src": "found",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x286"
+     }
+    },
+    {
+     "n": "x287",
+     "k": "also",
+     "kind": "candidate",
+     "t": "법황",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "법황",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 교황과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%ED%99%A9",
+      "quote": "≒교화황, 로마 교황, 로마 법왕, 법왕, 법황, 포프.",
+      "same": "가톨릭교회 최고위 성직자를 가리키는 다른 이름",
+      "counter": "일본의 출가한 상황을 이르는 법황과 견줬다. 우리말 사전 표제어는 교황과 같은 말로 실었다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x287"
+     }
+    },
+    {
+     "n": "x288",
+     "k": "also",
+     "kind": "candidate",
+     "t": "포프",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "포프",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 교황과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%ED%99%A9",
+      "quote": "≒교화황, 로마 교황, 로마 법왕, 법왕, 법황, 포프.",
+      "same": "가톨릭교회 최고위 성직자를 가리키는 다른 이름",
+      "counter": "다른 뜻의 흔한 같은 말을 떠올리지 못했다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x288"
+     }
+    },
+    {
+     "n": "x289",
+     "k": "also",
+     "kind": "candidate",
+     "t": "교화황",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "교화황",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 교황과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%ED%99%A9",
+      "quote": "≒교화황, 로마 교황, 로마 법왕, 법왕, 법황, 포프.",
+      "same": "가톨릭교회 최고위 성직자를 가리키는 다른 이름",
+      "counter": "다른 뜻의 같은 말을 떠올리지 못했다. 옛 번역 이름이다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x289"
+     }
+    },
+    {
+     "n": "x290",
+     "k": "also",
+     "kind": "candidate",
+     "t": "로마 법왕",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "로마 법왕",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 교황과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%ED%99%A9",
+      "quote": "≒교화황, 로마 교황, 로마 법왕, 법왕, 법황, 포프.",
+      "same": "가톨릭교회 최고위 성직자를 가리키는 다른 이름",
+      "counter": "백제 법왕과 견줬다. 로마를 붙이면 교황만 가리킨다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x290"
+     }
+    },
+    {
+     "n": "x291",
+     "k": "also",
+     "kind": "candidate",
+     "t": "법왕",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "법왕",
+      "v": "hold",
+      "why": "사전 비슷한말이나 부처를 이르는 뜻과 백제 법왕이 같은 글자다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x291"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11073,
+   "card": {
+    "question": "동물이 더위나 가뭄을 버티기 위해 활동을 줄이고 쉬는 상태를 무엇이라고 할까요?",
+    "answer": "여름잠",
+    "also": [
+     "하면",
+     "하안"
+    ],
+    "hint": "동물뿐 아니라 식물이 그런 휴면 상태에 들어갈 때도 같은 말을 씁니다.",
+    "explain": "여름잠을 자는 폐어는 고치 속에서 숨 쉬는 횟수를 최대한 줄이고 몸에 저장한 영양분을 아주 조금씩 쓰면서 버팁니다.",
+    "path": "자연과학 > 동물 > 동물의 습성·생태",
+    "grade": 3
+   },
+   "blind": [
+    "여름잠(하면)",
+    "휴면"
+   ],
+   "asks": [
+    {
+     "n": "x292",
+     "k": "also",
+     "kind": "doubt",
+     "t": "하안",
+     "why": "빼기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 사전의 하안은 사람 이름·강 언덕만 보이고, 흔히 떠올리는 하안은 승려의 여름 수행(하안거)이라 다른 뜻"
+     ],
+     "line": {
+      "t": "하안",
+      "v": "remove",
+      "rule": "A8",
+      "why": "사전의 하안은 何晏(인명)·河岸(강 언덕)뿐이고 여름잠 夏眠은 하면으로 읽는다",
+      "counter": "사전 여름잠의 비슷한말은 하면뿐이다. 夏安으로 읽어도 하안거 쪽이라 여름잠이 아니고, 하안을 여름잠으로 쓴 대목은 찾지 못했다",
+      "by": [
+       "B"
+      ],
+      "n": "x292"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13337,
+   "card": {
+    "question": "봄이면 제주도 들판을 노랗게 물들이는 꽃으로 씨에서 기름을 짜는 식물의 꽃은 무엇일까요?",
+    "answer": "유채꽃",
+    "also": [
+     "유채",
+     "평지"
+    ],
+    "hint": "마트 식용유 코너에서 보는 카놀라유를 떠올려 보세요.",
+    "explain": "유채꽃이 피는 유채를 한국에서 기름을 얻기 위해 본격적으로 재배한 건 1960년대 초부터입니다. 카놀라는 원래 특정 품종의 씨앗과 기름 등에 붙여 1978년 캐나다에서 등록한 상표였습니다.",
+    "path": "자연과학 > 식물 > 꽃·꽃말",
+    "grade": 1
+   },
+   "blind": [
+    "유채꽃",
+    "유채꽃"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "노랗게 물들이는 꽃으로 씨에서 기름을 짜는 식물의 꽃은",
+       "why": "\"꽃으로 … 식물의 꽃은\"으로 꽃이 겹쳐 주어와 묻는 말이 어긋난다",
+       "by": "B"
+      }
+     ],
+     "n": "g42"
+    },
+    {
+     "n": "x293",
+     "k": "also",
+     "kind": "candidate",
+     "t": "운대",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "운대",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 유채와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%B1%84",
+      "quote": "≒운대, 평지, 한채.",
+      "same": "같은 식물. 이미 받는 유채·평지와 나란한 이름",
+      "counter": "갓·배추꽃과 견줬다. 이 말은 유채의 다른 이름으로 실렸다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x293"
+     }
+    },
+    {
+     "n": "x294",
+     "k": "also",
+     "kind": "candidate",
+     "t": "한채",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "한채",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 유채와 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%B1%84",
+      "quote": "≒운대, 평지, 한채.",
+      "same": "같은 식물. 이미 받는 유채·평지와 나란한 이름",
+      "counter": "갓·배추꽃과 견줬다. 이 말은 유채의 다른 이름으로 실렸다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x294"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3139,
+   "card": {
+    "question": "같은 땅에서 한 해에 서로 다른 작물을 차례로 두 번 기르는 농법은 무엇일까요?",
+    "answer": "이모작",
+    "also": [
+     "2모작"
+    ],
+    "hint": "한국에서는 벼와 보리를 번갈아 심는 방식이 대표적인 예입니다.",
+    "explain": "같은 작물을 한 해에 두 번 기르는 것은 '이기작'이라고 구별해 부릅니다.",
+    "path": "자연과학 > 식물 > 작물·과일",
+    "grade": 2
+   },
+   "blind": [
+    "이모작",
+    "이모작"
+   ],
+   "asks": [
+    {
+     "n": "x295",
+     "k": "also",
+     "kind": "candidate",
+     "t": "그루갈이",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 한 해에 같은 땅에서 두 번 짓는 일을 이르는 우리말이라 낼 수 있음",
+      "B: 한 땅에서 두 번째 농사를 짓는 우리말 이름으로 낼 수 있다(사전 뜻이 두 번째 농사 쪽인지 확인 필요)"
+     ],
+     "line": {
+      "t": "그루갈이",
+      "v": "hold",
+      "why": "사전 뜻은 다시 농사지으려고 갈고 김매는 일이라 농법 이름인지 흐리다. 우리말샘에는 다른 작물 재배 뜻도 보인다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x295"
+     }
+    },
+    {
+     "n": "x296",
+     "k": "also",
+     "kind": "candidate",
+     "t": "두그루부치기",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "두그루부치기",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 이모작과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EB%AA%A8%EC%9E%91",
+      "quote": "≒두그루부치기, 두그루심기, 양그루, 양글, 양모작.",
+      "same": "같은 땅에서 다른 작물을 한 해 두 번 기르는 방식",
+      "counter": "이기작(같은 작물 두 번)과 견줬다. 이 말은 이모작의 비슷한말로만 실려 있다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x296"
+     }
+    },
+    {
+     "n": "x297",
+     "k": "also",
+     "kind": "candidate",
+     "t": "두그루심기",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "두그루심기",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 이모작과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EB%AA%A8%EC%9E%91",
+      "quote": "≒두그루부치기, 두그루심기, 양그루, 양글, 양모작.",
+      "same": "같은 땅에서 다른 작물을 한 해 두 번 기르는 방식",
+      "counter": "이기작(같은 작물 두 번)과 견줬다. 이 말은 이모작의 비슷한말로만 실려 있다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x297"
+     }
+    },
+    {
+     "n": "x298",
+     "k": "also",
+     "kind": "candidate",
+     "t": "양그루",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "양그루",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 이모작과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EB%AA%A8%EC%9E%91",
+      "quote": "≒두그루부치기, 두그루심기, 양그루, 양글, 양모작.",
+      "same": "같은 땅에서 다른 작물을 한 해 두 번 기르는 방식",
+      "counter": "이기작(같은 작물 두 번)과 견줬다. 이 말은 이모작의 비슷한말로만 실려 있다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x298"
+     }
+    },
+    {
+     "n": "x299",
+     "k": "also",
+     "kind": "candidate",
+     "t": "양글",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "양글",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 이모작과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EB%AA%A8%EC%9E%91",
+      "quote": "≒두그루부치기, 두그루심기, 양그루, 양글, 양모작.",
+      "same": "같은 땅에서 다른 작물을 한 해 두 번 기르는 방식",
+      "counter": "이기작(같은 작물 두 번)과 견줬다. 이 말은 이모작의 비슷한말로만 실려 있다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x299"
+     }
+    },
+    {
+     "n": "x300",
+     "k": "also",
+     "kind": "candidate",
+     "t": "양모작",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "양모작",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 이모작과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EB%AA%A8%EC%9E%91",
+      "quote": "≒두그루부치기, 두그루심기, 양그루, 양글, 양모작.",
+      "same": "같은 땅에서 다른 작물을 한 해 두 번 기르는 방식",
+      "counter": "이기작(같은 작물 두 번)과 견줬다. 이 말은 이모작의 비슷한말로만 실려 있다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x300"
+     }
+    },
+    {
+     "n": "x301",
+     "k": "also",
+     "kind": "candidate",
+     "t": "두그루갈이",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "두그루갈이",
+      "v": "reject",
+      "ask": 2,
+      "why": "우리말샘 풀이가 같은 작물 두 번(이기작)까지 아우른다",
+      "split": true,
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x301"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10036,
+   "card": {
+    "question": "소변을 몸 밖으로 내보내기 전에 모아 두는 주머니 모양의 장기는 무엇일까요?",
+    "answer": "방광",
+    "also": [
+     "오줌보"
+    ],
+    "hint": "골반 안쪽의 치골 뒤에 있습니다.",
+    "explain": "성인 방광은 평균 400밀리리터 정도의 소변을 담습니다. 정상적인 방광은 300~400밀리리터가 찰 때까지 안쪽 압력이 높아지지 않으면서 풍선처럼 늘어납니다.",
+    "path": "자연과학 > 인체·해부 > 장기·순환",
+    "grade": 1
+   },
+   "blind": [
+    "방광",
+    "방광"
+   ],
+   "asks": [
+    {
+     "n": "x302",
+     "k": "also",
+     "kind": "candidate",
+     "t": "오줌통",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 방광을 이르는 일상 우리말",
+      "B: 방광을 쉬운 말로 부를 때 흔히 쓴다"
+     ],
+     "line": {
+      "t": "오줌통",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전이 방광과 같은 말로 적었다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%A9%EA%B4%91",
+      "quote": "주머니 모양의 기관.≒오줌통.",
+      "same": "오줌을 모아 두는 장기",
+      "counter": "오줌 누는 통이라는 뜻도 있으나 사전이 장기의 같은 말로 적었고 장기를 묻는 자리다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x302"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9925,
+   "card": {
+    "question": "관절에서 긴 뼈의 끝을 덮어 뼈를 보호하는 조직은 무엇일까요?",
+    "answer": "연골",
+    "also": [
+     "물렁뼈"
+    ],
+    "hint": "성분 구성에 따라 탄성형과 유리형, 섬유형으로 나뉩니다.",
+    "explain": "연골 자체에는 혈관과 신경이 없습니다. 그 때문에 이 조직 자체는 감각을 느끼지 못합니다.",
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "grade": 2
+   },
+   "blind": [
+    "연골",
+    "연골"
+   ],
+   "asks": [
+    {
+     "n": "x303",
+     "k": "also",
+     "kind": "candidate",
+     "t": "관절연골",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 관절에서 뼈 끝을 덮는 것을 그대로 부르는 이름",
+      "B: 질문이 관절의 뼈 끝을 덮는 것이라 관절연골이라고 답할 수 있다"
+     ],
+     "line": {
+      "t": "관절연골",
+      "v": "add",
+      "rule": "A4",
+      "why": "질문이 풀어 말한 범위와 꼭 같은 이름",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B4%80%EC%A0%88%EC%97%B0%EA%B3%A8",
+      "quote": "움직일 수 있는 관절면을 덮고 있는 연골.",
+      "same": "관절에서 뼈 끝을 덮는 연골",
+      "counter": "귀·코의 연골은 정답이지만 질문은 관절의 뼈 끝만 말하므로 범위가 같다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x303"
+     }
+    }
+   ]
+  }
+ ]
+}
