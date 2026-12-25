@@ -1,0 +1,1879 @@
+{
+ "rev": "r4",
+ "batch": "material-05",
+ "cards": [
+  {
+   "id": 5264,
+   "hash": "7f5e30b6e59620bc",
+   "card": {
+    "question": "한국에서 굴착기를 부르는 일반명사처럼 쓰이게 된 프랑스 회사 이름은 무엇일까요?",
+    "answer": "포클레인",
+    "also": [
+     "포크레인",
+     "포클랭",
+     "Poclain"
+    ],
+    "hint": "1951년 유압 굴착기 'TU'를 내놓은 회사입니다.",
+    "explain": "조르주 바타유가 1927년 세웠습니다. 케이스가 1987년 완전히 넘겨받은 뒤 창업 가문에는 유압 부문만 남았습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "1951년 모델명은 회사 이름을 떠올리게 하지 않고 굴착기는 질문에 이미 있다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "케이스가 1987년 완전히 넘겨받은 뒤",
+       "why": "케이스가 미국 중장비 회사라는 소개가 없어 무슨 말인지 읽히지 않는다",
+       "by": "B"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1987년 케이스가 완전 인수, 유압 부문만 남음",
+       "why": "맞는 사실: 유압 부문(포클랭 하이드롤릭스)은 1985년 8월 13일 창업자의 아들 피에르 바타유가 사들여 독립 회사가 됐다. 굴착기를 만들던 모회사는 케이스에 흡수됐다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "포클레인",
+    "포크레인",
+    "포클랭",
+    "Poclain"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1951년 유압 굴착기 TU",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1951년 유압 굴착기 TU",
+       "url": "https://en.wikipedia.org/w/index.php?title=Poclain&action=raw",
+       "quote": "followed by a hydraulic excavator, the TU, in 1951"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1951년 유압 굴착기 TU",
+       "url": "https://en.wikipedia.org/w/index.php?title=Poclain&action=raw",
+       "quote": "followed by a hydraulic excavator, the TU, in 1951"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.earthmoversmagazine.co.uk/news/view,poclain-fans-and-veterans-celebrate-90th-anniversary_1456.htm",
+      "quote": "until 1951 that they actually produced their first excavator the ungainly looking TU model"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "바타유가 1927년 설립",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "바타유가 1927년 설립",
+       "url": "https://en.wikipedia.org/w/index.php?title=Poclain&action=raw",
+       "quote": "It was founded by the engineer Georges Bataille"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "조르주 바타유가 1927년 창업",
+       "url": "https://en.wikipedia.org/w/index.php?title=Poclain&action=raw",
+       "quote": "It was founded by the engineer Georges Bataille … in [[France]] in 1927"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.earthmoversmagazine.co.uk/news/view,poclain-fans-and-veterans-celebrate-90th-anniversary_1456.htm",
+      "quote": "It was 1927 when a French engineer named Georges Bataille set up in business"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1987년 케이스가 완전 인수, 유압 부문만 남음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1987년 케이스가 완전 인수, 유압 부문만 남음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Poclain&action=raw",
+       "quote": "which then took over completely in 1987, leaving them (the Batailles) only the hydraulics division"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1987년 케이스가 완전 인수, 유압 부문만 남음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Poclain&action=raw",
+       "quote": "an American company, which then took over completely in 1987, leaving them (the Batailles) only the hydraulics division"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "differ",
+      "gist": "제조사 연혁 글은 유압 회사가 1985년 8월 13일에 떨어져 나와 창업자 아들이 인수했다고 적고, 불어 위키는 1985년 케이스에 흡수됐다고 적음. 1987년 완전 인수라는 처음 문서와 다름",
+      "url": "https://poclain.com/news/poclain-hydraulics-40-years-independence",
+      "quote": "Nearly a decade later, on August 13, 1985, Poclain Hydraulics, bought by Pierre Bataille (the founder's son), became an independent and privatly owned company."
+     }
+    }
+   ]
+  },
+  {
+   "id": 10714,
+   "hash": "9485a264d2f58897",
+   "card": {
+    "question": "아마씨 기름을 굳혀 만드는 바닥재는 무엇일까요?",
+    "answer": "리놀륨",
+    "also": [
+     "리놀리움"
+    ],
+    "hint": "최초로 일반 명사가 된 상품명으로 꼽히기도 합니다.",
+    "explain": "리놀륨을 발명한 월턴은 처음에는 이 바닥재를 ‘캄프티콘’이라고 불렀습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "처음 일반명사가 된 상품명이라는 기록은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "리놀륨",
+    "리놀리움"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "첫 일반명사화 상품명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "첫 일반명사화 상품명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Linoleum&action=raw",
+       "quote": "It is considered to be the first product name to become a generic term."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "최초의 일반명사화 상품명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Linoleum&action=raw",
+       "quote": "It is considered to be the first product name to become a generic term."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.hagley.org/librarynews/evolution-linoleum",
+      "quote": "Linoleum is considered to be the first product name"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "처음 이름 캄프티콘",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음 이름 캄프티콘",
+       "url": "https://en.wikipedia.org/w/index.php?title=Linoleum&action=raw",
+       "quote": "Walton called his invention \"Kampticon\""
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "영문 위키 말고는 그대로 베낀 글(cavac · handwiki)뿐 · 국문 위키, 해글리 도서관, 스미스소니언 도서관 블로그, JSTOR Daily, Grace's Guide(열기 실패 포함)를 찾아봄"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "월턴이 처음에 캄프티콘이라 부름",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "월턴이 처음에 캄프티콘이라 부름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Linoleum&action=raw",
+       "quote": "At first, Walton called his invention \"Kampticon\""
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "영문 위키 말고는 그대로 베낀 글(cavac · handwiki)뿐 · 국문 위키, 해글리 도서관, 스미스소니언 도서관 블로그, JSTOR Daily, Grace's Guide(열기 실패 포함)를 찾아봄"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2846,
+   "hash": "961a33a043cd300c",
+   "card": {
+    "question": "발효한 원주를 정제해 맑은 부분만 떠낸 우리 술은 무엇일까요?",
+    "answer": "청주",
+    "also": [
+     "약주",
+     "맑은술"
+    ],
+    "hint": "탁한 상태로 마시는 탁주와 구별되며 차례상에 흔히 오릅니다.",
+    "explain": "오늘날 주세법은 쌀입국을 쓰는 술과 밀누룩을 쓰는 술을 각각 청주와 약주로 구분합니다.",
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q9",
+       "by": "arb",
+       "text": "맑은 부분만 떠낸 우리 술",
+       "why": "인정 답 맑은술의 두 조각 \"맑은\"과 \"술\"이 질문에 글자 그대로 있어, 이름을 몰라도 이어 붙이면 맞는다 / 보탤 것: 지금 받는 답 \"맑은술\"이 질문의 글자로 완성되지 않게 \"맑은\"을 덜고 다른 말로 풀어 쓴다(예: 탁한 찌꺼기를 가라앉히고 윗부분만 떠낸)"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "청주",
+    "약주",
+    "맑은술"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "차례상에 흔히 오름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "차례상에 흔히 오름"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "차례상에 흔히 오름"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2020/01/24/20200124023001",
+      "quote": "지금까지 차례상이나 제사상에 올리는 술로는 정종이라고 불리는 일본식 청주가 대세였다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 6573,
+   "hash": "34af7ef803eb3610",
+   "card": {
+    "question": "테네시주 린치버그에서 만들며, 네모난 병에 검은 라벨을 붙인 ‘Old No. 7’으로 유명한 위스키 상표는 무엇일까요?",
+    "answer": "잭 다니엘",
+    "also": [
+     "잭 대니얼스",
+     "잭 다니엘스",
+     "잭 대니얼"
+    ],
+    "hint": "사탕단풍나무 숯에 거르는 ‘링컨 카운티 공정’을 거칩니다.",
+    "explain": "증류소가 있는 무어 카운티는 술 판매를 금지한 지역입니다. 이곳에서는 술을 빚는 것은 합법이지만 사는 것은 불법입니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "제조 공정 이름은 이 상표를 이미 아는 사람에게만 이어진다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "숯 여과 공정은 조지 디켈 등 다른 테네시 위스키에도 맞고 용어 자체가 낯설어 상표를 콕 집지 않는다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "빚는 것은 합법이지만 사는 것은 불법",
+       "why": "맞는 사실: 무어 카운티는 술 판매를 제한하는 지역이지만, 주법의 예외로 증류소는 기념 제품을 팔 수 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "잭 다니엘",
+    "잭 대니얼스",
+    "잭 다니엘스",
+    "잭 대니얼",
+    "Jack Daniel's"
+   ],
+   "values": {
+    "addAlso": [
+     "Jack Daniel's"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "‘Old No. 7’",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "‘Old No. 7’"
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://jackdaniels.com/en-us/whiskey/old-no-7",
+      "quote": "7 Tennessee Whiskey is the flagship whiskey of the Jack Daniel Distillery in Lynchburg, Tennessee."
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "빚는 것은 합법이지만 사는 것은 불법",
+       "url": "https://en.wikipedia.org/w/index.php?title=Jack_Daniel's&action=raw",
+       "quote": "a distillery may sell one commemorative product at a time, regardless of county statutes"
+      }
+     ],
+     "arb": {
+      "n": "g38",
+      "v": "wrong",
+      "why": "카드는 이곳에서 사는 것이 불법이라고 잘라 말하지만, 같은 백과 문서가 바로 뒤에 증류소 판매 예외를 적었다. 공식 누리집도 린치버그의 병 판매점에서 위스키를 사 갈 수 있다고 안내한다",
+      "right": "무어 카운티는 술 판매를 제한하는 지역이지만, 주법의 예외로 증류소는 기념 제품을 팔 수 있다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jack_Daniel's&action=raw",
+      "quote": "However, a state law has provided one exception: a distillery may sell one commemorative product at a time, regardless of county statutes."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1513,
+   "hash": "80cfddffd0c18f4a",
+   "card": {
+    "question": "미국 추수감사절 다음 날 연말 쇼핑철의 문을 여는 대규모 할인 행사로, 국내에서도 본떠 쓰는 이름은 무엇일까요?",
+    "answer": "블랙 프라이데이",
+    "also": [
+     "블랙 후라이데이"
+    ],
+    "hint": "미국 가게의 장부가 적자에서 흑자로 바뀐다는 데서 이름이 왔다는 풀이가 널리 전합니다.",
+    "explain": "본래는 사람이 몰려 혼잡해진 상황을 부르던 말이었다는 설명도 함께 전합니다.",
+    "path": "생활·상식 > 절기·기념일·축제 > 세계 명절·축제",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "풀이가 널리 전합니다",
+       "why": "널리 도는 설은 이야기도 있습니다 꼴이 자연스러움",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "설명도 함께 전합니다",
+       "why": "기록으로 확인되는 쓰임인데 전합니다로 흐림",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "블랙 프라이데이",
+    "블랙 후라이데이",
+    "블프"
+   ],
+   "values": {
+    "addAlso": [
+     "블프"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "국내에서도 본떠 씀",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "국내에서도 본떠 씀"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%94%EB%A6%AC%EC%95%84%EC%84%B8%EC%9D%BC%ED%8E%98%EC%8A%A4%ED%83%80&action=raw",
+      "quote": "2015년 '''코리아 블랙프라이데이'''(Korea Black Friday)라는 이름으로 시작되어"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8705,
+   "hash": "bd0d178a0f527086",
+   "card": {
+    "question": "게일어에서 영어로 이름이 건너온 증류주 가운데 아일랜드와 미국에서 다른 영어 표기를 주로 쓰는 술은 무엇일까요?",
+    "answer": "위스키",
+    "also": [],
+    "hint": "증류 후에는 보통 나무통에 넣어 숙성시킵니다.",
+    "explain": "증류주를 라틴어로 ‘생명의 물’이라고 부르던 표현이 고전 게일어에도 같은 뜻으로 들어갔습니다. 그 게일어 표현이 다시 영어에 들어와 위스키라는 이름으로 자리 잡았습니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "이름의 유래와 철자로 에둘러 묻고, 아일랜드와 미국에서 다른 표기라는 말은 두 나라끼리 다르다는 뜻으로도 읽힌다 / 모자란 단서: 보리 같은 곡물 원료와 오크통 숙성이라는 대표 특징",
+       "by": "AB"
+      },
+      {
+       "key": "Q4",
+       "text": "",
+       "why": "이름의 유래와 철자로 에둘러 묻고, 아일랜드와 미국에서 다른 표기라는 말은 두 나라끼리 다르다는 뜻으로도 읽힌다 / 모자란 단서: 보리 같은 곡물 원료와 오크통 숙성이라는 대표 특징",
+       "by": "AB"
+      },
+      {
+       "key": "Q5",
+       "text": "",
+       "why": "이름의 유래와 철자로 에둘러 묻고, 아일랜드와 미국에서 다른 표기라는 말은 두 나라끼리 다르다는 뜻으로도 읽힌다 / 모자란 단서: 보리 같은 곡물 원료와 오크통 숙성이라는 대표 특징",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "나무통 숙성은 브랜디와 럼에도 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "위스키"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 4862,
+   "hash": "419daf8f7308826c",
+   "card": {
+    "question": "19세기 말 파리 예술가와 작가들에게 인기였으며, 전통적으로 초록빛을 띠는 아니스 계열 약초 술은 무엇일까요?",
+    "answer": "압생트",
+    "also": [],
+    "hint": "1915년까지 미국과 유럽 대부분에서 금지됐던 술입니다.",
+    "explain": "물을 타면 성분이 빠져나와 우윳빛으로 흐려지는 현상을 ‘루슈’라고 합니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "\"1915년까지 금지됐던\"은 보통 1915년에 금지가 풀렸다는 뜻으로 읽힌다. 실제로는 1915년 무렵 금지가 자리 잡은 것 — \"1915년 무렵에는 … 금지됐습니다\" 꼴이 맞다",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "\"1915년까지 … 금지됐던\" — 1915년에 금지가 끝난 것처럼 읽힘. 문서는 1915년 무렵에는 이미 금지돼 있었다(그 뒤로도 오래 금지)",
+       "why": "맞는 사실: 1915년 무렵에는 이미 미국과 유럽 여러 나라에서 금지돼 있었다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "압생트"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "19세기 말 파리 예술가·작가에게 인기인 초록빛 아니스 계열 약초 술",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "19세기 말 파리 예술가·작가에게 인기인 초록빛 아니스 계열 약초 술",
+       "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+       "quote": "particularly among Parisian artists and writers"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "19세기 말 파리 예술가·작가에게 인기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+       "quote": "late 19th- and early 20th-century France, particularly among Parisian artists and writers"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.tate.org.uk/tate-etc/issue-5-autumn-2005/drink-fuelled-nations-art",
+      "quote": "many late nineteenth-century Parisian writers and painters gave themselves up to “the green” with passion"
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "\"1915년까지 … 금지됐던\" — 1915년에 금지가 끝난 것처럼 읽힘. 문서는 1915년 무렵에는 이미 금지돼 있었다(그 뒤로도 오래 금지)",
+       "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+       "quote": "By 1915, absinthe had been banned in the United States and much of [[Europe]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1915년까지 미국·유럽 대부분 금지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+       "quote": "By 1915, absinthe had been banned in the United States and much of"
+      }
+     ],
+     "arb": {
+      "n": "g40",
+      "v": "wrong",
+      "why": "\"1915년까지 … 금지됐던\"은 1915년에 금지가 끝났다고 읽힌다. 문서는 1915년 무렵에는 이미 금지돼 있었다고 적었고, 프랑스의 금지는 2011년에야 폐지됐다",
+      "right": "1915년 무렵에는 이미 미국과 유럽 여러 나라에서 금지돼 있었다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+      "quote": "By 1915, absinthe had been banned in the United States and much of [[Europe]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6536,
+   "hash": "5bd6e26949fdff52",
+   "card": {
+    "question": "도움닫기 뒤 같은 발과 반대 발을 차례로 디디고 모래판에 내려앉아 거리를 겨루는 육상 종목은 무엇일까요?",
+    "answer": "세단뛰기",
+    "also": [
+     "삼단뛰기",
+     "트리플 점프",
+     "삼단뛰기 경기",
+     "홉스텝점프",
+     "삼단도"
+    ],
+    "hint": "1896년 제임스 코널리가 이 종목에서 우승해 근대 올림픽 첫 우승자가 되었습니다.",
+    "explain": "코널리는 대회에 가기 위해 하버드에 휴학을 신청했지만 거절당했습니다. 결국 자퇴를 청해 허락받았으며, 당시 우승 메달은 금이 아닌 은이었습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 육상",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "코널리라는 이름과 첫 우승자 기록은 답을 모르는 사람에게 세 번 뛰는 종목을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 전체가 한 선수의 휴학·메달 이야기라 세단뛰기가 무엇인지에 보태는 것이 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "세단뛰기",
+    "삼단뛰기",
+    "트리플 점프",
+    "삼단뛰기 경기",
+    "홉스텝점프",
+    "삼단도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1896년 코널리가 우승해 첫 근대 올림픽 우승자",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1896년 코널리가 우승해 첫 근대 올림픽 우승자",
+       "url": "https://en.wikipedia.org/w/index.php?title=James_Brendan_Connolly&action=raw",
+       "quote": "In 1896, he became the first modern [[Olympic Games|Olympic]] champion."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1896년 코널리가 근대 올림픽 첫 우승자",
+       "url": "https://en.wikipedia.org/w/index.php?title=James_Brendan_Connolly&action=raw",
+       "quote": "he became the first Olympic champion since AD 385"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.irishtimes.com/sport/a-hop-skip-and-jump-into-history-1.38276",
+      "quote": "With his first jump of 13.71 metres … he became the first Olympic champion of the modern era"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9388,
+   "hash": "57b1116473b28b56",
+   "card": {
+    "question": "사방이 벽인 코트에서 작은 고무공을 라켓으로 벽에 쳐서 겨루는 운동은 무엇일까요?",
+    "answer": "스쿼시",
+    "also": [
+     "스쿼시 라켓"
+    ],
+    "hint": "북미에서는 미국 뉴햄프셔의 한 학교에 초기 코트가 들어섰다고 알려져 있습니다.",
+    "explain": "런던 교도소에서 하던 라켓 경기가 이 종목의 뿌리로 꼽힙니다. 해로 스쿨 학생들이 구멍 난 공이 벽에 닿아 납작해지는 점에 주목했다는 일화가 전해집니다. 이 놀이는 다른 학교로도 퍼졌습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "북미 첫 코트의 자리는 답을 모르는 사람을 답으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "라켓볼에 맞지 않는 특징을 넣는다 — 천장은 쓰지 않는다거나, 잘 튀지 않는 말랑한 공이라거나, 19세기 영국 해로 스쿨에서 비롯됐다는 것"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "스쿼시",
+    "스쿼시 라켓"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "북미 첫 코트가 뉴햄프셔의 학교에",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "북미 첫 코트가 뉴햄프셔의 학교에",
+       "url": "https://en.wikipedia.org/w/index.php?title=Squash_(sport)&action=raw",
+       "quote": "Paul's School]] in [[Concord, New Hampshire]], in 1884."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.sps.edu/to-a-t",
+      "quote": "propelled School leaders to build the country’s first venue for squash that year"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1142,
+   "hash": "5ecef37ba1bf927c",
+   "card": {
+    "question": "컬링에서 움직이는 스톤 앞의 빙판을 빗자루로 문질러 방향과 속도를 조절하는 동작은 무엇일까요?",
+    "answer": "스위핑",
+    "also": [],
+    "hint": "김은정 선수가 '영미!'라고 신호를 보내면 동료가 하던 동작입니다.",
+    "explain": "브룸 아래의 얼음을 살짝 녹여 마찰을 줄이는 작용으로, 스톤이 더 멀리 더 곧게 가도록 돕습니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "브룸 아래의 얼음을 살짝 녹여 마찰을 줄이는 작용으로",
+       "why": "주어 없이 \"작용으로\"로 시작해 문장이 서지 않음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "스위핑"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 6155,
+   "hash": "4272b1a2b5e74c3f",
+   "card": {
+    "question": "골프에서 기준 타수인 파보다 한 타 적게 홀을 끝낸 점수는 무엇일까요?",
+    "answer": "버디",
+    "also": [],
+    "hint": "두 타를 줄인 '이글'보다 한 타 많은 점수입니다.",
+    "explain": "애틀랜틱시티 컨트리클럽에서 멋진 샷을 보고 스미스 형제가 '버드'라고 외친 데서 이름이 왔다는 이야기가 전합니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이름이 왔다는 이야기가 전합니다",
+       "why": "전승이면 \"~라고 전해집니다\"",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "버디"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "애틀랜틱시티에서 스미스 형제가 \"버드\"라 외침(이야기)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "애틀랜틱시티에서 스미스 형제가 \"버드\"라 외침(이야기)",
+       "url": "https://en.wikipedia.org/w/index.php?title=Par_(score)&action=raw",
+       "quote": "Simultaneously, the Smith brothers exclaimed that Crump's shot was \"a bird\"."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1899년 애틀랜틱시티에서 스미스 형제가 '버드'라 외친 일화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Par_(score)&action=raw",
+       "quote": "According to a story that has been passed down, one day in 1899"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "gist": "USGA · Golf Digest 는 '새 같은 샷'이라 말한 사람을 애브 스미스(또는 일행 중 한 명)로 적고, '스미스 형제가 함께 외쳤다'고는 하지 않음. Golf Digest 는 연도도 1903년",
+      "url": "https://www.golfdigest.com/story/did-you-know-how-the-golf-term-birdie-came-to-be",
+      "quote": "The result caused one of the group’s members"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4752,
+   "hash": "fa282ce9ea04e1de",
+   "card": {
+    "question": "페더러·나달과 함께 테니스 ‘빅3’로 불리며, 메이저 단식 24회 우승 기록을 세운 선수는 누구일까요?",
+    "answer": "노바크 조코비치",
+    "also": [
+     "조코비치",
+     "노박 조코비치"
+    ],
+    "hint": "어릴 때 옐레나 겐치치에게 두 손 백핸드를 쓰도록 설득받았습니다.",
+    "explain": "겐치치는 코파오니크 여름 캠프 첫날 아침 여섯 살이던 그를 만났습니다. 그는 겐치치가 자신을 사람으로서도 프로로서도 빚어 주었다고 말했습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "어릴 때 코치의 일화는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "코치 겐치치 이야기뿐이라 조코비치의 기록·특징에서 새로 얻는 것이 없고 힌트의 소재를 이어 간다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "노바크 조코비치",
+    "조코비치",
+    "노박 조코비치"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "캠프 \"첫날 아침\"이라는 때 — 연 문서에는 1993년 여름이라고만 있음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "캠프 \"첫날 아침\"이라는 때 — 연 문서에는 1993년 여름이라고만 있음"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1993년 여름 캠프에서 여섯 살에 만남",
+       "url": "https://en.wikipedia.org/w/index.php?title=Novak_Djokovic&action=raw",
+       "quote": "as a six-year-old, he met"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/wiki/Jelena_Gen%C4%8Di%C4%87",
+      "quote": "On the very first morning, she met the six-year-old Novak Djokovic"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "캠프 첫날 아침이었다",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "캠프 첫날 아침이었다"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/wiki/Jelena_Gen%C4%8Di%C4%87",
+      "quote": "On the very first morning, she met the six-year-old Novak Djokovic"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5076,
+   "hash": "a0f51e33144a4c1b",
+   "card": {
+    "question": "1988년 캘거리 동계 올림픽 스키점프 두 종목에서 모두 꼴찌를 한 영국 선수입니다. 자신의 별명을 제목으로 한 영화로도 알려진 이 선수의 별명은 무엇일까요?",
+    "answer": "독수리 에디",
+    "also": [
+     "에디 디 이글",
+     "에디 더 이글"
+    ],
+    "hint": "원래 활강 스키 대표를 노리다가 스키점프로 종목을 바꾸었습니다.",
+    "explain": "그는 핀란드어를 모르면서 소리로 익혀 노래를 불렀습니다. 1991년 내놓은 싱글은 핀란드 차트 2위에 올랐습니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "종목 전환 이력은 별명을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "핀란드어 노래 이야기만 있어 별명이나 올림픽 도전과 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "독수리 에디",
+    "에디 디 이글",
+    "에디 더 이글"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1988년 두 종목 모두 꼴찌",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1988년 두 종목 모두 꼴찌",
+       "url": "https://en.wikipedia.org/w/index.php?title=Eddie_the_Eagle&action=raw",
+       "quote": "competed in and finished last in both"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.olympedia.org/athletes/85413",
+      "quote": "in both the Normal and Large Hill events, he came last in both"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "핀란드 차트 2위",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "핀란드 차트 2위",
+       "url": "https://en.wikipedia.org/w/index.php?title=Eddie_the_Eagle&action=raw",
+       "quote": "2 in the Finnish charts."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1991년 싱글, 핀란드 차트 2위",
+       "url": "https://en.wikipedia.org/w/index.php?title=Eddie_the_Eagle&action=raw",
+       "quote": "In 1991, he recorded a single in Finnish"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.grunge.com/726228/whatever-happened-to-eddie-the-eagle",
+      "quote": "he released a song, in Finnish, which hit the number 2 spot in the country's charts"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1988 캘거리 두 종목 꼴찌인 영국 선수",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1988 캘거리 두 종목 꼴찌인 영국 선수",
+       "url": "https://en.wikipedia.org/w/index.php?title=Eddie_the_Eagle&action=raw",
+       "quote": "Edwards competed in and finished last in both"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://www.olympedia.org/athletes/85413",
+      "quote": "despite setting British records in both the Normal and Large Hill events, he came last in both"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4827,
+   "hash": "9fbb650ee0149150",
+   "card": {
+    "question": "1897년에 시작된 미국의 마라톤 대회로, 흔히 4월 셋째 월요일인 '애국자의 날'에 열리는 대회는 무엇일까요?",
+    "answer": "보스턴 마라톤",
+    "also": [
+     "보스턴 마라톤 대회"
+    ],
+    "hint": "1967년 캐서린 스위처가 등록 선수로 달린 첫 여성이 됐지만, 도중에 대회 책임자가 번호표를 빼앗으려 했습니다.",
+    "explain": "이 대회는 1972년부터 여성의 정식 참가를 받았습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 육상",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "한 선수의 일화라 어느 대회인지 모르는 사람에게 도시 이름이 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "보스턴 마라톤",
+    "보스턴 마라톤 대회"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1897년 시작 · 4월 셋째 월요일 애국자의 날",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1897년 시작 · 4월 셋째 월요일 애국자의 날",
+       "url": "https://en.wikipedia.org/w/index.php?title=Boston_Marathon&action=raw",
+       "quote": "It is traditionally held on [[Patriots' Day]], the third Monday of April."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1897년 시작, 4월 셋째 월요일 애국자의 날",
+       "url": "https://en.wikipedia.org/w/index.php?title=Boston_Marathon&action=raw",
+       "quote": "It is traditionally held on Patriots' Day, the third Monday of April"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Patriots'_Day&action=raw",
+      "quote": "has been run every Patriots' Day since April 19, 1897",
+      "gist": "같은 문서: 'The holiday occurs annually on the third Monday in April'"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1967년 스위처가 첫 등록 여성 주자",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1967년 스위처가 첫 등록 여성 주자",
+       "url": "https://en.wikipedia.org/w/index.php?title=Boston_Marathon&action=raw",
+       "quote": "was the first woman to run and finish with a valid official race registration"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1967년 스위처, 등록 첫 여성",
+       "url": "https://en.wikipedia.org/w/index.php?title=Boston_Marathon&action=raw",
+       "quote": "was the first woman to run and finish with a valid official race registration"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://nbcsports.com/on-her-turf/news/2022-boston-marathon-celebrates-50th-anniversary-of-official-womens-division",
+      "quote": "Kathrine Switzer became the first woman to receive a number in the Boston Marathon"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1972년부터 여성 정식 참가",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1972년부터 여성 정식 참가",
+       "url": "https://en.wikipedia.org/w/index.php?title=Boston_Marathon&action=raw",
+       "quote": "Women were officially allowed to enter the event starting in 1972"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1972년부터 여성 정식 참가",
+       "url": "https://en.wikipedia.org/w/index.php?title=Boston_Marathon&action=raw",
+       "quote": "Women were officially allowed to enter the event starting in 1972"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://nbcsports.com/on-her-turf/news/2022-boston-marathon-celebrates-50th-anniversary-of-official-womens-division",
+      "quote": "it wasn’t until 1972 that women were officially allowed to run the race"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6847,
+   "hash": "2b5169dd6fe33254",
+   "card": {
+    "question": "2024년 파리 올림픽에서 방수현 이후 28년 만에 한국 여자 배드민턴 단식 금메달을 딴 선수는 누구일까요?",
+    "answer": "안세영",
+    "also": [],
+    "hint": "2023년 한국 여자 선수 최초로 세계선수권 단식에서 우승했습니다.",
+    "explain": "중학생 때 국가대표 선발전의 상대 일곱 명을 모두 꺾었습니다. 중학생으로는 처음 자력으로 국가대표에 뽑혔고, 아버지도 권투 국가대표 출신입니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 탁구·배드민턴",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "한 선수의 이전 우승 기록이라 질문 밖의 새 장면이 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "안세영"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "방수현 이후 28년 만의 단식 금",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "방수현 이후 28년 만의 단식 금",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%84%B8%EC%98%81&action=raw",
+       "quote": "28년 만에 여자 배드민턴 단식 금메달을 획득한 대한민국 선수가 되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2024 파리, 방수현 이후 28년 만의 단식 금",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%84%B8%EC%98%81&action=raw",
+       "quote": "방수현 이후 28년 만에 여자 배드민턴 단식 금메달을 획득한"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.newsis.com/view/NISX20240805_0002839004",
+      "quote": "한국 선수가 여자 단식에서 금메달을 딴 건 1996 애틀랜타 대회 방수현 이후 28년 만이다."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "2023 세계선수권 단식 첫 우승",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2023 세계선수권 단식 첫 우승",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%84%B8%EC%98%81&action=raw",
+       "quote": "대한민국 여자 선수로는 처음으로 단식 금메달을 획득했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2023 세계선수권 단식 우승(한국 최초)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%84%B8%EC%98%81&action=raw",
+       "quote": "대한민국 단식 선수로는 최초로"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2023/08/28/20230828023005",
+      "quote": "한국 선수로는 사상 처음 세계배드민턴선수권대회 단식 종목을 정복했다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "선발전 7명을 꺾고 중학생 첫 자력 발탁",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "선발전 7명을 꺾고 중학생 첫 자력 발탁",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%84%B8%EC%98%81&action=raw",
+       "quote": "7명의 선수를 모두 꺾으며 중학생 선수로는 처음으로 자력으로"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "선발전 7명 전승, 중학생 첫 자력 발탁",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%84%B8%EC%98%81&action=raw",
+       "quote": "7명의 선수를 모두 꺾으며 중학생 선수로는 처음으로 자력으로 국가대표 선수로 발탁"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2017/12/26/20171226800008",
+      "quote": "여자단식 부문 7전 전승으로 태극마크를 확정했다 … 중학생이 선발전을 거쳐 국가대표에 선발된 것은 사상 처음이다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 4742,
+   "hash": "116375a99e6305ef",
+   "card": {
+    "question": "LA 레이커스에서만 20시즌을 뛰며 다섯 번 우승한 NBA 슈팅 가드입니다. 미들 네임 ‘빈’이 아버지의 별명 ‘젤리빈’에서 온 이 선수는 누구일까요?",
+    "answer": "코비 브라이언트",
+    "also": [
+     "코비",
+     "코베 브라이언트",
+     "코비 빈 브라이언트"
+    ],
+    "hint": "아버지를 따라 어린 시절 이탈리아에서 살았으며, 축구팀 AC 밀란을 좋아했습니다.",
+    "explain": "이름은 아버지가 식당 메뉴판에서 본 일본산 고베 소고기에서 따왔다고 합니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "어린 시절 일화라 선수를 모르는 사람에게 이름이 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "코비 브라이언트",
+    "코비",
+    "코베 브라이언트",
+    "코비 빈 브라이언트"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "레이커스에서만 20시즌",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "레이커스에서만 20시즌",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kobe_Bryant&action=raw",
+       "quote": "played his entire 20-year career]] with the [[Los Angeles Lakers]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.espn.com/blog/statsinfo/post/_/id/112016/top-stats-to-know-kobe-bryants-statistical-legacy",
+      "quote": "the first to play 20 seasons with one franchise"
+     }
+    },
+    {
+     "at": "q",
+     "text": "레이커스 20시즌",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "레이커스 20시즌",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kobe_Bryant&action=raw",
+       "quote": "play 20 seasons"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://www.nba.com/lakers/history/alumni/kobe-bryant",
+      "quote": "20 — the number of seasons he represented the Lakers and no other team"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9008,
+   "hash": "cea18fcd6bdabf05",
+   "card": {
+    "question": "한국에서 음력 4월 8일에 석가모니의 탄생을 기리는 날은 언제일까요?",
+    "answer": "부처님 오신 날",
+    "also": [
+     "석가탄신일",
+     "초파일",
+     "사월 초파일",
+     "석탄일",
+     "불탄절",
+     "4월 초파일"
+    ],
+    "hint": "등불을 밝히는 연등놀이와 탑돌이 같은 행사가 열립니다.",
+    "explain": "석가모니의 탄생을 기리는 나라마다 달력에 표시하는 날은 다릅니다. 한국에서는 음력으로 4월 8일이지만 다른 나라에는 양력 4월 8일이나 양력 5월 15일에 지내는 곳도 있습니다.",
+    "path": "생활·상식 > 절기·기념일·축제 > 세계 명절·축제",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "석가모니의 탄생을 기리는 나라마다 달력에 표시하는 날은 다릅니다",
+       "why": "꾸밈이 엉켜 번역 투로 읽힌다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q5",
+       "by": "arb",
+       "text": "기리는 날은 언제일까요?",
+       "why": "날짜인 음력 4월 8일을 이미 말해 놓고 언제냐고 물어, 날짜를 답하라는 말로 읽힌다. 정답은 날의 이름이다 / 보탤 것: 묻는 말을 날의 이름을 묻는 꼴(무엇이라고 할까요)로 바꾼다"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "언제일까요를 날의 이름을 묻는 말로 바꾼다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint"
+   ],
+   "finalAnswers": [
+    "부처님 오신 날",
+    "석가탄신일",
+    "초파일",
+    "사월 초파일",
+    "석탄일",
+    "불탄절",
+    "4월 초파일",
+    "석탄절",
+    "석가탄일",
+    "불탄일"
+   ],
+   "values": {
+    "addAlso": [
+     "석탄절",
+     "석가탄일",
+     "불탄일"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "음력 4월 8일 석가모니 탄생",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "음력 4월 8일 석가모니 탄생",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%B2%98%EB%8B%98_%EC%98%A4%EC%8B%A0_%EB%82%A0&action=raw",
+       "quote": "[[음력]] 기준으로 [[4월 8일]]이며"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "음력 4월 8일 석가 탄생 기념",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%B2%98%EB%8B%98%20%EC%98%A4%EC%8B%A0%20%EB%82%A0&action=raw",
+       "quote": "신라 팔관회 영향을 받은 고려시대부터 3일간 행사를 열던"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0025857",
+      "quote": "음력 4월 8일에 불교의 개조(開祖)인 석가모니(釋迦牟尼) 부처님의 탄생을 기념하는 행사이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11228,
+   "hash": "d1b8659d6848b2d1",
+   "card": {
+    "question": "농구에서 공을 들고 골밑으로 들어갈 때 첫발과 둘째 발을 서로 다른 쪽으로 디뎌 수비수를 피하는 동작은 무엇일까요?",
+    "answer": "유로 스텝",
+    "also": [],
+    "hint": "미국 프로농구에서는 1989년에 이 두 걸음 동작을 선보였습니다.",
+    "explain": "유로 스텝을 훗날 미국 프로농구에서 널리 알린 선수는 마누 지노빌리입니다. 한때 이 동작을 처음 쓴 사람이 쿠바의 피델 카스트로라는 이야기도 돌았습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "선보인 해만 알려 주어 동작 이름을 떠올릴 새 장면이 없음",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "1989년에 선보였다는 연도는 동작 이름을 모르는 사람에게 이어지지 않는다",
+       "by": "B"
+      },
+      {
+       "key": "voice",
+       "text": "미국 프로농구에서는 1989년에 이 두 걸음 동작을 선보였습니다",
+       "why": "선보인 사람이 없어 주어와 서술어가 어긋난다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "카스트로 이야기는 풍자 글에서 퍼진 헛소문인데 거짓이라는 말 없이 덧붙은 곁가지다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "유로 스텝"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "첫발과 둘째 발을 다른 쪽으로",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "첫발과 둘째 발을 다른 쪽으로",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euro_step&action=raw",
+       "quote": "takes a step in one direction, and then quickly takes a second step in another direction"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "첫발·둘째 발을 다른 쪽으로 디뎌 피함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euro_step&action=raw",
+       "quote": "takes a step in one direction, and then quickly takes a second step in another direction"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.espn.com/nba/story/_/id/25206602",
+      "quote": "The first step goes one way, the second goes in the opposite direction to avoid a defender."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1989년 NBA에 선보임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1989년 NBA에 선보임",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euro_step&action=raw",
+       "quote": "introduced the two-step maneuver to the NBA in 1989"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1989년 NBA에 선보임",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euro_step&action=raw",
+       "quote": "introduced the two-step maneuver to the NBA in 1989"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.espn.com/nba/story/_/id/25206602",
+      "quote": "by the time he joined them for the 1989-90 season, the Lithuanian lefty had perfected the art of taking two steps"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "카스트로가 처음 했다는 헛이야기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "카스트로가 처음 했다는 헛이야기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euro_step&action=raw",
+       "quote": "spread the myth that the Euro step was actually first used by [[Fidel Castro]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "카스트로 설을 적은 다른 문서를 못 찾음: 웹 검색 두 번(위키 복사본뿐), ESPN · sportscasting · masterclass 기사에 언급 없음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5354,
+   "hash": "cd474ece7c4ca2fd",
+   "card": {
+    "question": "축구에서 비긴 두 팀이 다섯 명씩 11m 지점에서 번갈아 페널티킥을 차 승자를 가리는 방식은 무엇일까요?",
+    "answer": "승부차기",
+    "also": [
+     "페널티 슛아웃",
+     "PK전"
+    ],
+    "hint": "독일 심판 카를 발트와 이스라엘의 요세프 다간이 창안자로 꼽힙니다.",
+    "explain": "국제축구평의회는 1970년 6월 27일 이 방식을 채택했습니다. 월드컵 본선에서는 1982년 서독과 프랑스의 경기에서 처음 쓰였습니다.",
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "창안자 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "승부차기",
+    "페널티 슛아웃",
+    "PK전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1970년 6월 27일 채택",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1970년 6월 27일 채택",
+       "url": "https://en.wikipedia.org/w/index.php?title=Penalty_shoot-out_(association_football)&action=raw",
+       "quote": "It was adopted at IFAB's annual general meeting on 27 June 1970."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1970년 6월 27일 채택",
+       "url": "https://en.wikipedia.org/w/index.php?title=Penalty_shoot-out_(association_football)&action=raw",
+       "quote": "It was adopted at IFAB's annual general meeting on 27 June 1970."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.nbcmiami.com/news/local/heres-when-penalty-shootouts-were-introduced-at-fifa-world-cup/2924102/?amp=1",
+      "quote": "the International Football Association Board (IFAB) adopted the proposal on 27 June 1970."
+     }
+    },
+    {
+     "at": "q",
+     "text": "5명씩 페널티킥을 차 승자를 가림",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "5명씩 페널티킥을 차 승자를 가림",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%B9%EB%B6%80%EC%B0%A8%EA%B8%B0&action=raw",
+       "quote": "양쪽 팀에서 각각 5명의 키커가 나와서 한 번씩 번갈아가며 [[페널티킥]]을 찬다"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/",
+      "quote": "both teams take five kicks"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1910,
+   "hash": "9a8d2d77c0c9934d",
+   "card": {
+    "question": "학군 안에서 고등학교를 추첨 배정하는 정책으로, 입시 과열과 중학생의 입시 부담을 줄이려고 1974년 시작한 정책은 무엇일까요?",
+    "answer": "고교평준화",
+    "also": [
+     "고등학교 평준화",
+     "고교평준화 정책",
+     "고등학교 평준화 정책",
+     "고교평준화 제도"
+    ],
+    "hint": "학교가 직접 학생을 뽑는 대신 학생의 지망을 받고 컴퓨터로 배정합니다.",
+    "explain": "서울과 부산에서 1974년 시작됐으며 광주는 1975년 뒤를 이었습니다. 부산은 도서 지역을 제외했습니다.",
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"추첨 배정\"을 풀어 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "고교평준화",
+    "고등학교 평준화",
+    "고교평준화 정책",
+    "고등학교 평준화 정책",
+    "고교평준화 제도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1974년 입시 부담을 줄이려 도입",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1974년 입시 부담을 줄이려 도입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%ED%8F%89%EC%A4%80%ED%99%94_%EC%A0%95%EC%B1%85&action=raw",
+       "quote": "중학생들의 과중한 학습 부담, 명문고등학교로 입학을 위한 경쟁의 과열"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1974년 입시 과열 · 학습 부담을 줄이려 시작한 추첨 배정",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%ED%8F%89%EC%A4%80%ED%99%94_%EC%A0%95%EC%B1%85&action=raw",
+       "quote": "중학생들의 과중한 학습 부담, 명문고등학교로 입학을 위한 경쟁의 과열"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://weekly.khan.co.kr/article/15823",
+      "quote": "중·고교 입시가 당시 과열됐다",
+      "gist": "1974년 시행은 같은 기사와 국가기록원 페이지에도 있음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "부산은 도서 제외 1974 · 광주 1975",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "부산은 도서 제외 1974 · 광주 1975",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%ED%8F%89%EC%A4%80%ED%99%94_%EC%A0%95%EC%B1%85&action=raw",
+       "quote": "[[광주광역시]]: 전 지역 (1975년)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "서울 · 부산 1974 · 광주 1975 · 부산 도서 제외",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%ED%8F%89%EC%A4%80%ED%99%94_%EC%A0%95%EC%B1%85&action=raw",
+       "quote": "[[부산광역시]]: 도서 지역 제외 (1974년) … [[광주광역시]]: 전 지역 (1975년)"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "서울 · 부산 1974, 광주 1975 는 국가기록원이 확인. \"부산은 도서 지역 제외\"는 다른 문서를 못 찾음(영문 위키는 기장군 제외로 적음 — 현재 구역 기준으로 보임)",
+      "url": "https://theme.archives.go.kr/next/koreaOfRecord/standard.do",
+      "quote": "1974년 서울과 부산에서부터 고등학교 평준화가 적용되기 시작해, 1975년에는 대구, 인천, 광주로 확대되었다."
+     }
+    }
+   ]
+  }
+ ]
+}

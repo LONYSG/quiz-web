@@ -1,0 +1,1889 @@
+{
+ "rev": "r4",
+ "batch": "material-02",
+ "cards": [
+  {
+   "id": 10143,
+   "hash": "dc5f4a0f2a54be6a",
+   "card": {
+    "question": "아랍에미리트 두바이의 최고급 호텔 가운데 전통 배의 돛을 본뜬 건물은 어디일까요?",
+    "answer": "부르즈 알 아랍",
+    "also": [
+     "버즈 알 아랍",
+     "버즈 알 아랍 호텔",
+     "부르즈 알 아랍 호텔"
+    ],
+    "hint": "포브스 트래블 가이드에서 별 다섯을 받았습니다.",
+    "explain": "부르즈 알 아랍에 붙은 ‘7성급’이라는 표현은 정식 개장 전에 호텔을 둘러본 영국 기자에게서 나왔습니다.",
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "별 다섯 등급은 다른 고급 호텔에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "부르즈 알 아랍",
+    "버즈 알 아랍",
+    "버즈 알 아랍 호텔",
+    "부르즈 알 아랍 호텔"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "두바이의 최고급 호텔",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "두바이의 최고급 호텔",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EB%A5%B4%EC%A6%88_%EC%95%8C_%EC%95%84%EB%9E%8D&action=raw",
+       "quote": "위치한 최고급 호텔이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+      "quote": "is a luxury hotel in Dubai"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "7성급은 개장 전 방문한 영국 기자에게서 나옴",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "7성급은 개장 전 방문한 영국 기자에게서 나옴",
+       "url": "https://en.wikipedia.org/w/index.php?title=Burj_Al_Arab&action=raw",
+       "quote": "British journalist who had visited the hotel on a tour before it was officially opened"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "7성급은 개장 전 둘러본 영국 기자에게서",
+       "url": "https://en.wikipedia.org/w/index.php?title=Burj_Al_Arab&action=raw",
+       "quote": "a British journalist who had visited the hotel on a tour before it was officially opened"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.esquireme.com/news/the-seven-star-myth",
+      "quote": "an over-excited journalist from Britain on a pre-opening press trip",
+      "gist": "7성이라는 말이 여기서 퍼졌다고 전함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8986,
+   "hash": "516b9b5a6906e432",
+   "card": {
+    "question": "원통형 공간 안에서 문짝 서너 개가 가운데 축을 중심으로 도는 출입문은 무엇일까요?",
+    "answer": "회전문",
+    "also": [],
+    "hint": "1888년 필라델피아의 발명가가 ‘폭풍 문 구조’라는 이름으로 특허를 받았습니다.",
+    "explain": "이 출입문은 바람과 눈, 비, 먼지가 실내로 들어오는 것을 막는 데 쓰였습니다. 문이 돌아가는 동안에도 출입구로 바깥 공기가 곧장 들이치기 어려워, 일반 문보다 난방이나 냉방으로 맞춘 온도를 유지하기 쉽습니다.",
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "특허 연도와 특허 이름은 답을 모르는 사람을 새 장면으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "회전문"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1888년 필라델피아 발명가의 폭풍 문 구조 특허",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1888년 필라델피아 발명가의 폭풍 문 구조 특허",
+       "url": "https://en.wikipedia.org/w/index.php?title=Revolving_door&action=raw",
+       "quote": "obtained US patent 387,571 on 7 August 1888, for a \"Storm-Door Structure\"."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1888년 필라델피아 발명가의 Storm-Door Structure 특허",
+       "url": "https://en.wikipedia.org/w/index.php?title=Revolving_door&action=raw",
+       "quote": "of Philadelphia obtained US patent 387,571 on 7 August 1888"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://patents.google.com/patent/US387571A/en",
+      "quote": "a resident of Philadelphia, Pennsylvania, have invented certain Improvements in Storm-Door Structures",
+      "gist": "특허 387,571호 · 1888년 8월 7일"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9589,
+   "hash": "704eabadb23eb219",
+   "card": {
+    "question": "영국 템스강을 가로지르다가 미국 애리조나로 옮겨진 다리는 무엇일까요?",
+    "answer": "런던 브리지",
+    "also": [
+     "런던 다리",
+     "런던교",
+     "런던 대교"
+    ],
+    "hint": "미국인 사업가 로버트 매컬럭이 1968년에 사들였습니다.",
+    "explain": "런던 브리지를 미국에 가져가자는 건 땅을 보러 올 사람들을 끌어들이기 위한 제안이었습니다. 옮길 때는 겉면의 돌을 떼어 내 하나씩 번호를 매기고 자리를 기록했습니다. 애리조나에서는 철근콘크리트로 구조물을 만들고 그 위에 원래 돌을 입혔습니다.",
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "사들인 사업가 이름과 연도는 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "런던 브리지",
+    "런던 다리",
+    "런던교",
+    "런던 대교"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1968년 매컬럭이 사들임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1968년 매컬럭이 사들임",
+       "url": "https://en.wikipedia.org/w/index.php?title=London_Bridge_(Lake_Havasu_City)&action=raw",
+       "quote": "In 1968, the bridge was purchased from the"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1968년 매컬럭 매입",
+       "url": "https://en.wikipedia.org/w/index.php?title=London_Bridge_(Lake_Havasu_City)&action=raw",
+       "quote": "In 1968, the bridge was purchased from the [[City of London]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.golakehavasu.com/london-bridge/",
+      "quote": "McCulloch placed the winning bid of $2.4 million on April 18, 1968"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4724,
+   "hash": "10127c3b9da5e128",
+   "card": {
+    "question": "스페인의 이슬람 왕조가 지은 궁전 겸 요새로, 타레가의 트레몰로 기타곡 제목에도 등장하는 곳은 무엇일까요?",
+    "answer": "알함브라 궁전",
+    "also": [
+     "알람브라 궁전",
+     "알함브라",
+     "알람브라",
+     "알함브라 성",
+     "알람브라 성"
+    ],
+    "hint": "1492년 정복 뒤에는 페르디난드와 이사벨의 왕궁이 됐습니다.",
+    "explain": "워싱턴 어빙이 1832년 펴낸 이 궁전에 관한 이야기가 세계의 관심을 끌어왔습니다.",
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "정복 연도와 왕 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "알람브라 궁전",
+    "알함브라",
+    "알람브라",
+    "알함브라 성",
+    "알람브라 성",
+    "알함브라 궁전"
+   ],
+   "values": {
+    "answer": "알람브라 궁전",
+    "addAlso": [
+     "알함브라 궁전"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1492년 뒤 이사벨·페르난도의 궁이 됨",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1492년 뒤 이사벨·페르난도의 궁이 됨",
+       "url": "https://en.wikipedia.org/w/index.php?title=Alhambra&action=raw",
+       "quote": "Isabella and Ferdinand initially took up residence here"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1492년 뒤 이사벨과 페르디난드가 거처",
+       "url": "https://en.wikipedia.org/w/index.php?title=Alhambra&action=raw",
+       "quote": "Isabella and Ferdinand initially took up residence here"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.alhambra-patronato.es/en/descubrir/history",
+      "quote": "From 1492, the Alhambra was established as the Royal Household"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "어빙의 1832년 책이 세계의 관심을 끎",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "어빙의 1832년 책이 세계의 관심을 끎",
+       "url": "https://en.wikipedia.org/w/index.php?title=Alhambra&action=raw",
+       "quote": "(1832) brought international attention to the site."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "어빙의 1832년 책이 세계의 관심",
+       "url": "https://en.wikipedia.org/w/index.php?title=Alhambra&action=raw",
+       "quote": "'[[Tales of the Alhambra]]'' (1832) brought international attention to the site"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.alhambra-patronato.es/en?p=62990",
+      "quote": "Washington Irving is the writer who has contributed the most to the international diffusion of the Alhambra since the 19th century.",
+      "gist": "1832년 초판은 andalucia.com 에서 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8987,
+   "hash": "770ebf26209726d1",
+   "card": {
+    "question": "하늘을 찌를 만큼 높이 솟은 건물을 가리키는 말은 무엇일까요?",
+    "answer": "마천루",
+    "also": [
+     "초고층 건물",
+     "스카이스크래퍼"
+    ],
+    "hint": "시카고의 홈 인슈어런스 빌딩이 철골을 쓴 첫 사례로 꼽힙니다.",
+    "explain": "19세기 말 미국의 대도시에서 10층을 넘나드는 철골 건물이 올라오기 시작했습니다. 높이에 놀란 사람들이 10층 이상의 이런 건물에 붙인 영어 이름이 ‘스카이스크레이퍼’입니다.",
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "건물 하나의 이름은 답을 모르는 사람에게 새 장면을 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마천루",
+    "초고층 건물",
+    "스카이스크래퍼",
+    "스카이스크레이퍼",
+    "초고층 빌딩",
+    "마천각"
+   ],
+   "values": {
+    "addAlso": [
+     "스카이스크레이퍼",
+     "초고층 빌딩",
+     "마천각"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "홈 인슈어런스 빌딩이 첫 철골 고층",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "홈 인슈어런스 빌딩이 첫 철골 고층",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%B2%9C%EB%A3%A8&action=raw",
+       "quote": "최초의 철골 구조 고층 빌딩은 시카고에 있던"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "홈 인슈어런스 빌딩",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%B2%9C%EB%A3%A8&action=raw",
+       "quote": "최초의 철골 구조 고층 빌딩은 시카고에 있던 [[홈 인슈어런스 빌딩]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Home_Insurance_Building&action=raw",
+      "quote": "it was the first tall building to be supported both inside and outside by a fireproof [[structural steel]]",
+      "gist": "영문 문서 안에서는 철골(iron frame)이라고도 적음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "19세기 말 10층 이상 철골 건물",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "19세기 말 10층 이상 철골 건물",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%B2%9C%EB%A3%A8&action=raw",
+       "quote": "10층이상의 철골 구조 빌딩이 들어서"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "19세기 말 10층 이상 건물을 부른 이름",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%B2%9C%EB%A3%A8&action=raw",
+       "quote": "10층이상의 철골 구조 빌딩이 들어서"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Skyscraper&action=raw",
+      "quote": "The term \"skyscraper\" was first applied to buildings of [[Steel frame|steel-framed]] construction of at least 10 [[storey|stories]] in the late 19th century, a result of public amazement at the tall buildings being built in major United States cities"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "영어 이름 스카이스크레이퍼가 그때 붙음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "영어 이름 스카이스크레이퍼가 그때 붙음"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Skyscraper&action=raw",
+      "quote": "The term \"skyscraper\" was first applied to buildings of [[Steel frame|steel-framed]] construction of at least 10 [[storey|stories]] in the late 19th century, a result of public amazement at the tall buildings"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12387,
+   "hash": "e8ceba0695d22c81",
+   "card": {
+    "question": "작품이 실제로 돌고 흔들리는 모습이나 그렇게 보이는 효과를 표현에 활용하는 미술은 무엇일까요?",
+    "answer": "키네틱 아트",
+    "also": [
+     "움직이는 미술",
+     "동적 미술",
+     "동적 예술"
+    ],
+    "hint": "마르셀 뒤샹은 1913년에 자전거 바퀴를 걸상 위에 달아 작품을 만들었습니다.",
+    "explain": "키네틱 아트에서 흔히 쓰는 ‘모빌’은 마르셀 뒤샹이 1931년에 조각가 콜더의 움직이는 작품에 붙인 말입니다. 콜더가 만든 고정된 추상 조각에는 이후 ‘스태빌’이라는 이름이 붙었습니다.",
+    "path": "문화·예술 > 미술·화가 > 미술 사조",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "자전거 바퀴 작품은 레디메이드로 더 알려져 답을 모르는 사람을 키네틱 아트로 잇지 못함",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3",
+       "by": "arb",
+       "text": "그렇게 보이는 효과",
+       "why": "움직이는 듯 보이는 효과만 쓰는 옵 아트가 조건을 채운다. 키네틱 아트 문서는 옵 아트와 달리 작품 자체가 움직인다고 가른다 / 보탤 것: 「그렇게 보이는 효과」를 덜고 작품 자체나 그 일부가 실제로 움직인다는 조건만 남긴다"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "「그렇게 보이는 효과」를 빼고 눈속임이 아니라 작품이 실제로 움직인다는 조건으로 옵 아트를 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "키네틱 아트",
+    "움직이는 미술",
+    "동적 미술",
+    "동적 예술"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1913년 뒤샹의 자전거 바퀴",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1913년 뒤샹의 자전거 바퀴",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinetic_art&action=raw",
+       "quote": "mounted a bicycle wheel on a stool to make"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1913년 뒤샹의 자전거 바퀴",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinetic_art&action=raw",
+       "quote": "In 1913, [[Marcel Duchamp]] mounted a bicycle wheel on a stool to make ''[[Bicycle Wheel]]''."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marcel_Duchamp&action=raw",
+      "quote": "In 1913, Duchamp installed a ''[[Bicycle Wheel]]'' in his studio.…mounted a bicycle wheel upside down onto a stool"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1931년 뒤샹이 모빌이라 붙임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1931년 뒤샹이 모빌이라 붙임",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinetic_art&action=raw",
+       "quote": "coined the term ''mobile'' for Calder's moving sculptures in 1931"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1931년 뒤샹이 모빌이라 부름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinetic_art&action=raw",
+       "quote": "coined the term ''mobile'' for Calder's moving sculptures in 1931"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mobile_(sculpture)&action=raw",
+      "quote": "first suggested by [[Marcel Duchamp]] in 1931 to describe the early, mechanized creations of [[Alexander Calder]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4728,
+   "hash": "18577b9f52c22383",
+   "card": {
+    "question": "대한제국 황실이 쓰던 서양식 건물로, 이오니아식 기둥을 갖추고 지금은 대한제국역사관인 곳은 무엇일까요?",
+    "answer": "석조전",
+    "also": [
+     "덕수궁 석조전"
+    ],
+    "hint": "상하이에서 활동한 아일랜드 건축가 하딩이 설계했습니다.",
+    "explain": "브라운이 건축을 제안하고 공사비를 관리·마련했습니다.",
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "건축가 이름은 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "소개 없는 브라운의 제안·공사비 이야기뿐이라 석조전에 대해 새로 얻는 것이 거의 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "석조전",
+    "덕수궁 석조전",
+    "석조전 동관"
+   ],
+   "values": {
+    "addAlso": [
+     "석조전 동관"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "상하이에서 활동한 아일랜드 건축가 하딩 (ko 문서는 \"영국 사람 하딩\"이라 적어 문서끼리 다를 수 있음)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "상하이에서 활동한 아일랜드 건축가 하딩 (ko 문서는 \"영국 사람 하딩\"이라 적어 문서끼리 다를 수 있음)"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "상하이에서 활동한 아일랜드 건축가(연 문서는 영국인)"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Seokjojeon&action=raw",
+      "quote": "designed by a Shanghai-based Irish…John Reginald Harding]]",
+      "gist": "국문 자료(민족문화대백과 등)는 '영국인 하딩'이라 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10469,
+   "hash": "24f44a4d77414140",
+   "card": {
+    "question": "보티첼리가 커다란 조개껍데기 위에 서 있는 사랑의 여신을 그린 작품은 무엇일까요?",
+    "answer": "비너스의 탄생",
+    "also": [
+     "베누스의 탄생",
+     "아프로디테의 탄생"
+    ],
+    "hint": "여신이 몸을 가리는 자세는 고대 조각의 전형을 따릅니다.",
+    "explain": "《비너스의 탄생》 속 여신의 얼굴에 미인으로 이름났던 시모네타 카타네오 베스푸치의 모습이 담겼다는 이야기가 전해집니다.",
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "자세의 계보는 답을 모르는 사람에게 새 장면을 주지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "비너스의 탄생",
+    "베누스의 탄생",
+    "아프로디테의 탄생"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10316,
+   "hash": "b8514a48319d8bec",
+   "card": {
+    "question": "감정의 표현과 개인의 개성을 중시한 18세기 말 유럽의 예술 사조는 무엇일까요?",
+    "answer": "낭만주의",
+    "also": [
+     "로맨티시즘",
+     "낭만파"
+    ],
+    "hint": "회화뿐 아니라 예술과 사상을 폭넓게 아우른 흐름입니다.",
+    "explain": "낭만주의 회화에서 함께 거론되는 카스파르 다비트 프리드리히와 J. M. W. 터너는 태어난 때가 1년도 차이 나지 않습니다.",
+    "path": "문화·예술 > 미술·화가 > 미술 사조",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "예술 전반의 흐름이라는 말은 다른 사조에도 맞는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "두 화가의 생년 차이는 낭만주의가 무엇인지 알려 주지 않는 곁가지다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "낭만주의",
+    "로맨티시즘",
+    "낭만파",
+    "노만주의"
+   ],
+   "values": {
+    "addAlso": [
+     "노만주의"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "18세기 말 시작한 유럽 사조",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "18세기 말 시작한 유럽 사조",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%AD%EB%A7%8C%EC%A3%BC%EC%9D%98&action=raw",
+       "quote": "말부터 시작하여 1800년~1850년 사이에 정점을 찍었다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Romanticism&action=raw",
+      "quote": "originated in [[Europe]] towards the end of the 18th century"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "프리드리히 1774년 9월생",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "프리드리히 1774년 9월생",
+       "url": "https://en.wikipedia.org/w/index.php?title=Caspar_David_Friedrich&action=raw",
+       "quote": "Caspar David Friedrich was born on 5 September 1774"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "프리드리히 1774년 9월 출생",
+       "url": "https://en.wikipedia.org/w/index.php?title=Caspar_David_Friedrich&action=raw",
+       "quote": "Caspar David Friedrich was born on 5 September 1774"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%B4%EC%8A%A4%ED%8C%8C%EC%96%B4_%EB%8B%A4%EB%B9%84%ED%8A%B8_%ED%94%84%EB%A6%AC%EB%93%9C%EB%A6%AC%ED%9E%88&action=raw",
+      "quote": "1774년 9월 5일 발틱 해안가에 있던 작은 마을 그라이프스발트에서 태어났다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "터너 1775년 4월생",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "터너 1775년 4월생",
+       "url": "https://en.wikipedia.org/w/index.php?title=J._M._W._Turner&action=raw",
+       "quote": "Turner was born on 23 April 1775"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "터너 1775년 4월 출생",
+       "url": "https://en.wikipedia.org/w/index.php?title=J._M._W._Turner&action=raw",
+       "quote": "Turner was born on 23 April 1775"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=J._M._W._%ED%84%B0%EB%84%88&action=raw",
+      "quote": "터너는 [[1775년 미술|1775년]] 4월 23일"
+     }
+    },
+    {
+     "at": "q",
+     "text": "18세기 말 감정·개성을 중시한 사조",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "18세기 말 감정·개성을 중시한 사조",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%AD%EB%A7%8C%EC%A3%BC%EC%9D%98&action=raw",
+       "quote": "[[18세기]] 말부터 시작하여"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Romanticism&action=raw",
+      "quote": "originated in [[Europe]] towards the end of the 18th century…Romanticism was characterized by its emphasis on emotion and [[individualism]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13766,
+   "hash": "50882c84e8859792",
+   "card": {
+    "question": "1960년대 말 녹화기가 보급되면서 떠오른 예술 분야 중 녹화한 영상과 TV 화면을 표현 수단으로 삼는 것은 무엇일까요?",
+    "answer": "비디오 아트",
+    "also": [],
+    "hint": "한국 태생의 예술가 백남준이 이 분야를 개척한 인물로 꼽힙니다.",
+    "explain": "비디오 아트가 떠오른 건 1960년대 말입니다. 녹화 기술이 발전하면서 방송국에서 쓰던 장비를 일반인도 손에 넣을 수 있게 된 무렵이었죠.",
+    "path": "문화·예술 > 미술·화가 > 미술 사조",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "질문의 1960년대 말 녹화기 보급을 거의 그대로 되풀이함",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "비디오 아트",
+    "비디오 예술"
+   ],
+   "values": {
+    "addAlso": [
+     "비디오 예술"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1960년대 말 녹화기 보급과 함께 부상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1960년대 말 녹화기 보급과 함께 부상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%94%94%EC%98%A4_%EC%95%84%ED%8A%B8&action=raw",
+       "quote": "일반 소비자를 대상으로도 보급되기 시작하면서"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1960년대 말 녹화기 보급과 함께 부상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%94%94%EC%98%A4_%EC%95%84%ED%8A%B8&action=raw",
+       "quote": "1960년대 말, [[비디오 테이프 리코더]]와 같은 신기술의 개발로"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://revolutionoftheeye.umbc.edu/the-rise-of-video-art-2/",
+      "quote": "The availability of TV technology outside of a corporate environment—preeminently Sony’s marketing of the first portable videotape recorder in 1967—gave rise to a video art movement."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1960년대 말 방송국 밖 일반인에게 보급",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1960년대 말 방송국 밖 일반인에게 보급",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%94%94%EC%98%A4_%EC%95%84%ED%8A%B8&action=raw",
+       "quote": "비디오 매체가 방송국에 한하지 않고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "방송국 밖 일반인에게 장비 보급",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%94%94%EC%98%A4_%EC%95%84%ED%8A%B8&action=raw",
+       "quote": "방송국에 한하지 않고 일반 소비자를 대상으로도 보급되기 시작하면서"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://revolutionoftheeye.umbc.edu/the-rise-of-video-art-2/",
+      "quote": "The availability of TV technology outside of a corporate environment—preeminently Sony’s marketing of the first portable videotape recorder in 1967—gave rise to a video art movement."
+     }
+    }
+   ]
+  },
+  {
+   "id": 745,
+   "hash": "64bd17c22f0006b4",
+   "card": {
+    "question": "이슬람 사원에 딸린 높고 가느다란 탑으로, 하루 다섯 번 예배 시각을 알리는 소리를 내보내던 곳은 무엇일까요?",
+    "answer": "미나레트",
+    "also": [
+     "미나렛",
+     "미너렛"
+    ],
+    "hint": "사원 둘레에 연필처럼 뾰족하게 솟아 멀리서도 눈에 띄는 탑입니다.",
+    "explain": "이 탑에서는 이제 확성기로 예배 시각을 알리지만, 꼴은 그대로 남아 이슬람 건축의 상징이 되었습니다.",
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "높고 가느다란 사원의 탑이라는 질문의 말을 다시 풀었다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "미너렛",
+    "미나렛",
+    "미나레트"
+   ],
+   "values": {
+    "answer": "미너렛",
+    "addAlso": [
+     "미나레트"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7562,
+   "hash": "d8b149189ccbd07c",
+   "card": {
+    "question": "🖤👟👦👦 — 이모지가 나타내는 한국 만화·애니메이션은?",
+    "answer": "검정고무신",
+    "also": [],
+    "hint": "2008년 방영 1960년대 형제 일상 개그 애니",
+    "explain": "이모지: 검정 · 고무신 · 형제 둘",
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "2008년 방영은 문서의 방영 시기와 어긋난다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2008년 방영 — 문서의 방영일은 2000~2001, 2004~2005, 2015년이고 2008년 편성은 없음",
+       "why": "맞는 사실: TV 시리즈는 2000~2001년(1 · 2기), 2004~2005년(3기), 2015년(4기)에 방영됐다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "검정고무신"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1960년대 형제 일상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1960년대 형제 일상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+       "quote": "형제가 성장한 이야기를 담았다"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Black_Rubber_Shoes&action=raw",
+      "quote": "in the South Korea of the 1960s.…Giyoung and his older brother Gichul"
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "2008년 방영 — 문서의 방영일은 2000~2001, 2004~2005, 2015년이고 2008년 편성은 없음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+       "quote": "[[2004년]] [[6월 16일]] ~ [[2005년]] [[1월 5일]](3기) <br> [[2015년]] [[5월 11일]]"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "2008년 방영이 아님 — 방영은 2000·2001·2004·2015년",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+       "quote": "[[2004년]] [[6월 16일]] ~ [[2005년]] [[1월 5일]](3기)"
+      }
+     ],
+     "arb": {
+      "n": "g11",
+      "v": "wrong",
+      "right": "TV 시리즈는 2000~2001년(1 · 2기), 2004~2005년(3기), 2015년(4기)에 방영됐다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+      "quote": "[[2004년]] [[6월 16일]] ~ [[2005년]] [[1월 5일]](3기)",
+      "why": "카드는 2008년 방영이라 하지만 문서의 방영일 네 묶음에 2008년이 없다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8887,
+   "hash": "5ed558393a07d8de",
+   "card": {
+    "question": "나폴레옹이 아우스터리츠 전투 승리 후 1806년에 건립을 지시한 파리의 기념물은 무엇일까요?",
+    "answer": "개선문",
+    "also": [
+     "에투알 개선문",
+     "파리 개선문",
+     "에투왈 개선문"
+    ],
+    "hint": "안팎에 프랑스가 이긴 전투와 장군들의 이름이 새겨져 있습니다.",
+    "explain": "1810년 나폴레옹이 새 왕비 마리루이즈와 파리로 들어올 때 개선문 자리에는 완성된 모습을 본뜬 모형이 세워졌습니다. 나무와 채색한 천으로 만든 실물 크기의 모형이었습니다.",
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "새 왕비 마리루이즈",
+       "why": "황제의 아내는 황후라고 부르는 것이 맞음(마리 루이즈 문서: 황후이자 왕비)",
+       "by": "B"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "마리 루이즈는 왕비가 아니라 황후",
+       "why": "맞는 사실: 마리 루이즈는 나폴레옹의 새 황후였다"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3",
+       "by": "arb",
+       "text": "1806년에 건립을 지시한 파리의 기념물",
+       "why": "승리 · 1806년 · 나폴레옹의 지시 · 파리가 모두 방돔 광장의 기둥에도 맞고, 개선문의 대표 특징인 문 모양과 자리가 질문에 없다 / 보탤 것: 가운데로 지나갈 수 있는 문 모양이라는 단서나 샹젤리제 거리 끝에 있다는 단서를 보탠다"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "문(아치) 모양 또는 샹젤리제 거리 끝이라는 조건을 넣어 방돔 광장의 기둥을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint"
+   ],
+   "finalAnswers": [
+    "개선문",
+    "에투알 개선문",
+    "파리 개선문",
+    "에투왈 개선문"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "아우스터리츠 승리 뒤 1806년 건립 지시",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "아우스터리츠 승리 뒤 1806년 건립 지시",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+       "quote": "It was commissioned in 1806, after the victory at"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "아우스터리츠 뒤 1806년 건립 지시",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+       "quote": "It was commissioned in 1806, after the victory at"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Arc_de_triomphe_de_l%27%C3%89toile&action=raw",
+      "quote": "Commémoration de la [[bataille d'Austerlitz]]…Par un décret impérial daté du {{date|18 février 1806}}, il ordonne la construction"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1810년 완성 모습의 나무 모형",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1810년 완성 모습의 나무 모형",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+       "quote": "he had a wooden mock-up of the completed arch constructed"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Arc_de_triomphe_de_l%27%C3%89toile&action=raw",
+      "quote": "Maquette en vraie grandeur de l'Arc de Triomphe en bois, stuc et toile peinte"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "채색한 천으로 만든 실물 크기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "채색한 천으로 만든 실물 크기"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Arc_de_triomphe_de_l%27%C3%89toile&action=raw",
+      "quote": "Maquette en vraie grandeur de l'Arc de Triomphe en bois, stuc et toile peinte",
+      "gist": "실물 크기 · 나무 · 칠한 천(석고도 씀)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1810년 마리루이즈와 입성 때 모형",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1810년 마리루이즈와 입성 때 모형",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+       "quote": "he had a wooden mock-up of the completed arch constructed"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%90%ED%88%AC%EC%95%8C_%EA%B0%9C%EC%84%A0%EB%AC%B8&action=raw",
+      "quote": "나폴레옹이 1810년에 그의 신부인…목재로 임시로 모양을 낸 개선문"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "마리 루이즈는 왕비가 아니라 황후",
+       "url": "https://en.wikipedia.org/w/index.php?title=Marie_Louise%2C_Duchess_of_Parma&action=raw",
+       "quote": "She was [[Napoleon]]'s second wife and as such [[Empress of the French]]"
+      }
+     ],
+     "arb": {
+      "n": "g13",
+      "v": "wrong",
+      "right": "마리 루이즈는 나폴레옹의 새 황후였다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marie_Louise%2C_Duchess_of_Parma&action=raw",
+      "quote": "She was [[Napoleon]]'s second wife and as such [[Empress of the French]]",
+      "why": "황제 나폴레옹과 파리로 들어온 아내의 신분은 프랑스의 황후다. 이탈리아 왕비이기도 했으나 이 장면의 왕비라는 말은 맞지 않는다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1131,
+   "hash": "733a70f48485bd3f",
+   "card": {
+    "question": "오케스트라의 현악기 중 몸집이 가장 크고 음역이 가장 낮아, 서거나 높은 의자에 앉아 연주하는 악기는 무엇일까요?",
+    "answer": "콘트라베이스",
+    "also": [
+     "더블베이스",
+     "콘트라바스"
+    ],
+    "hint": "현대의 활로 켜는 현악기 중 유일하게 줄을 4도 간격으로 조율합니다.",
+    "explain": "콘트라베이스 악보는 보통 실제 소리보다 한 옥타브 높게 적습니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "4도 조율이라는 전문 사실은 답을 모르는 사람을 이름으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "콘트라베이스",
+    "더블베이스",
+    "콘트라바스"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "오케스트라 현악기 중 가장 크고 음역이 가장 낮으며 서거나 높은 의자에 앉아 연주",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "오케스트라 현악기 중 가장 크고 음역이 가장 낮으며 서거나 높은 의자에 앉아 연주",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%98%ED%8A%B8%EB%9D%BC%EB%B2%A0%EC%9D%B4%EC%8A%A4&action=raw",
+       "quote": "선 자세나 높은 의자에 앉은 자세로 연주한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "현악기 중 가장 크고 낮은 음역",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%98%ED%8A%B8%EB%9D%BC%EB%B2%A0%EC%9D%B4%EC%8A%A4&action=raw",
+       "quote": "가장 크기가 크고 가장 낮은 음역을 가진"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Double_bass&action=raw",
+      "quote": "is the largest and lowest-pitched…The double bass player stands, or sits on a high stool"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "현대의 활 현악기 중 유일하게 4도 조율",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "현대의 활 현악기 중 유일하게 4도 조율",
+       "url": "https://en.wikipedia.org/w/index.php?title=Double_bass&action=raw",
+       "quote": "The double bass is the only modern bowed string instrument that is tuned in fourths"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "활로 켜는 현악기 중 유일한 4도 조율",
+       "url": "https://en.wikipedia.org/w/index.php?title=Double_bass&action=raw",
+       "quote": "The double bass is the only modern bowed string instrument that is tuned in"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.classical-music.com/features/articles/double-bass-guide/",
+      "quote": "the bass is the only stringed instrument tuned in fourths rather than fifths"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1134,
+   "hash": "380ff621ac1cbcd2",
+   "card": {
+    "question": "겹리드를 쓰며 오케스트라 목관 파트의 저음을 받치는 악기로, 긴 관을 접어 만든 것은 무엇일까요?",
+    "answer": "바순",
+    "also": [
+     "파곳"
+    ],
+    "hint": "관을 모두 펼치면 약 3m이지만 접힌 상태에서는 약 1.4m입니다.",
+    "explain": "오보에처럼 연주자가 직접 리드를 만들어 씁니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"긴 관을 접어 만든 것\"을 길이 숫자로 다시 말한다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "펼치면 약 3m, 접으면 약 1.4m",
+       "why": "맞는 사실: 관을 모두 펼치면 약 2.6m다(접은 높이는 약 1.34m)"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3",
+       "by": "arb",
+       "text": "오케스트라 목관 파트의 저음을 받치는 악기로, 긴 관을 접어 만든 것",
+       "why": "겹리드 · 목관의 저음 · 접은 긴 관이 콘트라바순에도 그대로 맞고, 둘을 가르는 구절이 없다 / 보탤 것: 한 옥타브 더 낮은 같은 집안의 악기가 따로 있다는 말처럼 콘트라바순과 가를 단서를 보탠다"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "콘트라바순보다 한 옥타브 높다는 조건이나 바순만의 특징을 넣는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "바순",
+    "파곳"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "펼치면 약 3m, 접으면 약 1.4m",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "펼치면 약 3m, 접으면 약 1.4m",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EC%88%9C&action=raw",
+       "quote": "그 전길이는 대략 3m가 되나 족관의 부분에서 구부러져서 약 1.4m로 되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "펼치면 약 3m, 접으면 약 1.4m",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EC%88%9C&action=raw",
+       "quote": "대략 3m가 되나 족관의 부분에서 구부러져서 약 1.4m로 되었다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/bassoon/mechanism",
+      "quote": "it would reach around 260 centimeters if extended to its full length",
+      "gist": "펼친 길이를 야마하 약 2.6m, 영문 위키 2.54m로 적음(국문 위키만 약 3m). 접은 높이 1.34m는 비슷"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5063,
+   "hash": "3ceccc394bca6d68",
+   "card": {
+    "question": "바이올린보다 조금 크고 5도 낮게 조율하며, 합주에서 알토 성부를 맡는 현악기는 무엇일까요?",
+    "answer": "비올라",
+    "also": [],
+    "hint": "베를리오즈의 『이탈리아의 해럴드』에서 주인공을 나타내는 독주 악기입니다.",
+    "explain": "파가니니는 독주 파트에 쉼표가 많다며 이 곡의 초안을 탐탁지 않게 여겼습니다. 그러나 뒤늦게 공연을 들은 뒤 베를리오즈에게 축하 편지와 2만 프랑짜리 어음을 보냈습니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "그 작품의 독주 악기를 이미 아는 사람이 아니면 곡 이름에서 악기가 떠오르지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 두 문장이 파가니니와 한 곡의 일화뿐이라 비올라가 어떤 악기인지에 대해 새로 얻는 것보다 곁가지가 길다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "비올라"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "바이올린보다 5도 낮게 조율하는 알토 현악기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "바이올린보다 5도 낮게 조율하는 알토 현악기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EC%98%AC%EB%9D%BC&action=raw",
+       "quote": "비올라는 바이올린보다 5도 낮게 조율되며"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "바이올린보다 5도 낮게 조율",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EC%98%AC%EB%9D%BC&action=raw",
+       "quote": "그러나 비올라는 바이올린보다 5도 낮게 조율되며"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Viola&action=raw",
+      "quote": "it has been the middle or [[alto]] voice of the [[violin family]]…This tuning is exactly one fifth below the violin"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "뒤에 축하 편지와 2만 프랑 어음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "뒤에 축하 편지와 2만 프랑 어음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Harold_en_Italie&action=raw",
+       "quote": "a letter of congratulations, enclosing a bank draft for 20,000 francs"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "축하 편지와 2만 프랑 어음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Harold_en_Italie&action=raw",
+       "quote": "a letter of congratulations, enclosing a bank draft for 20,000 francs"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "http://www.hberlioz.com/Scores/pharold.htm",
+      "quote": "qu&rsquo;il nomme dans une lettre célèbre le successeur de Beethoven, et auquel il fait un don de 20,000 francs"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11972,
+   "hash": "726303ad9e2f4c00",
+   "card": {
+    "question": "왁스 크레용처럼 기름기 있는 재료로 밑그림을 그려 물과 기름이 섞이지 않는 성질로 찍어 내는 판화는 무엇일까요?",
+    "answer": "석판화",
+    "also": [
+     "석판 인쇄",
+     "리소그래피"
+    ],
+    "hint": "1960년대 이후 대부분의 책과 잡지를 찍는 데 이 원리에서 발전한 오프셋 방식이 쓰였습니다.",
+    "explain": "석판화를 만든 독일의 작가 겸 배우 알로이스 제네펠더가 종이가 없어 어머니의 빨랫감 목록을 돌판에 기름 연필로 적다가 발명의 실마리를 얻었다는 이야기가 있습니다. 초창기에는 이 판화로 주로 악보와 지도를 찍었습니다.",
+    "path": "문화·예술 > 미술·화가 > 판화·공예",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "오프셋이 어떤 원리에서 나왔는지는 답을 알아야 아는 사실이라 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "석판화",
+    "석판 인쇄",
+    "리소그래피",
+    "리소그래프",
+    "리토그래프"
+   ],
+   "values": {
+    "addAlso": [
+     "리소그래프",
+     "리토그래프"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1960년대 이후 책과 잡지는 오프셋으로 인쇄",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1960년대 이후 책과 잡지는 오프셋으로 인쇄",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lithography&action=raw",
+       "quote": "since the 1960s, most books and magazines, especially when illustrated in colour, are printed with offset lithography"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1960년대 이후 책·잡지는 오프셋",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lithography&action=raw",
+       "quote": "since the 1960s, most books and magazines"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "'1960년대 이후 대부분의 책·잡지'를 말하는 다른 문서를 못 찾음: UCLA 서적사 강좌, 예일 Printed Picture, 영문 Offset·Letterpress·History of printing, 브리태니커"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "독일의 작가 겸 배우 제네펠더가 발명하고 처음엔 악보 · 지도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "독일의 작가 겸 배우 제네펠더가 발명하고 처음엔 악보 · 지도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lithography&action=raw",
+       "quote": "by the German author and actor [[Alois Senefelder]] and was initially used mostly for"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "작가·배우(가톨릭 백과)와 악보 인쇄(영문 André 문서)는 있으나 '초기에 주로 지도'를 말하는 다른 문서를 못 찾음: EBSCO, 가톨릭 백과, 브리태니커 1911, snl, 국문 위키"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "빨랫감 목록을 돌판에 적다가 실마리를 얻었다는 이야기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "빨랫감 목록을 돌판에 적다가 실마리를 얻었다는 이야기"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ebsco.com/research-starters/history/invention-lithography",
+      "quote": "When his mother needed to write a list of items for the launderer and did not have any paper or regular ink, he used a greasy ink compound of wax, soap, and lampblack to write the list on the grinding stone."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "제네펠더의 빨랫감 목록 일화",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "제네펠더의 빨랫감 목록 일화"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://ebsco.com/research-starters/history/invention-lithography",
+      "quote": "When his mother needed to write a list of items for the launderer and did not have any paper or regular ink, he used a greasy ink compound of wax, soap, and lampblack to write the list on the grinding stone."
+     }
+    }
+   ]
+  },
+  {
+   "id": 8551,
+   "hash": "f65d002ca5a67c63",
+   "card": {
+    "question": "💚😡💪👖 — 이모지가 나타내는 외국 영화는?",
+    "answer": "헐크",
+    "also": [
+     "Hulk",
+     "인크레더블 헐크"
+    ],
+    "hint": "2003년 이안 감독 분노하면 변하는 초록 거인",
+    "explain": "이모지: 초록색 · 분노 · 근육 · 찢어진 바지",
+    "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "질문에 \"2003년 이안 감독의\"를 넣어 2008년 영화를 막는다. 그렇게 고치면 인정 답 \"인크레더블 헐크\"는 다른 영화이므로 함께 뺀다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "헐크",
+    "Hulk",
+    "인크레더블 헐크"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2003년 리안(이안) 감독",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2003년 리안(이안) 감독",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%90%ED%81%AC_(%EC%98%81%ED%99%94)&action=raw",
+       "quote": "[[리안]] 감독이 연출하고 [[에릭 바나]]가 주인공 [[브루스 배너]] 역을 맡았다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2003년 리안 감독 영화",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%90%ED%81%AC_(%EC%98%81%ED%99%94)&action=raw",
+       "quote": "[[리안]] 감독이 연출하고 [[에릭 바나]]가"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hulk_(film)&action=raw",
+      "quote": "is a 2003 American [[superhero film]]…The film was directed by [[Ang Lee]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6841,
+   "hash": "9287f8ae7958cd0c",
+   "card": {
+    "question": "솜이나 누에고치에서 실을 자아내는 도구로, 바퀴를 돌리며 가락에 실을 감는 것은 무엇일까요?",
+    "answer": "물레",
+    "also": [
+     "물레바퀴"
+    ],
+    "hint": "이름이 문익점의 손자 래가 발명한 틀을 ‘문래’라 부른 데서 왔다는 이야기가 전합니다.",
+    "explain": "조선 후기 『농가월령가』에는 ‘물네’로 적혔습니다. 경상남도 창녕에서는 ‘물리’라고도 부릅니다.",
+    "path": "문화·예술 > 미술·화가 > 판화·공예",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "힌트의 '문래'는 정답과 소리가 거의 같아 그대로 바꿔 부르면 답이 된다",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "데서 왔다는 이야기가 전합니다",
+       "why": "전승이므로 \"~라고 전해집니다\"가 맞다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "옛 표기와 사투리만 늘어놓아 물레가 무엇에 어떻게 쓰였는지 새로 얻는 것이 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "물레",
+    "방차",
+    "방거",
+    "선륜차",
+    "취자거"
+   ],
+   "values": {
+    "addAlso": [
+     "방차",
+     "방거",
+     "선륜차",
+     "취자거"
+    ],
+    "removeAlso": [
+     "물레바퀴"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 13429,
+   "hash": "3ca46bc0812c6305",
+   "card": {
+    "question": "모차르트의 오페라 《마술피리》 2막에서 복수에 불타는 어머니가 부르는 유명한 고음의 독창곡은 무엇일까요?",
+    "answer": "밤의 여왕 아리아",
+    "also": [
+     "밤의 여왕의 아리아",
+     "밤의 여왕"
+    ],
+    "hint": "딸에게 칼을 쥐여 주며 자라스트로를 죽이라고 다그칩니다.",
+    "explain": "〈밤의 여왕 아리아〉는 우주까지 날아갔습니다. 한 소프라노가 이 곡을 부른 녹음이 보이저 1호와 2호에 실린 지구의 음악 모음에 포함됐죠.",
+    "path": "문화·예술 > 클래식 음악 > 작품·악곡",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "칼을 쥐여 주는 줄거리 대목은 질문의 복수하는 어머니 장면을 더 자세히 말할 뿐, 오페라 줄거리를 모르면 곡 이름으로 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "밤의 여왕 아리아",
+    "밤의 여왕의 아리아",
+    "밤의 여왕",
+    "지옥의 복수심이 내 마음에 끓어오르고"
+   ],
+   "values": {
+    "addAlso": [
+     "지옥의 복수심이 내 마음에 끓어오르고"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "마술피리 2막 복수에 불타는 어머니의 고음 아리아",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "마술피리 2막 복수에 불타는 어머니의 고음 아리아",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%98%A5%EC%9D%98_%EB%B3%B5%EC%88%98%EC%8B%AC%EC%9D%B4_%EB%82%B4_%EB%A7%88%EC%9D%8C%EC%97%90_%EB%81%93%EC%96%B4%EC%98%A4%EB%A5%B4%EA%B3%A0&action=raw",
+       "quote": "제2막에서 콜로라투라 소프라노 역할인 밤의 여왕이 부르는 아리아"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "마술피리 2막에서 밤의 여왕이 부르는 고음의 아리아",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%98%A5%EC%9D%98_%EB%B3%B5%EC%88%98%EC%8B%AC%EC%9D%B4_%EB%82%B4_%EB%A7%88%EC%9D%8C%EC%97%90_%EB%81%93%EC%96%B4%EC%98%A4%EB%A5%B4%EA%B3%A0&action=raw",
+       "quote": "제2막에서 콜로라투라 소프라노 역할인 밤의 여왕이 부르는 아리아이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Magic_Flute&action=raw",
+      "quote": "===Act 2===…Aria: \"[[Der Hölle Rache kocht in meinem Herzen]]\" – The Queen of the Night…Hell's vengeance boils in my heart"
+     }
+    }
+   ]
+  }
+ ]
+}
