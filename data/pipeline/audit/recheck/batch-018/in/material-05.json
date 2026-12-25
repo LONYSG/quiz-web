@@ -1,0 +1,2000 @@
+{
+ "rev": "r4",
+ "batch": "material-05",
+ "cards": [
+  {
+   "id": 5360,
+   "hash": "a001b1754f782df9",
+   "card": {
+    "question": "최강희 감독 시절 '닥공' 축구로 이름났으며, K리그1에서 열 차례 우승한 전주 연고 프로축구 구단은 어디일까요?",
+    "answer": "전북 현대 모터스",
+    "also": [
+     "전북 현대",
+     "전북 현대 모터스 FC",
+     "전북"
+    ],
+    "hint": "전주월드컵경기장을 안방으로 쓰며, 2000년 5월에 지금의 팀 이름으로 바뀌었습니다.",
+    "explain": "프로축구연맹은 앞서 해체된 버팔로와 별개의 구단으로 보아, 다이노스 창단부터 공식 연혁을 셉니다.",
+    "path": "스포츠·게임 > 축구 > K리그·아시아",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"전주 연고\"를 경기장으로 다시 말하고 개명 시점만 덧붙임",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "안방 경기장과 개명 시점은 질문의 전주 연고를 되풀이하고 이름에 새 길이 적다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "정답 구단 이야기가 아니라 앞선 팀의 연혁 계산이라 \"버팔로 · 다이노스\"가 설명 없이 나옴",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "전북 현대 모터스",
+    "전북 현대",
+    "전북 현대 모터스 FC",
+    "전북"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "K리그1 열 차례 우승(2009~2021 아홉 번 + 2025)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "K리그1 열 차례 우승(2009~2021 아홉 번 + 2025)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%B6%81_%ED%98%84%EB%8C%80_%EB%AA%A8%ED%84%B0%EC%8A%A4_FC&action=raw",
+       "loc": "클럽 정보 틀의 K리그1 우승 연도 목록",
+       "gist": "2009 · 2011 · 2014 · 2015 · 2017~2021 · 2025 열 해가 우승으로 적힘"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jeonbuk_Hyundai_Motors&action=raw",
+      "quote": "to clinch their record-extending tenth title"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "전주월드컵경기장 · 2000년 5월 개명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "전주월드컵경기장 · 2000년 5월 개명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%B6%81_%ED%98%84%EB%8C%80_%EB%AA%A8%ED%84%B0%EC%8A%A4_FC&action=raw",
+       "quote": "2000년 5월 31일에는 팀명을 \"전북 현대 모터스\"로 개명하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2000년 5월 지금 이름으로",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%B6%81_%ED%98%84%EB%8C%80_%EB%AA%A8%ED%84%B0%EC%8A%A4_FC&action=raw",
+       "quote": "2000년 5월 31일에는 팀명을 \"전북 현대 모터스\"로 개명하였다."
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "single",
+      "gist": "영문 위키 · K리그 공식 구단 쪽 · 구단 누리집 연혁(화면 안 열림) · 웹 검색에서 2000년 5월 개명 날짜는 국문 위키와 그것을 옮긴 위키 말고 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11339,
+   "hash": "e1f85a4f47b55886",
+   "card": {
+    "question": "그림이 여덟 개씩 그려진 카드 55장 중 어느 두 장을 골라도 같은 그림이 하나씩만 있는 카드 게임은 무엇일까요?",
+    "answer": "도블",
+    "also": [
+     "스팟 잇",
+     "스폿 잇"
+    ],
+    "hint": "1976년 프랑스에서 수학을 좋아하던 자크 코트로가 비슷한 원리로 곤충 그림 카드 게임을 만들었습니다.",
+    "explain": "도블의 배열에는 카드 57장을 만들 수 있는 수학 구조가 숨어 있습니다. 일반 카드 묶음을 찍던 인쇄기에 맞추려고 55장만 넣었다는 이야기도 있습니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "앞선 곤충 카드 게임 이야기는 이름으로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "도블",
+    "스팟 잇",
+    "스폿 잇",
+    "Dobble",
+    "Spot It"
+   ],
+   "values": {
+    "addAlso": [
+     "Dobble",
+     "Spot It"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "55장 · 그림 8개 · 두 장에 같은 그림 하나",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "55장 · 그림 8개 · 두 장에 같은 그림 하나",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "55 cards, each featuring eight different symbols. Any two cards share exactly one matching symbol."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://gusandco.net/2021/08/10/dobble-jeu-mathematiques/",
+      "quote": "le jeu contient 55 cartes, avec huit symboles sur chaque carte"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1976년 코트로의 곤충 카드",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1976년 코트로의 곤충 카드",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "French mathematics enthusiast Jacques Cottereau devised a game"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1976 코트로의 곤충 카드 게임",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "French mathematics enthusiast Jacques Cottereau devised a game consisting of a set of 31 cards each with six images of insec"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://gusandco.net/2021/08/10/dobble-jeu-mathematiques/",
+      "quote": "C&rsquo;était en 1976, et Cottereau s&rsquo;inspirait"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "57장 구조 · 55장만",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "57장 구조 · 55장만",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "allegedly to allow the cards to be printed on card-making machines designed for"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://gusandco.net/2021/08/10/dobble-jeu-mathematiques/",
+      "quote": "Car Dobble ne contient pas 57 cartes, il n&rsquo;en contient que 55."
+     }
+    },
+    {
+     "at": "q",
+     "text": "55장, 여덟 그림, 두 장에 공통 그림 하나",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "55장, 여덟 그림, 두 장에 공통 그림 하나",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "The game is played with a deck of 55 cards, each featuring eight different symbols. Any two cards share exactly one matching symbol."
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://gusandco.net/2021/08/10/dobble-jeu-mathematiques/",
+      "quote": "le jeu contient 55 cartes, avec huit symboles sur chaque carte"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "최대 57장 구조",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "최대 57장 구조",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "corresponding to a maximum of 57 cards and 57 symbols"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://gusandco.net/2021/08/10/dobble-jeu-mathematiques/",
+      "quote": "Nous pouvons donc créer un paquet de 57 cartes, avec huit symboles sur chaque carte"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "인쇄기에 맞춰 55장이라는 설",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "인쇄기에 맞춰 55장이라는 설",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+       "quote": "allegedly to allow the cards to be printed on card-making machines"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://gusandco.net/2021/08/10/dobble-jeu-mathematiques/",
+      "quote": "les éditeurs ont utilisé des machines de fabrication de cartes standard",
+      "gist": "설(théorie)로 소개 — 카드도 \"이야기도 있습니다\""
+     }
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "hash": "884e9d684e8dd8c6",
+   "card": {
+    "question": "같은 하계 올림픽이 돌아오는 정규 개최 주기는 몇 년일까요?",
+    "answer": "4",
+    "also": [
+     "4년",
+     "사년",
+     "네 해",
+     "4년마다"
+    ],
+    "hint": "고대 올림픽도 같은 주기로 열렸습니다.",
+    "explain": "1994년 동계 대회부터 하계와 동계가 서로 다른 해에 열립니다. 그전에는 두 대회가 같은 해에 열렸습니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "같은 하계 올림픽이 돌아오는",
+       "why": "\"같은 … 돌아오는\"이 어색해 뜻이 한 번에 안 읽힘",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "고대 올림픽도 같다는 말은 수를 떠올리는 새 길이 아님",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "4",
+    "4년",
+    "사년",
+    "네 해",
+    "4년마다"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "주기 4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "주기 4",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%A6%BC%ED%94%BD&action=raw",
+       "quote": "4년마다 열리는 올림픽 경기"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Olympic_Games&action=raw",
+      "quote": "The Summer and Winter Olympics are each held every four years"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "정답 4",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "정답 4",
+       "url": "https://en.wikipedia.org/w/index.php?title=Olympic_Games&action=raw",
+       "quote": "are each held every four years"
+      }
+     ],
+     "line": {
+      "key": "rel5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%A6%BC%ED%94%BD&action=raw",
+      "quote": "4년마다 열리는 올림픽 경기"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6453,
+   "hash": "14d4f0daeca7a06e",
+   "card": {
+    "question": "1582년 혼노지에서 가신 아케치 미쓰히데의 습격을 받고 자결한 일본 전국 시대의 무장은 누구일까요?",
+    "answer": "오다 노부나가",
+    "also": [],
+    "hint": "비와호 동쪽에 아즈치성을 세운 인물입니다.",
+    "explain": "스모를 몹시 좋아해 자주 대회를 열었습니다. 1578년 아즈치산에서 열린 가장 큰 대회에는 1,500명이 참가했습니다.",
+    "path": "인문·사회 > 동양사 > 일본사",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 두 문장이 모두 스모 대회 이야기라 이 사람이 누구였는지(천하통일 직전의 무장 등)가 빠지고 곁가지만 남는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "오다 노부나가",
+    "노부나가"
+   ],
+   "values": {
+    "addAlso": [
+     "노부나가"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1582년 혼노지에서 아케치 미쓰히데의 습격을 받고 자결",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1582년 혼노지에서 아케치 미쓰히데의 습격을 받고 자결",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8B%A4_%EB%85%B8%EB%B6%80%EB%82%98%EA%B0%80&action=raw",
+       "quote": "노부나가는 그 자리에서 할복하여 생을 마감했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1582년 혼노지에서 아케치 미쓰히데의 습격을 받고 자결",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8B%A4_%EB%85%B8%EB%B6%80%EB%82%98%EA%B0%80&action=raw",
+       "quote": "이 사건은 ‘[[혼노지의 변]]’으로 알려져 있으며, 노부나가는 그 자리에서 할복하여 생을 마감했다."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Honn%C5%8D-ji_Incident&action=raw",
+      "quote": "Nobunaga was on the verge of unifying the country, but died by [[seppuku]] in the unexpected rebellion of his vassal [[Akechi Mitsuhide]]."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1578년 1,500명이 참가한 대회",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1578년 1,500명이 참가한 대회",
+       "url": "https://en.wikipedia.org/w/index.php?title=Sumo&action=raw",
+       "quote": "held a tournament of 1,500 wrestlers in February 1578."
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.tokyo-np.co.jp/article/340550",
+      "quote": "1578（天正6）年8月15日。信長は何と1500人もの力士を安土城に集め"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "아즈치산에서 열린 가장 큰 대회",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "아즈치산에서 열린 가장 큰 대회"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000360405&page=ref_view",
+      "quote": "規模が大きかったのが、天正六年八月一五日に安土で催されたものだ。",
+      "gist": "노부나가의 스모 대회 가운데 규모가 컸던 것으로 1578년 8월 15일 아즈치 대회를 꼽음(\"가장\"이라는 낱말은 없음)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7134,
+   "hash": "4bae86b2ce071e2f",
+   "card": {
+    "question": "대륙부 동남아시아를 가리키며, 인도와 중국 문명의 영향을 함께 강조해 붙인 반도의 이름은 무엇일까요?",
+    "answer": "인도차이나반도",
+    "also": [
+     "인도차이나",
+     "인도지나반도",
+     "인도지나"
+    ],
+    "hint": "뒤에 프랑스가 세운 식민지의 이름에도 쓰였습니다.",
+    "explain": "이 명칭은 1804년 지리학자 말트브룅과 1808년 언어학자 존 레이든에게 함께 공을 돌립니다. 말트브룅 자신은 뒤에 중국의 영향이 지나치게 강조된다고 봐 다른 이름을 제안했습니다.",
+    "path": "인문·사회 > 동양사 > 인도·동남아",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이 명칭은 1804년 지리학자 말트브룅과 1808년 언어학자 존 레이든에게 함께 공을 돌립니다.",
+       "why": "주어 \"이 명칭은\"과 \"공을 돌립니다\"가 어긋나는 번역 투",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "인도차이나반도",
+    "인도차이나",
+    "인도지나반도",
+    "인도지나"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1804년 말트브룅과 1808년 레이든에게 공",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1804년 말트브룅과 1808년 레이든에게 공",
+       "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+       "quote": "are usually attributed jointly to the Danish-French geographer"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1804년 말트브룅·존 레이든에게 함께 공",
+       "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+       "quote": "usually attributed jointly to the Danish-French geographer [[Conrad Malte-Brun]]"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://seasia.co/2025/04/13/exploring-the-term-of-indochina-the-mainland-southeast-asia-region",
+      "quote": "coined by Danish-French geographer Conrad Malte-Brun in 1804.…Scottish linguist John Leyden introduced \"Indo-China\" in 1808"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "말트브룅이 중국 영향 강조를 문제 삼아 다른 이름을 제안",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "말트브룅이 중국 영향 강조를 문제 삼아 다른 이름을 제안"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "말트브룅이 중국 영향이 지나치게 강조된다고 보아 다른 이름을 제안"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+      "quote": "Malte-Brun himself later argued against its use in a later edition of his {{lang|fr|[[La Nouvelle Géographie universelle]]}}, reasoning that it overemphasized Chinese influence, and suggested ''Chin-India'' instead."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "레이든의 연도 1808년",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "레이든의 연도 1808년"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+      "quote": "[[John Leyden]], who used the term ''Indo-Chinese'' to describe the area's inhabitants and their languages in 1808."
+     }
+    }
+   ]
+  },
+  {
+   "id": 11081,
+   "hash": "4e712596fee7093a",
+   "card": {
+    "question": "마이크로소프트가 2010년 처음 선보인 것으로 사용자의 몸동작을 입력으로 읽는 장치는 무엇일까요?",
+    "answer": "키넥트",
+    "also": [
+     "엑스박스 키넥트",
+     "Kinect"
+    ],
+    "hint": "개발 중에는 브라질의 한 도시 이름을 빌려 ‘프로젝트 나탈’이라 불렀습니다.",
+    "explain": "마이크로소프트는 2017년에 엑스박스 원용 키넥트 생산 중단을 발표했습니다. 의료 분야에서는 키넥트로 몸의 형태나 자세를 관찰하는 활용법도 제안됐습니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "개발 중 코드명과 브라질 도시는 게임 업계 일화라 모르는 사람은 장치를 떠올리지 못한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "키넥트",
+    "엑스박스 키넥트",
+    "Kinect"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "MS가 2010년 내놓은 몸동작 입력 장치",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "MS가 2010년 내놓은 몸동작 입력 장치",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinect&action=raw",
+       "quote": "produced by [[Microsoft]] and first released in 2010"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2010년 처음 선보인 MS의 동작 입력 장치",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinect&action=raw",
+       "quote": "[[input device]]s produced by [[Microsoft]] and first released in 2010."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.engadget.com/2017-10-25-microsoft-closes-the-door-on-kinect.html",
+      "quote": "manufacturing for the motion sensor input device has been shut down.…Microsoft has sold around 35 million Kinects since 2010."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2017년 생산 중단",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2017년 생산 중단",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinect&action=raw",
+       "quote": "Microsoft ended production of Kinect for Xbox One in October 2017"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.gamesradar.com/goodbye-kinect-microsoft-officially-ends-manufacturing-for-the-xbox-one-sensor/",
+      "quote": "manufacturing for the Xbox One Kinect Sensor has officially ceased."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2017년 엑스박스 원용 생산 중단",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2017년 엑스박스 원용 생산 중단",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kinect&action=raw",
+       "quote": "Microsoft ended production of Kinect for Xbox One in October 2017."
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://techcrunch.com/2017/10/25/microsoft-finally-kills-off-the-kinect-but-the-tech-will-live-on-in-other-devices/",
+      "quote": "Manufacturing for Kinect for Xbox One has ended"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11989,
+   "hash": "14182421a6f3a023",
+   "card": {
+    "question": "스타크래프트에서 임요환과 홍진호가 맞붙을 때 팬들이 붙인 대진의 별명은 무엇일까요?",
+    "answer": "임진록",
+    "also": [],
+    "hint": "2001년 코카콜라배 스타리그에서는 두 선수가 다섯 번째 세트까지 겨뤘습니다.",
+    "explain": "2004년 스타리그 4강의 임진록에서는 임요환이 세 경기 연속으로 벙커를 이용한 초반 공격에 성공했습니다. 시리즈는 30분 안에 끝났습니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "대회 이름과 세트 수는 답을 모르는 사람에게 별명을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "임진록"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2001 코카콜라배에서 다섯 번째 세트까지",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "2001 코카콜라배에서 다섯 번째 세트까지"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2001 코카콜라배에서 5세트까지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lim_Yo-hwan&action=raw",
+       "quote": "In the finals, he faced [[Yellow (gamer)|Hong \"Storm\" Jin-Ho]], defeating him with a score of 3–2."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%9A%94%ED%99%98&action=raw",
+      "quote": "2001 코카콜라배 온게임넷 스타리그 우승''' (3:2 [[홍진호]])"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2004 4강에서 3연속 벙커링",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2004 4강에서 3연속 벙커링",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%9A%94%ED%99%98&action=raw",
+       "quote": "임요환이 3세트 연속으로 벙커링을 시도하여 승리를 거두었다는 점이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2004 4강에서 3연속 벙커 공격 성공, 30분 안에 끝",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%9A%94%ED%99%98&action=raw",
+       "quote": "임요환은 3연속 벙커링을 성공시켜 30분만에 3:0으로 경기를 끝냈으며"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%A7%84%ED%98%B8&action=raw",
+      "quote": "[[EVER 스타리그 2004]] 4강전에서 임요환의 벙커링이라는 같은 전략에 3번 연속 패배하면서 3-0으로 완패한 경기"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "30분 안에 끝남",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "30분 안에 끝남",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%A7%84%ED%98%B8&action=raw",
+       "quote": "20여분만에 3:0으로 끝나고 말았다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%9A%94%ED%99%98&action=raw",
+      "quote": "임요환은 3연속 벙커링을 성공시켜 30분만에 3:0으로 경기를 끝냈으며"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6805,
+   "hash": "3cf38b6677d59160",
+   "card": {
+    "question": "시리아의 수도로, 사람이 끊이지 않고 살아온 세계에서 가장 오래된 도시 가운데 하나인 곳은 어디일까요?",
+    "answer": "다마스쿠스",
+    "also": [
+     "다마스커스",
+     "다마스쿠스시",
+     "다메섹"
+    ],
+    "hint": "우마이야 대모스크에는 세례 요한의 머리가 묻혔다는 전승이 있습니다.",
+    "explain": "661~750년에는 칼리파국의 수도였습니다.",
+    "path": "인문·사회 > 동양사 > 중동·이슬람 세계",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "모스크에 얽힌 전승은 그 모스크가 어느 도시에 있는지 아는 사람에게만 이어진다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "다마스쿠스",
+    "다마스커스",
+    "다마스쿠스시",
+    "다메섹"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "시리아의 수도, 가장 오래 이어 산 도시",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "시리아의 수도, 가장 오래 이어 산 도시",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4&action=raw",
+       "quote": "인간이 연속적으로 정주한 세계에서 가장 오래된 도시"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Damascus&action=raw",
+      "quote": "is the capital and <!--Please seek discussion before considering removal-->largest city of…Damascus is one of the [[List of oldest continuously inhabited cities|oldest continuously inhabited cities in the world]]."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "661~750년 우마이야 수도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "661~750년 우마이야 수도",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4&action=raw",
+       "quote": "([[661년]]-[[750년]])의 수도가 되는 동시에"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "661~750년 칼리파국 수도",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4&action=raw",
+       "quote": "[[우마이야 왕조]]([[661년]]-[[750년]])의 수도가 되는 동시에"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Damascus&action=raw",
+      "quote": "it was chosen as the capital of the [[Umayyad Caliphate]] from 661 to 750."
+     }
+    },
+    {
+     "at": "q",
+     "text": "사람이 끊이지 않고 살아온 가장 오래된 도시 가운데 하나",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "사람이 끊이지 않고 살아온 가장 오래된 도시 가운데 하나",
+       "url": "https://en.wikipedia.org/w/index.php?title=Damascus&action=raw",
+       "quote": "Damascus is one of the [[List of oldest continuously inhabited cities|oldest continuously inhabited cities in the world]]."
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4&action=raw",
+      "quote": "현존하는 도시 중 역사가 가장 오래된 도시이기도 한 다마스쿠스"
+     }
+    }
+   ]
+  },
+  {
+   "id": 187,
+   "hash": "5d6111ebd001b527",
+   "card": {
+    "question": "라이엇 게임즈가 만들었으며, '소환사의 협곡'에서 챔피언을 골라 5대5로 겨루는 PC 온라인 게임은 무엇일까요?",
+    "answer": "리그 오브 레전드",
+    "also": [
+     "롤",
+     "LoL",
+     "League of Legends"
+    ],
+    "hint": "해마다 열리는 월드 챔피언십이 대표적인 e스포츠 대회입니다.",
+    "explain": "이 게임의 세계 대회에서는 한국 팀들이 여러 차례 우승했습니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "해마다 월드 챔피언십이 열리는 e스포츠 게임은 여럿이라 이웃 답에도 맞는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "리그 오브 레전드",
+    "롤",
+    "LoL",
+    "League of Legends"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "소환사의 협곡 5대5",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "소환사의 협곡 5대5",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EA%B7%B8_%EC%98%A4%EB%B8%8C_%EB%A0%88%EC%A0%84%EB%93%9C&action=raw",
+       "quote": "5 대 5로 구성되어 맞붙게 되는 전장이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "'소환사의 협곡'에서 5대5",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EA%B7%B8_%EC%98%A4%EB%B8%8C_%EB%A0%88%EC%A0%84%EB%93%9C&action=raw",
+       "quote": "소환사의 협곡(Summoners' Rift) : 리그 오브 레전드의 대표적인 전장으로 5 대 5로 구성되어"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=League_of_Legends&action=raw",
+      "quote": "In the game's main mode, Summoner's Rift, two teams of five players battle in [[player-versus-player]] combat."
+     }
+    }
+   ]
+  },
+  {
+   "id": 2910,
+   "hash": "bb7108eaebd7df20",
+   "card": {
+    "question": "2004년 스타크래프트 프로리그 결승에 10만 명이 모였다고 전해져 e스포츠 대중화의 상징이 된 부산의 해수욕장은 어디일까요?",
+    "answer": "광안리",
+    "also": [
+     "광안리 해수욕장",
+     "광안리 해변"
+    ],
+    "hint": "부산불꽃축제가 열리는 바닷가로, 바다를 가로지르는 큰 다리의 밤 조명이 이름났습니다.",
+    "explain": "이 결승은 \"광안리 대첩\" 이라고도 불립니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "\"광안리 대첩\" 이라고도",
+       "why": "따옴표 뒤 조사 \"이라고\"를 띄어 썼다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "광안리",
+    "광안리 해수욕장",
+    "광안리 해변"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "10만 명 관중",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "10만 명 관중",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EC%95%88%EB%A6%AC_%EB%8C%80%EC%B2%A9&action=raw",
+       "quote": "과거 10만명을 육박하던 관중 수"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20040719111445654",
+      "quote": "부산 광안리 해수욕장에는 e-스포츠 사상 최대 규모인 10만여 명의 관중이 운집했다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 13831,
+   "hash": "7130883f97426c2f",
+   "card": {
+    "question": "온라인 게임에서 캐릭터가 더는 레벨을 올릴 수 없는 단계에 이른 걸 흔히 뭐라고 할까요?",
+    "answer": "만렙",
+    "also": [
+     "만레벨",
+     "최고 레벨",
+     "풀렙"
+    ],
+    "hint": "이 단계에 도달한 캐릭터에게만 열리는 지역도 있습니다.",
+    "explain": "만렙의 기준이 늘 고정돼 있는 건 아닙니다. 이용자들의 평균 레벨에 따라 상한선이 달라지는 게임도 있죠.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"이 단계에 도달한 캐릭터\"는 질문의 정의를 그대로 되풀이한다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "만렙",
+    "만레벨",
+    "최고 레벨",
+    "풀렙",
+    "최대 레벨"
+   ],
+   "values": {
+    "addAlso": [
+     "최대 레벨"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "게임의 최고 레벨을 만렙이라 함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "게임의 최고 레벨을 만렙이라 함",
+       "url": "https://ko.wiktionary.org/w/index.php?title=%EB%A7%8C%EB%A0%99&action=raw",
+       "quote": "게임에서 최고 레벨을 뜻한다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.yugacrew.com/yugawiki/%EB%A7%8C%EB%A0%99",
+      "quote": "온라인 게임에서 사용하는 캐릭터의 레벨이 최고점에 도달하는 상황을 이르는 말"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "만렙 전용 지역",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "만렙 전용 지역"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.yugacrew.com/yugawiki/%EB%A7%8C%EB%A0%99",
+      "quote": "온라인 게임에서 레벨이 최고점에 도달한 캐릭터만 갈 수 있는 지역을 이르는 만렙 지역",
+      "gist": "우리말샘 풀이를 인용한 글"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "만렙 캐릭터에게만 열리는 지역",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "만렙 캐릭터에게만 열리는 지역"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://www.yugacrew.com/yugawiki/%EB%A7%8C%EB%A0%99",
+      "quote": "온라인 게임에서 레벨이 최고점에 도달한 캐릭터만 갈 수 있는 지역을 이르는 만렙 지역",
+      "gist": "우리말샘 풀이를 인용한 글"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13878,
+   "hash": "d8f8da58224555c8",
+   "card": {
+    "question": "1904년 대한제국을 둘러싼 주도권 다툼으로 시작돼 이듬해 포츠머스 조약으로 끝난 전쟁은 무엇일까요?",
+    "answer": "러일 전쟁",
+    "also": [
+     "노일전쟁"
+    ],
+    "hint": "뤼순항을 구하러 발트 함대가 2만 9천 km를 항해했습니다.",
+    "explain": "러일 전쟁을 끝내기 위해 러시아와 일본을 협상 자리에 불러 모은 나라는 미국이었습니다. 이 일을 주선한 미국 대통령 시어도어 루스벨트는 노벨 평화상을 받았죠.",
+    "path": "인문·사회 > 동양사 > 일본사",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "발트 함대 29,000km",
+       "why": "맞는 사실: 발트 함대는 약 18,000해리(약 3만 3천 km)를 항해했다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "뤼순항을 구하러 발트 함대가 2만 9천 km를 항해했습니다.",
+       "why": "맞는 사실: 발트 함대는 약 18,000해리(약 3만 3천 km)를 항해했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "러일 전쟁",
+    "노일전쟁",
+    "일로 전쟁",
+    "일아 전쟁"
+   ],
+   "values": {
+    "addAlso": [
+     "일로 전쟁",
+     "일아 전쟁"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1904년 대한제국 주도권 다툼, 포츠머스 조약",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1904년 대한제국 주도권 다툼, 포츠머스 조약",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9F%AC%EC%9D%BC_%EC%A0%84%EC%9F%81&action=raw",
+       "quote": "[[대한제국]]에서 주도권을 쟁취하려는 무력 충돌이었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1904년 대한제국 주도권 다툼",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9F%AC%EC%9D%BC_%EC%A0%84%EC%9F%81&action=raw",
+       "quote": "러시아 제국과 일본 제국이 [[대한제국]]에서 주도권을 쟁취하려는 무력 충돌이었다."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Russo-Japanese_War&action=raw",
+      "quote": "(8 February 1904 – 5 September 1905) was fought between the [[Russian Empire]] and the [[Empire of Japan]] over rival imperial ambitions in [[Manchuria]] and the [[Korean Empire]].…The war was concluded with the [[Treaty of Portsmouth]]"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "발트 함대 29,000km",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "발트 함대 29,000km",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9F%AC%EC%9D%BC_%EC%A0%84%EC%9F%81&action=raw",
+       "quote": "여순항을 구하기 위해 29,000km를 여행하였지만"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://en.wikipedia.org/w/index.php?title=Russo-Japanese_War&action=raw",
+      "quote": "which had sailed over seven months and 18,000 [[nautical mile]]s",
+      "gist": "영문 위키는 18,000해리(33,000km). everything-everywhere 는 29,000km(수에즈 경유 가정), navyhistory 는 18,000 마일 — 해리/마일 어느 쪽인지 못 정함"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "거리 2만 9천 km",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "거리 2만 9천 km"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9F%AC%EC%9D%BC_%EC%A0%84%EC%9F%81&action=raw",
+      "quote": "여순항을 구하기 위해 29,000km를 여행하였지만",
+      "gist": "영문 위키는 33,000km(18,000해리)로 다르게 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11009,
+   "hash": "5a48a7e6c52d99eb",
+   "card": {
+    "question": "일본이 데지마에 머무르던 네덜란드인과 교류하면서 쌓아 올린 서양 학문을 무엇이라고 할까요?",
+    "answer": "난학",
+    "also": [
+     "란가쿠",
+     "란학"
+    ],
+    "hint": "이 학문을 통해 일본은 서양의 기술과 의학이 어떻게 발전하고 있는지 살필 수 있었습니다.",
+    "explain": "난학이 활발해지면서 1774년에는 서양의 해부학을 옮긴 ‘해체신서’가 출간됐습니다.",
+    "path": "인문·사회 > 동양사 > 일본사",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "서양의 학문을 통해 서양 기술을 알았다는 말은 질문의 뜻풀이를 되풀이한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "난학",
+    "란가쿠",
+    "란학"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 2907,
+   "hash": "da01c4b942ba7613",
+   "card": {
+    "question": "e스포츠 대회에 출전하며 컴퓨터 게임을 직업으로 삼는 사람을 무엇이라고 할까요?",
+    "answer": "프로게이머",
+    "also": [],
+    "hint": "한국과 중국에서는 대기업이 선수와 팀을 후원하기도 합니다.",
+    "explain": "한국에서는 2003년 온게임넷의 스타크래프트 프로리그 방송을 계기로 널리 알려졌고, 프로게임단도 잇달아 생겼습니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "대기업 후원은 모든 프로 스포츠 선수에게 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "프로게이머"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "한국 · 중국 대기업 후원",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "한국 · 중국 대기업 후원"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://weekly.khan.co.kr/article/201712191701351",
+      "quote": "e스포츠에서도 한동안 대기업 소속팀이 판을 주도해 왔다.",
+      "gist": "한국 근거. 중국 쪽은 서울신문 2020-08-22 \"중국 대기업들은 e스포츠 투자에 적극적이다\"(https://m.seoul.co.kr/news/2020/08/20/20200820500202)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2003 온게임넷 프로리그 방송 계기 · 게임단 증가",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2003 온게임넷 프로리그 방송 계기 · 게임단 증가",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%84%EB%A1%9C%EA%B2%8C%EC%9D%B4%EB%A8%B8&action=raw",
+       "quote": "프로리그 방송을 계기로 프로게이머에 대한 인지도가 높아졌고, 이로 인해 프로게임단들도 속속 생겨났다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2003년 온게임넷 프로리그 방송 계기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%84%EB%A1%9C%EA%B2%8C%EC%9D%B4%EB%A8%B8&action=raw",
+       "quote": "프로게임단들의 스타크래프트 프로리그 방송을 계기로 프로게이머에 대한 인지도가 높아졌고"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "ko 위키 스타크래프트 프로리그(2003년 온게임넷 출범만 확인), 경향 2003-11-17, 게임메카 124981, brunch 연재, 웹 검색에서 \"방송 계기로 인지도 상승·게임단 증가\"를 말하는 다른 문서를 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4088,
+   "hash": "a1b5876e47d4ea50",
+   "card": {
+    "question": "네오플이 만들고 넥슨 등이 서비스하며, 중국에서 크게 흥행한 온라인 액션 RPG는 무엇일까요?",
+    "answer": "던전앤파이터",
+    "also": [
+     "던파",
+     "Dungeon & Fighter",
+     "DNF"
+    ],
+    "hint": "2018년 5월 기준 전 세계 이용자가 6억 명을 넘었습니다.",
+    "explain": "한국에서는 2005년 8월 10일 출시됐습니다. 개발사 네오플은 2008년 넥슨에 편입됐습니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "누적 이용자 수는 답을 모르는 사람에게 게임을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "던전앤파이터",
+    "던파",
+    "Dungeon & Fighter",
+    "DNF",
+    "디엔에프"
+   ],
+   "values": {
+    "addAlso": [
+     "디엔에프"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "2018년까지 6억 명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2018년까지 6억 명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dungeon_Fighter_Online&action=raw",
+       "quote": "reached a total of 600 million users worldwide by 2018"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%98%EC%A0%84%EC%95%A4%ED%8C%8C%EC%9D%B4%ED%84%B0&action=raw",
+      "quote": "[[2018년]] [[5월 20일]] 기준으로, 전 세계적으로 '''6억 명''' 이상의 사용자가 이용하고 있으며"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "6억을 \"2018년 5월 기준\"으로 적은 달",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "6억을 \"2018년 5월 기준\"으로 적은 달"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2018년 5월 전 세계 6억 명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%98%EC%A0%84%EC%95%A4%ED%8C%8C%EC%9D%B4%ED%84%B0&action=raw",
+       "quote": "전 세계적으로 '''6억 명''' 이상의 사용자가 이용하고 있으며"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "single",
+      "gist": "영문 위키는 \"by 2018\"로 달 없음. 게임메카 95254 · 위키트리 742443 · 디지털타임스 10535233 · asiae · 웹 검색(국·영)에서 2018년 5월을 말하는 다른 문서를 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2008년 넥슨 편입",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "2008년 넥슨 편입"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://dealsite.co.kr/articles/63262",
+      "quote": "2008년에는 넥슨에게 또 한번의 기회가 찾아왔다. 던전앤파이터 IP를 보유한 네오플 인수다."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2008년 네오플 넥슨 편입",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2008년 네오플 넥슨 편입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%A4%EC%98%A4%ED%94%8C&action=raw",
+       "quote": "2008년 넥슨 컴퍼니로 편입됐으며"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://dealsite.co.kr/articles/63262",
+      "quote": "2008년에는 넥슨에게 또 한번의 기회가 찾아왔다. 던전앤파이터 IP를 보유한 네오플 인수다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1996,
+   "hash": "ee7b0f4fb8aeb04e",
+   "card": {
+    "question": "15~16세기 지방 영주들의 내전과 하극상이 이어진 일본의 시기는 무엇일까요?",
+    "answer": "센고쿠 시대",
+    "also": [
+     "전국시대",
+     "일본 전국시대",
+     "센코쿠 시대"
+    ],
+    "hint": "1467년 시작된 오닌의 난을 이 시기의 방아쇠로 흔히 봅니다.",
+    "explain": "이 시기의 세 통일자 가운데 히데요시는 농민 출신에서 무사와 다이묘를 거쳐 간파쿠까지 올랐습니다.",
+    "path": "인문·사회 > 동양사 > 일본사",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "시기를 물었는데 해설이 세 통일자 가운데 한 사람(히데요시)의 출세 이야기뿐이라 곁가지가 길다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "센고쿠 시대",
+    "전국시대",
+    "일본 전국시대",
+    "센코쿠 시대",
+    "센고쿠"
+   ],
+   "values": {
+    "addAlso": [
+     "센고쿠"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "다이묘 내전과 하극상의 시기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "다이묘 내전과 하극상의 시기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%BC%EA%B3%A0%EC%BF%A0_%EC%8B%9C%EB%8C%80&action=raw",
+       "quote": "현상은 [[1493년]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "15~16세기 내전과 하극상의 시기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%BC%EA%B3%A0%EC%BF%A0_%EC%8B%9C%EB%8C%80&action=raw",
+       "quote": "[[15세기]] 중반부터 [[16세기]] 후반까지 사회적, 정치적 변동이 계속된 내란의 시기이다."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sengoku_period&action=raw",
+      "quote": "was the period in [[History of Japan|Japanese history]] in which [[civil wars]] and social upheavals took place almost continuously in the 15th and 16th centuries.…became known as ''[[gekokujō]]'', which means \"low conquers high\"."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1467년 오닌의 난",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1467년 오닌의 난",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%BC%EA%B3%A0%EC%BF%A0_%EC%8B%9C%EB%8C%80&action=raw",
+       "quote": "일반적으로 센고쿠 시대의 서막으로 간주된다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sengoku_period&action=raw",
+      "quote": "In 1467, these conflicts finally led to the [[Ōnin War]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6452,
+   "hash": "6aef6c172c3ae669",
+   "card": {
+    "question": "1600년 세키가하라 전투에서 동군을 이끌고 승리한 뒤 에도 막부의 첫 쇼군이 된 인물은 누구일까요?",
+    "answer": "도쿠가와 이에야스",
+    "also": [],
+    "hint": "두견새에 빗댄 시에서 '울 때까지 기다리겠다'는 태도로 묘사되는 무장입니다.",
+    "explain": "그는 죽은 뒤 '도쇼다이곤겐'이라는 이름으로 신격화되었습니다. 유언에는 주검을 스루가 구노잔에 묻고 장례는 에도 조조사에서 치르라는 지시를 남겼습니다.",
+    "path": "인문·사회 > 동양사 > 일본사",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설이 죽은 뒤의 신격화와 장례 지시뿐이라 곁가지가 정답보다 길고 업적과 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "도쿠가와 이에야스",
+    "이에야스",
+    "덕천가강"
+   ],
+   "values": {
+    "addAlso": [
+     "이에야스",
+     "덕천가강"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "세키가하라 동군 승리, 에도 막부 첫 쇼군",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "세키가하라 동군 승리, 에도 막부 첫 쇼군",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EC%BF%A0%EA%B0%80%EC%99%80_%EC%9D%B4%EC%97%90%EC%95%BC%EC%8A%A4&action=raw",
+       "quote": "개창하여 첫 쇼군"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1600년 세키가하라 동군 승리, 에도 막부 첫 쇼군",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EC%BF%A0%EA%B0%80%EC%99%80_%EC%9D%B4%EC%97%90%EC%95%BC%EC%8A%A4&action=raw",
+       "quote": "[[세키가하라 전투]]에서 동군을 지휘하였으며"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tokugawa_Ieyasu&action=raw",
+      "quote": "founder and first ''[[shogun]]'' of the [[Tokugawa shogunate]] of Japan…After Hideyoshi's death and the [[Battle of Sekigahara]], Ieyasu seized power in 1600."
+     }
+    }
+   ]
+  },
+  {
+   "id": 12500,
+   "hash": "b7b6059774b9d856",
+   "card": {
+    "question": "학생이 교사가 준 자료를 미리 보고 등교한 뒤에는 배운 내용을 과제에 적용하는 방식은 무엇일까요?",
+    "answer": "역진행 수업",
+    "also": [
+     "플립드러닝",
+     "플립러닝",
+     "거꾸로 교실",
+     "거꾸로 수업",
+     "역전학습",
+     "거꾸로 학습"
+    ],
+    "hint": "학교 밖에서 인터넷을 쓰기 어려운 학생에게는 효과가 떨어질 수 있다는 우려가 있습니다.",
+    "explain": "역진행 수업을 실천하는 이들 사이에서는 ‘강단 위의 현인’ 대신 ‘객석의 안내자’라는 문구가 표어가 됐습니다. 교사가 학생 곁에서 배움을 돕는 역할에 무게를 둔 표현입니다.",
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "인터넷 사용 우려는 단점 이야기라 답의 이름(거꾸로·뒤집기)으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "역진행 수업",
+    "플립드러닝",
+    "플립러닝",
+    "거꾸로 교실",
+    "거꾸로 수업",
+    "역전학습",
+    "거꾸로 학습",
+    "플립드 클래스룸",
+    "플립트 클래스룸",
+    "플립 클래스",
+    "역전수업"
+   ],
+   "values": {
+    "addAlso": [
+     "플립드 클래스룸",
+     "플립트 클래스룸",
+     "플립 클래스",
+     "역전수업"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 1912,
+   "hash": "7592165d05f41b3d",
+   "card": {
+    "question": "대학에서 수업을 들은 양에 따라 부여하는 단위는 무엇일까요?",
+    "answer": "학점",
+    "also": [],
+    "hint": "수강 신청을 할 때 과목마다 붙어 있는 3 같은 숫자입니다.",
+    "explain": "고등교육법 시행령은 수업 15시간 이상을 1단위로 보며, 실험·실습은 30시간 이상을 기준으로 합니다.",
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "15시간·30시간 기준",
+       "why": "맞는 사실: 고등교육법 시행령은 학점당 이수시간을 매 학기 최소 15시간 이상으로 정한다. 실험·실습 30시간 이상은 서울대 같은 대학의 학칙 기준이다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "15시간 이상 1단위 · 실험·실습 30시간",
+       "why": "맞는 사실: 고등교육법 시행령은 학점당 이수시간을 매 학기 최소 15시간 이상으로 정한다. 실험·실습 30시간 이상은 서울대 같은 대학의 학칙 기준이다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "학점"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "과목마다 붙는 숫자",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "과목마다 붙는 숫자"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://orbi.kr/000858073",
+      "quote": "3학점이면 1주일에 3시간 수업을 듣게 됩니다. 학점에는 1,2,3학점이 있구요."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "15시간·30시간 기준",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "15시간·30시간 기준",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%99%EC%A0%90&action=raw",
+       "quote": "15시간 이상을 1학점으로 본다.(실험, 실습 과목은 30시간 이상이 1학점이다.)"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "wrong",
+      "url": "https://www.ulex.co.kr/%EB%B2%95%EB%A5%A0/269709-002233-%EA%B3%A0%EB%93%B1%EA%B5%90%EC%9C%A1%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9",
+      "quote": "법 제21조제3항에 따른 학점당 필요한 이수시간은 학교가 교육과정의 특성을 고려하여 교과별로 정하되, 매 학기 최소 15시간 이상으로 한다.",
+      "gist": "현행 고등교육법 시행령 제14조는 \"매 학기 최소 15시간 이상\"만 정하고 실험·실습 30시간 규정이 없음. 30시간은 서울대 학칙 같은 학교 규정(https://www.snu.ac.kr/academics/resources/course_taking) — 시행령이 정한 것처럼 쓴 뒷부분이 틀림"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "수강 신청 때 과목마다 붙은 3 같은 숫자",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "수강 신청 때 과목마다 붙은 3 같은 숫자"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://orbi.kr/000858073",
+      "quote": "3학점이면 1주일에 3시간 수업을 듣게 됩니다. 학점에는 1,2,3학점이 있구요."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "15시간 이상 1단위 · 실험·실습 30시간",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "15시간 이상 1단위 · 실험·실습 30시간",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%99%EC%A0%90&action=raw",
+       "quote": "30시간 이상이 1학점이다"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "wrong",
+      "url": "https://www.ulex.co.kr/%EB%B2%95%EB%A5%A0/269709-002233-%EA%B3%A0%EB%93%B1%EA%B5%90%EC%9C%A1%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9",
+      "quote": "법 제21조제3항에 따른 학점당 필요한 이수시간은 학교가 교육과정의 특성을 고려하여 교과별로 정하되, 매 학기 최소 15시간 이상으로 한다.",
+      "gist": "현행 고등교육법 시행령 제14조는 \"매 학기 최소 15시간 이상\"만 정하고 실험·실습 30시간 규정이 없음. 30시간은 서울대 학칙 같은 학교 규정(https://www.snu.ac.kr/academics/resources/course_taking) — 시행령이 정한 것처럼 쓴 뒷부분이 틀림"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12496,
+   "hash": "ce678597d2352b60",
+   "card": {
+    "question": "소수의 인재를 선발해 고등교육을 하는 프랑스 특유의 학교 체계를 무엇이라고 할까요?",
+    "answer": "그랑제콜",
+    "also": [
+     "프랑스 그랑제콜",
+     "그랑제꼴"
+    ],
+    "hint": "입학시험에 한 번 떨어지면 같은 시험에 다시 응시할 수 없습니다.",
+    "explain": "그랑제콜은 프랑스 혁명 뒤 나폴레옹이 중앙집권을 강화할 인재를 기르려고 세우기 시작했습니다. 입학을 원하는 바칼로레아 상위 성적자는 준비반에서 2년을 공부한 뒤 경쟁시험을 치릅니다.",
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "준비반 2학년을 다시 다니며 입학시험을 다시 보는 길(cinq demis)이 있다. 국문 위키의 \"재시험 응시 할 수 없다\"는 문장과 문서끼리 다름",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "한 번 떨어지면 재응시 불가",
+       "why": "맞는 사실: 준비반 2학년을 한 번 더 다니고 입학시험에 다시 도전하는 학생도 있다"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "혁명 뒤 나폴레옹이 세우기 시작",
+       "why": "맞는 사실: 그랑제콜이라는 말은 혁명 뒤 1794년 국민공회가 학교를 세우면서 나왔고, 일부 학교는 17~18세기에 뿌리를 둔다. 나폴레옹은 1802년 생시르 육군사관학교를 세웠다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "그랑제콜",
+    "프랑스 그랑제콜",
+    "그랑제꼴"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "한 번 떨어지면 재응시 불가",
+       "url": "https://en.wikipedia.org/w/index.php?title=Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles&action=raw",
+       "quote": "A student (in a scientific CPGE) who repeats the second year obtains the status of"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "입학시험에 한 번 떨어지면 재응시 불가 — 준비반 2학년을 다시 다니며 재도전하는 길이 있음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles&action=raw",
+       "quote": "the second year is sometimes repeated once"
+      }
+     ],
+     "arb": {
+      "n": "g29",
+      "v": "wrong",
+      "why": "준비반 2학년을 한 번 더 다니며 다시 도전하는 길이 있고, 그런 학생을 부르는 이름까지 있다",
+      "right": "준비반 2학년을 한 번 더 다니고 입학시험에 다시 도전하는 학생도 있다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles&action=raw",
+      "quote": "All CPGE programs have a nominal duration of two years, but the second year is sometimes repeated once."
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "혁명 뒤 나폴레옹이 세우기 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%B8%EB%9E%91%EC%A0%9C%EC%BD%9C&action=raw",
+       "quote": "[[국립고등교량도로학교]](1747년), [[국립고등기술공예학교]](1780년)"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "혁명 뒤 나폴레옹이 세우기 시작 — 일부는 17~18세기부터 있었음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+       "quote": "have roots in the 17th and 18th centuries"
+      }
+     ],
+     "arb": {
+      "n": "g30",
+      "v": "wrong",
+      "why": "교량도로학교(1747년) 등은 혁명 전에 섰고, 혁명 뒤의 고등사범학교도 나폴레옹 집권 전인 1794년 국민공회가 세웠다. 우리말 위키도 1747·1780·1783년 설립을 함께 적어 앞뒤가 어긋난다",
+      "right": "그랑제콜이라는 말은 혁명 뒤 1794년 국민공회가 학교를 세우면서 나왔고, 일부 학교는 17~18세기에 뿌리를 둔다. 나폴레옹은 1802년 생시르 육군사관학교를 세웠다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+      "quote": "Some schools included in the category have roots in the 17th and 18th centuries and are older than the term ''grande école'', which dates to 1794."
+     }
+    }
+   ]
+  }
+ ]
+}

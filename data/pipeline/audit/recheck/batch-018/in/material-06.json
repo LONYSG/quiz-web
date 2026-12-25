@@ -1,0 +1,1515 @@
+{
+ "rev": "r4",
+ "batch": "material-06",
+ "cards": [
+  {
+   "id": 1914,
+   "hash": "61c7e53c396b0b09",
+   "card": {
+    "question": "유학을 가르치는 명륜당과 공자를 모신 문묘를 둔 조선의 최고 교육기관은 무엇일까요?",
+    "answer": "성균관",
+    "also": [
+     "태학"
+    ],
+    "hint": "서울 명륜동에 자리했으며, 오늘날 같은 이름의 대학이 전통을 잇는다고 밝힙니다.",
+    "explain": "연산군은 유생들의 국정 비판을 막다가 이곳을 철거하고 사냥과 연회의 장소로 삼았습니다.",
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "grade": 2
+   },
+   "protected": [
+    {
+     "field": "q",
+     "text": "유학을 가르치는 명륜당과 공자를 모신 문묘를 둔 조선의 최고 교육기관은 무엇일까요?"
+    },
+    {
+     "field": "exp",
+     "text": "연산군은 유생들의 국정 비판을 막다가 이곳을 철거하고 사냥과 연회의 장소로 삼았습니다."
+    }
+   ],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "전통을 잇는다고 밝힙니다",
+       "why": "주어 없이 \"밝힙니다\"가 붙어 번역 투다. \"전통을 잇고 있습니다\"처럼 평서문으로",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "성균관",
+    "태학",
+    "반궁"
+   ],
+   "values": {
+    "addAlso": [
+     "반궁"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "명륜당과 문묘를 둔 최고 교육기관",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "명륜당과 문묘를 둔 최고 교육기관",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B1%EA%B7%A0%EA%B4%80&action=raw",
+       "quote": "유학(儒學)을 강의하는 명륜당, 공자(孔子)를 모신 문묘(文廟)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "명륜당과 문묘를 둔 조선 최고 교육기관",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B1%EA%B7%A0%EA%B4%80&action=raw",
+       "quote": "공자(孔子)를 모신 문묘(文廟), 유생들이 거처하는"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=S%C5%8Fnggyun'gwan&action=raw",
+      "quote": "was the foremost educational institution in [[Korea]] during the late [[Goryeo]] and [[Joseon]] Dynasties.…the ceremonial rite [[Seokjeon Daeje]] is performed in the [[Munmyo|Munmyo Shrine]], to honour [[Confucius]]",
+      "gist": "명륜당은 같은 문서 사진 설명 \"Myeongnyundang Lecture Hall of Sŏnggyun'gwan\""
+     }
+    }
+   ]
+  },
+  {
+   "id": 3310,
+   "hash": "992ae521a5094be3",
+   "card": {
+    "question": "연안국이 바다 자원의 탐사·개발 권리를 갖는 해역으로, 유엔 해양법 협약에 따라 최대 200해리까지 설정하는 것은 무엇일까요?",
+    "answer": "배타적 경제수역",
+    "also": [
+     "EEZ",
+     "이이지"
+    ],
+    "hint": "영해와 달리 다른 나라 배가 이 바다를 지나는 것까지 막을 수는 없습니다.",
+    "explain": "200해리 해역을 처음 주장한 나라는 칠레와 페루였습니다. 칠레 대통령은 1947년 6월 선언에 서명했습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "영해에서도 모든 나라 배에 무해 통항권이 있어 \"영해와 달리\" 지나는 것을 못 막는다는 대비가 틀리다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "영해와 달리 지나는 배를 못 막음",
+       "why": "맞는 사실: 영해에서도 외국 배는 무해 통항을 할 수 있다. 배타적 경제수역에서는 모든 나라가 항행의 자유를 누린다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "영해와 달리 다른 나라 배의 통과를 막을 수 없다 — 영해에서도 외국 선박은 무해통항을 할 수 있음",
+       "why": "맞는 사실: 영해에서도 외국 배는 무해 통항을 할 수 있다. 배타적 경제수역에서는 모든 나라가 항행의 자유를 누린다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "배타적 경제수역",
+    "EEZ",
+    "이이지",
+    "경제수역"
+   ],
+   "values": {
+    "addAlso": [
+     "경제수역"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "200해리까지 자원 권리를 갖는 해역",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "200해리까지 자원 권리를 갖는 해역",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%ED%83%80%EC%A0%81_%EA%B2%BD%EC%A0%9C_%EC%88%98%EC%97%AD&action=raw",
+       "quote": "200[[해리 (단위)|해리]](약 370km)의 범위 내의 수산자원 및 광물자원"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Exclusive_economic_zone&action=raw",
+      "quote": "exclusive rights regarding the exploration and use of marine…extending seaward to a distance of no more than {{cvt|200|nmi|km|0}}"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "칠레·페루 처음 · 1947년 6월 선언",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "칠레·페루 처음 · 1947년 6월 선언",
+       "url": "https://en.wikipedia.org/w/index.php?title=Exclusive_economic_zone&action=raw",
+       "quote": "signed by Chilean President [[Gabriel Gonzalez Videla]] on 23 June 1947"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "칠레와 페루가 200해리를 처음 주장 · 1947년 6월",
+       "url": "https://en.wikipedia.org/w/index.php?title=Exclusive_economic_zone&action=raw",
+       "quote": "Peru respectively that first claimed maritime zones of 200 nautical miles"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.fao.org/4/s5280T/s5280t0p.htm",
+      "quote": "In 1947, the declaration made by the President of Chile on 23 June 7 and Decree 781 of 1 August 8 by the Government of Peru established maritime zones of 200 miles."
+     }
+    },
+    {
+     "at": "q",
+     "text": "자원 탐사·개발 권리를 갖는 200해리 해역",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "자원 탐사·개발 권리를 갖는 200해리 해역",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%ED%83%80%EC%A0%81_%EA%B2%BD%EC%A0%9C_%EC%88%98%EC%97%AD&action=raw",
+       "quote": "수산자원 및 광물자원 등의 비생물자원의 탐사와 개발에 관한 권리"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Exclusive_economic_zone&action=raw",
+      "quote": "exclusive rights regarding the exploration and use of marine…extending seaward to a distance of no more than {{cvt|200|nmi|km|0}}"
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "영해와 달리 지나는 배를 못 막음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%81%ED%95%B4&action=raw",
+       "quote": "연안국이든 내륙국이든 모든 국가의 선박은 영해에서 무해 통항권을 가진다"
+      }
+     ],
+     "arb": {
+      "n": "g31",
+      "v": "wrong",
+      "why": "\"영해와 달리\"가 틀렸다. 영해에서도 모든 나라 배가 무해 통항권을 가져 연안국이 지나는 것 자체를 막지 못한다",
+      "right": "영해에서도 외국 배는 무해 통항을 할 수 있다. 배타적 경제수역에서는 모든 나라가 항행의 자유를 누린다",
+      "url": "https://www.un.org/depts/los/convention_agreements/texts/unclos/part2.htm",
+      "quote": "ships of all States, whether coastal or land-locked, enjoy the right of innocent passage through the territorial sea."
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "영해와 달리 다른 나라 배의 통과를 막을 수 없다 — 영해에서도 외국 선박은 무해통항을 할 수 있음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Innocent_passage&action=raw",
+       "quote": "allows for a vessel to pass through the [[territorial sea]]"
+      }
+     ],
+     "arb": {
+      "n": "g32",
+      "v": "wrong",
+      "why": "\"영해와 달리\"가 틀렸다. 영해에서도 모든 나라 배가 무해 통항권을 가져 연안국이 지나는 것 자체를 막지 못한다",
+      "right": "영해에서도 외국 배는 무해 통항을 할 수 있다. 배타적 경제수역에서는 모든 나라가 항행의 자유를 누린다",
+      "url": "https://www.un.org/depts/los/convention_agreements/texts/unclos/part2.htm",
+      "quote": "ships of all States, whether coastal or land-locked, enjoy the right of innocent passage through the territorial sea."
+     }
+    }
+   ]
+  },
+  {
+   "id": 270,
+   "hash": "31e7d42dde6e8f23",
+   "card": {
+    "question": "급격한 사회 변동으로 기존의 가치관과 규범이 무너져 나타나는 무규범 · 혼란 상태를 뜻하며 에밀 뒤르켐이 제시한 용어는 무엇일까요?",
+    "answer": "아노미",
+    "also": [
+     "아노미 현상",
+     "아노미 상태"
+    ],
+    "hint": "뒤르켐이 '자살론'에서 자살의 한 갈래를 설명하며 썼고, 뒤에 머튼이 일탈 이론으로 넓혔습니다.",
+    "explain": "그리스어로 '법이 없음'을 뜻하는 말에서 왔습니다.",
+    "path": "인문·사회 > 사회 제도 > 사회학 개념",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "자살론·머튼은 학설의 내력이라 답을 모르는 사람에게 이름이 떠오르지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아노미",
+    "아노미 현상",
+    "아노미 상태"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10769,
+   "hash": "c2a59d5344dd1edb",
+   "card": {
+    "question": "1990년 통일로 동독과 한 나라가 된 분단 독일의 다른 한쪽은 어디일까요?",
+    "answer": "서독",
+    "also": [
+     "서독일",
+     "독일연방공화국",
+     "구서독"
+    ],
+    "hint": "1949년에 미국과 영국, 프랑스가 점령하던 지역에서 기본법을 발표했습니다.",
+    "explain": "서독의 행정부는 통일 전에 본에 자리하고 있었습니다. 그래서 본을 서독의 수도로 기억하는 경우가 많습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설이 수도 본 이야기뿐이고, \"본을 서독의 수도로 기억하는 경우가 많습니다\"는 본이 수도가 아니었던 것처럼 읽힌다(본은 실제 서독의 수도)",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "서독",
+    "서독일",
+    "독일연방공화국",
+    "구서독"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1990년 동독과 통일",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1990년 동독과 통일",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%8F%85&action=raw",
+       "quote": "1990년 [[동독]]과의 [[독일의 재통일|재통일]]이 이루어지기 전까지의 독일연방공화국"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1990년 동독과 통일",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%8F%85&action=raw",
+       "quote": "정부 수립 이래 1990년"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=West_Germany&action=raw",
+      "quote": "from its formation on 23 May 1949 until [[German reunification|its reunification]] with [[East Germany]] on [[German Unity Day|3 October 1990]]."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1949년 점령 지역에서 기본법",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1949년 점령 지역에서 기본법",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%8F%85&action=raw",
+       "quote": "서방연합국 지역에서 [[독일 연방 공화국]] 기본법이 발표되어"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1949년 서방 점령 지역에서 기본법 발표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%8F%85&action=raw",
+       "quote": "서방 연합국(미국, 영국, 프랑스) 점령 지역에서"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Basic_Law_for_the_Federal_Republic_of_Germany&action=raw",
+      "quote": "date_ratified = 8 May 1949…consisted of the three Western Allies' zones of occupation",
+      "gist": "3개 서방 점령국 = 미·영·프(같은 문서 \"the three western occupying powers (US, United Kingdom, France)\")"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5177,
+   "hash": "20a3514b43f2ab75",
+   "card": {
+    "question": "이베리아반도 남쪽 끝의 거대한 바위산 아래에 있는 영국령입니다. 지중해 출입구의 해협에도 이름을 남긴 이곳은 어디일까요?",
+    "answer": "지브롤터",
+    "also": [
+     "지브랄타"
+    ],
+    "hint": "공항 활주로를 가로지르는 도로가 있어 비행기 이착륙 때마다 길을 막았고, 2023년부터 차량용 터널을 쓰게 됐습니다.",
+    "explain": "이곳의 원숭이가 떠나면 영국도 떠난다는 미신이 전합니다. 1944년 처칠은 원숭이 수가 줄자 식민장관에게 대책을 요청했습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "영국도 떠난다는 미신이 전합니다",
+       "why": "속설이므로 \"~라고 전해집니다\" 꼴로 고친다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "지브롤터",
+    "지브랄타"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "활주로를 가로지르는 도로·2023년 터널",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "활주로를 가로지르는 도로·2023년 터널",
+       "url": "https://en.wikipedia.org/w/index.php?title=Gibraltar_International_Airport&action=raw",
+       "quote": "Since March 2023 there is a tunnel which allows traffic to flow"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "활주로를 가로지르는 도로 · 2023년 터널",
+       "url": "https://en.wikipedia.org/w/index.php?title=Gibraltar_International_Airport&action=raw",
+       "quote": "Since March 2023 there is a tunnel which allows traffic to flow"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gibraltar&action=raw",
+      "quote": "requiring movable barricades to close when aircraft land or depart. New roads and a tunnel, ending the need to stop road traffic when aircraft use the runway…delays pushed back its official opening until 31 March 2023"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1944년 처칠이 식민장관에게 대책 요청",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "1944년 처칠이 식민장관에게 대책 요청"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1944년 처칠이 식민장관에게 대책 요청 — 영어 문서는 1942년에 보충을 명령했다고 적어 문서끼리 다름"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gibraltar&action=raw",
+      "quote": "In 1944, [[Prime Minister of the United Kingdom|British Prime Minister]] [[Winston Churchill]] was so concerned about the dwindling population of apes that he sent a message to the [[Chief Secretary (British Empire)|Colonial Secretary]] requesting that something be done about the situation."
+     }
+    }
+   ]
+  },
+  {
+   "id": 3304,
+   "hash": "1cbb13e4d7a5de58",
+   "card": {
+    "question": "1982년 아르헨티나의 침공으로 영국과 전쟁이 벌어진 섬들은 어디일까요?",
+    "answer": "포클랜드",
+    "also": [
+     "포클랜드 제도",
+     "말비나스",
+     "포클랜드 섬",
+     "포클랜드 군도",
+     "말비나스 제도"
+    ],
+    "hint": "어업과 관광, 양 목축이 주요 산업입니다.",
+    "explain": "전쟁은 두 달 만에 아르헨티나군의 항복으로 끝났습니다. 아르헨티나는 이 섬들을 말비나스라고 부릅니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "어업·관광·양 목축은 여러 외딴 섬에 두루 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "포클랜드",
+    "포클랜드 제도",
+    "말비나스",
+    "포클랜드 섬",
+    "포클랜드 군도",
+    "말비나스 제도"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 13678,
+   "hash": "0c2023f0dad32ed4",
+   "card": {
+    "question": "풀타임으로 일해도 가난에서 벗어나지 못하는 개인이나 가족을 이르는 말은 무엇일까요?",
+    "answer": "워킹 푸어",
+    "also": [
+     "노동 빈곤층",
+     "근로 빈곤층"
+    ],
+    "hint": "집을 갖고도 빚에 쪼들리는 사람을 뜻하는 ‘하우스 ○○’와 뒤에 붙는 말이 같습니다.",
+    "explain": "워킹 푸어에는 비정규직뿐 아니라 정규직도 포함됩니다. 작은 사업장에서 정규직으로 일하더라도 임금이 낮고 복지 여건이 열악해 생계를 꾸리기 어려운 경우죠.",
+    "path": "인문·사회 > 사회 제도 > 사회학 개념",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "\"뒤에 붙는 말이 같습니다\"로 답의 뒷말 \"푸어\"를 그대로 조립하게 한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "워킹 푸어",
+    "노동 빈곤층",
+    "근로 빈곤층",
+    "일하는 빈곤층"
+   ],
+   "values": {
+    "addAlso": [
+     "일하는 빈곤층"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6450,
+   "hash": "2d673013d986d964",
+   "card": {
+    "question": "제1차 아편 전쟁 뒤 영국에 넘어갔다가 1997년 중국으로 이양된 특별행정구는 어디일까요?",
+    "answer": "홍콩",
+    "also": [],
+    "hint": "중국 대륙과 분리된 정치 체계와 경제 구조를 지닌 곳입니다.",
+    "explain": "이곳의 구룡채성은 1898년 신계 임대 조약에서 제외돼 고립 지역이 되었으며, 철거 뒤 1995년 공원으로 문을 열었습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "본토와 다른 체계를 둔 곳은 마카오에도 똑같이 맞는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "특별행정구라는 말의 뜻을 풀어 말한 것일 뿐 새 장면이 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "홍콩",
+    "홍콩 특별행정구"
+   ],
+   "values": {
+    "addAlso": [
+     "홍콩 특별행정구"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "아편 전쟁 뒤 영국에, 1997년 이양",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "아편 전쟁 뒤 영국에, 1997년 이양",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%BD%A9&action=raw",
+       "quote": "1842년 [[제1차 아편 전쟁]] 이후 [[청나라]]가 당시 [[대영 제국]]에 양도했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "아편 전쟁 뒤 영국에 넘어감",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%BD%A9&action=raw",
+       "quote": "당시 [[대영 제국]]에 양도했다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong&action=raw",
+      "quote": "after the [[Qing dynasty]] ceded [[Hong Kong Island]] in 1841–1842 as a result of losing the [[First Opium War]]."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1898년 조약에서 제외",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1898년 조약에서 제외",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EB%A3%A1%EC%B1%84%EC%84%B1&action=raw",
+       "quote": "구룡채성은 유일하게 제외되어 중국 관할 지역으로 남았다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kowloon_Walled_City&action=raw",
+      "quote": "of 1898 handed additional parts of Hong Kong (the [[New Territories]]) to Britain for 99 years, but excluded the walled city"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1995년 공원",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1995년 공원",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kowloon_Walled_City_Park&action=raw",
+       "quote": "By 1995 the site had been transformed into a park"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "철거 뒤 1995년 공원",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kowloon_Walled_City_Park&action=raw",
+       "quote": "By 1995 the site had been transformed into a park"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kowloon_Walled_City&action=raw",
+      "quote": "[[Kowloon Walled City Park]] was built in its place and opened in December 1995."
+     }
+    },
+    {
+     "at": "q",
+     "text": "1997년 중국으로 이양",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1997년 중국으로 이양",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%BD%A9&action=raw",
+       "quote": "홍콩은 1997년 7월 1일 자정을 기점으로 이양되었고"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong&action=raw",
+      "quote": "The territory was [[Handover of Hong Kong|handed over from the United Kingdom to China]] in 1997."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "구룡채성이 1898년 협약에서 제외",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "구룡채성이 1898년 협약에서 제외",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EB%A3%A1%EC%B1%84%EC%84%B1&action=raw",
+       "quote": "구룡채성은 유일하게 제외되어 중국 관할 지역으로 남았다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kowloon_Walled_City&action=raw",
+      "quote": "The 1898 Convention that leased the New Territories to Britain excluded the Walled City"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10233,
+   "hash": "cdb23f86c9bd5617",
+   "card": {
+    "question": "출생이나 성인, 결혼처럼 삶의 새 단계에 들어설 때 치르는 행사를 통틀어 무엇이라고 할까요?",
+    "answer": "통과 의례",
+    "also": [
+     "통과의식"
+    ],
+    "hint": "한 사람이 속해 있던 집단을 떠나 다른 집단으로 들어갈 때도 치릅니다.",
+    "explain": "민족지 연구자 아르놀트 판 헤네프는 통과 의례를 세 단계로 나눴습니다. 원래 속한 곳에서 떨어져 나와 한동안 두 단계의 경계에 머문 뒤 새 집단에 받아들여진다고 봤습니다.",
+    "path": "인문·사회 > 사회 제도 > 사회학 개념",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"새 단계에 들어선다\"를 \"다른 집단으로 들어간다\"로 바꿔 말한 정의다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "통과 의례",
+    "통과의식",
+    "통과 제의"
+   ],
+   "values": {
+    "addAlso": [
+     "통과 제의"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 12459,
+   "hash": "d3b8356f84d7429b",
+   "card": {
+    "question": "미국에서 일해서 버는 소득이 낮거나 중간 수준인 가구에 세금을 깎아 주고 경우에 따라 환급도 해 주는 제도는 무엇일까요?",
+    "answer": "근로장려세제",
+    "also": [
+     "근로장려금",
+     "EITC",
+     "근로소득세액공제",
+     "근로장려세"
+    ],
+    "hint": "미국의 빈곤율을 비롯한 대다수 소득 지표는 이 혜택을 소득에 넣어 계산하지 않습니다.",
+    "explain": "근로장려세제는 미국에서 1975년 조세감면법의 일부로 법제화됐습니다. 미국은 이 제도를 빈곤을 줄이는 데 쓰면서 일을 시작하고 이어갈 수 있도록 돕는 데에도 활용합니다.",
+    "path": "인문·사회 > 사회 제도 > 복지·의료 제도",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "통계 산정 방식 이야기라 제도 이름이 떠오르지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "근로장려세제",
+    "근로장려금",
+    "EITC",
+    "근로소득세액공제",
+    "근로장려세",
+    "근로소득보전세제"
+   ],
+   "values": {
+    "addAlso": [
+     "근로소득보전세제"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1975년 조세감면법",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1975년 조세감면법",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%BC%EB%A1%9C_%EC%9E%A5%EB%A0%A4_%EC%84%B8%EC%A0%9C&action=raw",
+       "quote": "1975년 조세감면법의 일환으로 러셀 롱이 제안하고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1975년 조세감면법의 일부",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%BC%EB%A1%9C_%EC%9E%A5%EB%A0%A4_%EC%84%B8%EC%A0%9C&action=raw",
+       "quote": "1975년 조세감면법의 일환으로"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Earned_income_tax_credit&action=raw",
+      "quote": "signed into law by President [[Gerald Ford]] as part of the [[Tax Reduction Act of 1975]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1241,
+   "hash": "61313f64c0598f33",
+   "card": {
+    "question": "전체 인구를 나이순으로 세웠을 때 정확히 한가운데에 오는 사람의 나이를 가리키는 지표는 무엇일까요?",
+    "answer": "중위연령",
+    "also": [
+     "중위 나이"
+    ],
+    "hint": "나이 분포가 비대칭이어서 단순한 평균보다 인구의 나이 특성을 더 잘 보여 줍니다.",
+    "explain": "출생률과 사망률이 낮아지면 이 나이는 높아집니다. 출생률이 낮은 선진국에서는 훨씬 높게 나타납니다.",
+    "path": "인문·사회 > 사회 제도 > 인구·통계 개념",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"한가운데\"라는 질문의 뜻을 평균과의 비교로 다시 말한 것이다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "중위연령",
+    "중위 나이",
+    "중앙 연령"
+   ],
+   "values": {
+    "addAlso": [
+     "중앙 연령"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 3901,
+   "hash": "2896d02d7abddfeb",
+   "card": {
+    "question": "1945년 2월 미국·영국·소련의 정상이 크림반도에 모여 독일의 분할 점령과 전후 처리를 논의한 회담은 무엇일까요?",
+    "answer": "얄타 회담",
+    "also": [],
+    "hint": "러시아 마지막 황제 가족의 여름 휴양지였던 리바디아 궁전 등이 회담 장소였습니다.",
+    "explain": "회담에서 돌아온 루스벨트는 의회 연설을 앉아서 했습니다. 몸이 불편한 것을 처음으로 그렇게 드러낸 일이었고, 그해 4월 세상을 떠났습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "리바디아 궁전은 답을 모르면 얄타로 이어지지 않는 장소 정보",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 전체가 루스벨트 개인의 연설 자세와 사망 이야기뿐이라 회담의 내용·의의가 없다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "몸이 불편한 것을 \"처음으로\" 그렇게 드러냄(문서는 \"거의 처음\")",
+       "why": "맞는 사실: 루스벨트가 공개 석상에서 자기 장애를 언급한 것은 20년 만에 거의 처음이었다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "얄타 회담"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1945년 2월 크림반도에서 미·영·소 정상이 전후 처리 논의",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1945년 2월 크림반도에서 미·영·소 정상이 전후 처리 논의",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%84%ED%83%80_%ED%9A%8C%EB%8B%B4&action=raw",
+       "quote": "수뇌자들이 모여"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1945년 2월 크림반도에서 미영소 수뇌가 독일 패전 관리 논의",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%84%ED%83%80_%ED%9A%8C%EB%8B%B4&action=raw",
+       "quote": "수뇌자들이 모여"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yalta_Conference&action=raw",
+      "quote": "held 4–11 February 1945, was the [[World War II]] meeting of the heads of government of the [[United States]], the [[United Kingdom]], and the [[Soviet Union]] to discuss the postwar reorganization"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "그해 4월 사망",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그해 4월 사망",
+       "url": "https://en.wikipedia.org/w/index.php?title=Franklin_D._Roosevelt&action=raw",
+       "quote": "| term_end           = April 12, 1945"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%84%EB%9E%AD%ED%81%B4%EB%A6%B0_D._%EB%A3%A8%EC%8A%A4%EB%B2%A8%ED%8A%B8&action=raw",
+      "quote": "1945년 4월 12일 오후 3시 35분, 루스벨트는 63세의 나이로 사망했다."
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "몸이 불편한 것을 \"처음으로\" 그렇게 드러냄(문서는 \"거의 처음\")",
+       "url": "https://en.wikipedia.org/w/index.php?title=Paralytic_illness_of_Franklin_D._Roosevelt&action=raw",
+       "quote": "he made public reference to his disability for almost the first time in 20 years"
+      }
+     ],
+     "arb": {
+      "n": "g33",
+      "v": "wrong",
+      "why": "문서는 \"20년 만에 거의 처음\"이라 적는다. \"처음으로\"라고 못 박은 것이 넘친다",
+      "right": "루스벨트가 공개 석상에서 자기 장애를 언급한 것은 20년 만에 거의 처음이었다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Paralytic_illness_of_Franklin_D._Roosevelt&action=raw",
+      "quote": "he made public reference to his disability for almost the first time in 20 years"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7114,
+   "hash": "836ed0e283122214",
+   "card": {
+    "question": "보병이 손으로 던져 터뜨리는 작은 폭탄으로, 사용하기 전에 운반용 안전핀을 뽑는 무기는 무엇일까요?",
+    "answer": "수류탄",
+    "also": [],
+    "hint": "터지면서 쇳조각을 흩뿌려 살상 범위를 넓히는 종류도 포함됩니다.",
+    "explain": "사람이 던져야 해서 사정거리가 짧다는 단점이 있습니다. 이를 보완하려고 유탄발사기와 박격포 등이 개발되었습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 무기·군사 용어",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "파편을 흩뿌리는 것은 포탄·지뢰에도 맞는 일반 설명",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "수류탄"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 4686,
+   "hash": "7a2dd2636df6bc1a",
+   "card": {
+    "question": "칠레 북부에 있으며 극지를 제외한 사막 가운데 가장 메마른 사막은 무엇일까요?",
+    "answer": "아타카마 사막",
+    "also": [],
+    "hint": "나사가 화성 탐사 장비를 시험하는 곳으로 씁니다.",
+    "explain": "질산나트륨 매장지를 둘러싼 분쟁은 칠레와 페루·볼리비아 사이 태평양 전쟁으로 이어졌습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "나사의 장비 시험장이라는 사실은 모르는 사람에게 사막 이름으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "사막 이름이나 건조함과 이어 주는 말 없이 질산나트륨 분쟁만 말해 정답과의 연결이 보이지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "아타카마 사막"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "극지를 제외한 가장 건조한 사막",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "극지를 제외한 가장 건조한 사막",
+       "url": "https://en.wikipedia.org/w/index.php?title=Atacama_Desert&action=raw",
+       "quote": "is the driest nonpolar desert in the world"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "칠레 북부, 극지 제외 가장 건조한 사막",
+       "url": "https://en.wikipedia.org/w/index.php?title=Atacama_Desert&action=raw",
+       "quote": "The Atacama Desert is the driest nonpolar desert in the world"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Desert&action=raw",
+      "quote": "[[Atacama Desert|Atacama]], the world's driest non-polar desert"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13880,
+   "hash": "4ae18cc2392afb5a",
+   "card": {
+    "question": "말과 글로 상대를 설득하는 방법을 대중 연설을 중심으로 연구하는 학문은 무엇일까요?",
+    "answer": "수사학",
+    "also": [
+     "레토릭"
+    ],
+    "hint": "연설 내용을 고르고 순서를 짜는 일부터 외워서 청중 앞에 전달하는 법까지 다룹니다.",
+    "explain": "시민의 정치 참여를 중시한 고대 그리스에서 수사학은 정치에 영향을 미치는 중요한 도구였습니다. 그런데 철학자 플라톤은 수사학을 요리에 빗대며 아첨의 한 가지에 불과하다고 깎아내렸죠.",
+    "path": "인문·사회 > 철학·사상 > 고대 철학",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "연설로 설득하는 방법이라는 질문의 말을 준비 단계로 풀어 말한 것이다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "수사학",
+    "레토릭"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 2560,
+   "hash": "d02d723c90e4cba4",
+   "card": {
+    "question": "항공기를 싣고 띄우고 거두는 군함으로, 해전을 함포 사격에서 멀리 떨어진 항공 공격으로 바꾼 배는 무엇일까요?",
+    "answer": "항공모함",
+    "also": [
+     "항모"
+    ],
+    "hint": "갑판 전체 길이에 걸쳐 항공기가 뜨고 내릴 수 있는 비행갑판이 있습니다.",
+    "explain": "태평양 전쟁은 일본의 이 군함에서 출격한 부대가 진주만을 기습하면서 시작됐습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 무기·군사 용어",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "비행갑판에서 뜨고 내린다는 말은 질문의 \"싣고 띄우고 거두는\"을 다시 말한 것이다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "항공모함",
+    "항모"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 6088,
+   "hash": "ca02e3353bb69bda",
+   "card": {
+    "question": "1944년 6월 6일 연합군이 프랑스 북부 해안에 상륙한 작전으로, 첫날이 'D-데이'로 알려진 작전은 무엇일까요?",
+    "answer": "노르망디 상륙작전",
+    "also": [
+     "오버로드 작전",
+     "오버로드",
+     "노르망디 상륙",
+     "노르망디 작전"
+    ],
+    "hint": "상륙 해안을 유타·오마하·골드·주노·소드 다섯 구역으로 나눴습니다.",
+    "explain": "작전 관련 암호명 '유타'와 '멀베리'가 신문 낱말 퍼즐의 답으로 나와 영국 정보기관이 간첩 행위를 의심했습니다. 학생들이 군인에게서 엿들은 말을 교장인 퍼즐 제작자에게 전한 것이었습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E5",
+       "text": "",
+       "why": "학생이 군인에게 듣고 전했다는 것은 확정되지 않은 설명인데 사실처럼 적었다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "학생들이 군인에게 엿들은 말을 교장에게 전한 것",
+       "why": "맞는 사실: 학생들이 군인에게서 암호명을 듣고 퍼즐 칸을 채웠을 것이라는 설명이 널리 알려졌지만, 의문을 제기하는 이도 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "노르망디 상륙작전",
+    "오버로드 작전",
+    "오버로드",
+    "노르망디 상륙",
+    "노르망디 작전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "학생들이 군인에게 엿들은 말을 교장에게 전한 것"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "학생들이 군인에게 엿들은 말을 교장에게 전했다(문서는 추정이며 설명 자체에 의문 제기)",
+       "url": "https://en.wikipedia.org/w/index.php?title=D-Day_Daily_Telegraph_crossword_security_alarm&action=raw",
+       "quote": "Some of the soldiers' chatter, including D-Day codewords, may thus have been heard and learnt by some of the schoolboys"
+      }
+     ],
+     "arb": {
+      "n": "g34",
+      "v": "wrong",
+      "why": "문서는 학생들이 군인의 말을 \"들었을 수 있다\"고만 적고, 이 설명의 사실성을 의심하는 책도 소개한다. 카드는 확정된 사실처럼 적었다",
+      "right": "학생들이 군인에게서 암호명을 듣고 퍼즐 칸을 채웠을 것이라는 설명이 널리 알려졌지만, 의문을 제기하는 이도 있다",
+      "url": "https://en.wikipedia.org/w/index.php?title=D-Day_Daily_Telegraph_crossword_security_alarm&action=raw",
+      "quote": "Some of the soldiers' chatter, including D-Day codewords, may thus have been heard and learnt by some of the schoolboys."
+     }
+    }
+   ]
+  },
+  {
+   "id": 6781,
+   "hash": "d1387ad23fee05a2",
+   "card": {
+    "question": "나치 독일이 점령한 폴란드에서 운영한 강제·절멸 수용소로, 대량 학살의 현장으로 알려진 곳은 어디일까요?",
+    "answer": "아우슈비츠",
+    "also": [
+     "아우슈비츠 수용소",
+     "아우슈비츠 강제 수용소"
+    ],
+    "hint": "비톨트 필레츠키가 내부에서 지하 조직을 꾸렸다가 1943년 탈출했습니다.",
+    "explain": "처음 세운 1수용소는 폴란드 정치범을 가두기 위한 곳이었습니다. 정문 글씨는 수감 노동자들이 만들었고, 거꾸로 달린 B는 저항의 표현으로 해석되기도 합니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "필레츠키는 널리 알려지지 않은 한 사람의 일화라 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3",
+       "by": "arb",
+       "text": "나치 독일이 점령한 폴란드에서 운영한 강제·절멸 수용소로, 대량 학살의 현장으로 알려진 곳",
+       "why": "남는 말이 점령지 폴란드 · 강제 겸 절멸 수용소 · 학살뿐이라 마이다네크에도 그대로 맞는다. 정답을 알아볼 고유한 특징이 질문에 없다 / 보탤 것: 아우슈비츠만의 대표 단서를 넣는다 — 나치 강제 수용소 가운데 희생자가 백만 명이 넘은 곳 · 1979년 유네스코 세계유산으로 등재된 곳"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "백만 명이 넘는 희생자 · 1979년 세계유산 등재처럼 마이다네크와 트레블린카를 막는 조건을 넣는다(\"가장 큰 규모\"는 마이다네크 문서도 그렇게 적어 피한다)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "아우슈비츠",
+    "아우슈비츠 수용소",
+    "아우슈비츠 강제 수용소",
+    "아우슈비츠-비르케나우"
+   ],
+   "values": {
+    "addAlso": [
+     "아우슈비츠-비르케나우"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1943년 4월 탈출",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1943년 4월 탈출",
+       "url": "https://en.wikipedia.org/w/index.php?title=Witold_Pilecki&action=raw",
+       "quote": "After escaping from Auschwitz in April 1943"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auschwitz_concentration_camp&action=raw",
+      "quote": "after he escaped in April 1943"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "처음엔 폴란드 정치범 수용",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음엔 폴란드 정치범 수용",
+       "url": "https://en.wikipedia.org/w/index.php?title=Auschwitz_concentration_camp&action=raw",
+       "quote": "at first as a quarantine camp for Polish political"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1수용소는 처음에 폴란드 정치범용",
+       "url": "https://en.wikipedia.org/w/index.php?title=Auschwitz_concentration_camp&action=raw",
+       "quote": "at first as a quarantine camp for Polish political"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/auschwitz",
+      "quote": "The Auschwitz concentration camp was originally established to imprison Polish political prisoners"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1943년 탈출",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1943년 탈출",
+       "url": "https://en.wikipedia.org/w/index.php?title=Witold_Pilecki&action=raw",
+       "quote": "After escaping from Auschwitz in April 1943"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auschwitz_concentration_camp&action=raw",
+      "quote": "Pilecki compiled two reports after he escaped in April 1943"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9128,
+   "hash": "4022930014ad227d",
+   "card": {
+    "question": "학이 날개를 편 듯 양쪽으로 벌어져 적을 감싸는 진형은 무엇일까요?",
+    "answer": "학익진",
+    "also": [],
+    "hint": "옛날부터 동서양에서 두루 쓰인 진형입니다.",
+    "explain": "이순신은 해전에서 이 진형의 좌우에 거북선을 놓았습니다. 측면이 공격받기 쉬운 약점을 보완하려는 배치였습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 무기·군사 용어",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "동서양에서 쓰였다는 말은 다른 진형에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "학익진"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 8634,
+   "hash": "c055de2981cec1da",
+   "card": {
+    "question": "🕰️🌉🚌👑 — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "빅벤",
+    "also": [
+     "엘리자베스 타워",
+     "엘리자베스 탑"
+    ],
+    "hint": "영국 국회의사당 옆 시계탑",
+    "explain": "이모지: 시계 · 다리 · 이층버스 · 왕관",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 \"나라·도시·명소\"에서 시계탑(또는 런던의 명소 한 곳)으로 좁혀 도시 런던을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "빅벤",
+    "엘리자베스 타워",
+    "엘리자베스 탑"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}

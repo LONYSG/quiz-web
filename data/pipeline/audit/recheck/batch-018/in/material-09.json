@@ -1,0 +1,1631 @@
+{
+ "rev": "r4",
+ "batch": "material-09",
+ "cards": [
+  {
+   "id": 152,
+   "hash": "20fafb78a5fb05ea",
+   "card": {
+    "question": "1988년부터 '전국노래자랑'을 이끌고, 최고령 TV 음악 경연 프로그램 진행자로 기네스 기록에 오른 방송인은 누구일까요?",
+    "answer": "송해",
+    "also": [],
+    "hint": "황해도 재령에서 태어나 1·4 후퇴 때 배를 타고 월남한 가수이자 희극 배우입니다.",
+    "explain": "1987년 외아들을 교통사고로 잃은 뒤 힘들어하던 그에게 PD가 전국을 돌며 바람을 쐬자고 권한 것이 MC를 맡은 계기였습니다.",
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "출생지와 월남 이력은 그 사람의 일화라 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "외아들 사고 뒤 PD의 권유",
+       "why": "맞는 사실: 외아들을 교통사고로 잃은 해는 1986년이다(PD 의 권유로 1988년부터 진행을 맡았다)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "송해",
+    "송복희"
+   ],
+   "values": {
+    "addAlso": [
+     "송복희"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "기네스 최고령 TV 음악 경연 진행자",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "기네스 최고령 TV 음악 경연 진행자",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "최고령 TV 음악 경연 프로그램 진행자(Oldest TV music talent show host)로"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Song_Hae&action=raw",
+      "quote": "Oldest TV Music Talent Show Host"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "전국노래자랑을 1988년부터 맡은 송해",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "전국노래자랑을 1988년부터 맡은 송해",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "그는 이 제안을 받아들였고"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Song_Hae&action=raw",
+      "quote": "In 1988, at the age of 60, Song became the MC for [[Korea Sings]]"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1·4 후퇴 때 배를 타고 월남",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1·4 후퇴 때 배를 타고 월남",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "당시 미군의 탈출선을 타고 월남했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1·4 후퇴 때 배로 월남",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "[[1.4 후퇴]] 당시 미군의 탈출선을 타고 월남했다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://news.tf.co.kr/read/ogmeta/1944594.htm",
+      "quote": "1·4 후퇴 때 월남한 그의 원래 이름은 송복희다. 배를 타고 남으로 피란 오면서"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "외아들 사고 뒤 PD의 권유",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "외아들 사고 뒤 PD의 권유",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "저와 야전부대나 하면서 전국을 돌며 바람이나 쐽니다"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1987년 외아들 사고 뒤 PD의 권유로 MC"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "wrong",
+      "url": "https://nocutnews.co.kr/news/5768727",
+      "quote": "1986년 아들이 오토바이 교통사고로 사망하면서 모든 방송 활동을 중단했다",
+      "gist": "외아들 사고는 1987년이 아니라 1986년. 뉴시스(다큐 송해 1927) · 영문 위키 · 국문 위키 가족관계 항목도 1986년(국문 위키 본문만 1987년). PD(안인기)의 권유 부분은 국문 위키 외 다른 문서에서 못 찾음"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1988년부터 전국노래자랑 진행",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1988년부터 전국노래자랑 진행",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "[[1988년]] [[5월 8일]] 《[[전국노래자랑]]》의 MC를 맡게 되었다"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Song_Hae&action=raw",
+      "quote": "In 1988, at the age of 60, Song became the MC for [[Korea Sings]]"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "최고령 진행자 기네스 등재는 송해",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "최고령 진행자 기네스 등재는 송해",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%ED%95%B4&action=raw",
+       "quote": "최고령 TV 음악 경연 프로그램 진행자(Oldest TV music talent show host)로 [[기네스 세계 기록]]에 등재되었다"
+      }
+     ],
+     "line": {
+      "key": "rel6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Song_Hae&action=raw",
+      "quote": "Oldest TV Music Talent Show Host"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10787,
+   "hash": "eeea5b6c5bf8a658",
+   "card": {
+    "question": "출연자들이 여자고등학교 학생이 되어 교내 사건을 추리해 해결하는 티빙 오리지널 예능은 무엇일까요?",
+    "answer": "여고추리반",
+    "also": [],
+    "hint": "박지윤과 장도연을 비롯해 재재, 비비, 최예나가 출연했습니다.",
+    "explain": "‘여고추리반’은 금요일 오후 4시마다 두 편씩 공개해 총 16부작으로 선보였습니다.",
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문의 낱말을 줄여 늘어놓으면 답이 된다 / 모자란 단서: \"여자고등학교 · 추리\"를 직접 쓰지 않고 설정을 보여 줄 단서 / \"여자고등학교\" + \"추리\" → 여고추리반(붙는 말은 갈래말 \"반\")",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "출연자 이름만 늘어놓아 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "공개 요일과 편수 같은 편성 정보뿐이다",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "여고추리반이 총 16부작으로 선보임 — 시즌이 셋이라 16부작은 첫 시즌 분량",
+       "why": "맞는 사실: 금요일 오후 4시마다 두 편씩 공개한 16부작은 2021년의 시즌 1 이며, 시즌 2 · 3 이 따로 있다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "금요일 2화씩 총 16부작 — 문서의 방송 기간상 시즌 1 수치로 보이며 시즌 2·3이 따로 있음",
+       "why": "맞는 사실: 총 16부작은 시즌 1 이며, 시즌 2(2021~2022년) · 시즌 3(2024년)이 따로 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [],
+   "finalAnswers": [
+    "여고추리반"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "금요일 2화씩 총 16부작 — 문서의 방송 기간상 시즌 1 수치로 보이며 시즌 2·3이 따로 있음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "금요일 2화씩 총 16부작 — 문서의 방송 기간상 시즌 1 수치로 보이며 시즌 2·3이 따로 있음"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "wrong",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%AC%EA%B3%A0%EC%B6%94%EB%A6%AC%EB%B0%98&action=raw",
+      "quote": "시즌 1 : 2021년 1월 29일 ~2021년 3월 19일<br>[[여고추리반 2|시즌 2]] : 2021년 12월 31일~2022년 2월 25일<br>[[여고추리반 3|시즌 3]] : 2024년 4월 26일~2024년 6월 7일",
+      "gist": "금요일 2화씩 총 16부작은 시즌 1 이야기. 프로그램에는 시즌 2 · 3이 따로 있어 \"여고추리반은 총 16부작\"은 틀림(\"시즌 1은\"으로 좁혀야 맞음)"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "여고추리반이 총 16부작으로 선보임 — 시즌이 셋이라 16부작은 첫 시즌 분량",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%AC%EA%B3%A0%EC%B6%94%EB%A6%AC%EB%B0%98&action=raw",
+       "quote": "시즌 3]] : 2024년 4월 26일~2024년 6월 7일"
+      }
+     ],
+     "arb": {
+      "n": "g46",
+      "v": "wrong",
+      "why": "시즌이 셋인데 해설은 프로그램 전체가 16부작인 것처럼 적었다. 주 2화로 8주(1월 29일~3월 19일)면 16부로 시즌 1 의 분량이다",
+      "right": "금요일 오후 4시마다 두 편씩 공개한 16부작은 2021년의 시즌 1 이며, 시즌 2 · 3 이 따로 있다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%AC%EA%B3%A0%EC%B6%94%EB%A6%AC%EB%B0%98&action=raw",
+      "quote": "시즌 1 : 2021년 1월 29일 ~2021년 3월 19일"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2371,
+   "hash": "79f7e659221a8358",
+   "card": {
+    "question": "남의 집을 높여 부를 때 쓰는 한 글자 말은 무엇일까요?",
+    "answer": "댁",
+    "also": [
+     "귀댁"
+    ],
+    "hint": "남편 쪽 집안을 높여 부르는 말의 끝에 붙습니다.",
+    "explain": "집뿐 아니라 상대방 자신을 가리키는 말로도 쓰입니다.",
+    "path": "한국 > 한국어·한글 > 높임말·어법",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "시댁을 떠올려 끝 글자를 떼면 답이 되게 만든다(글자 조립)",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "댁"
+   ],
+   "values": {
+    "removeAlso": [
+     "귀댁"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "상대방 자신을 가리키는 말로도 쓰임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "상대방 자신을 가리키는 말로도 쓰임"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "상대방 자신을 가리키는 말로도 쓰임"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://dic.daum.net/search.do?q=%EB%8C%81&dic=kor",
+      "quote": "상대방 을 직접 부르지 않고 높여서 완곡하게 가리키는 말"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4555,
+   "hash": "2f756ca210309f6e",
+   "card": {
+    "question": "강호동의 '무릎팍도사'와 '라디오스타'를 함께 방송했던 MBC 예능 프로그램의 이름은 무엇일까요?",
+    "answer": "황금어장",
+    "also": [],
+    "hint": "초기에는 '우리동네 실화극장'이라는 상황극을 선보였습니다.",
+    "explain": "'무릎팍도사'는 그 상황극에서 강호동이 연기한 무속인 캐릭터를 가져와 만든 코너였습니다.",
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "초기 상황극 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "황금어장"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 2328,
+   "hash": "b3974d2071a44fe2",
+   "card": {
+    "question": "강원도의 화강암 산으로, 공룡능선과 울산바위가 유명하고 유네스코 생물권보전지역으로 지정된 곳은 어디일까요?",
+    "answer": "설악산",
+    "also": [],
+    "hint": "주봉은 해발 1,708m의 대청봉입니다.",
+    "explain": "대청봉이 한 해의 5~6개월 동안 눈에 덮여 있어 지금의 산 이름이 붙었다고 합니다.",
+    "path": "한국 > 한국 지리 > 산·강·호수",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "5~6개월 눈에 덮여 붙은 이름",
+       "why": "맞는 사실: 동국여지승람에는 한가위에 덮이기 시작한 눈이 하지에 이르러야 녹아 설악이라 부른다고 전한다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "설악산",
+    "설악"
+   ],
+   "values": {
+    "addAlso": [
+     "설악"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "주봉 대청봉 1,708m",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "주봉 대청봉 1,708m",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A4%EC%95%85%EC%82%B0&action=raw",
+       "quote": "주봉인 [[대청봉]](1,708m)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "해발 1,708m 대청봉",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A4%EC%95%85%EC%82%B0&action=raw",
+       "quote": "주봉인 [[대청봉]](1,708m)"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Seoraksan&action=raw",
+      "quote": "The peak Daechongbong ({{Korean|hangul=대청봉|labels=no}}) of Seoraksan reaches 1,708 meters"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "5~6개월 눈에 덮여 붙은 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "5~6개월 눈에 덮여 붙은 이름",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A4%EC%95%85%EC%82%B0&action=raw",
+       "quote": "1년중 5∼6개월 동안 눈에 덮여 있어서 붙여진 이름이라고 한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "5~6개월 눈에 덮여 이름",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A4%EC%95%85%EC%82%B0&action=raw",
+       "quote": "1년중 5∼6개월 동안 눈에 덮여 있어서 붙여진 이름"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "differ",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029053",
+      "quote": "한가위에 덮이기 시작한 눈이 하지에 이르러야 녹는다 하여 설악이라 불린다고 하였다",
+      "gist": "민족문화대백과는 눈에 덮인 기간을 한가위~하지(5~6개월보다 김) 또는 \"오래도록\"으로 적고 5~6개월이라는 수는 없음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11480,
+   "hash": "819d3be1b652f5c2",
+   "card": {
+    "question": "델리스가 카스테라 속에 커스터드를 채운 생과자에 붙인 상표 이름은 무엇일까요?",
+    "answer": "델리만쥬",
+    "also": [
+     "델리만주"
+    ],
+    "hint": "첫 매장은 1998년에 지하철 4호선 명동역에 문을 열었습니다.",
+    "explain": "델리만쥬는 2000년대 초까지 지하철역 안에 가맹점을 90여 곳 열며 성장했습니다. 대만과 홍콩, 베트남, 말레이시아 등에도 수출됐습니다.",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "회사 이름과 속 재료뿐이라 이 과자를 아는 사람이 알아볼 장면이 없고, 회사 이름이 답의 앞 두 글자를 준다 / 모자란 단서: 지하철역에서 냄새를 풍기며 파는 옥수수 모양 과자라는 대표 특징 / 델리스 → 델리만쥬",
+       "by": "AB"
+      },
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "회사 이름과 속 재료뿐이라 이 과자를 아는 사람이 알아볼 장면이 없고, 회사 이름이 답의 앞 두 글자를 준다 / 모자란 단서: 지하철역에서 냄새를 풍기며 파는 옥수수 모양 과자라는 대표 특징 / 델리스 → 델리만쥬",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "1호점 연도와 역 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "델리만쥬",
+    "델리만주"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1998년 명동역 1호점",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1998년 명동역 1호점",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%B8%EB%A6%AC%EB%A7%8C%EC%A5%AC&action=raw",
+       "quote": "1998에 4호선 [[명동역]] 델리만쥬 매장을 1호점으로 시작하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1998년 4호선 명동역 1호점",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%B8%EB%A6%AC%EB%A7%8C%EC%A5%AC&action=raw",
+       "quote": "1998에 4호선 [[명동역]] 델리만쥬 매장을 1호점으로"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "디에디트 기사(명동역 1호점은 확인, 연도 없음), 채용 사이트 연혁 · 업체 도메인 · 기사 검색에서 1998년 개점을 말하는 다른 문서를 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2000년대 초까지 90여 가맹점",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2000년대 초까지 90여 가맹점",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%B8%EB%A6%AC%EB%A7%8C%EC%A5%AC&action=raw",
+       "quote": "지하철역 내 90여 개의 가맹점을 열면서 성장했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2000년대 초까지 90여 가맹점",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%B8%EB%A6%AC%EB%A7%8C%EC%A5%AC&action=raw",
+       "quote": "지하철역 내 90여 개의 가맹점을 열면서 성장"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "기사 검색(델리만쥬 가맹점 90여 개) · 업체 도메인에서 다른 문서를 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10240,
+   "hash": "fdbd597d19e1eb05",
+   "card": {
+    "question": "현대 한국에도 조선 왕실이 이어진다는 설정으로, 남한 왕자와 북한 특수부대 여자 장교가 사랑에 빠지는 드라마는 무엇일까요?",
+    "answer": "더 킹 투하츠",
+    "also": [],
+    "hint": "하지원과 이승기가 주연을 맡았습니다.",
+    "explain": "「더 킹 투하츠」는 2012년 3월부터 5월까지 MBC에서 수요일과 목요일에 방송한 20부작 드라마입니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E1",
+       "text": "",
+       "why": "방송 달·요일·회차만 있어 새로 얻는 것이 거의 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "더 킹 투하츠"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2012년 3~5월 MBC 수목",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2012년 3~5월 MBC 수목",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%94%ED%82%B9_%ED%88%AC%ED%95%98%EC%B8%A0&action=raw",
+       "quote": "[[2012년]] [[3월 21일]]부터 [[2012년]] [[5월 24일]]까지 방송된"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2012년 3~5월 MBC 수목",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%94%ED%82%B9_%ED%88%AC%ED%95%98%EC%B8%A0&action=raw",
+       "quote": "[[2012년]] [[5월 24일]]까지 방송된 [[문화방송|MBC]]의 수목 미니시리즈"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_King_2_Hearts&action=raw",
+      "quote": "from March 21 to May 24, 2012, on Wednesdays and Thursdays"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "20부작",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "20부작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%94%ED%82%B9_%ED%88%AC%ED%95%98%EC%B8%A0&action=raw",
+       "quote": "| 방송 횟수 = 20부작"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "20부작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%94%ED%82%B9_%ED%88%AC%ED%95%98%EC%B8%A0&action=raw",
+       "quote": "방송 횟수 = 20부작"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_King_2_Hearts&action=raw",
+      "quote": "on Wednesdays and Thursdays at 21:55 for 20 episodes"
+     }
+    }
+   ]
+  },
+  {
+   "id": 992,
+   "hash": "f252d0ab606372af",
+   "card": {
+    "question": "소뼈를 고아 뽀얀 국물을 내는 서울의 향토 음식으로, 선농단 제사 뒤 임금이 백성과 나눈 탕에서 이름이 왔다는 설이 있는 음식은 무엇일까요?",
+    "answer": "설렁탕",
+    "also": [
+     "설농탕"
+    ],
+    "hint": "먹는 사람이 소금과 파로 간을 맞추고 김치를 곁들입니다.",
+    "explain": "이 음식의 유래에는 몽골에서 고기 삶은 물을 뜻하는 “슐루”가 고려에 전해져 이름과 음식으로 이어졌다는 설도 있습니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "소금과 파로 간하고 김치를 곁들이는 것은 곰탕에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "설렁탕",
+    "설농탕"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "임금이 백성과 나눈 탕",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "임금이 백성과 나눈 탕"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Seolleongtang&action=raw",
+      "quote": "King [[Seongjong of Joseon|Seongjong]] had visited the sacrifice himself, and had eaten a meal with the people of Joseon",
+      "gist": "같은 문서가 선농탕 → 설렁탕 음운 변화를 설명(설로서)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11141,
+   "hash": "cbc279dca5cea2eb",
+   "card": {
+    "question": "전통 밥상에서 밥과 국, 김치, 찌개와 양념을 빼고 반찬의 가짓수를 세는 단위는 무엇일까요?",
+    "answer": "첩",
+    "also": [
+     "첩수",
+     "쟁첩"
+    ],
+    "hint": "이 숫자에 들어가는 반찬은 나물이나 구이처럼 따로 그릇에 담아 올립니다.",
+    "explain": "첩을 세는 반찬 그릇에는 반드시 뚜껑이 딸렸습니다. 왕과 왕비의 수라상은 열두 첩으로 차렸습니다.",
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "반찬을 그릇에 담아 올리고 그 수를 센다는 질문의 내용을 다시 말한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "첩"
+   ],
+   "values": {
+    "removeAlso": [
+     "첩수",
+     "쟁첩"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "반찬 그릇에는 반드시 뚜껑이 딸렸다(사전의 쟁첩 뜻풀이에는 뚜껑이 없어 문서끼리 다름)",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "반찬 그릇에는 반드시 뚜껑이 딸렸다(사전의 쟁첩 뜻풀이에는 뚜껑이 없어 문서끼리 다름)"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0049080",
+      "quote": "쟁첩에는 반드시 뚜껑이 딸려 있다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2943,
+   "hash": "ec457e2132b3b66a",
+   "card": {
+    "question": "삶은 메밀국수를 찬물에 헹궈 김칫국물이나 육수에 말아 먹는 춘천의 향토 음식은 무엇일까요?",
+    "answer": "막국수",
+    "also": [
+     "춘천 막국수",
+     "메밀 막국수"
+    ],
+    "hint": "막 만들어서 먹는 국수라는 뜻으로 풀이되는 이름입니다.",
+    "explain": "막국수의 국물에는 동치미·나박김치·배추김치 등을 있는 대로 쓰기도 합니다.",
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "질문에 국수가 있는데 힌트가 '막'과 뜻을 그대로 줘 글자를 조립하게 한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "막국수",
+    "춘천 막국수",
+    "메밀 막국수"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 8882,
+   "hash": "440ea2ec1868ca56",
+   "card": {
+    "question": "강미강의 동명 소설을 바탕으로 정조와 의빈 성씨의 사랑을 그린 드라마는 무엇일까요?",
+    "answer": "옷소매 붉은 끝동",
+    "also": [],
+    "hint": "2021년 11월부터 이듬해 1월까지 MBC에서 방송했습니다.",
+    "explain": "왕인 정조의 생애뿐 아니라 성덕임이 의빈 성씨로 살아간 시간에도 이야기를 뒀습니다. 두 실존 인물의 생애가 드라마의 소재가 된 것은 14년 만이었습니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "방송 시기와 방송사만 알려 줘 작품을 떠올릴 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "살아간 시간에도 이야기를 뒀습니다",
+       "why": "번역 투라 뜻이 잘 잡히지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "옷소매 붉은 끝동"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2021년 11월~2022년 1월 MBC",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2021년 11월~2022년 1월 MBC",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%B7%EC%86%8C%EB%A7%A4_%EB%B6%89%EC%9D%80_%EB%81%9D%EB%8F%99&action=raw",
+       "quote": "2021년 11월 12일부터 2022년 1월 1일까지 방송된"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2021년 11월~2022년 1월 MBC",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%B7%EC%86%8C%EB%A7%A4_%EB%B6%89%EC%9D%80_%EB%81%9D%EB%8F%99&action=raw",
+       "quote": "2021년 11월 12일부터 2022년 1월 1일까지 방송된 [[MBC 금토 드라마]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Red_Sleeve&action=raw",
+      "quote": "from November 12, 2021, to January 1, 2022"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "14년 만에 두 사람의 생애",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "14년 만에 두 사람의 생애",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%B7%EC%86%8C%EB%A7%A4_%EB%B6%89%EC%9D%80_%EB%81%9D%EB%8F%99&action=raw",
+       "quote": "이후 14년 만에 [[정조]], [[의빈 성씨|성덕임]](의빈 성씨)"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://m.newspim.com/news/view/20211115000930",
+      "quote": "'옷소매 붉은 끝동'은 '이산' 이후 무려 14년이 지나 제작되는 만큼"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "성덕임이 의빈 성씨로 산 시간에도 이야기를 뒀다",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "성덕임이 의빈 성씨로 산 시간에도 이야기를 뒀다"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://www.tenasia.co.kr/article/2022010295644",
+      "quote": "왕의 즉위 후 대전 나인, 그리고 후궁이 된 의빈 성씨까지"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "두 실존 인물 생애 소재는 14년 만",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "두 실존 인물 생애 소재는 14년 만",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%B7%EC%86%8C%EB%A7%A4_%EB%B6%89%EC%9D%80_%EB%81%9D%EB%8F%99&action=raw",
+       "quote": "이후 14년 만에 [[정조]]"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://m.newspim.com/news/view/20211115000930",
+      "quote": "'옷소매 붉은 끝동'은 '이산' 이후 무려 14년이 지나 제작되는 만큼",
+      "gist": "'이산'(2007, 정조·의빈 성씨) 이후 14년"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5844,
+   "hash": "cb39a325db5e4c97",
+   "card": {
+    "question": "가운데가 잘록한 누에고치 모양의 흰떡을 장국에 넣어 끓이는 개성의 향토 음식은 무엇일까요?",
+    "answer": "조랭이떡국",
+    "also": [],
+    "hint": "고려 신하의 마음으로 조선을 비틀고 싶어 떡 끝을 틀었다는 설명이 『조선요리학』에 나옵니다.",
+    "explain": "떡을 썰 때는 참기름을 바르면서 대나무칼을 씁니다. 사골을 곤 물에 양지머리를 삶고 청장으로 간한 뒤, 그 장국에 떡을 넣어 끓입니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "책에 적힌 유래 이야기라 모르는 사람에게는 모양 설명 밖의 새 길이 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "조랭이떡국"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5026,
+   "hash": "0218cc17216d1d61",
+   "card": {
+    "question": "MBC 드라마 『허준』에서 이순재가 연기한 명의로, 허준에게 의술과 의원의 자세를 가르친 스승은 누구일까요?",
+    "answer": "유의태",
+    "also": [
+     "류의태"
+    ],
+    "hint": "아들 유도지는 허준을 못마땅하게 여깁니다.",
+    "explain": "위암으로 죽음에 이르자 자신의 몸을 해부하라는 유지를 남깁니다. 허준이 스승의 시신을 해부하는 장면으로 이어집니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "아들 이름 유도지가 답의 성 '유'를 알려 준다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "유의태",
+    "류의태"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 6619,
+   "hash": "61b55ebaffd1d2b8",
+   "card": {
+    "question": "삶은 콩을 갈아 만든 차가운 국물에 면을 말아 먹으며, 소금이나 설탕으로 간하는 여름 음식은 무엇일까요?",
+    "answer": "콩국수",
+    "also": [],
+    "hint": "1680년경 조리서 《요록》에 ‘태면’이라는 이름으로 나옵니다.",
+    "explain": "믹서기가 나오기 전에는 맷돌로 콩을 갈아야 했습니다. 1970년대 가정에 믹서기가 퍼진 것도 이 음식이 널리 먹히는 데 영향을 줬습니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "옛 조리서의 옛 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "콩국수"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1970년대 믹서기 영향",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1970년대 믹서기 영향",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%A9%EA%B5%AD%EC%88%98&action=raw",
+       "quote": "1970년대 한국 가전시장에 등장한 믹서기도 콩국수의 확산에 영향을 줬다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1970년대 믹서기가 확산에 영향",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%A9%EA%B5%AD%EC%88%98&action=raw",
+       "quote": "1970년대 한국 가전시장에 등장한 믹서기도 콩국수의 확산에 영향"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.dandinews.com/news/articleView.html?idxno=15096",
+      "quote": "1975년 믹서기의 보급은 콩국수의 대중화에 결정적인 역할을 했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5851,
+   "hash": "2c4c886ef9fa5caf",
+   "card": {
+    "question": "마산에서 유래해 생선에 콩나물·미더덕·미나리를 넣고 고춧가루로 매운맛을 내는 찜 요리는 무엇일까요?",
+    "answer": "아귀찜",
+    "also": [
+     "아구찜"
+    ],
+    "hint": "전통 마산식은 주재료를 찬바람에 20~30일 말려 씁니다.",
+    "explain": "생김새와 쓰임새 때문에 버려지던 생선을 어부들이 선술집에 가져가 술안주로 만들어 달라고 부탁하면서 생겼습니다.",
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "말리는 기간은 마산식을 아는 사람에게만 이어지고 말린 생선은 여럿이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아귀찜",
+    "아구찜"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "찬바람에 20~30일 말림",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "찬바람에 20~30일 말림",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B7%80%EC%B0%9C&action=raw",
+       "quote": "찬바람에서 20~30일간 말린 아귀를"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "찬바람에 20~30일 말린 아귀",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B7%80%EC%B0%9C&action=raw",
+       "quote": "찬바람에서 20~30일간 말린 아귀"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=491327",
+      "quote": "마산에서는 한겨울 찬바람 속에서 20~30일 말린 아귀를"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11617,
+   "hash": "adf5c0ceaaa1bf2e",
+   "card": {
+    "question": "명태의 창자를 채 썰어 양념에 버무린 젓갈은 무엇일까요?",
+    "answer": "창난젓",
+    "also": [
+     "창란젓"
+    ],
+    "hint": "고춧가루로 물을 들인 뒤 마늘채와 파채, 생강즙 등을 넣습니다.",
+    "explain": "창난젓은 명태가 우리 식탁에 오르기 시작한 조선시대 중엽부터 담갔을 것으로 봅니다.",
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "고춧가루와 마늘·파·생강 양념은 여러 젓갈에 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "창난젓",
+    "창란젓"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "조선 중엽부터 담갔을 것",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "조선 중엽부터 담갔을 것"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0055344",
+      "quote": "명태가 우리 민족의 식탁에 오른 것이 조선시대 중엽이니, 창난젓을 담기 시작한 것도 이때로 보아야 할 것이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5850,
+   "hash": "3b9a3c48d0cc5faf",
+   "card": {
+    "question": "메밀국수를 찬 국물에 말아 먹고, 양념을 적게 한 담백한 맛이 특징인 이북의 냉면은 무엇일까요?",
+    "answer": "평양냉면",
+    "also": [
+     "평양 물냉면",
+     "평양랭면"
+    ],
+    "hint": "육수와 동치미 국물을 반반쯤 섞어 국물을 만듭니다.",
+    "explain": "예전에는 꿩 삶은 국물을 썼지만 꿩을 구하기 어려워지면서 쇠고기와 사골을 쓰게 됐습니다. 6·25 이후 월남민을 따라 전국으로 퍼졌습니다.",
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "육수와 동치미를 섞는 국물은 다른 물냉면에도 쓴다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "평양냉면",
+    "평양 물냉면",
+    "평양랭면",
+    "평냉"
+   ],
+   "values": {
+    "addAlso": [
+     "평냉"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "꿩을 구하기 어려워져 바뀜",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "꿩을 구하기 어려워져 바뀜"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059956",
+      "quote": "지금은 꿩을 구하기가 어려워 쇠고기와 사골을 쓰고 있다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "6·25 이후 월남민 따라 전국으로",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "6·25 이후 월남민 따라 전국으로",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%89%EC%96%91%EB%83%89%EB%A9%B4&action=raw",
+       "quote": "월남민에 의하여 전국으로 퍼지면서"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "6·25 뒤 월남민 따라 전국",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%89%EC%96%91%EB%83%89%EB%A9%B4&action=raw",
+       "quote": "월남민에 의하여 전국으로 퍼지면서"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059956",
+      "quote": "6·25사변 이후 월남민에 의하여 전국에 퍼지게 되어"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10261,
+   "hash": "07e7ffea2e71d643",
+   "card": {
+    "question": "대한제국 무렵 독립협회가 종로에서 열어 서울 주민 약 1만 명이 참여한 시민 토론회는 무엇일까요?",
+    "answer": "만민공동회",
+    "also": [
+     "관민공동회"
+    ],
+    "hint": "이 종로 모임은 3월 10일에 열렸습니다.",
+    "explain": "종로에서 열린 만민공동회의 개막 연설자는 백정 출신 박성춘이었습니다. 당시 천대받던 계층 출신의 시민이 모임의 첫 발언을 맡은 겁니다.",
+    "path": "한국 > 한국사 > 개항기·일제강점기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "날짜 하나라 모르는 사람에게 모임 이름이 떠오르는 길이 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "만민공동회",
+    "관민공동회"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "독립협회가 종로에서 연 약 1만 명 참여 토론 모임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "독립협회가 종로에서 연 약 1만 명 참여 토론 모임",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%EB%AF%BC%EA%B3%B5%EB%8F%99%ED%9A%8C&action=raw",
+       "quote": "종로에서 독립협회 주최로 약 1만 명의"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "독립협회가 종로에서 연 토론·시민 집회, 1만여 명 참여",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%EB%AF%BC%EA%B3%B5%EB%8F%99%ED%9A%8C&action=raw",
+       "quote": "1만여 명의 인파가 몰렸다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0017594",
+      "quote": "독립협회가 개최한 3월 10일의 만민공동회에는 서울 시민의 약 17분의 1인 1만여명의 시민이 자발적으로 운집하여",
+      "gist": "같은 문서에 \"3월 10일 종로에서 만민공동회를 개최\""
+     }
+    }
+   ]
+  },
+  {
+   "id": 9362,
+   "hash": "dcc568006988751c",
+   "card": {
+    "question": "전남 해남 송지면에서 한반도 육지의 최남단에 자리한 곶을 무엇이라고 부를까요?",
+    "answer": "땅끝",
+    "also": [
+     "땅끝마을",
+     "토말",
+     "갈두마을",
+     "해남 땅끝마을"
+    ],
+    "hint": "이곳 이름을 새긴 약 1미터 높이의 표지석이 있습니다.",
+    "explain": "최남선이 말한 삼천리에서 이곳부터 서울까지는 천리였습니다. 서울에서 북쪽의 함경북도 온성까지 이천리를 더해 한반도를 삼천리라고 불렀습니다.",
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "표지석의 크기는 이름을 떠올리는 길이 되지 않음",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "이름을 새긴 표지석은 여느 명소에도 흔해 답이 좁혀지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "땅끝",
+    "땅끝마을",
+    "토말",
+    "갈두마을",
+    "해남 땅끝마을",
+    "해남 땅끝"
+   ],
+   "values": {
+    "addAlso": [
+     "해남 땅끝"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "이름을 새긴 약 1미터 표지석",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "이름을 새긴 약 1미터 표지석"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0017185",
+      "quote": "1m 가량 높이의 비 앞면에는 예서체로 ‘土末(토말)’이라는 비명이 쓰여 있다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "서울에서 온성까지 이천 리를 더해 삼천리",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "서울에서 온성까지 이천 리를 더해 삼천리"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0017185",
+      "quote": "해남 땅끝에서 서울까지 천리, 서울에서 함경북도 온성까지를 2천리로 잡아"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "약 1미터 높이의 표지석",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "약 1미터 높이의 표지석"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0017185",
+      "quote": "1m 가량 높이의 비 앞면에는 예서체로 ‘土末(토말)’이라는 비명이 쓰여 있다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6650,
+   "hash": "2c18dd9e9bae1301",
+   "card": {
+    "question": "경주 토함산에 자리한 신라의 절로, 대웅전 앞에 석가탑과 다보탑이 서 있는 곳은 어디일까요?",
+    "answer": "불국사",
+    "also": [
+     "경주 불국사"
+    ],
+    "hint": "1970년부터 1973년까지 공사로 주춧돌과 빈터만 남았던 여러 건물을 복원했습니다.",
+    "explain": "2007년 한 관광객이 극락전 처마 밑 현판에 가려진 나무 황금 돼지를 찾아냈습니다. 크기는 50cm가량입니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "복원 공사 연도는 절 이름을 떠올리게 하지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "불국사",
+    "경주 불국사",
+    "화엄불국사"
+   ],
+   "values": {
+    "addAlso": [
+     "화엄불국사"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1970~1973년 공사로 빈터였던 건물 복원",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1970~1973년 공사로 빈터였던 건물 복원",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%88%EA%B5%AD%EC%82%AC&action=raw",
+       "quote": "이 공사로 주춧돌과 빈터만 남아 있던"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1970~1973년 공사로 터만 남은 건물 복원",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%88%EA%B5%AD%EC%82%AC&action=raw",
+       "quote": "이 공사로 주춧돌과 빈터만 남아 있던 무설전, 관음전, 비로전"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://kbmaeil.com/article/202207100339191",
+      "quote": "주춧돌과 빈터만 남아 있던 무설전·관음전·비로전·회랑 등을 복원했고",
+      "gist": "같은 기사: 1970년 2월 착수, 1973년 6월 복원"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2007년 관광객이 극락전 현판 뒤 50cm 황금 돼지 발견",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2007년 관광객이 극락전 현판 뒤 50cm 황금 돼지 발견",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%88%EA%B5%AD%EC%82%AC&action=raw",
+       "quote": "처마 밑의 현판 편에 가려져 있던, 나무로 만들어진 50"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2007년 극락전 현판 뒤 황금 돼지, 50cm가량",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%88%EA%B5%AD%EC%82%AC&action=raw",
+       "quote": "극락전 처마 밑의 현판 편에 가려져 있던, 나무로 만들어진 50센티미터가량 되는 황금 돼지"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "경북매일(202207170339755) · 서울신문 2018 · 웹 검색: 2007년 극락전 현판 뒤 50㎝ 목조돼지상 발견은 확인되나 \"관광객이 찾았다\"는 다른 문서를 못 찾음"
+     }
+    }
+   ]
+  }
+ ]
+}
