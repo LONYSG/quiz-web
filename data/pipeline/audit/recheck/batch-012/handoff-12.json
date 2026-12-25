@@ -1,0 +1,778 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-12",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 6663,
+   "hash": "292b9b6df02d12f6",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 한글 자모·맞춤법",
+   "original": {
+    "question": "국립국어원이 맞춤법과 표준어 규정에 맞춰 펴내며, 1999년 초판이 나온 한국어 사전은 무엇일까요?",
+    "answer": "표준국어대사전",
+    "also": [],
+    "hint": "국어학자 500여 명이 1992년부터 1999년까지 편찬에 참여했습니다.",
+    "explain": "뜻풀이가 서로를 가리키는 순환이 비판받기도 했습니다. 2019년 무렵에는 '음란하다'와 '음탕하다'가 서로를 같은 말로 풀이한 것이 발견되었습니다."
+   },
+   "answerScope": {
+    "kind": "국립국어원이 펴내는 한국어 사전의 이름",
+    "mustDistinguish": [
+     "우리말샘 — 누구나 참여해 함께 만드는 온라인판이라 '1999년 초판'으로 갈린다",
+     "우리말큰사전 · 고려대한국어대사전 — 펴낸 곳이 국립국어원이 아니다"
+    ],
+    "finalAnswers": [
+     "표준국어대사전"
+    ]
+   },
+   "purpose": "이 답을 알면 낱말의 뜻과 바른 표기를 따질 때 어디를 기준으로 삼는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "펴낸 곳(국립국어원) · 맞춤법과 표준어 규정 준수 · 1999년 초판 · 한국어 사전이라는 종류"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "국어학자 500여 명이 1992년부터 1999년까지 편찬에 참여했습니다.",
+     "why": "인원 · 연도는 답으로 이어지지 않는다",
+     "direction": "편찬 인원 · 기간은 버리고, 싣는 낱말의 폭(북한에서 쓰는 말 · 지역 말 · 옛말까지)으로 — 여유가 있으면 책으로 처음 나올 때의 규모를 덧댄다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "국어학자 500여 명",
+     "why": "500여 명은 참여 인원 전체이고 모두 국어학자가 아니다",
+     "direction": "인원을 아예 빼는 쪽을 추천. 꼭 쓰면 '500여 명의 인원'까지만",
+     "uses": [
+      "F5"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "순환 풀이 사례가 해설 전부",
+     "why": "사전이 무엇인지 말하지 않는다",
+     "direction": "왜 만들었는지(민간 사전마다 표기가 달라 생긴 혼란)와 지금 온라인으로 찾아보는 쓰임. 원문 순환 풀이는 남겨도 한 문장 이하",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1999년 처음 나올 때 북한어 · 방언 · 옛말까지 50여만 단어를 실었다",
+     "scope": {
+      "who": "1999년 초판",
+      "limit": "발간 당시 글의 숫자. 지금 온라인판의 표제어 수는 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "책으로 처음 나올 때 상 · 중 · 하 세 권으로 나뉘어 1999년에 발간됐다",
+     "scope": {
+      "who": "1999년 초판(종이책)",
+      "limit": "10월 상권, 11월 말 중 · 하권"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "기존 민간 사전들은 표제어 표기가 서로 달라 혼란을 주었고, 이를 개선하려고 편찬했다",
+     "scope": {
+      "who": "1999년 이전의 한국어 사전들",
+      "limit": "편찬 동기에 대한 위키 서술"
+     },
+     "certainty": "fact",
+     "causal": "표기 불일치로 생긴 혼란을 개선하려고 편찬했다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2008년부터 국립국어원 누리집에서 온라인으로 제공한다",
+     "scope": {
+      "who": "온라인판",
+      "limit": "개정판 웹 서비스 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "8년의 편찬 기간에 500여 명의 인원이 참여했다",
+     "scope": {
+      "who": "편찬 참여 인원 전체",
+      "limit": "국어학자만의 수가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.korean.go.kr/nkview/nknews/199910/15_6.htm",
+     "quote": "이 사전은 표준어를 비롯하여 북한어, 방언, 옛말 등 50여 만 단어를 수록하였다"
+    },
+    {
+     "id": "S2",
+     "url": "https://korean.go.kr/niklintro/10years05_01_02.jsp",
+     "quote": "1999년 10월 9일 표준국어대사전 상권을 발간한 데 이어 같은 해 11월 말 중권과 하권을 발간함으로써"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+     "quote": "기존 한국어 사전들이 표제어 표기가 불일치 하는 등 일관되지 않은 면이 있어서"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+     "quote": "[[2008년]] [[10월 9일]] [[한글날]]에 개정판이 나옴과 동시에"
+    },
+    {
+     "id": "S5",
+     "url": "https://korean.go.kr/niklintro/10years05_01_02.jsp",
+     "quote": "500여 명의 인원이 편찬에 참여하였으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "표준국어대사전",
+     "표준",
+     "국어",
+     "대사전",
+     "사전"
+    ],
+    "paraphrase": [
+     "나라가 정한 바른말을 모은 큰 낱말책",
+     "국가 공인 우리말 뜻풀이 책"
+    ],
+    "claims": [
+     "국어학자 500여 명",
+     "지금도 50여만 단어가 실려 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5910,
+   "hash": "01f4c4d14bcffbae",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 한글 자모·맞춤법",
+   "original": {
+    "question": "1933년 조선어학회가 발표해 지금 남북한 맞춤법의 바탕이 된 규범은 무엇일까요?",
+    "answer": "한글 맞춤법 통일안",
+    "also": [
+     "한글 마춤법 통일안",
+     "맞춤법 통일안"
+    ],
+    "hint": "3년간 논의한 뒤 1933년 10월 29일에 발표했습니다.",
+    "explain": "제정 과정에서 주시경 등의 한글파와 박승빈 등의 정음파가 맞섰습니다. 정음파는 소리 나는 대로 적는 표음주의와 ㅅ계 합용 병서를 주장했습니다."
+   },
+   "answerScope": {
+    "kind": "1933년 조선어학회가 발표한 맞춤법 규범의 이름",
+    "mustDistinguish": [
+     "현행 '한글 맞춤법'(1988 고시) — 1933년 발표로 갈린다",
+     "조선총독부의 '언문 철자법' — 만든 곳이 조선어학회가 아니다",
+     "표준어 사정안 — 맞춤법이 아니라 표준어 낱말을 정한 것"
+    ],
+    "finalAnswers": [
+     "한글 맞춤법 통일안",
+     "한글 마춤법 통일안",
+     "맞춤법 통일안"
+    ]
+   },
+   "purpose": "이 답을 알면 지금 '소리대로 적되 어법에 맞게' 쓰는 원칙이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1933년 · 조선어학회 발표 · 남북 맞춤법의 바탕 · 규범"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "3년간 논의한 뒤 1933년 10월 29일에 발표했습니다.",
+     "why": "기간 · 날짜는 답으로 이어지지 않고 질문의 1933년과 겹친다",
+     "direction": "총론의 원칙 '소리대로 적되 어법에 맞도록'을 직접 단서로. 둘째로 띄어쓰기 원칙(낱말은 띄고 토는 앞말에 붙인다)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "주시경 등의 한글파",
+     "why": "주시경은 1914년에 사망해 이 논의에 참여할 수 없었다",
+     "direction": "주시경의 제자들이 주도한 조선어학회 쪽과 박승빈 등의 정음파가 맞섰다고 쓴다. 쟁점은 된소리 표기(ㄲ 대 ㅺ), 대부분 조선어학회 쪽 주장이 받아들여졌다. 주시경 본인은 맞선 사람으로 적지 않는다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "총론은 표준말을 소리대로 적되 어법에 맞도록 한다고 정했다",
+     "scope": {
+      "who": "1933년 통일안의 총론",
+      "limit": "총론 3항 가운데 첫째"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "총론은 각 단어는 띄어 쓰되 토는 그 앞 단어에 붙여 쓴다고 정했다",
+     "scope": {
+      "who": "1933년 통일안의 총론",
+      "limit": "총론 3항 가운데 셋째"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "주시경이 죽은 뒤 그의 제자들이 주도해 조선어학회가 결성됐다",
+     "scope": {
+      "who": "조선어학회",
+      "limit": "주시경 본인은 1914년 사망"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "된소리 표기를 두고 조선어학회 쪽은 ㄲ 같은 각자 병서를, 박승빈 등의 정음파는 ㅺ 같은 ㅅ계 합용 병서를 주장했다",
+     "scope": {
+      "who": "1930~1933년의 대립",
+      "limit": "위키 서술"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "통일안에는 대부분 조선어학회 쪽(한글파) 주장이 관철됐다",
+     "scope": {
+      "who": "1933년 통일안",
+      "limit": "대부분 — 전부가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0061514",
+     "quote": "표준말은 소리대로 적되 어법(語法)에 맞도록 하고"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0061514",
+     "quote": "각 단어는 띄어쓰되 토는 그 앞 단어에 붙여 쓴다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%8B%9C%EA%B2%BD&action=raw",
+     "quote": "사후 주시경에게서 배운 제자들이 주도하여 [[조선어학회]]가 결성되었다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B8%80_%EB%A7%9E%EC%B6%A4%EB%B2%95_%ED%86%B5%EC%9D%BC%EC%95%88&action=raw",
+     "quote": "된소리의 표기에서 한글파는 [[각자 병서]](ㄲ)를, 정음파는 [[ㅅ계 합용 병서]](ㅺ)를 주장하였다"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B8%80_%EB%A7%9E%EC%B6%A4%EB%B2%95_%ED%86%B5%EC%9D%BC%EC%95%88&action=raw",
+     "quote": "결과적으로 통일안에는 대부분 한글파의 주장이 관철되었다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "한글 맞춤법 통일안",
+     "한글 마춤법 통일안",
+     "맞춤법 통일안",
+     "한글",
+     "맞춤법",
+     "마춤법",
+     "통일안",
+     "통일",
+     "맞춤"
+    ],
+    "paraphrase": [
+     "우리 글자 표기법을 하나로 모은 안",
+     "제각각이던 철자를 하나로 맞춘 규정"
+    ],
+    "claims": [
+     "주시경이 제정 논의에서 직접 맞섰다",
+     "남북의 현행 규정이 지금도 똑같다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6291,
+   "hash": "d13cad11ba5f0e08",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 행정구역·도시",
+   "original": {
+    "question": "휴전선이 지나고 6·25 격전지 백마고지가 있는 강원도의 군은 어디일까요?",
+    "answer": "철원",
+    "also": [
+     "철원군"
+    ],
+    "hint": "전쟁의 흔적이 남은 노동당사 건물이 있습니다.",
+    "explain": "광복 뒤 이곳의 읍은 강원도 인민위원회 소재지가 되어 시로 승격했다가, 위원회가 원산으로 옮겨 가면서 다시 군에 속했습니다."
+   },
+   "answerScope": {
+    "kind": "강원도의 군 이름",
+    "mustDistinguish": [
+     "화천 · 양구 · 인제 · 고성 — 휴전선에 닿지만 백마고지가 없다",
+     "연천(경기도) — 도가 다르다"
+    ],
+    "finalAnswers": [
+     "철원",
+     "철원군"
+    ]
+   },
+   "purpose": "이 답을 알면 휴전선이 한 고장을 남북으로 가른 사정과 후삼국의 옛 도읍을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "휴전선이 지남 · 백마고지 격전지 · 강원도의 군"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "전쟁의 흔적인 노동당사 건물"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "읍이 시로 승격했다가 군으로 돌아간 이야기",
+     "why": "군이 아니라 읍의 잠깐 이야기",
+     "direction": "후삼국 때 궁예가 도읍으로 삼은 곳이라는 것과, 전쟁 뒤 군 땅이 남북으로 나뉘어 양쪽에 같은 이름의 행정구역이 있다는 것 두 가지로",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "궁예는 905년에 송악에서 이곳으로 도읍을 옮겼다",
+     "scope": {
+      "who": "태봉(후고구려)의 궁예",
+      "limit": "896년에도 한 번 도읍으로 삼았다가 898년 송악으로 옮긴 적이 있다. 현재 군 경계와 같다고 말하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "군사분계선이 이 지역을 가로질러 군의 땅이 남북으로 나뉘었다",
+     "scope": {
+      "who": "철원군",
+      "limit": "한국 전쟁 뒤"
+     },
+     "certainty": "fact",
+     "causal": "격전지여서 이 지역을 가로질러 군사분계선이 설정됐다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "지금 남한과 북한 양쪽 모두 이 이름의 군을 두고 있다",
+     "scope": {
+      "who": "철원군",
+      "limit": "현재의 행정구역"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%98%88&action=raw",
+     "quote": "이듬해인 [[무태 (태봉)|무태]] 2년([[905년]])에 송악에서 철원으로 도읍을 옮겼다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%A0%EC%9B%90%EA%B5%B0&action=raw",
+     "quote": "이 지역을 가로질러 [[한반도의 군사분계선|군사분계선]]이 설정되어 군역(郡域)이 남북으로 분단되었다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%A0%EC%9B%90%EA%B5%B0&action=raw",
+     "quote": "현재 철원군은 [[대한민국]]과 [[조선민주주의인민공화국]] 양쪽 모두 설치하고 있는 행정구역이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "철원",
+     "철원군"
+    ],
+    "paraphrase": [
+     "쇠 철 자를 쓰는 고장"
+    ],
+    "claims": [
+     "오대쌀 · 두루미 이야기(문서로 확인하지 못함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1047,
+   "hash": "77e62876b3aeb005",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 사자성어",
+   "original": {
+    "question": "두 사람이 다투는 사이 엉뚱한 사람이 애쓰지 않고 얻는 이익을 뜻하는 사자성어는 무엇일까요?",
+    "answer": "어부지리",
+    "also": [
+     "어인지공"
+    ],
+    "hint": "선거에서 다른 두 후보의 경쟁 덕에 제삼자가 이득을 볼 때 쓰는 표현입니다.",
+    "explain": "도요새가 조개의 속살을 먹으려 부리를 넣자 조개가 껍데기를 다물었습니다. 둘이 놓아주지 않고 다투는 틈에 어부가 둘 다 잡았다는 이야기에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "제삼자가 힘들이지 않고 얻는 이익을 뜻하는 사자성어",
+    "mustDistinguish": [
+     "방휼지쟁 — 둘의 다툼 자체를 가리키는 말(질문은 제삼자의 이익)",
+     "일석이조 — 자기가 한 일 하나로 두 이익"
+    ],
+    "finalAnswers": [
+     "어부지리",
+     "어인지공",
+     "견토지쟁",
+     "전부지공"
+    ]
+   },
+   "purpose": "이 답을 알면 둘이 싸울 때 엉뚱한 쪽이 득을 보는 상황을 한마디로 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "두 사람이 다투는 사이 엉뚱한 사람이 애쓰지 않고 얻는 이익 · 사자성어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "도요새와 조개가 서로 놓지 않는 틈에 어부가 둘 다 잡은 장면"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "선거에서 다른 두 후보의 경쟁 덕에 제삼자가 이득을 볼 때",
+     "why": "질문의 뜻을 선거 말로 되풀이한다",
+     "direction": "원전의 장면으로: 조나라가 연나라를 치려 하자, 한 유세가가 '둘이 싸우면 강한 진나라만 득을 본다'며 새와 조개 비유로 말렸다 — 단 새 · 조개 · 고기잡이는 빼고 '어느 나라를 말리려던 비유'까지만",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "조나라가 연나라를 치려 할 때 소대가 연나라를 위해 조나라 혜왕에게 이 비유를 들려주었다",
+     "scope": {
+      "who": "『전국책』 연책의 이야기",
+      "limit": "전국책에 실린 이야기. 포석 주는 연대가 맞지 않는다고 적었다"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "소대는 두 나라가 오래 버티며 지치면 강한 진나라가 이득을 차지할까 걱정된다고 했고, 혜왕은 공격을 그만두었다",
+     "scope": {
+      "who": "전국책의 같은 이야기",
+      "limit": "전국책에 실린 이야기"
+     },
+     "certainty": "legend",
+     "causal": "두 나라가 지치면 진나라가 차지할 것이라며 말렸다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://zh.wikisource.org/w/index.php?title=%E6%88%B0%E5%9C%8B%E7%AD%96_(%E5%A3%AB%E7%A6%AE%E5%B1%85%E5%8F%A2%E6%9B%B8%E6%9C%AC)/%E7%87%95/%E4%BA%8C&action=raw",
+     "quote": "趙且伐燕，蘇代為燕謂惠王"
+    },
+    {
+     "id": "S2",
+     "url": "https://zh.wikisource.org/w/index.php?title=%E6%88%B0%E5%9C%8B%E7%AD%96_(%E5%A3%AB%E7%A6%AE%E5%B1%85%E5%8F%A2%E6%9B%B8%E6%9C%AC)/%E7%87%95/%E4%BA%8C&action=raw",
+     "quote": "今趙且伐燕，燕、趙久相支，以弊大眾，臣恐強秦之為漁父也。"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "어부지리",
+     "어인지공",
+     "견토지쟁",
+     "전부지공",
+     "어부",
+     "지리",
+     "어인",
+     "지공",
+     "견토",
+     "지쟁",
+     "전부",
+     "漁"
+    ],
+    "paraphrase": [
+     "고기 잡는 사람이 거저 얻은 이득",
+     "개와 토끼가 지쳐 농부가 거저 얻음",
+     "밭 가는 노인의 공"
+    ],
+    "claims": []
+   },
+   "short": [
+    "어리(漁利) · 방휼지세는 사전에서 비슷한말로 나오지만 finalAnswers 에 없다 — 힌트에 그 글자를 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6320,
+   "hash": "3d650179a4d07da5",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "당백전에서 유래한 말로, 아주 적은 돈조차 없을 때 '한 푼 없다' 앞에 붙이는 두 글자 말은 무엇일까요?",
+    "answer": "땡전",
+    "also": [],
+    "hint": "유래가 된 동전은 법정 가치가 상평통보의 100배였지만 실제 가치는 5~6배였습니다.",
+    "explain": "당백전은 1866년 11월부터 이듬해 4월까지 금위영에서 만들었습니다. 화폐 가치가 떨어지는 부작용이 생기자 주조를 중단했습니다."
+   },
+   "answerScope": {
+    "kind": "아주 적은 돈을 이르는 두 글자 말",
+    "mustDistinguish": [
+     "한 푼 — 질문의 문장에 이미 있다",
+     "고물 · 푼돈 · 동전 — 당백전에서 유래한 말이 아니다"
+    ],
+    "finalAnswers": [
+     "땡전"
+    ]
+   },
+   "purpose": "이 답을 알면 '한 푼 없다' 앞에 붙는 말이 조선 말의 화폐와 이어진다는 것을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "당백전에서 유래 · 아주 적은 돈조차 없을 때 '한 푼 없다' 앞에 붙임 · 두 글자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "법정 가치가 상평통보의 100배였지만 실제 가치는 5~6배",
+     "why": "동전 값어치 이야기는 낱말을 떠올리게 하지 않는다",
+     "direction": "같은 소리의 말이 1980년대에 밤 9시 시보 직후 대통령 소식부터 내보내던 방송을 비꼬는 유행어에도 쓰였다는 길 — 동전 이야기와는 뿌리가 다른 별개의 말임을 밝히고, 시보 소리는 적지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "당백전 주조 시기와 중단",
+     "why": "낱말과 잇지 않는다",
+     "direction": "첫머리에서 이 말이 당백전에서 왔다고 잇고, 그 동전이 액면은 100배인데 실제 가치는 5~6배였고 화폐 가치가 떨어져 곧 주조를 멈췄다는 것까지. 소리가 어떻게 변했는지와 왜 '적은 돈' 뜻이 됐는지는 단정하지 않는다",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1981~1987년, 9시 시보 직후 전두환 대통령 소식부터 내보내던 방송을 비꼬는 'OO 뉴스'라는 유행어가 있었다(OO 은 정답과 같은 소리)",
+     "scope": {
+      "who": "제5공화국 시기 방송 뉴스",
+      "limit": "동전에서 온 정답 낱말과는 말의 뿌리가 다르다(시보 소리 + 전두환의 성)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "이 말은 당백전에서 유래했다",
+     "scope": {
+      "who": "'땡전 한 푼 없다'의 땡전",
+      "limit": "신문 기사의 서술. 소리 변화 과정은 적지 않았다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "당백전의 법정 가치는 상평통보의 100배였으나 실제 가치는 5~6배에 불과했다",
+     "scope": {
+      "who": "1866년의 당백전",
+      "limit": "당대 동전 비교"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "액면가와 실제 가치의 차이로 화폐가치가 떨어지는 부작용이 생기자 이듬해 주조를 중단했다",
+     "scope": {
+      "who": "당백전",
+      "limit": "1867년 주조 중단"
+     },
+     "certainty": "fact",
+     "causal": "액면가와 실제 가치의 불일치로 화폐가치가 떨어졌다",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%95%A1%EC%A0%84_%EB%89%B4%EC%8A%A4&action=raw",
+     "quote": "이름의 유래는 9시 시보가"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.khan.co.kr/article/201011052155525",
+     "quote": "‘땡전’은 바로 당백전에서 유래된 말이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+     "quote": "실제 가치는 5~6배에 불과하였다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+     "quote": "부작용이 발생하자 이듬해 주조를 중단했다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "땡전",
+     "땡"
+    ],
+    "paraphrase": [
+     "된소리로 바뀐 '당'과 동전의 '전'",
+     "종소리에 성씨 하나를 붙인 말"
+    ],
+    "claims": [
+     "당백전 → 당전 → 땅전 → 땡전 같은 소리 변화 과정",
+     "값이 폭락해서 '적은 돈'이라는 뜻이 됐다"
+    ]
+   },
+   "short": [
+    "당백전에서 '땡전'으로 소리가 바뀐 과정과 '아주 적은 돈' 뜻이 생긴 까닭을 말하는 문서를 못 찾았다(해설은 유래 사실과 동전 사정까지만)"
+   ]
+  }
+ ]
+}
