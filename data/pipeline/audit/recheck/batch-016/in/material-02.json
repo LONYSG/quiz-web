@@ -1,0 +1,1579 @@
+{
+ "rev": "r4",
+ "batch": "material-02",
+ "cards": [
+  {
+   "id": 2195,
+   "hash": "b701299827b8d2f9",
+   "card": {
+    "question": "'소년 점프'처럼 여러 작가의 만화를 한 권에 실어 정해진 때마다 펴내는 간행물을 무엇이라고 할까요?",
+    "answer": "잡지",
+    "also": [
+     "주간 만화 잡지",
+     "만화 잡지",
+     "주간지",
+     "주간 잡지"
+    ],
+    "hint": "독자 설문 순위가 만화의 연재 지속 여부를 좌우하기도 하는 매체입니다.",
+    "explain": "잡지에 실리는 만화는 정해진 발행일에 맞춰 원고를 마쳐야 합니다. 일본 만화가들이 주간 연재 마감에 쫓기는 것도 이 발행 주기와 관련이 있습니다.",
+    "path": "문화·예술 > 만화·웹툰 > 일본 만화",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "질문이 이미 말한 소년 점프의 운영 방식일 뿐 이름으로 가는 새 길이 아님",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "잡지",
+    "만화 잡지",
+    "매거진"
+   ],
+   "values": {
+    "addAlso": [
+     "매거진"
+    ],
+    "removeAlso": [
+     "주간 만화 잡지",
+     "주간지",
+     "주간 잡지"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "발행일에 맞춘 마감·주간 연재 마감에 쫓김",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "발행일에 맞춘 마감·주간 연재 마감에 쫓김"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://factrail.ai/organizations/weekly-shonen-jump",
+      "quote": "Artists face tight deadlines, often submitting work by late Wednesday or Thursday for the magazine … Monday release"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "발행일에 맞춰 마감",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "발행일에 맞춰 마감"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://factrail.ai/organizations/weekly-shonen-jump",
+      "quote": "Artists face tight deadlines, often submitting work by late Wednesday or Thursday for the magazine … Monday release"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8991,
+   "hash": "71a56091164f99c5",
+   "card": {
+    "question": "단단한 심을 껍질에 넣어 글씨를 쓰거나 그림을 그리는 도구로 자국을 지울 수 있는 것은 무엇일까요?",
+    "answer": "연필",
+    "also": [],
+    "hint": "보통 회색이나 검은색 자국을 남기는 이 종류를 영어로는 전통적으로 ‘납’이 든 것처럼 불렀습니다.",
+    "explain": "연필의 심에 쓰이는 재료는 흑연입니다. 1565년 무렵 영국 보로데일에서 큰 흑연 광맥이 발견됐습니다. 그곳처럼 큰 규모의 흑연이 단단한 덩어리 상태로 발견된 사례는 그 뒤로도 없었습니다.",
+    "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이 종류를 영어로는 전통적으로 ‘납’이 든 것처럼 불렀습니다",
+       "why": "번역 투라 무슨 말인지 바로 읽히지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "연필"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1565년 무렵 보로데일 흑연 발견",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1565년 무렵 보로데일 흑연 발견",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pencil&action=raw",
+       "quote": "until, in 1565 (some sources say as early as 1500), a large deposit of [[graphite]] was discovered"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1565년 보로데일 흑연 발견",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pencil&action=raw",
+       "quote": "in 1565 (some sources say as early as 1500), a large deposit of [[graphite]] was discovered"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Borrowdale&action=raw",
+      "quote": "Sometime before 1565 (some sources say as early as 1500), a major deposit of [[graphite]] was discovered"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "덩어리 상태의 대광맥은 유일",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "덩어리 상태의 대광맥은 유일",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pencil&action=raw",
+       "quote": "It remains the only large-scale deposit of graphite ever found in this solid form"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Borrowdale&action=raw",
+      "quote": "The graphite was pure and solid, and it could easily be sawn into sticks … The graphite find remains unique."
+     }
+    }
+   ]
+  },
+  {
+   "id": 5790,
+   "hash": "a0b88f9cd11d0def",
+   "card": {
+    "question": "청금석을 갈아 만든 짙은 파랑 안료로, 르네상스에는 때로 금만큼 비쌌던 색은 무엇일까요?",
+    "answer": "울트라마린",
+    "also": [
+     "군청",
+     "군청색",
+     "울트라마린 블루"
+    ],
+    "hint": "성모 마리아의 옷을 칠할 때 특히 쓰였습니다.",
+    "explain": "이름은 '바다 건너'라는 뜻의 라틴어에서 왔습니다. 이탈리아 상인들이 아프가니스탄 광산의 원석을 유럽에 들여온 역사와 이어집니다.",
+    "path": "문화·예술 > 사진·디자인 > 타이포그래피·색채",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "성모의 옷은 질문의 르네상스 파랑 이야기를 덧붙일 뿐 색 이름으로 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "울트라마린",
+    "군청",
+    "군청색",
+    "울트라마린 블루"
+   ],
+   "values": {
+    "restOther": [
+     1639
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 9793,
+   "hash": "55bbeb71fc20a3a7",
+   "card": {
+    "question": "종이를 빛에 비추면 두께나 밀도의 차이 때문에 밝고 어둡게 드러나는 무늬를 무엇이라고 할까요?",
+    "answer": "워터마크",
+    "also": [
+     "투명무늬"
+    ],
+    "hint": "종이 문서나 미술품이 언제 만들어졌는지 가리는 단서가 되기도 합니다.",
+    "explain": "종이에 워터마크를 처음 넣은 곳은 1282년 이탈리아 파브리아노였습니다. 종이가 아직 젖어 있을 때 두께를 부분마다 다르게 해 무늬를 냈습니다. 이렇게 종이 자체에 새기는 표시는 이후 우표나 지폐, 공문서의 위조를 막는 데 쓰였습니다.",
+    "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "만든 시기를 가리는 단서는 낙관·서명·종이 재질에도 똑같이 맞는다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "감정 쓰임은 답을 모르는 사람에게 이름으로 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "워터마크",
+    "투명무늬",
+    "숨은그림"
+   ],
+   "values": {
+    "addAlso": [
+     "숨은그림"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1282년 파브리아노",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1282년 파브리아노",
+       "url": "https://en.wikipedia.org/w/index.php?title=Watermark&action=raw",
+       "quote": "Watermarks were first introduced in [[Fabriano]], Italy, in 1282"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1282년 파브리아노에서 시작, 젖었을 때 두께를 달리함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Watermark&action=raw",
+       "quote": "Watermarks were first introduced in [[Fabriano]], Italy, in 1282."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://it.wikipedia.org/w/index.php?title=Filigrana_(carta)&action=raw",
+      "quote": "La più antica testimonianza di carta filigranata risale al [[1282]]."
+     }
+    }
+   ]
+  },
+  {
+   "id": 2830,
+   "hash": "843c66cdffb99743",
+   "card": {
+    "question": "제품이나 서비스를 쓰면서 느끼고 생각하는 모든 경험을 뜻하는 UX를 우리말로 무엇이라고 할까요?",
+    "answer": "사용자 경험",
+    "also": [
+     "유저 경험",
+     "사용자 체험"
+    ],
+    "hint": "화면의 겉모습을 다루는 UI와 짝을 이뤄 쓰는 말입니다.",
+    "explain": "도널드 노먼은 1993년 애플로 옮겨 'User Experience Architect'로 일했습니다. 이 말이 직함에 쓰인 첫 사례입니다.",
+    "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q8",
+       "text": "",
+       "why": "\"UX를 우리말로 무엇\"은 순수한 번역 문제이고 \"경험\"이 질문에 그대로 있다 / 모자란 단서: 약자를 우리말로 옮기는 것 말고 그 말이 쓰이는 장면",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "사용자 경험",
+    "유저 경험",
+    "사용자 체험"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "노먼 1993년 애플 User Experience Architect·직함 첫 사례",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "노먼 1993년 애플 User Experience Architect·직함 첫 사례",
+       "url": "https://en.wikipedia.org/w/index.php?title=Don_Norman&action=raw",
+       "quote": "as a User Experience Architect (the first use of the phrase"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "노먼 1993년 애플의 User Experience Architect, 직함 첫 사례",
+       "url": "https://en.wikipedia.org/w/index.php?title=Don%20Norman&action=raw",
+       "quote": "initially as an Apple Fellow as a User Experience Architect (the first use of the phrase \"[[User Experience]]\" in a job title"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.nngroup.com/people/don-norman/",
+      "quote": "starting in 1993 … He then joined Apple as an Apple Fellow and became the UX Architect … This was the first use of the term"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10467,
+   "hash": "0f015a78cfa14b3a",
+   "card": {
+    "question": "미국 화가 그랜트 우드가 집 앞에 선 두 사람을 그린 1930년 유화는 무엇일까요?",
+    "answer": "아메리칸 고딕",
+    "also": [],
+    "hint": "그림 속 배경은 아이오와주에 있는 작고 흰 집에서 영감을 받았습니다.",
+    "explain": "그랜트 우드는 《아메리칸 고딕》의 두 사람을 아버지와 딸로 그렸습니다. 딸의 모델은 화가의 여동생 낸 우드 그레이엄, 아버지의 모델은 집안의 치과의사 바이런 매키비였습니다.",
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "배경 집의 유래는 답을 모르는 사람에게 제목을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아메리칸 고딕"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1930년 작품",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1930년 작품",
+       "url": "https://en.wikipedia.org/w/index.php?title=American_Gothic&action=raw",
+       "quote": "[[Category:1930 paintings]]"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://artsandculture.google.com/asset/american-gothic/5QEPm0jCc183Aw",
+      "quote": "Date Created: 1930"
+     }
+    },
+    {
+     "at": "q",
+     "text": "그랜트 우드의 1930년 유화, 집 앞의 두 사람",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "그랜트 우드의 1930년 유화, 집 앞의 두 사람",
+       "url": "https://en.wikipedia.org/w/index.php?title=American%20Gothic&action=raw",
+       "quote": "depicting a [[Midwestern United States|Midwestern]] farmer and his daughter standing in front of their [[Carpenter Gothic]] style home."
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://artsandculture.google.com/asset/american-gothic/5QEPm0jCc183Aw",
+      "quote": "He used his sister and his dentist as models for a farmer and his daughter"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9794,
+   "hash": "f20d0ad7a1cdd7d3",
+   "card": {
+    "question": "각주를 가리키거나 거친 말을 가릴 때 쓰는 뾰족한 꼭짓점 여러 개가 한 점에 모인 기호는 무엇일까요?",
+    "answer": "별표",
+    "also": [
+     "애스터리스크",
+     "아스테리스크",
+     "*",
+     "별표시"
+    ],
+    "hint": "인쇄할 때는 보통 꼭짓점이 다섯 개나 여섯 개입니다.",
+    "explain": "별표는 2,000여 년 전 알렉산드리아 도서관에서 호메로스의 시를 연구하던 학자들이 쓰던 기호 중 하나였습니다. 학자 아리스타르코스는 시를 살피다 다른 곳에서도 똑같은 구절이 나오면 그 줄에 이 표시를 달았습니다.",
+    "path": "문화·예술 > 사진·디자인 > 타이포그래피·색채",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "뾰족한 꼭짓점이 여러 개라는 질문의 모양 설명을 개수로 바꿔 말한 것",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "별표",
+    "애스터리스크",
+    "아스테리스크",
+    "*",
+    "별표시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "인쇄에서 꼭짓점 다섯·여섯",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "인쇄에서 꼭짓점 다섯·여섯"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Asterisk&action=raw",
+      "quote": "An asterisk is usually five- or six-pointed in [[printing|print]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2000여 년 전 알렉산드리아 호메로스 연구 기호",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2000여 년 전 알렉산드리아 호메로스 연구 기호",
+       "url": "https://en.wikipedia.org/w/index.php?title=Asterisk&action=raw",
+       "quote": "developed by scholars of Homeric poetry at the [[Library of Alexandria]] over 2,000 years ago"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2000여 년 전 알렉산드리아 도서관 학자들의 호메로스 기호",
+       "url": "https://en.wikipedia.org/w/index.php?title=Asterisk&action=raw",
+       "quote": "The asterisk was one of several symbols developed by scholars of Homeric poetry at the [[Library of Alexandria]] over 2,000 years ago."
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aristarchian_symbols&action=raw",
+      "quote": "sixth head of the Alexandrinian Library. He used critical and exegetical signs in his editions of the Homeric poems."
+     }
+    }
+   ]
+  },
+  {
+   "id": 10447,
+   "hash": "90c8525617d118b7",
+   "card": {
+    "question": "노다 사토루가 그리고 아이누어가 나오는 대목을 언어학자 나카가와 히로시가 감수한 일본 만화는 무엇일까요?",
+    "answer": "골든 카무이",
+    "also": [
+     "골든 가무이"
+    ],
+    "hint": "2016년 일본 만화대상과 2018년 데즈카 오사무 문화상을 받았습니다.",
+    "explain": "《골든 카무이》에는 자연 자원을 내려 준다고 믿는 존재에게 고마움을 표하는 아이누 사람들이 나옵니다. 그 감사는 자연에서 얻은 것을 존중해 쓰는 모습으로 드러납니다.",
+    "path": "문화·예술 > 만화·웹툰 > 일본 만화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "수상 이력은 작품 제목을 떠올리게 하는 장면이 아니다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "골든 카무이",
+    "골든 가무이"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2016 만화대상·2018 데즈카상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2016 만화대상·2018 데즈카상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Golden_Kamuy&action=raw",
+       "quote": "The manga won the ninth [[Manga Taishō]] in 2016 and the 22nd [[Tezuka Osamu Cultural Prize]] in 2018"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2016 만화대상, 2018 데즈카 문화상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Golden%20Kamuy&action=raw",
+       "quote": "won the ninth [[Manga Taishō]] in 2016 and the 22nd [[Tezuka Osamu Cultural Prize]] in 2018."
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E3%82%AB%E3%83%A0%E3%82%A4&action=raw",
+      "loc": "일문 위키 「主な受賞・ノミネート歴」 표",
+      "gist": "2016년 マンガ大賞2016 大賞, 2018년 手塚治虫文化賞 マンガ大賞"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "작품 속 아이누의 감사와 존중하는 모습",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "작품 속 아이누의 감사와 존중하는 모습"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Kamuy&action=raw",
+      "quote": "the way they respectfully use natural resources to thank the [[Kamuy]] they believe provide them"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10317,
+   "hash": "7b424717c9c224e8",
+   "card": {
+    "question": "작품을 이루는 요소를 줄여 꼭 필요한 것만 남기는 미술 사조는 무엇일까요?",
+    "answer": "미니멀리즘",
+    "also": [
+     "최소주의"
+    ],
+    "hint": "이 흐름에 속하는 작품을 ‘ABC 아트’라고도 불렀습니다.",
+    "explain": "미니멀리즘이 하나의 뚜렷한 미술 운동으로 모습을 드러낸 곳은 1960년대 초의 뉴욕이었습니다.",
+    "path": "문화·예술 > 미술·화가 > 미술 사조",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "낯선 별칭 하나는 답을 모르는 사람에게 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "미니멀리즘",
+    "최소주의",
+    "미니멀 아트"
+   ],
+   "values": {
+    "addAlso": [
+     "미니멀 아트"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1960년대 초 뉴욕",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1960년대 초 뉴욕",
+       "url": "https://en.wikipedia.org/w/index.php?title=Minimalism&action=raw",
+       "quote": "movement of artists that emerged in New York in the early 1960s"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1960년대 초 뉴욕에서 운동으로 나타남",
+       "url": "https://en.wikipedia.org/w/index.php?title=Minimalism&action=raw",
+       "quote": "a specific movement of artists that emerged in New York in the early 1960s"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.theartstory.org/movement/minimalism/",
+      "quote": "Minimalism emerged in New York in the early 1960s"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2567,
+   "hash": "36bd7b5410d3c275",
+   "card": {
+    "question": "베를린 국제영화제에서 최고의 영화에 주는 상으로, 도시의 상징 동물에서 이름을 딴 것은 무엇일까요?",
+    "answer": "황금곰상",
+    "also": [
+     "황금곰",
+     "금곰상"
+    ],
+    "hint": "장이머우의 '붉은 수수밭'과 리안의 '결혼 피로연'이 받았습니다.",
+    "explain": "1952년부터 1955년까지는 관객 투표로 수상작을 정했습니다.",
+    "path": "문화·예술 > 세계 영화 > 영화상",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "수상작 두 편은 수상 이력을 모르면 곰 상징이나 상 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "관객 투표로 뽑던 초기 몇 해 이야기는 곰 · 이름과 이어지지 않는 곁가지뿐이다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "황금곰상",
+    "황금곰",
+    "금곰상"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "베를린 영화제 최고상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "베를린 영화제 최고상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EA%B3%B0%EC%83%81&action=raw",
+       "quote": "최고의 영화에게 시상되는 최고의 상이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Bear&action=raw",
+      "quote": "is the highest prize awarded for the best film at the [[Berlin International Film Festival]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1952~1955년 관객 투표",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1952~1955년 관객 투표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EA%B3%B0%EC%83%81&action=raw",
+       "quote": "1952년부터 1955년까지는 … 관객들의 투표로 황금곰상 수상작을 결정하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1952~1955 관객 투표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EA%B3%B0%EC%83%81&action=raw",
+       "quote": "관객들의 투표로 황금곰상 수상작을 결정하였다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Bear&action=raw",
+      "quote": "Between 1952 and 1955, the winners of the Golden Bear were determined by the audience members."
+     }
+    },
+    {
+     "at": "q",
+     "text": "베를린 최고 작품상",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "베를린 최고 작품상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EA%B3%B0%EC%83%81&action=raw",
+       "quote": "베를린 국제 영화제]]에서 최고의 영화에게 시상되는 최고의 상이다"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Bear&action=raw",
+      "quote": "is the highest prize awarded for the best film at the [[Berlin International Film Festival]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10667,
+   "hash": "e35b264599129e6a",
+   "card": {
+    "question": "글에서 중요한 낱말 등을 표시하려고 글자 바로 아래에 긋는 선을 무엇이라고 할까요?",
+    "answer": "밑줄",
+    "also": [
+     "언더라인"
+    ],
+    "hint": "조판 지시에서는 이 표시가 해당 글을 기울임꼴로 조판하라는 뜻일 수 있습니다.",
+    "explain": "밑줄은 온라인 문서에서 링크를 일반 글자와 구별하는 기본 표시로도 널리 쓰입니다.",
+    "path": "문화·예술 > 사진·디자인 > 타이포그래피·색채",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "조판 관행은 답을 모르는 사람을 밑줄로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "밑줄",
+    "언더라인"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 7116,
+   "hash": "187aeebf298d48ed",
+   "card": {
+    "question": "가면 모양 트로피를 주며, 2021년 윤여정이 「미나리」로 여우조연상을 받은 영국의 영화 시상식은 무엇일까요?",
+    "answer": "영국 아카데미 영화상",
+    "also": [
+     "BAFTA",
+     "바프타",
+     "영국 아카데미상",
+     "영국 아카데미 시상식",
+     "영국 아카데미"
+    ],
+    "hint": "첫 시상식은 1949년이었고, BBC가 처음 중계한 해는 1956년입니다.",
+    "explain": "가면 트로피는 미국 조각가 미치 커닐리프가 1955년 텔레비전 제작자 조합의 의뢰로 디자인했습니다.",
+    "path": "문화·예술 > 세계 영화 > 영화상",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "연도는 시상식 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "영국 아카데미 영화상",
+    "BAFTA",
+    "바프타",
+    "영국 아카데미상",
+    "영국 아카데미 시상식",
+    "영국 아카데미",
+    "바프타상"
+   ],
+   "values": {
+    "addAlso": [
+     "바프타상"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1949년 첫 시상 · 1956년 BBC 중계",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1949년 첫 시상 · 1956년 BBC 중계",
+       "url": "https://en.wikipedia.org/w/index.php?title=British_Academy_Film_Awards&action=raw",
+       "quote": "The first BAFTA Awards ceremony was held in 1949, and the ceremony was first broadcast on the [[BBC]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "1949년 첫 시상은 영문 BAFTA 단체 문서에도 있으나 1956년 BBC 첫 중계는 다른 문서를 못 찾음(BAFTA 단체 문서 · 9회 시상식 문서 · 1956 in British television · Vivien Leigh · bafta.org 열기 실패)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "커닐리프가 1955년 의뢰로 디자인",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "커닐리프가 1955년 의뢰로 디자인",
+       "url": "https://en.wikipedia.org/w/index.php?title=British_Academy_Film_Awards&action=raw",
+       "quote": "designed by American sculptor [[Mitzi Cunliffe]], in response to a commission from the Guild of Television Producers in 1955"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mitzi_Cunliffe&action=raw",
+      "quote": "was built in 1955 … That year, she was also commissioned to create the BAFTA mask for the [[Guild of Television Producers and Directors]]"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "윤여정 2021 여우조연상",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "윤여정 2021 여우조연상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%97%AC%EC%A0%95&action=raw",
+       "quote": "[[영국 아카데미 영화상]](BAFTA) 여우조연상"
+      }
+     ],
+     "line": {
+      "key": "rel6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=74th_British_Academy_Film_Awards&action=raw",
+      "quote": "'''[[Youn Yuh-jung]] – ''[[Minari (film)|Minari]]'' as Soon-ja'''"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1949 첫 시상식·1956 BBC 중계",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1949 첫 시상식·1956 BBC 중계",
+       "url": "https://en.wikipedia.org/w/index.php?title=British_Academy_Film_Awards&action=raw",
+       "quote": "The first BAFTA Awards ceremony was held in 1949, and the ceremony was first broadcast on the [[BBC]]"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "single",
+      "gist": "1949년 첫 시상은 영문 BAFTA 단체 문서에도 있으나 1956년 BBC 첫 중계는 다른 문서를 못 찾음(BAFTA 단체 문서 · 9회 시상식 문서 · 1956 in British television · Vivien Leigh · bafta.org 열기 실패)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "커닐리프의 1955 가면 디자인",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "커닐리프의 1955 가면 디자인",
+       "url": "https://en.wikipedia.org/w/index.php?title=British_Academy_Film_Awards&action=raw",
+       "quote": "designed by American sculptor [[Mitzi Cunliffe]], in response to a commission from the Guild of Television Producers in 1955"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mitzi_Cunliffe&action=raw",
+      "quote": "was built in 1955 … That year, she was also commissioned to create the BAFTA mask"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4708,
+   "hash": "954f3e0b2884c905",
+   "card": {
+    "question": "순례자들이 오가는 길에 이야기 내기를 벌이는 형식으로, 제프리 초서가 중세 영어로 쓴 이야기 모음은 무엇일까요?",
+    "answer": "캔터베리 이야기",
+    "also": [
+     "켄터베리 이야기",
+     "캔터베리 설화"
+    ],
+    "hint": "약 120편을 계획했지만 스물네 편으로 남았습니다.",
+    "explain": "어릭 치좀이 이 작품을 오페라로도 만들었습니다.",
+    "path": "문화·예술 > 세계 문학 > 고전(고대~18세기)",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "편 수는 작품 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "낯선 작곡가의 오페라 각색 한 줄뿐이라 작품이 무엇인지 · 왜 중요한지가 남지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "캔터베리 이야기",
+    "켄터베리 이야기",
+    "캔터베리 설화"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "약 120편 계획",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "약 120편 계획",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Canterbury_Tales&action=raw",
+       "quote": "making for a total of about 120 stories"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "120편 계획·24편",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Canterbury_Tales&action=raw",
+       "quote": "making for a total of about 120 stories"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://simple.wikipedia.org/w/index.php?title=The_Canterbury_Tales&action=raw",
+      "quote": "If Chaucer had finished, he would have written 120 stories."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "24편으로 남음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "24편으로 남음",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Canterbury_Tales&action=raw",
+       "quote": "is an anthology of twenty-four short stories"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://www.newworldencyclopedia.org/entry/The_Canterbury_Tales",
+      "quote": "only completed 24 before he died"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1378,
+   "hash": "195c7226430d7fb6",
+   "card": {
+    "question": "사뮈엘 베케트의 희곡으로, 블라디미르와 에스트라공이 끝내 오지 않는 사람을 기다리는 작품은 무엇일까요?",
+    "answer": "고도를 기다리며",
+    "also": [],
+    "hint": "잎 없는 나무 곁에서 두 사람이 만나며 극이 시작됩니다.",
+    "explain": "《고도를 기다리며》의 부제는 '2막의 희비극'입니다. 1953년 처음에는 프랑스어로 초연됐습니다.",
+    "path": "문화·예술 > 세계 문학 > 시·희곡",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "1953년 처음에는 프랑스어로 초연됐습니다",
+       "why": "\"처음에는\"과 \"초연\"이 겹치고 문장이 어색하다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "고도를 기다리며"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2막의 희비극 부제",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2막의 희비극 부제",
+       "url": "https://en.wikipedia.org/w/index.php?title=Waiting_for_Godot&action=raw",
+       "quote": "Subtitled as a \"[[tragicomedy]] in two acts\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "부제 2막의 희비극",
+       "url": "https://en.wikipedia.org/w/index.php?title=Waiting_for_Godot&action=raw",
+       "quote": "Subtitled as a \"[[tragicomedy]] in two acts\""
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%8F%84%EB%A5%BC_%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%A9%B0&action=raw",
+      "quote": "2막의 부조리극이며, 부제로 \"2막의 비희극\"라 붙였다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1286,
+   "hash": "b02bf403d95cc552",
+   "card": {
+    "question": "외딴 모텔에서 벌어지는 이야기를 그린 히치콕의 1960년 공포 영화로, 샤워 중 살해 장면이 유명한 작품은 무엇일까요?",
+    "answer": "사이코",
+    "also": [
+     "싸이코",
+     "Psycho"
+    ],
+    "hint": "앤서니 퍼킨스가 모텔 주인 노먼 베이츠를 연기했습니다.",
+    "explain": "사이코의 샤워 장면에는 카메라 셋업 78개와 컷 52개가 쓰였습니다. 다큐멘터리 《78/52》의 제목도 이 숫자에서 왔습니다.",
+    "path": "문화·예술 > 세계 영화 > 할리우드 고전",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "배우·배역 이름은 영화를 이미 아는 사람에게만 이어지고 모텔은 질문에 이미 있다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "사이코",
+    "싸이코",
+    "Psycho"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "히치콕의 1960년 공포 영화",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "히치콕의 1960년 공포 영화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Psycho_(1960_film)&action=raw",
+       "quote": "is a 1960 American [[horror film|horror]] and"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%BD%94_(1960%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+      "quote": "1960년에 개봉한 미국의 [[스릴러]] [[공포 영화]]이다. [[앨프리드 히치콕]]이 감독"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "셋업 78 · 컷 52 · 다큐 제목",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "셋업 78 · 컷 52 · 다큐 제목",
+       "url": "https://en.wikipedia.org/w/index.php?title=78%2F52&action=raw",
+       "quote": "The scene contains 78 camera setups and 52 cuts, which is why the documentary is titled"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://bfi.org.uk/interviews/psycho-shower-scene-alfred-hitchcock",
+      "quote": "The doc’s title refers to the total number of camera setups (78) and cuts (52) in the scene"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1960 히치콕 공포 영화",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1960 히치콕 공포 영화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Psycho_(1960_film)&action=raw",
+       "quote": "'''''Psycho''''' is a 1960 American [[horror film|horror]]"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%BD%94_(1960%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+      "quote": "1960년에 개봉한 미국의 [[스릴러]] [[공포 영화]]이다. [[앨프리드 히치콕]]이 감독"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "78 셋업·52 컷·다큐 제목",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "78 셋업·52 컷·다큐 제목",
+       "url": "https://en.wikipedia.org/w/index.php?title=78%2F52&action=raw",
+       "quote": "The scene contains 78 camera setups and 52 cuts, which is why the documentary is titled"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://www.history.com/articles/psycho-shower-scene-hitchcock-tricks-fooled-censors",
+      "quote": "Its title alludes to the 78 camera set-ups and 52 edits made for the sequence"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10948,
+   "hash": "3203025620b2535c",
+   "card": {
+    "question": "붓으로 글씨를 쓰는 예술을 무엇이라고 할까요?",
+    "answer": "서예",
+    "also": [
+     "붓글씨",
+     "서도"
+    ],
+    "hint": "종이·붓·먹·벼루를 아울러 문방사우라고 합니다.",
+    "explain": "서예에 쓰이는 글씨체 중 해서는 획을 생략하지 않습니다. 이 글씨체는 예서에서 변해 나왔습니다.",
+    "path": "문화·예술 > 사진·디자인 > 타이포그래피·색채",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "인정 답 \"붓글씨\"가 질문의 \"붓으로 글씨\"에서 그대로 나온다 / 모자란 단서: 질문 낱말을 붙이면 인정 답이 된다 / 붓 + 글씨 → 붓글씨",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "문방사우는 동양화에도 똑같이 맞고 붓은 질문에 이미 있다",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해서라는 글씨체 하나의 이야기뿐이라 서예 자체에 대해 남는 것이 적다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [],
+   "finalAnswers": [
+    "서예",
+    "붓글씨",
+    "서도"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 119,
+   "hash": "8fd676521c268cf8",
+   "card": {
+    "question": "악보에서 음이나 쉼표를 정해진 박자보다 길게 유지하게 하며, 곡의 마지막 음에도 흔히 붙는 기호는 무엇일까요?",
+    "answer": "페르마타",
+    "also": [
+     "늘임표",
+     "페르마타 기호"
+    ],
+    "hint": "반원 아래에 점 하나가 콕 찍혀 있어 외눈박이 거인의 눈처럼 보입니다.",
+    "explain": "이 기호는 ‘키클롭스의 눈’이라는 별명으로도 불립니다. 협주곡 악보에서는 카덴차를 연주할 자리를 나타내기도 합니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "첫 문장의 ‘키클롭스의 눈’은 힌트의 외눈박이 거인의 눈을 되풀이한다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "페르마타",
+    "늘임표",
+    "페르마타 기호",
+    "연장 기호",
+    "연성 기호",
+    "연음 기호",
+    "정류 기호"
+   ],
+   "values": {
+    "addAlso": [
+     "연장 기호",
+     "연성 기호",
+     "연음 기호",
+     "정류 기호"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "반원 아래 점 모양",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "반원 아래 점 모양"
+      }
+     ],
+     "line": {
+      "key": "hint9",
+      "v": "ok",
+      "url": "https://www.beethoven.de/en/glossar_archiv/view/6256513412759552",
+      "quote": "a semicircle with a dot in the middle"
+     }
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "hash": "90489333934da1ef",
+   "card": {
+    "question": "빅토르 위고의 소설로, 빵을 훔쳐 감옥에 갔던 장발장이 미리엘 주교에게 감화된 뒤 겪는 삶을 그린 작품은 무엇일까요?",
+    "answer": "레 미제라블",
+    "also": [],
+    "hint": "자베르 경감이 주인공을 끈질기게 쫓으며, 뮤지컬의 '민중의 노래'로도 유명합니다.",
+    "explain": "1862년에 발표한 장편 소설입니다.",
+    "path": "문화·예술 > 세계 문학 > 19세기 소설",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E1",
+       "text": "",
+       "why": "발표 연도만 덧붙여 작품에 대해 새로 얻는 것이 거의 없다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "레 미제라블"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1862년 소설",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1862년 소설",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A0%88_%EB%AF%B8%EC%A0%9C%EB%9D%BC%EB%B8%94&action=raw",
+       "quote": "[[1862년]]에 [[프랑스]]의 작가 [[빅토르 위고]]가 쓴"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Les_Mis%C3%A9rables&action=raw",
+      "quote": "[[historical fiction|historical novel]] by [[Victor Hugo]], first published on 31 March 1862"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1862년 발표",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1862년 발표",
+       "url": "https://en.wikipedia.org/w/index.php?title=Les_Mis%C3%A9rables&action=raw",
+       "quote": "first published on 31 March 1862"
+      }
+     ],
+     "line": {
+      "key": "exp10",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A0%88_%EB%AF%B8%EC%A0%9C%EB%9D%BC%EB%B8%94&action=raw",
+      "quote": "[[1862년]]에 [[프랑스]]의 작가 [[빅토르 위고]]가 쓴 [[소설]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1380,
+   "hash": "0dea472f7260efd9",
+   "card": {
+    "question": "지식에 지친 늙은 학자가 악마 메피스토펠레스와 계약을 맺는 괴테의 희곡은 무엇일까요?",
+    "answer": "파우스트",
+    "also": [],
+    "hint": "악마가 주는 것에 만족하면 그 순간 죽겠다고 약속한 학자가 주인공입니다.",
+    "explain": "《파우스트》는 메피스토펠레스가 주인공을 꾀어낼 수 있다며 하나님과 내기를 하는 데서 시작합니다.",
+    "path": "문화·예술 > 세계 문학 > 시·희곡",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"악마와 계약\"을 계약 내용으로 다시 말한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "파우스트"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 1379,
+   "hash": "ecd3e2ad19d2941d",
+   "card": {
+    "question": "노라가 남편과 아이들을 두고 떠나며 문 닫는 소리로 끝나 큰 논쟁을 일으킨 입센의 희곡은 무엇일까요?",
+    "answer": "인형의 집",
+    "also": [],
+    "hint": "주인공은 남편의 요양 여행비를 마련하려 아버지 서명을 위조해 돈을 빌렸습니다.",
+    "explain": "입센의 친구 로라 킬레르가 남편의 결핵 치료비를 몰래 빌렸다가 들켜 이혼당하고 정신병원에 들어간 실제 이야기가 바탕입니다.",
+    "path": "문화·예술 > 세계 문학 > 시·희곡",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "위조 사건은 작품 속 사연이라 모르는 사람에게 제목이 떠오르지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "인형의 집"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}

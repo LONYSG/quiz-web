@@ -1,0 +1,1631 @@
+{
+ "rev": "r4",
+ "batch": "material-07",
+ "cards": [
+  {
+   "id": 8639,
+   "hash": "55d5239774b16771",
+   "card": {
+    "question": "🕌🪔🐘💎 — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "타지마할",
+    "also": [],
+    "hint": "인도 아그라의 하얀 대리석 묘",
+    "explain": "이모지: 돔 사원 · 등불 · 코끼리 · 보석",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말에서 나라 · 도시를 덜어 명소(건축물)만 묻고, 흰 대리석 무덤이나 왕비를 그리워한 왕을 떠올리게 하는 이모지를 넣어 인도 전체와 다른 인도 사원을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "타지마할"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5646,
+   "hash": "5616aa0e8e5c4df2",
+   "card": {
+    "question": "몬테수마 2세가 다스리던 아스테카 제국을 무너뜨린 에스파냐 정복자는 누구일까요?",
+    "answer": "코르테스",
+    "also": [
+     "에르난 코르테스",
+     "에르난도 코르테스"
+    ],
+    "hint": "원주민 여성 도냐 마리나를 개인 통역으로 두었고, 뒤에 오악사카 계곡 후작 작위를 받았습니다.",
+    "explain": "1541년 에스파냐로 돌아갔으며, 6년 뒤 이질과 늑막염으로 세상을 떠났습니다.",
+    "path": "인문·사회 > 서양사 > 르네상스·대항해",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "통역과 작위는 코르테스를 이미 아는 사람만 이어 갈 수 있다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "죽음의 경위만 말해 정답이 누구인지와 이어지는 새 내용이 없음",
+       "by": "B"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1541년 귀국 6년 뒤 이질·늑막염",
+       "why": "맞는 사실: 코르테스는 1540년에 에스파냐로 돌아갔고 7년 뒤인 1547년에 세상을 떠났다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1541 귀국 후 6년 뒤 사망",
+       "why": "맞는 사실: 코르테스는 1540년에 에스파냐로 돌아갔고 7년 뒤인 1547년에 세상을 떠났다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "코르테스",
+    "에르난 코르테스",
+    "에르난도 코르테스"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1541년 귀국 6년 뒤 이질·늑막염",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1541년 귀국 6년 뒤 이질·늑막염",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hern%C3%A1n_Cort%C3%A9s&action=raw",
+       "quote": "where he died six years later of [[dysentery]] and [[pleurisy]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "wrong",
+      "url": "https://www.historytoday.com/archive/death-hernando-cortez",
+      "quote": "In 1540 he gave up and returned to Spain",
+      "gist": "귀국은 1540년(1541년은 알제 원정) · 1547년 12월 사망이라 귀국 7년 뒤. 스페인어 위키 본문도 \"En 1540 … siete años después\". 영문 위키의 1541·six years later 가 틀림. 질병(이질·늑막염)은 스페인어 위키와 일치"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1541 귀국 후 6년 뒤 사망",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1541 귀국 후 6년 뒤 사망",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hern%C3%A1n_Cort%C3%A9s&action=raw",
+       "quote": "where he died six years later of [[dysentery]] and [[pleurisy]]"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "wrong",
+      "url": "https://www.historytoday.com/archive/death-hernando-cortez",
+      "quote": "In 1540 he gave up and returned to Spain",
+      "gist": "귀국은 1540년(1541년은 알제 원정) · 1547년 12월 사망이라 귀국 7년 뒤. 스페인어 위키 본문도 \"En 1540 … siete años después\". 영문 위키의 1541·six years later 가 틀림. 질병(이질·늑막염)은 스페인어 위키와 일치"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2625,
+   "hash": "95c868e54f24b783",
+   "card": {
+    "question": "미국과 소련이 직접 싸우는 대신 대리전·군비 경쟁·우주 경쟁으로 맞선 국제 대립을 무엇이라 할까요?",
+    "answer": "냉전",
+    "also": [
+     "냉전 체제",
+     "냉전 시대"
+    ],
+    "hint": "2차 대전 직후부터 소련이 무너진 1991년까지 이어진 시기를 가리킵니다.",
+    "explain": "냉전기의 우주 경쟁은 1957년 소련이 스푸트니크를 발사하면서 시작됐습니다.",
+    "path": "인문·사회 > 서양사 > 20세기 서양",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "연대 범위만 알려 주며 같은 시기의 다른 흐름에도 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "냉전",
+    "냉전 체제",
+    "냉전 시대"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2차 대전 뒤부터 1991년까지",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2차 대전 뒤부터 1991년까지",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%83%89%EC%A0%84&action=raw",
+       "quote": "[[1991년]] 소련이 붕괴되면서 냉전은 종식되었고"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cold_War&action=raw",
+      "quote": "1947–1991 geopolitical rivalry between US and USSR"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1957년 스푸트니크로 우주 경쟁 시작",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1957년 스푸트니크로 우주 경쟁 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%83%89%EC%A0%84&action=raw",
+       "quote": "스푸트니크 호 발사로 미소 양국의 [[우주 경쟁]]이 시작되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "스푸트니크로 우주 경쟁 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%83%89%EC%A0%84&action=raw",
+       "quote": "스푸트니크 호 발사로 미소 양국의 [[우주 경쟁]]이 시작되었다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.history.com/articles/space-race",
+      "quote": "the Space Race that had begun with Sputnik’s launch in 1957",
+      "gist": "영문 위키 Space Race 는 1955년 위성 발사 선언을 시작으로 적음"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1945~1991",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1945~1991",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%83%89%EC%A0%84&action=raw",
+       "quote": "[[1945년]]부터 [[소련의 붕괴]]가 일어나기 전인 [[1991년]]까지"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cold_War&action=raw",
+      "quote": "1947–1991 geopolitical rivalry between US and USSR",
+      "gist": "시작을 1947로 적음 · 카드의 \"2차 대전 직후\"와는 맞음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3142,
+   "hash": "a2adee37a13eee09",
+   "card": {
+    "question": "유엔 안보리 상임이사국이 행사하면 절차 문제 외의 결의 채택을 막을 수 있는 권한은 무엇일까요?",
+    "answer": "거부권",
+    "also": [
+     "비토권",
+     "비토"
+    ],
+    "hint": "미국·영국·프랑스·러시아·중국 다섯 나라가 가진 힘입니다.",
+    "explain": "1992년 이후 이 권한을 가장 자주 행사한 나라는 러시아입니다.",
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 말한 상임이사국이 누구인지 나열할 뿐 답으로 가는 새 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "거부권",
+    "비토권",
+    "비토"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1992년 이후 러시아가 가장 자주",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1992년 이후 러시아가 가장 자주",
+       "url": "https://en.wikipedia.org/w/index.php?title=United_Nations_Security_Council_veto_power&action=raw",
+       "quote": "Since 1992, Russia has been the most frequent user of the veto"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1992년 이후 러시아가 최다",
+       "url": "https://en.wikipedia.org/w/index.php?title=United_Nations_Security_Council_veto_power&action=raw",
+       "quote": "Since 1992, Russia has been the most frequent user of the veto"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.securitycouncilreport.org/un-security-council-working-methods/the-veto.php",
+      "quote": "Russia cast 24 vetoes in this period, whereas the US has resorted to the veto 16 times since the end of the Cold War"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10724,
+   "hash": "6b63668f8d27eea7",
+   "card": {
+    "question": "을지문덕이 살수에서 중국군을 물리친 전투가 속한 여러 차례의 전쟁을 무엇이라고 할까요?",
+    "answer": "고구려-수 전쟁",
+    "also": [
+     "여수전쟁",
+     "고구려와 수나라의 전쟁",
+     "수·고구려 전쟁",
+     "고수전쟁"
+    ],
+    "hint": "침략을 이끈 양제는 즉위한 뒤 대운하도 건설했습니다.",
+    "explain": "고구려-수 전쟁에서 양제가 요하를 건너 보낸 군대는 약 30만 5천 명이었습니다. 그중 돌아온 사람은 2천7백 명에 불과했습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "양제가 요하를 건너 보낸 군대가 약 30만 5천 명(실은 살수까지 간 9군 별동대의 수 · 전체는 113만여)",
+       "why": "맞는 사실: 612년 전체 병력은 113만 3800명이고, 약 30만 5천 명은 그 가운데 평양을 치러 보낸 별동대 아홉 군의 수다. 이 별동대에서 2천7백 명만 돌아왔다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "고구려-수 전쟁",
+    "여수전쟁",
+    "고구려와 수나라의 전쟁",
+    "수·고구려 전쟁",
+    "고수전쟁"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "돌아온 사람 2천7백 명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "돌아온 사람 2천7백 명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B4%EC%88%98_%EB%8C%80%EC%B2%A9&action=raw",
+       "quote": "요동반도]]로 다시 돌아온 자는 겨우 2,700명이었다"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Salsu&action=raw",
+      "quote": "all but 2,700 Sui troops out of 305,000 men"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "양제가 요하를 건너 보낸 군대가 약 30만 5천 명(실은 살수까지 간 9군 별동대의 수 · 전체는 113만여)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C2%EC%B0%A8_%EA%B3%A0%EA%B5%AC%EB%A0%A4-%EC%88%98_%EC%A0%84%EC%9F%81&action=raw",
+       "quote": "처음 9군이 요에 도착할 때는 무려 30만 5천명"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "양제가 보낸 군대가 약 30만 5천 명(실은 별동대 아홉 군의 수 · 전체는 113만)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B4%EC%88%98_%EB%8C%80%EC%B2%A9&action=raw",
+       "quote": "1,133,800명의 병력으로 고구려의"
+      }
+     ],
+     "arb": {
+      "n": "g48",
+      "v": "wrong",
+      "why": "30만 5천은 평양으로 향한 별동대 아홉 군의 수다. 612년에 양제가 이끌고 요하를 건넌 전체 병력은 113만여 명이라 카드 문장은 전체 군대의 수로 읽힌다",
+      "right": "612년 전체 병력은 113만 3800명이고, 약 30만 5천 명은 그 가운데 평양을 치러 보낸 별동대 아홉 군의 수다. 이 별동대에서 2천7백 명만 돌아왔다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B4%EC%88%98_%EB%8C%80%EC%B2%A9&action=raw",
+      "quote": "이로써 평양성으로 향하는 별동대는 약 305,000명의 육군만이 남았다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 8033,
+   "hash": "e2ed61c8110f84a0",
+   "card": {
+    "question": "💪🦁🐍🏛️ — 이모지가 나타내는 세계 명작 동화·고전은?",
+    "answer": "헤라클레스",
+    "also": [
+     "헤라클레스의 12과업",
+     "헤라클레스 12과업"
+    ],
+    "hint": "그리스 신화 최강의 영웅과 열두 가지 과업",
+    "explain": "이모지: 괴력 · 사자 · 뱀 · 신전",
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 그리스 신화 속 영웅(인물)으로 고친다. 이모지는 그대로 두어도 된다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "헤라클레스",
+    "헤라클레스의 12과업",
+    "헤라클레스 12과업",
+    "헤르쿨레스",
+    "허큘리스"
+   ],
+   "values": {
+    "addAlso": [
+     "헤르쿨레스",
+     "허큘리스"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 10723,
+   "hash": "93d50bff9feefcaf",
+   "card": {
+    "question": "강감찬이 귀주에서 요나라 군대를 크게 물리친 전투를 포함해 세 차례에 걸쳐 벌어진 전쟁 전체를 무엇이라고 할까요?",
+    "answer": "고려-거란 전쟁",
+    "also": [
+     "거란의 고려 침입",
+     "거란-고려 전쟁",
+     "거란 침입",
+     "여요전쟁"
+    ],
+    "hint": "앞선 침공 때 현종은 도성을 떠나 피신해야 했습니다.",
+    "explain": "고려-거란 전쟁에서 요나라 군은 도성을 약탈하고 불태웠지만 귀주에서는 거의 전멸했습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E4",
+       "text": "",
+       "why": "서로 다른 침공의 일을 한 문장에 '불태웠지만 … 전멸'로 이어 한 번의 원정처럼 읽힌다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "고려-거란 전쟁",
+    "거란의 고려 침입",
+    "거란-고려 전쟁",
+    "거란 침입",
+    "여요전쟁"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "도성을 불태운 요군이 귀주에서 전멸한 듯 이어 씀(불태움은 앞선 침공 · 귀주는 뒤의 침공)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%A0%A4-%EA%B1%B0%EB%9E%80_%EC%A0%84%EC%9F%81&action=raw",
+       "quote": "1010년(현종 1년) 11월 강조(康兆)가 목종을 시해한 죄를 묻는다는 구실로"
+      }
+     ],
+     "arb": {
+      "n": "g50",
+      "v": "ok",
+      "why": "도성 약탈 · 방화는 앞선 침공, 귀주의 패배는 마지막 침공의 일로 둘 다 이 전쟁 안에서 있었다. 카드는 전쟁 전체를 두고 말했을 뿐 같은 침공이라 하지 않았고, 힌트도 \"앞선 침공 때\"라고 가른다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Goryeo%E2%80%93Khitan_War&action=raw",
+      "quote": "was forced to flee the capital, which was sacked and burnt by the Liao"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10183,
+   "hash": "ed4636421012d4fc",
+   "card": {
+    "question": "제2차 세계대전 당시 미국 군수 공장에서 일한 여성들을 대표하는 문화적 상징은 무엇일까요?",
+    "answer": "리벳공 로지",
+    "also": [
+     "로지 더 리베터",
+     "로지 리베터"
+    ],
+    "hint": "공장뿐 아니라 조선소에서 일한 여성들도 떠올리게 하는 상징입니다.",
+    "explain": "리벳공 로지와 훗날 연결된 밀러의 포스터는 이미 일하고 있던 노동자들을 독려하려고 만들었습니다. 이 포스터는 1980년대 초에야 다시 주목받으며 유명해졌습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "공장에서 조선소로 넓힐 뿐 이름을 떠올릴 장면이 없다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "'공장뿐 아니라 조선소에서 일한 여성들'은 질문의 군수 공장 여성을 다시 말한 것",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "리벳공 로지",
+    "로지 더 리베터",
+    "로지 리베터"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1980년대 초 다시 주목",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1980년대 초 다시 주목",
+       "url": "https://en.wikipedia.org/w/index.php?title=We_Can_Do_It!&action=raw",
+       "quote": "It was rediscovered in the early 1980s and widely reproduced"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1980년대 초 재발견",
+       "url": "https://en.wikipedia.org/w/index.php?title=We_Can_Do_It!&action=raw",
+       "quote": "It was rediscovered in the early 1980s and widely reproduced"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rosie_the_Riveter&action=raw",
+      "quote": "It was only later, in the early 1980s, that the Miller poster was rediscovered and became famous"
+     }
+    },
+    {
+     "at": "q",
+     "text": "2차 대전 미국 공장 여성을 대표하는 상징",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2차 대전 미국 공장 여성을 대표하는 상징",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rosie_the_Riveter&action=raw",
+       "quote": "who represents the women who worked in the factories and shipyards during [[World War II]]"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EB%B2%B3%EA%B3%B5_%EB%A1%9C%EC%A7%80&action=raw",
+      "quote": "[[미국]]의 군수 공장에서 일한 여성들을 대표하는 문화적 상징이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10893,
+   "hash": "41b67ba4c3f827b7",
+   "card": {
+    "question": "전쟁으로 식량이 부족할 때 사람마다 정해진 양만 받을 수 있게 한 제도는 무엇일까요?",
+    "answer": "배급제",
+    "also": [
+     "전시 배급",
+     "배급",
+     "전시 배급제",
+     "식량 배급제",
+     "배급 제도"
+    ],
+    "hint": "제1차 세계대전 당시 영국에서는 소비자마다 이용할 가게가 정해져 있었습니다.",
+    "explain": "영국은 1918년 7월 버터와 고기, 설탕 등을 받을 때 쓰는 배급 수첩을 도입했습니다. 유럽의 다른 많은 곳과 달리 영국의 전시 배급 품목에는 빵이 없었습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제1차 세계대전",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "영국의 가게 지정 일화는 배급이라는 이름으로 새로 데려가지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "배급제",
+    "전시 배급",
+    "배급",
+    "전시 배급제",
+    "식량 배급제",
+    "배급 제도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1차 대전 때 영국 소비자마다 가게가 정해짐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "1차 대전 때 영국 소비자마다 가게가 정해짐"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "소비자마다 가게가 정해짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rationing_in_the_United_Kingdom&action=raw",
+       "quote": "Each consumer was tied to a retailer."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.1900s.org.uk/1918-food-rationing.htm",
+      "quote": "individuals were required to register … with a retailer for meat, butter and sugar"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1918년 7월 버터·고기·설탕 배급 수첩",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1918년 7월 버터·고기·설탕 배급 수첩",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rationing_in_the_United_Kingdom&action=raw",
+       "quote": "ration books were introduced in July 1918 for butter, margarine, lard, meat, and sugar"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1918년 7월 수첩 도입",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rationing_in_the_United_Kingdom&action=raw",
+       "quote": "ration books were introduced in July 1918 for butter, margarine, lard, meat, and sugar"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.tastesofhistory.co.uk/post/the-home-front-and-rationing",
+      "quote": "Ration books were introduced on July 15th, 1918 for butter, margarine, lard, meat, and sugar"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12522,
+   "hash": "4658698de42a6d7b",
+   "card": {
+    "question": "말을 탄 사람이 자세를 잡을 수 있도록 안장 양옆에 달아 쓰는 받침은 무엇일까요?",
+    "answer": "등자",
+    "also": [
+     "발걸이"
+    ],
+    "hint": "전차와 안장에 이어 말의 전쟁 활용을 넓힌 장비로 꼽힙니다.",
+    "explain": "등자는 4세기 중국 진나라에서 발명됐고 5세기 무렵에는 중국에 널리 퍼졌습니다. 이후 유라시아 중앙부의 유목민을 통해 7~8세기에 유럽까지 전해졌습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "말 전쟁 장비라는 갈래만 알려 주어 안장·편자와 가르지 못한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "등자",
+    "발걸이",
+    "말등자"
+   ],
+   "values": {
+    "addAlso": [
+     "말등자"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "4세기 진나라 발명·5세기 보급·7~8세기 유럽",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "4세기 진나라 발명·5세기 보급·7~8세기 유럽",
+       "url": "https://en.wikipedia.org/w/index.php?title=Stirrup&action=raw",
+       "quote": "during the 4th century, was in common use throughout China by the 5th century"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "4세기 진나라 발명(문서끼리 다름 — 한국어 문서는 기원전 4세기 유목민)"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%93%B1%EC%9E%90&action=raw",
+      "quote": "등자는 기원전 4세기경 북방 유목민족들이 처음 개발했다고 전해지는데",
+      "gist": "국문 위키는 기원전 4세기 유목민 · 중국 2~3세기 사용. 영문 Horses in warfare 는 쌍 등자가 322년경 진나라에 처음 나타났다고 해 영문 쪽과 맞음. \"4세기 발명\"은 쌍 등자 기준일 때만 섬"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "7~8세기 유럽 전래",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "7~8세기 유럽 전래",
+       "url": "https://en.wikipedia.org/w/index.php?title=Stirrup&action=raw",
+       "quote": "to Europe through the [[Eurasian nomads|nomadic peoples]]"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Horses_in_warfare&action=raw",
+      "quote": "stirrups were known in Europe in the 8th century"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1955,
+   "hash": "1ac4897388fdf946",
+   "card": {
+    "question": "진홍색 비행기를 몰고 제1차 세계대전에서 공식 80승을 거둔 독일 조종사의 별명은 무엇일까요?",
+    "answer": "붉은 남작",
+    "also": [
+     "리히트호펜",
+     "레드 바론"
+    ],
+    "hint": "그가 이끈 비행대는 화려한 기체 색 때문에 '날아다니는 서커스'로 불렸습니다.",
+    "explain": "원래 기병이었다가 1915년 항공대로 옮겼으며, 1918년 프랑스에서 격추돼 전사했습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제1차 세계대전",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "비행대의 별명은 답을 아는 사람에게만 이어진다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "붉은 남작",
+    "레드 바론"
+   ],
+   "values": {
+    "removeAlso": [
+     "리히트호펜"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "공식 80승의 독일 조종사 별명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "공식 80승의 독일 조종사 별명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%ED%94%84%EB%A0%88%ED%8A%B8_%ED%8F%B0_%EB%A6%AC%ED%9E%88%ED%8A%B8%ED%98%B8%ED%8E%9C_%EB%82%A8%EC%9E%91&action=raw",
+       "quote": "80번의 [[항공전]] 승리를 공식적으로 인정받은"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Manfred_von_Richthofen&action=raw",
+      "quote": "being officially credited with 80"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1차 대전 공식 80승 조종사",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1차 대전 공식 80승 조종사",
+       "url": "https://en.wikipedia.org/w/index.php?title=Manfred_von_Richthofen&action=raw",
+       "quote": "being officially credited with 80"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%ED%94%84%EB%A0%88%ED%8A%B8_%ED%8F%B0_%EB%A6%AC%ED%9E%88%ED%8A%B8%ED%98%B8%ED%8E%9C_%EB%82%A8%EC%9E%91&action=raw",
+      "quote": "80번의 [[항공전]] 승리를 공식적으로 인정받은"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7048,
+   "hash": "d483c8c1c9412caf",
+   "card": {
+    "question": "1961년 설립돼 경제 발전과 세계 무역을 촉진하며, 한국이 1996년 가입한 국제기구의 영어 약자는 무엇일까요?",
+    "answer": "OECD",
+    "also": [
+     "경제협력개발기구",
+     "오이시디",
+     "오이씨디"
+    ],
+    "hint": "본부는 프랑스 파리의 라 뮈에트 성에 있습니다.",
+    "explain": "전신은 마셜 플랜 원조를 배분하던 유럽경제협력기구입니다. 미국과 캐나다는 전신 기구의 옵서버였다가 새 기구의 정회원이 됐습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "본부 건물 이름은 모르는 사람에게 기구를 떠올리게 하지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "OECD",
+    "경제협력개발기구",
+    "오이시디",
+    "오이씨디"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1961년 설립, 경제 발전과 세계 무역 촉진",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1961년 설립, 경제 발전과 세계 무역 촉진",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%A0%9C%ED%98%91%EB%A0%A5%EA%B0%9C%EB%B0%9C%EA%B8%B0%EA%B5%AC&action=raw",
+       "quote": "경제 발전과 [[국제무역|세계 무역]]을 촉진하기 위해 1961년에 설립되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1961년 설립 · 세계 무역 촉진",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%A0%9C%ED%98%91%EB%A0%A5%EA%B0%9C%EB%B0%9C%EA%B8%B0%EA%B5%AC&action=raw",
+       "quote": "세계 무역]]을 촉진하기 위해 1961년에 설립되었다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=OECD&action=raw",
+      "quote": "It was founded in 1961 to stimulate economic progress and [[international trade|world trade]]"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "한국이 1996년부터 2000년 사이 가입",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "한국이 1996년부터 2000년 사이 가입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%A0%9C%ED%98%91%EB%A0%A5%EA%B0%9C%EB%B0%9C%EA%B8%B0%EA%B5%AC&action=raw",
+       "quote": "[[대한민국]]과 멕시코가 1996년에서 2000년 사이에 OECD 회원국이 되었다"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Korea&action=raw",
+      "quote": "the most industrialized member country of the OECD, which it joined in 1996"
+     }
+    },
+    {
+     "at": "q",
+     "text": "한국 1996년 가입",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "한국 1996년 가입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%A0%9C%ED%98%91%EB%A0%A5%EA%B0%9C%EB%B0%9C%EA%B8%B0%EA%B5%AC&action=raw",
+       "quote": "[[대한민국]]과 멕시코가 1996년에서 2000년 사이에 OECD 회원국이 되었다"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Korea&action=raw",
+      "quote": "the most industrialized member country of the OECD, which it joined in 1996"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6739,
+   "hash": "bfe32bf55958f4e6",
+   "card": {
+    "question": "분쟁 지역과 전염병 현장에 의료진을 보내는 국제 민간 구호 단체로, 1999년 노벨 평화상을 받은 곳은 어디일까요?",
+    "answer": "국경 없는 의사회",
+    "also": [
+     "MSF",
+     "메드생 상 프롱티에르",
+     "닥터스 위드아웃 보더스"
+    ],
+    "hint": "1971년 프랑스에서 두 의료인 모임이 합쳐 출발했습니다.",
+    "explain": "공동 창립자 베르나르 쿠슈네르는 훗날 프랑스 외무·유럽부 장관을 지냈습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "창립 사연은 이름을 떠올리게 하는 장면이 아니다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "창립자 한 사람의 훗날 장관 경력만 말해 단체에 대해 새로 얻는 것이 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "국경 없는 의사회",
+    "MSF",
+    "메드생 상 프롱티에르",
+    "닥터스 위드아웃 보더스"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1971년 두 의료인 모임이 합쳐 출발",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1971년 두 의료인 모임이 합쳐 출발",
+       "url": "https://en.wikipedia.org/w/index.php?title=M%C3%A9decins_Sans_Fronti%C3%A8res&action=raw",
+       "quote": "the two groups of colleagues merged to form"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1971년 두 모임 합쳐 출발",
+       "url": "https://en.wikipedia.org/w/index.php?title=M%C3%A9decins_Sans_Fronti%C3%A8res&action=raw",
+       "quote": "On 22 December 1971, the two groups of colleagues merged"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://msf.org.uk/founding",
+      "quote": "Recamier and Kouchner, who had been attempting to start an emergency medical-response group themselves, jumped at the chance.",
+      "gist": "1971년 Tonus 기자들의 호소에 따로 의료팀을 만들려던 의사들이 합류했다는 설명"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10891,
+   "hash": "ccaa383deb7c7086",
+   "card": {
+    "question": "제1차 세계대전에서 프랑스와 벨기에에 걸쳐 형성된 전선을 무엇이라고 할까요?",
+    "answer": "서부 전선",
+    "also": [],
+    "hint": "1914년 11월 말에는 스위스 접경의 벨포트에서 영국 해협까지 이어졌습니다.",
+    "explain": "서부 전선에서는 1914년 9월 마른 전투를 계기로 전쟁의 양상이 바뀌었습니다. 병사들이 대열을 지어 정면으로 맞붙던 싸움이 땅을 파고 버티는 참호전이 됐습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제1차 세계대전",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 프랑스·벨기에 범위를 양 끝 지명으로 다시 말한다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "서부 전선"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "프랑스와 벨기에의 1차 대전 전선",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "프랑스와 벨기에의 1차 대전 전선",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%B6%80_%EC%A0%84%EC%84%A0_(%EC%A0%9C1%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84)&action=raw",
+       "quote": "|장소=[[프랑스]] 북동부, [[벨기에]] 전역"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "프랑스와 벨기에에 걸친 전선",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%B6%80_%EC%A0%84%EC%84%A0_(%EC%A0%9C1%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84)&action=raw",
+       "quote": "[[프랑스]]와 [[벨기에]]의 전선이었다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Western_Front_(World_War_I)&action=raw",
+      "quote": "Theatre of World War I in France and Belgium"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1914년 11월 말 벨포트에서 영국 해협까지",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1914년 11월 말 벨포트에서 영국 해협까지",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%B6%80_%EC%A0%84%EC%84%A0_(%EC%A0%9C1%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84)&action=raw",
+       "quote": "11월 말 전선은 [[스위스]] 접경의 [[벨포트]]에서 [[영국 해협]]까지 뻗어 있었다"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1914년 11월 말 벨포트에서 영국 해협까지"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "영국 해협~스위스 국경까지는 영국 국립육군박물관(nam.ac.uk) · 독일어 위키에도 있으나 \"11월 말 · 벨포트\"를 말하는 다른 문서는 못 찾음(영문 위키 Western Front·Race to the Sea·Belfort, 한국어 위키 바다로의 경주, New World Encyclopedia). 벨포르는 국경에서 조금 떨어진 도시"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8916,
+   "hash": "57066e7436bd8deb",
+   "card": {
+    "question": "나폴레옹의 마지막 전투로 제7차 대프랑스 동맹의 두 군대에 패한 싸움은 무엇일까요?",
+    "answer": "워털루 전투",
+    "also": [
+     "워털루"
+    ],
+    "hint": "당시 프랑스에서는 몽생장 전투라고도 불렀습니다.",
+    "explain": "지금은 한 지명으로 널리 알려져 있지만 전투를 가리키는 이름은 하나가 아니었습니다. 프랑스에서는 몽생장이라는 지명을 썼고, 라벨알리앙스라는 여관 이름에서 따온 명칭도 있었습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "낯선 옛 이름은 워털루로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "힌트의 '몽생장'을 해설이 다시 말한다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "워털루 전투",
+    "워털루"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "제7차 대프랑스 동맹 두 군대에 패함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "제7차 대프랑스 동맹 두 군대에 패함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Waterloo&action=raw",
+       "quote": "was defeated by two armies of the [[Seventh Coalition]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "나폴레옹의 마지막 전투 · 두 군대에 패함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Waterloo&action=raw",
+       "quote": "was defeated by two armies of the [[Seventh Coalition]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.nam.ac.uk/explore/battle-waterloo",
+      "quote": "Two armies - the Prussians, led by Field Marshal Gebhard von Blücher, and an Anglo-Allied force, under Field Marshal the Duke of Wellington",
+      "gist": "제7차 동맹 명칭은 영문 위키 Hundred Days 에서도 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": 469,
+   "hash": "52b2079a3039dfa9",
+   "card": {
+    "question": "트로이 전쟁에서 헥토르를 쓰러뜨린 영웅으로, 어머니가 스틱스 강에 담글 때 잡았던 부위만 약점으로 남았다는 인물은 누구일까요?",
+    "answer": "아킬레우스",
+    "also": [
+     "아킬레스"
+    ],
+    "hint": "호메로스의 서사시에 등장하는 그리스 진영의 으뜸 전사입니다.",
+    "explain": "아킬레스건이라는 이름은 그리스 영웅 아킬레우스의 이름에서 왔습니다. 그에게 단 한 곳의 약점이 있었다는 이야기는 치명적인 약점을 가리키는 표현으로도 남았습니다.",
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "호메로스의 그리스 진영 으뜸 전사는 오디세우스·아이아스 같은 이웃에도 걸치는 일반 소개",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아킬레우스",
+    "아킬레스"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "호메로스 서사시의 그리스 최고 전사",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "호메로스 서사시의 그리스 최고 전사",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%ED%82%AC%EB%A0%88%EC%9A%B0%EC%8A%A4&action=raw",
+       "quote": "그리스 최고 용사인 정통 아킬레스 캐릭터"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "호메로스 서사시의 영웅",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%ED%82%AC%EB%A0%88%EC%9A%B0%EC%8A%A4&action=raw",
+       "quote": "《일리아스》는 트로이아 전쟁에서 아킬레우스의 행적에 대한 가장 유명한 서사시이다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Achilles&action=raw",
+      "quote": "was known as being the greatest of all the [[Achaeans (Homer)|Greek]] warriors. The central character in [[Homer]]'s ''[[Iliad]]''"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9629,
+   "hash": "3df7715ac54ce6ae",
+   "card": {
+    "question": "그리스 신화에서 사람의 몸을 가구 크기에 억지로 맞췄다는 이야기를 빗대어 모든 대상을 한 기준에 끼워 맞추는 일을 무엇이라고 할까요?",
+    "answer": "프로크루스테스의 침대",
+    "also": [],
+    "hint": "테세우스가 이 이야기 속 인물을 만난 것은 아테네로 향하는 길의 마지막 모험에서였습니다.",
+    "explain": "‘프로크루스테스의 침대’라는 말의 바탕이 된 신화가 전해집니다. 프로크루스테스는 지나가는 사람에게 하룻밤 쉬어 가라며 침대를 내주고는, 사람의 몸을 침대 길이에 억지로 맞췄습니다. 플루타르코스의 이야기에서는 테세우스가 그 자신에게도 같은 벌을 주어 그를 처치합니다.",
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "앞 두 문장이 질문의 '몸을 가구 크기에 맞췄다'를 되풀이한다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "프로크루스테스의 침대"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 1949,
+   "hash": "582b3cd3766acc0e",
+   "card": {
+    "question": "제1차 세계대전에서 대규모로 쓰인 화학 무기로, 독일군이 이프르에서 살상용 염소를 퍼뜨린 사례가 유명한 것은 무엇일까요?",
+    "answer": "독가스",
+    "also": [
+     "화학무기"
+    ],
+    "hint": "프리츠 하버가 개발과 무기화에 관여해 ‘화학전의 아버지’라고도 불립니다.",
+    "explain": "1925년 제네바 의정서는 국가 사이의 화학전을 금지했습니다. 대전 중 사용도 이미 헤이그 선언과 협약을 어긴 것이었습니다.",
+    "path": "인문·사회 > 전쟁·군사사 > 제1차 세계대전",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q5",
+       "text": "",
+       "why": "\"살상용 염소를 퍼뜨린 사례가 유명한 것은 무엇\"이라 염소 가스로도 읽힌다(가림 답 둘 다 염소 가스) / 모자란 단서: 염소 같은 낱낱의 가스를 묻는지 갈래 전체를 묻는지 말해 주는 구절",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "화학 무기를 만든 사람이라는 말로 질문을 되풀이한다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "하버의 별칭 '화학전의 아버지'는 그 사람을 아는 사람에게만 이어진다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "독가스"
+   ],
+   "values": {
+    "removeAlso": [
+     "화학무기"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1915년 독일군이 이프르에서 염소를 살포",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1915년 독일군이 이프르에서 염소를 살포",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%BC%EC%86%8C_(%EC%9B%90%EC%86%8C)&action=raw",
+       "quote": "염소 기체는 1915년 4월 22일 2차 이프르 전투에서 독일군이 처음으로 화학 무기로 사용하였다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Second_Battle_of_Ypres&action=raw",
+      "quote": "On 22 April 1915 at about {{nowrap|5:00 p.m.}}, the 4th Army released {{cvt|168|LT}} of [[chlorine]] gas"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1925년 제네바 의정서가 국가 간 화학전 금지",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1925년 제네바 의정서가 국가 간 화학전 금지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Chemical_weapons_in_World_War_I&action=raw",
+       "quote": "it only prohibited state-to-state chemical warfare"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1925년 의정서가 국가 간 화학전 금지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Chemical_weapons_in_World_War_I&action=raw",
+       "quote": "it only prohibited state-to-state chemical warfare"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Geneva_Protocol&action=raw",
+      "quote": "This is now understood to be a general prohibition on chemical weapons and biological weapons between state parties"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4232,
+   "hash": "3a0725ce7d6ff8ad",
+   "card": {
+    "question": "수컷이 요란하게 울고 나무줄기에 허물을 남기며, 북미의 일부 종류는 땅속에서 13년이나 17년을 자라는 곤충은 무엇일까요?",
+    "answer": "매미",
+    "also": [
+     "주기매미"
+    ],
+    "hint": "북아메리카 동부의 주기종은 한꺼번에 대량으로 나타납니다.",
+    "explain": "주기매미의 13년·17년이라는 소수 주기가 천적을 피하는 데 유리하다는 가설이 있습니다. 대량 발생은 천적이 모두 먹지 못하게 하는 적응으로 설명됩니다.",
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "북아메리카 주기종이 떼로 나온다는 사실은 답을 모르는 사람에게 매미의 모습이나 소리를 새로 떠올리게 하지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "떼로 한꺼번에 나타난다는 것은 메뚜기 같은 다른 곤충에도 맞고, 북미 주기종이라는 말은 질문의 13·17년을 다시 가리킨다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "매미"
+   ],
+   "values": {
+    "removeAlso": [
+     "주기매미"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "북미 일부는 13년·17년을 땅속에서 자란다",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "북미 일부는 13년·17년을 땅속에서 자란다",
+       "url": "https://en.wikipedia.org/w/index.php?title=Periodical_cicadas&action=raw",
+       "quote": "the 13- and 17-year cicadas"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "13년·17년 땅속에서 자람",
+       "url": "https://en.wikipedia.org/w/index.php?title=Periodical_cicadas&action=raw",
+       "quote": "In the spring of their 13th or 17th"
+      }
+     ],
+     "line": {
+      "key": "q3",
+      "v": "ok",
+      "url": "https://cicadas.uconn.edu/",
+      "quote": "Periodical cicada nymphs live underground for 13 or 17 years"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3823,
+   "hash": "6621aa445df64ae5",
+   "card": {
+    "question": "목표와 우선순위, 재원과 기한을 구체적으로 밝혀 당선 뒤 이행 여부를 따질 수 있게 한 선거 공약을 무엇이라고 할까요?",
+    "answer": "매니페스토",
+    "also": [],
+    "hint": "말뿐인 약속과 구별해, 당선자가 공약을 지켰는지 평가하는 시민운동의 이름에도 쓰입니다.",
+    "explain": "매니페스토는 '분명히 드러난'이라는 뜻의 라틴어에서 온 말입니다. 마르크스와 엥겔스의 『공산당 선언』 원제에도 같은 뿌리의 낱말이 들어 있습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "당선자가 공약을 지켰는지 평가한다는 말은 질문의 \"당선 뒤 이행 여부를 따질 수 있게\"를 다시 말한 것이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "매니페스토",
+    "매니페스토 공약"
+   ],
+   "values": {
+    "addAlso": [
+     "매니페스토 공약"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "당선자의 공약 이행을 평가하는 시민운동 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "당선자의 공약 이행을 평가하는 시민운동 이름"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "공약 이행을 평가하는 시민운동의 이름"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://manifesto.or.kr/",
+      "quote": "선거공약을 기록하고 주기적으로 평가하겠습니다",
+      "gist": "한국매니페스토실천본부 첫 화면. 한국민족문화대백과(E0080732)도 매니페스토운동의 공약 이행률 확인을 말함"
+     }
+    }
+   ]
+  }
+ ]
+}
