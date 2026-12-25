@@ -1,0 +1,2783 @@
+{
+ "rev": "r4",
+ "batch": "review-07-2",
+ "cards": [
+  {
+   "id": 12587,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12587,
+    "hash": "dc2bba39a07c6d0a",
+    "grade": 3,
+    "path": "인문·사회 > 사회 제도 > 인구·통계 개념",
+    "original": {
+     "question": "나이와 성별에 따라 생존과 사망률을 정리하고 앞으로 평균 몇 년을 더 살 수 있는지 계산하는 데 쓰는 인구 통계 자료는 무엇일까요?",
+     "answer": "생명표",
+     "also": [
+      "사망표",
+      "사망생존표",
+      "사망생잔표"
+     ],
+     "hint": "직장에서 정년을 정할 때 기초 자료로 쓰이기도 합니다.",
+     "explain": "생명표는 추계인구와 출생·사망자 수를 바탕으로 만듭니다. 계산할 때는 10만 명이 동시에 태어나고 국경을 넘는 인구 이동은 없다고 가정합니다."
+    },
+    "answerScope": {
+     "kind": "인구 통계표의 이름",
+     "mustDistinguish": [
+      "인구 추계·인구 동태 통계 — 나이별 죽을 확률과 남은 햇수를 표로 정리한 것인지로 가름",
+      "경험생명표(보험용)는 같은 갈래"
+     ],
+     "finalAnswers": [
+      "생명표",
+      "사망표",
+      "사망생존표",
+      "사망생잔표"
+     ]
+    },
+    "purpose": "이 답을 알면 보험료 계산이나 남은 햇수 통계가 무엇을 바탕으로 하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "나이·성별에 따른 생존과 죽는 비율을 정리해 앞으로 더 살 햇수를 계산하는 인구 자료"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "추계인구와 출생·사망자 수가 바탕, 10만 명 동시 출생·국경 이동 없음 가정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "정년을 정할 때 기초 자료",
+      "why": "정년 자료는 다른 통계에도 맞아 좁혀지지 않음",
+      "direction": "보험회사가 보험료를 매길 때의 쓰임(F1)과, 나이마다 한 줄씩 다음 생일 전에 숨질 확률을 적은 표라는 모양(F2)으로 잇기. 확률 말은 질문과 겹치므로 \"나이마다 한 줄\" 장면을 앞세우기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "보험회사의 계리인은 보험 상품의 값을 매기려고 앞으로의 죽음·질병 같은 일을 예측하며, 이때 이런 표를 쓴다",
+      "scope": {
+       "who": "보험계리",
+       "limit": "보험 상품 가격 산정 문맥"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "나이마다 그 나이의 사람이 다음 생일 전에 숨질 확률을 보여 주는 표다",
+      "scope": {
+       "who": "이 표",
+       "limit": "보험계리·인구학의 정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Life_table&action=raw",
+      "quote": "In order to price [[insurance]] products, and ensure the solvency of insurance companies through adequate reserves, actuaries must develop projections of future insured events"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Life_table&action=raw",
+      "quote": "is a table which shows, for each age, the probability that a person of that age will die before their next birthday"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "생명표",
+      "사망표",
+      "사망생존표",
+      "사망생잔표",
+      "생명",
+      "사망",
+      "생존",
+      "생잔"
+     ],
+     "paraphrase": [
+      "목숨 표",
+      "죽음의 표",
+      "살고 죽는 표",
+      "mortality table",
+      "life table"
+     ],
+     "claims": [
+      "정년이 이 표만으로 정해진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12587,
+    "status": "written",
+    "hint": "보험회사가 보험 상품의 값을 매길 때 쓰는 표입니다. 나이마다 그 나이의 사람이 다음 생일 전에 숨질 확률이 적혀 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "보험회사가 보험 상품의 값을 매길 때 쓰는 표입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "나이마다 그 나이의 사람이 다음 생일 전에 숨질 확률이 적혀 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6107,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6107,
+    "hash": "1d25b67595b6ded9",
+    "grade": 2,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+    "original": {
+     "question": "미국 루이지애나주 미시시피강 가에 있으며, 재즈의 탄생지와 마르디 그라 축제로 유명한 도시는 어디일까요?",
+     "answer": "뉴올리언스",
+     "also": [
+      "뉴올리언즈"
+     ],
+     "hint": "'근심이 잊어버린 도시'라는 별칭은 주민들의 느긋하고 근심 없어 보이는 기질을 가리킵니다.",
+     "explain": "이 도시의 별칭 '빅 이지'는 20세기 초 음악가들이 이곳에서 일거리를 쉽게 구했던 데서 나왔을 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "미국의 도시",
+     "mustDistinguish": [
+      "같은 루이지애나의 배턴루지 — 재즈 발상지·초승달 별칭으로 가름",
+      "멤피스·시카고(음악 도시) — 마르디 그라·프렌치 쿼터로 가름"
+     ],
+     "finalAnswers": [
+      "뉴올리언스",
+      "뉴올리언즈",
+      "누벨오를레앙"
+     ]
+    },
+    "purpose": "이 답을 알면 재즈와 크리올 문화가 어디서 자랐는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "루이지애나 미시시피강 가, 재즈 탄생지와 마르디 그라 축제"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "별칭 빅 이지의 유래(음악가들이 일거리를 쉽게 구함)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "근심이 잊어버린 도시",
+      "why": "별칭 풀이가 이름으로 이어지지 않고 번역 투",
+      "direction": "루이 암스트롱이 태어나 자란 곳(F1)이나 검보·잠발라야 같은 크리올 음식(F2), 강 물길 모양에서 온 초승달 별칭(F3)으로 떠올리게",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "루이 암스트롱은 이 도시에서 태어나 자랐다",
+      "scope": {
+       "who": "루이 암스트롱",
+       "limit": "출생·성장"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 도시는 에투페·잠발라야·검보 같은 크리올 요리로 알려져 있다",
+      "scope": {
+       "who": "이 도시의 음식",
+       "limit": "대표 요리의 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "초승달 도시라는 별칭은 도시를 감싸고 지나가는 미시시피강 하류의 물길에서 왔다",
+      "scope": {
+       "who": "별칭 Crescent City",
+       "limit": "별칭 하나"
+      },
+      "certainty": "fact",
+      "causal": "문서: 별칭은 도시를 감싸고 지나는 미시시피강 하류의 흐름을 가리킨다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Louis_Armstrong&action=raw",
+      "quote": "Armstrong was born and raised in [[New Orleans]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%89%B4%EC%98%AC%EB%A6%AC%EC%96%B8%EC%8A%A4&action=raw",
+      "quote": "[[잠발라야]]와 [[검보]] 같은 크리올 요리"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=New_Orleans&action=raw",
+      "quote": "''Crescent City'', alluding to the course of the [[Lower Mississippi River]] around and through the city."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "뉴올리언스",
+      "뉴올리언즈",
+      "누벨오를레앙",
+      "올리언스",
+      "올리언즈",
+      "오를레앙",
+      "누벨"
+     ],
+     "paraphrase": [
+      "새 오를레앙",
+      "New Orleans",
+      "NOLA"
+     ],
+     "claims": [
+      "빅 이지 유래를 단정",
+      "재즈를 암스트롱이 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6107,
+    "status": "written",
+    "hint": "루이 암스트롱이 태어나 자란 곳입니다. 검보와 잠발라야 같은 크리올 요리로도 잘 알려져 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "루이 암스트롱이 태어나 자란 곳입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "검보와 잠발라야 같은 크리올 요리로도 잘 알려져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6758,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6758,
+    "hash": "7e9ca897d7df4b57",
+    "grade": 1,
+    "path": "인문·사회 > 사회 제도 > 인구·통계 개념",
+    "original": {
+     "question": "원을 부채꼴 조각으로 나누어 각 항목이 전체에서 차지하는 비율을 보여 주는 도표는 무엇일까요?",
+     "answer": "원그래프",
+     "also": [
+      "파이 차트",
+      "파이그래프",
+      "원형 그래프",
+      "원형 차트"
+     ],
+     "hint": "1801년 플레이페어의 『통계 요람』에 실린 것이 알려진 가장 이른 예로 꼽힙니다.",
+     "explain": "초기 도표 중 하나는 튀르크 제국 영토가 아시아·유럽·아프리카에 나뉜 비율을 그렸습니다."
+    },
+    "answerScope": {
+     "kind": "통계 도표의 이름",
+     "mustDistinguish": [
+      "막대그래프·띠그래프 — 원을 조각내는 모양으로 가름",
+      "도넛형 — 가운데를 비운 변형"
+     ],
+     "finalAnswers": [
+      "원그래프",
+      "파이 차트",
+      "파이그래프",
+      "원형 그래프",
+      "원형 차트",
+      "원도표",
+      "원그림표",
+      "부채꼴 그림표"
+     ]
+    },
+    "purpose": "이 답을 알면 전체에서 각 몫이 얼마인지 보여 주는 자료를 읽을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "원을 부채꼴 조각으로 나눠 항목별 비율을 보여 줌"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "초기 예가 튀르크 제국 영토의 대륙별 비율"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "플레이페어의 통계 요람",
+      "why": "인물·책 이름은 도표 이름으로 이어지지 않음",
+      "direction": "조각의 중심각이 몫에 비례해 전부 합치면 360도가 된다는 눈에 보이는 규칙(F1,F2)이나 가운데를 비운 도넛 모양 친척(F3)으로 잇기. 조각 모양을 그리는 말은 질문에 있으니 되풀이하지 않기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "조각마다 중심각(그리고 호의 길이·넓이)이 그 조각이 나타내는 양에 비례한다",
+      "scope": {
+       "who": "이 도표",
+       "limit": "일반 형태"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "중심각의 합은 360도라서 전체의 몫에 360을 곱해 각을 정한다",
+      "scope": {
+       "who": "이 도표",
+       "limit": "작도 방법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "가운데를 비워 정보를 더 넣는 변형을 도넛 차트라고 부른다",
+      "scope": {
+       "who": "변형 도표",
+       "limit": "도넛 차트"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pie_chart&action=raw",
+      "quote": "the [[arc length]] of each slice (and consequently its [[central angle]] and [[area]]) is [[Proportionality (mathematics)|proportional]] to the quantity it represents"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pie_chart&action=raw",
+      "quote": "Since the sum of the central angles has to be 360°"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pie_chart&action=raw",
+      "quote": "A doughnut chart (also spelled donut) is a variant of the pie chart, with a blank center"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "원그래프",
+      "파이 차트",
+      "파이그래프",
+      "원형 그래프",
+      "원형 차트",
+      "원도표",
+      "원그림표",
+      "부채꼴 그림표",
+      "파이",
+      "그래프",
+      "차트",
+      "원형",
+      "도표",
+      "그림표",
+      "부채꼴"
+     ],
+     "paraphrase": [
+      "동그라미 표",
+      "둥근 표",
+      "pie",
+      "피자 모양"
+     ],
+     "claims": [
+      "플레이페어가 처음 발명했다고 단정",
+      "나이팅게일이 만들었다"
+     ]
+    },
+    "short": [
+     "파이(pie)가 답 조각이라 먹는 파이 비유는 쓸 수 없음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6758,
+    "status": "written",
+    "hint": "절반을 차지하는 항목에는 180도, 4분의 1인 항목에는 90도를 내줍니다. 가운데를 비운 변형은 도넛에 빗대어 부릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "절반을 차지하는 항목에는 180도, 4분의 1인 항목에는 90도를 내줍니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "가운데를 비운 변형은 도넛에 빗대어 부릅니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1243,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1243,
+    "hash": "a38fd1bf2e5fb55f",
+    "grade": 1,
+    "path": "인문·사회 > 사회 제도 > 인구·통계 개념",
+    "original": {
+     "question": "그해 태어난 아이가 앞으로 살 것으로 예상되는 평균 생존 연수를 나타내는 지표는 무엇일까요?",
+     "answer": "기대수명",
+     "also": [
+      "평균 기대수명",
+      "평균수명",
+      "기대여명"
+     ],
+     "hint": "오늘날에는 여성의 값이 남성보다 길게 나옵니다.",
+     "explain": "기간 기대수명은 그해 관찰한 연령별 사망률이 태어나서 죽을 때까지 적용된다고 가정해 계산합니다."
+    },
+    "answerScope": {
+     "kind": "인구·보건 지표",
+     "mustDistinguish": [
+      "건강수명 — 아프거나 다친 기간을 빼는지로 가름",
+      "평균 사망 연령 — 태어난 아이의 앞날 예상인지로 가름"
+     ],
+     "finalAnswers": [
+      "기대수명",
+      "평균 기대수명",
+      "평균수명"
+     ]
+    },
+    "purpose": "이 답을 알면 나라별 보건 수준과 연금 설계를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "그해 태어난 아이가 앞으로 살 것으로 예상되는 평균 햇수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "그해의 나이별 죽는 비율이 평생 적용된다고 가정해 계산"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "여성의 값이 더 길다",
+      "why": "건강수명 등 다른 지표에도 맞음",
+      "direction": "아기 때 숨지는 비율이 높으면 크게 낮아진다는 성질(F1)과, 여기서 병이나 다침으로 온전히 살지 못한 햇수를 빼면 건강하게 지내는 햇수 지표가 된다는 견줌(F2)으로 잇기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영아 사망이 많은 인구에서는 태어날 때의 이 값이 생애 첫 몇 해의 사망률에 크게 좌우된다",
+      "scope": {
+       "who": "태어날 때 기준 값",
+       "limit": "영아 사망률이 높은 인구"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "WHO가 내는 건강 지표(HALE)는 병이나 다침으로 온전히 건강하지 못한 햇수를 빼고 센 평균 햇수다",
+      "scope": {
+       "who": "WHO의 HALE",
+       "limit": "WHO 통계"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Life_expectancy&action=raw",
+      "quote": "In populations with high infant mortality rates, LEB is highly sensitive to the rate of death in the first few years of life."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Life_expectancy&action=raw",
+      "quote": "is the average number of years a person can expect to live in \"full health\", excluding the years lived in less than full health due to disease or injury."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "기대수명",
+      "평균 기대수명",
+      "평균수명",
+      "기대여명",
+      "기대",
+      "수명",
+      "여명"
+     ],
+     "paraphrase": [
+      "살 것으로 바라는 햇수",
+      "남은 목숨 햇수",
+      "life expectancy"
+     ],
+     "claims": [
+      "여성이 어느 나라에서나 더 길다",
+      "건강수명의 계산식 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1243,
+    "status": "written",
+    "hint": "아기가 많이 숨지는 곳에서는 태어나서 첫 몇 해의 사망률이 이 값을 크게 좌우합니다. 세계보건기구는 병이나 다침으로 온전히 건강하지 못한 햇수를 빼고 센 지표도 따로 냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아기가 많이 숨지는 곳에서는 태어나서 첫 몇 해의 사망률이 이 값을 크게 좌우합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "세계보건기구는 병이나 다침으로 온전히 건강하지 못한 햇수를 빼고 센 지표도 따로 냅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9632,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9632,
+    "hash": "89090136e10f80e4",
+    "grade": 3,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "original": {
+     "question": "영국군 출신의 로이 베이츠가 북해의 버려진 요새에서 1967년 독립을 선포한 곳은 어디일까요?",
+     "answer": "시랜드 공국",
+     "also": [
+      "시랜드"
+     ],
+     "hint": "영국 법원은 이곳이 당시 영국 영해 밖에 있어 관할권이 없다는 이유로 사건을 기각했습니다.",
+     "explain": "시랜드 공국에는 1978년 독일 외교관이 찾아왔습니다. 베이츠 쪽은 이 방문을 독일이 공국을 사실상 승인한 것이라고 주장했습니다."
+    },
+    "answerScope": {
+     "kind": "스스로 나라를 선포한 곳(초소형 국가)",
+     "mustDistinguish": [
+      "다른 초소형 국가(몰로시아·헛리버) — 북해의 바다 요새인지로 가름"
+     ],
+     "finalAnswers": [
+      "시랜드 공국",
+      "시랜드"
+     ]
+    },
+    "purpose": "이 답을 알면 나라로 인정받는 조건이 무엇인지 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "영국군 출신 로이 베이츠가 북해의 버려진 요새에서 1967년 독립 선포"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1978년 독일 외교관 방문과 사실상 승인 주장"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "영국 법원의 관할권 기각",
+      "why": "판결 이야기는 이름으로 이어지지 않음",
+      "direction": "온라인 가게에서 로드·바론 같은 귀족 칭호를 판다는 장면(F1)과, 콘크리트 기둥 두 개 위에 철판 갑판을 얹은 생김새(F2)로 잇기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이곳은 온라인 가게에서 로드(Lord)·바론(Baron) 같은 귀족 칭호를 판다",
+      "scope": {
+       "who": "베이츠 쪽이 운영하는 이곳",
+       "limit": "현재 문서 서술 · 국제적 효력 없음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "요새는 콘크리트 기둥 두 개를 물 위 높이의 철제 갑판으로 이은 구조다",
+      "scope": {
+       "who": "바탕이 된 러프스 타워 해상 요새",
+       "limit": "2차 대전 때 지은 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Principality_of_Sealand&action=raw",
+      "quote": "The principality also sells [[noble titles]] on its online store, such as Lord and Baron."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=HM_Fort_Roughs&action=raw",
+      "quote": "The towers were joined above the eventual waterline by a steel platform deck upon which other structures could be added"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시랜드 공국",
+      "시랜드",
+      "공국",
+      "랜드"
+     ],
+     "paraphrase": [
+      "바다 땅",
+      "바다의 나라",
+      "Sealand",
+      "sea land"
+     ],
+     "claims": [
+      "어느 나라가 정식 승인했다",
+      "여권이 통용된다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9632,
+    "status": "written",
+    "hint": "콘크리트 기둥 두 개를 물 위의 철제 갑판으로 이은 구조물입니다. 온라인 가게에서 로드나 바론 같은 귀족 칭호를 팝니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "콘크리트 기둥 두 개를 물 위의 철제 갑판으로 이은 구조물입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "온라인 가게에서 로드나 바론 같은 귀족 칭호를 팝니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10526,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10526,
+    "hash": "f25279c5b079d594",
+    "grade": 2,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "original": {
+     "question": "영국 본섬과 프랑스 사이에서 대서양과 북해를 연결하는 바다는 무엇일까요?",
+     "answer": "영국 해협",
+     "also": [
+      "잉글랜드 해협",
+      "라 망슈",
+      "영불 해협",
+      "라망슈 해협"
+     ],
+     "hint": "두 나라가 가장 가까이 마주 보는 곳은 동쪽의 도버 쪽입니다.",
+     "explain": "영국 해협은 길이가 약 563킬로미터에 이르지만 평균 수심은 약 120미터입니다."
+    },
+    "answerScope": {
+     "kind": "바다(해협)",
+     "mustDistinguish": [
+      "도버 해협 — 가장 좁은 구간만을 이름",
+      "북해·아일랜드해 — 영국 본섬과 프랑스 사이인지로 가름"
+     ],
+     "finalAnswers": [
+      "영국 해협",
+      "잉글랜드 해협",
+      "라 망슈",
+      "영불 해협",
+      "라망슈 해협"
+     ]
+    },
+    "purpose": "이 답을 알면 영국과 대륙 사이의 지리와 교통을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "영국 본섬과 프랑스 사이에서 대서양과 북해를 잇는 바다"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "두 나라가 가장 가까운 곳은 동쪽의 도버 쪽"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "평균 수심 약 120m",
+      "why": "해협 전체 평균 수심은 약 63m",
+      "direction": "길이 약 560km(F1)에 평균 수심 약 63m(F2)로 바로잡기. 더하려면 1875년 매슈 웨브의 첫 헤엄 횡단(F4). 120m는 가장 넓은 곳의 값이니 전체 평균으로 쓰지 않기",
+      "uses": [
+       "F1",
+       "F2",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "길이는 약 560km다",
+      "scope": {
+       "who": "해협 전체",
+       "limit": "어림값"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "해협의 평균 수심은 약 63m다",
+      "scope": {
+       "who": "해협 전체 평균",
+       "limit": "어림값"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "가장 넓은 곳의 평균 수심은 약 120m, 도버와 칼레 사이는 약 45m다",
+      "scope": {
+       "who": "구간별",
+       "limit": "가장 넓은 곳 · 도버~칼레 구간"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "매슈 웨브는 1875년 8월 관찰자가 있는 가운데 도움 없이 처음으로 영국에서 프랑스까지 헤엄쳐 건넜다(21시간 45분)",
+      "scope": {
+       "who": "매슈 웨브",
+       "limit": "관찰·무보조 기록으로 첫 번째"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=English_Channel&action=raw",
+      "quote": "It is about {{convert|560|km|nmi smi|abbr=off}} long"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.worldatlas.com/aatlas/infopage/englishchannel.htm",
+      "quote": "an average depth of 63 m"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=English_Channel&action=raw",
+      "quote": "it has an average depth of about {{convert|120|m|ft|abbr=on}} at its widest; yet averages about {{convert|45|m|ft|abbr=on}} between [[Dover]] and [[Calais]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=English_Channel&action=raw",
+      "quote": "made the first observed and unassisted swim across the Strait of Dover, swimming from England to France on 24–25 August 1875"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "영국 해협",
+      "잉글랜드 해협",
+      "라 망슈",
+      "영불 해협",
+      "라망슈 해협",
+      "영국",
+      "해협",
+      "잉글랜드",
+      "망슈",
+      "영불"
+     ],
+     "paraphrase": [
+      "English Channel"
+     ],
+     "claims": [
+      "평균 수심 120m",
+      "길이를 1m 단위로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10526,
+    "status": "written",
+    "explain": "영국 해협은 길이가 약 560킬로미터에 이르지만 평균 수심은 약 63미터입니다. 1875년 매슈 웨브는 관찰자가 지켜보는 가운데 도움 없이 영국에서 프랑스까지 헤엄쳐 건넌 첫 사람이 됐습니다. 21시간 45분이 걸렸습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "영국 해협은 길이가 약 560킬로미터에 이르지만 평균 수심은 약 63미터입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "1875년 매슈 웨브는 관찰자가 지켜보는 가운데 도움 없이 영국에서 프랑스까지 헤엄쳐 건넌 첫 사람이 됐습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "21시간 45분이 걸렸습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12139,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12139,
+    "hash": "20108aeef7c4dcb3",
+    "grade": 3,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+    "original": {
+     "question": "19세기 면직 산업의 중심지여서 ‘코트노폴리스’라고 불린 도시는 어디일까요?",
+     "answer": "맨체스터",
+     "also": [],
+     "hint": "1853년에는 시내 면직 공장 수가 108곳에 이르렀습니다.",
+     "explain": "리처드 아크라이트는 1781년 맨체스터에서 세계 최초로 증기로 움직이는 방직 공장을 열었습니다."
+    },
+    "answerScope": {
+     "kind": "영국의 도시",
+     "mustDistinguish": [
+      "리버풀 — 항구 도시, 코트노폴리스는 면직 중심지",
+      "리즈·브래드퍼드 — 모직 중심지"
+     ],
+     "finalAnswers": [
+      "맨체스터"
+     ]
+    },
+    "purpose": "이 답을 알면 산업혁명이 어디서 어떻게 굴러갔는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "19세기 면직 산업 중심지, 코트노폴리스라는 별명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1853년 공장 108곳",
+      "why": "다른 면직 도시와 가를 장면이 없음",
+      "direction": "1830년 리버풀과 잇는 세계 첫 도시 간 여객 철도(F1)와, 이 도시 이름을 쓰는 프리미어리그 축구단 둘의 라이벌 장면(F2)으로 잇기 — 구단 이름은 도시 이름이 들어 있으니 \"이 도시 이름을 단 두 축구단\"처럼만",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "세계 최초 증기 방직 공장",
+      "why": "아크라이트의 슈드힐 공장은 물레바퀴로 돌렸음",
+      "direction": "아크라이트의 슈드힐 공장은 물레바퀴로 돌리고 증기 펌프가 아래 저수지 물을 위로 되올렸다는 장면(F3,F4)으로 바로잡기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1830년 이 도시는 세계 첫 도시 간 여객 철도인 리버풀-맨체스터 철도의 한쪽 끝이 됐다",
+      "scope": {
+       "who": "리버풀-맨체스터 철도",
+       "limit": "도시 간 여객 철도로서 첫 번째"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "프리미어리그 축구단 두 곳이 이 도시 이름을 쓴다",
+      "scope": {
+       "who": "맨체스터 시티·맨체스터 유나이티드",
+       "limit": "현재 프리미어리그"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "슈드힐 공장은 위쪽 저수지의 물로 물레바퀴를 돌려 기계를 움직였다",
+      "scope": {
+       "who": "아크라이트와 동업자가 세운 슈드힐 공장",
+       "limit": "1780년대 · 증기기관을 왜 놓았는지는 의문이 남아 있다고 문서가 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "증기 기관은 아래 저수지의 물을 위 저수지로 되올렸다",
+      "scope": {
+       "who": "같은 공장",
+       "limit": "같은 시기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Manchester&action=raw",
+      "quote": "Manchester became one end of the world's first intercity passenger railway"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Manchester&action=raw",
+      "quote": "Two [[Premier League]] [[association football|football]] clubs bear the city's name"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shudehill_Mill&action=raw",
+      "quote": "Water from the upper storage pond turned the water wheel to drive the mill."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shudehill_Mill&action=raw",
+      "quote": "The steam engine recycled water from the lower storage pond to the upper storage pond."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "맨체스터",
+      "체스터"
+     ],
+     "paraphrase": [
+      "Manchester",
+      "Mancs",
+      "맨유",
+      "맨시티"
+     ],
+     "claims": [
+      "세계 최초 증기 방직 공장",
+      "1781년에 공장을 열었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12139,
+    "status": "written",
+    "hint": "이 도시의 이름을 단 축구단 두 곳이 프리미어리그에서 뜁니다. 1830년에는 리버풀과 이곳을 잇는 세계 첫 도시 간 여객 철도가 열렸습니다.",
+    "explain": "1780년대 아크라이트와 동업자가 맨체스터에 세운 슈드힐 공장은 위쪽 저수지의 물로 물레바퀴를 돌려 기계를 움직였습니다. 증기 기관은 아래 저수지의 물을 위쪽으로 되올리는 일을 맡았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 도시의 이름을 단 축구단 두 곳이 프리미어리그에서 뜁니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "1830년에는 리버풀과 이곳을 잇는 세계 첫 도시 간 여객 철도가 열렸습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1780년대 아크라이트와 동업자가 맨체스터에 세운 슈드힐 공장은 위쪽 저수지의 물로 물레바퀴를 돌려 기계를 움직였습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "증기 기관은 아래 저수지의 물을 위쪽으로 되올리는 일을 맡았습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 9596,
+   "newIs": {
+    "hint": "X",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9596,
+    "hash": "b880d631be68a2b8",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+    "original": {
+     "question": "한스 셀리에가 여러 자극을 받은 몸에서 공통으로 나타나는 반응을 설명할 때 쓴 말은 무엇일까요?",
+     "answer": "스트레스",
+     "also": [
+      "생물학적 스트레스"
+     ],
+     "hint": "셀리에는 학생 때 서로 다른 병을 앓는 환자에게서도 공통된 증상을 눈여겨봤습니다.",
+     "explain": "스트레스라는 이름은 셀리에가 물리학에서 빌려 왔습니다. 그런데 물리학에서 이 말은 물체에 생긴 변화가 아니라 물체에 가해지는 힘을 가리킵니다. 몸이 겪는 변화를 설명하려던 셀리에는 그 이름을 고른 일을 아쉬워했습니다."
+    },
+    "answerScope": {
+     "kind": "생리·심리학 용어",
+     "mustDistinguish": [
+      "일반 적응 증후군 — 일상어가 아니라 셀리에의 반응 단계 이론 이름",
+      "투쟁-도피 반응(캐넌) — 셀리에가 여러 자극의 공통 반응에 쓴 말인지로 가름"
+     ],
+     "finalAnswers": [
+      "스트레스",
+      "생물학적 스트레스"
+     ]
+    },
+    "purpose": "이 답을 알면 몸과 마음이 부담에 반응하는 일을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "이름을 물리학에서 빌렸고 물리학에서는 가해지는 힘을 뜻하며 셀리에가 그 선택을 아쉬워함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "일반 적응 증후군도 들어맞음",
+      "direction": "셀리에가 여러 자극에 공통인 몸의 반응에 붙였고 오늘날 일상에서 힘든 환경의 심리적·신체적 긴장을 이를 때도 쓰는 말(F1,F2)이라는 조건 넣기. 물리학 유래는 잠근 해설의 몫이라 질문에는 되도록 넣지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "학생 때 환자의 공통 증상",
+      "why": "한 사람 일화이고 질문의 공통 반응으로 돌아옴",
+      "direction": "이 상태에서 몸이 내는 아드레날린·코르티솔 호르몬(F3)과 심장이 빨리 뛰고 땀이 나는 투쟁-도피 장면(F4)으로 잇기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "셀리에는 어떤 요구에 대해서든 몸이 보이는 비특이적 반응이라고 이 말을 정의했다",
+      "scope": {
+       "who": "한스 셀리에의 정의",
+       "limit": "생물학 맥락"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "일상에서는 적응하기 어려운 환경에 처할 때 느끼는 심리적·신체적 긴장 상태를 이른다",
+      "scope": {
+       "who": "표준국어대사전 뜻 1(심리)",
+       "limit": "사전 뜻풀이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이런 상황에서 사람 몸이 내는 잘 알려진 호르몬 둘은 아드레날린과 코르티솔이다",
+      "scope": {
+       "who": "사람",
+       "limit": "대표 호르몬 둘"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "투쟁-도피 반응에서는 심장이 빠르고 세게 뛰고 땀이 난다",
+      "scope": {
+       "who": "교감신경의 급성 반응",
+       "limit": "급성 상황"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stress_(biology)&action=raw",
+      "quote": "the non-specific response of the body to any demand placed upon it"
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%8A%A4",
+      "quote": "적응하기 어려운 환경에 처할 때 느끼는 심리적·신체적 긴장 상태"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stress_(biology)&action=raw",
+      "quote": "Two well-known hormones that humans produce during stressful situations are [[adrenaline]] and [[cortisol]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stress_(biology)&action=raw",
+      "quote": "The fight or flight response to emergency or stress involves increased heart rate and forceful contractions"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스트레스",
+      "생물학적 스트레스",
+      "생물학적",
+      "트레스"
+     ],
+     "paraphrase": [
+      "stress",
+      "유스트레스",
+      "디스트레스",
+      "eustress",
+      "distress"
+     ],
+     "claims": [
+      "셀리에가 이 낱말을 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9596,
+    "status": "written",
+    "question": "적응하기 어려운 환경에 놓일 때 느끼는 심리적·신체적 긴장을 이르는 말입니다. 생물학에서는 한스 셀리에가 어떤 요구에든 몸이 공통으로 보이는 반응을 가리켜 쓴 이 말은 무엇일까요?",
+    "hint": "이런 상황에서 우리 몸은 아드레날린과 코르티솔이라는 호르몬을 냅니다. 위급할 때는 심장이 빠르고 세게 뛰고 땀이 납니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "적응하기 어려운 환경에 놓일 때 느끼는 심리적·신체적 긴장을 이르는 말입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "생물학에서는 한스 셀리에가 어떤 요구에든 몸이 공통으로 보이는 반응을 가리켜 쓴 이 말은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "이런 상황에서 우리 몸은 아드레날린과 코르티솔이라는 호르몬을 냅니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "위급할 때는 심장이 빠르고 세게 뛰고 땀이 납니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 2564,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2564,
+    "hash": "1cc55168dbe00cee",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "전쟁 중 부상병과 포로, 민간인을 보호하도록 정해 국제 인도법의 핵심을 이루는 조약은 무엇일까요?",
+     "answer": "제네바 협약",
+     "also": [
+      "제네바 조약",
+      "제네바 협정"
+     ],
+     "hint": "제2차 세계대전 뒤인 1949년 네 조약으로 정리됐습니다.",
+     "explain": "솔페리노 전투를 목격한 앙리 뒤낭의 노력이 협약으로 이어졌습니다. 대한제국은 1864년 협약에 1903년 가입했습니다."
+    },
+    "answerScope": {
+     "kind": "국제 조약 묶음",
+     "mustDistinguish": [
+      "헤이그 협약 — 싸우는 방법·무기 규칙 쪽, 이 답은 다친 사람·포로·민간인 보호",
+      "국제 연맹 규약·유엔 헌장"
+     ],
+     "finalAnswers": [
+      "제네바 협약",
+      "제네바 조약",
+      "제네바 4개 협약",
+      "적십자 조약"
+     ]
+    },
+    "purpose": "이 답을 알면 전쟁 중에도 지켜야 하는 선을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전쟁 중 부상병·포로·민간인 보호, 국제 인도법의 핵심 조약"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "솔페리노를 본 앙리 뒤낭의 노력, 대한제국이 1903년 가입"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1949년 네 조약",
+      "why": "연도와 개수라 이어지지 않음",
+      "direction": "붙잡힌 군인이 꼭 말해야 하는 것은 성명·계급·생년월일·군번 정도라는 영화 속 장면(F1)과 다친 병사를 치료하는 시설은 공격·압수하지 않는다는 규칙(F2)으로 잇기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "포로가 반드시 밝혀야 하는 것은 성과 이름, 계급, 생년월일, 군번 같은 번호다",
+      "scope": {
+       "who": "전쟁 포로",
+       "limit": "제3협약(1949)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "다치거나 병든 병사를 치료하는 모든 시설은 점령·파괴에서 보호받는다",
+      "scope": {
+       "who": "부상병 치료 시설",
+       "limit": "제1협약 계열의 원칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Third_Geneva_Convention&action=raw",
+      "quote": "surname, first names and rank, date of birth, and army, regimental, personal or serial number"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=First_Geneva_Convention&action=raw",
+      "quote": "the immunity from capture and destruction of all establishments for the treatment of wounded and sick soldiers"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "제네바 협약",
+      "제네바 조약",
+      "제네바 4개 협약",
+      "적십자 조약",
+      "제네바 협정",
+      "제네바",
+      "적십자",
+      "협약",
+      "조약",
+      "협정"
+     ],
+     "paraphrase": [
+      "스위스 도시에서 맺은",
+      "붉은 십자",
+      "Geneva",
+      "Red Cross"
+     ],
+     "claims": [
+      "포로는 그 밖에 아무 말도 할 수 없다",
+      "이 조약으로 전쟁 범죄가 없어졌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2564,
+    "status": "written",
+    "hint": "포로로 잡힌 군인이 반드시 밝혀야 하는 것은 이름과 계급, 생년월일, 군번 정도라고 정해 두었습니다. 다친 병사를 치료하는 시설은 빼앗거나 파괴하지 못하게 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "포로로 잡힌 군인이 반드시 밝혀야 하는 것은 이름과 계급, 생년월일, 군번 정도라고 정해 두었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "다친 병사를 치료하는 시설은 빼앗거나 파괴하지 못하게 했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3272,
+   "newIs": {
+    "explain": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3272,
+    "hash": "9b2814eb08c09126",
+    "grade": 3,
+    "path": "인문·사회 > 전쟁·군사사 > 냉전 이후",
+    "original": {
+     "question": "1999년 나토가 인도적 이유를 내세워 유고슬라비아를 공습했습니다. 알바니아계 주민이 대부분인 어느 지역을 둘러싼 전쟁이었을까요?",
+     "answer": "코소보",
+     "also": [
+      "코소바",
+      "코소보 공화국"
+     ],
+     "hint": "수도는 프리슈티나이며, 1389년 세르비아 왕국과 오스만 제국이 맞붙은 전투로도 알려졌습니다.",
+     "explain": "코소보는 2008년 세르비아에서 독립을 선언했습니다. 세르비아는 이를 승인하지 않고 있으며 유엔에도 가입하지 못했습니다."
+    },
+    "answerScope": {
+     "kind": "발칸의 지역(나라)",
+     "mustDistinguish": [
+      "보스니아 — 1990년대 전반의 전쟁",
+      "알바니아 — 따로 있는 나라, 알바니아계가 많은 세르비아 남쪽 지역인지로 가름"
+     ],
+     "finalAnswers": [
+      "코소보",
+      "코소바",
+      "코소보 공화국"
+     ]
+    },
+    "purpose": "이 답을 알면 발칸 분쟁과 국가 승인 문제를 이해할 수 있다",
+    "rewrite": [
+     "explain",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain",
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1999년 나토의 유고슬라비아 공습, 알바니아계가 대부분인 지역을 둘러싼 전쟁"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "유엔에도 가입하지 못했습니다",
+      "why": "세르비아가 못 들어간 것으로 읽힘",
+      "direction": "2008년 세르비아에서 독립을 선언했다(F1) 다음, 세르비아는 승인하지 않는다(F2)와 유엔에 못 들어간 쪽이 이 지역임(F3)을 주어를 분명히 해 따로 쓰기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "1389년 세르비아 왕국",
+      "why": "당시 통일 세르비아 왕국이 아니라 라자르 공의 세력",
+      "direction": "수도 프리슈티나(F4)와 1389년 라자르 공이 이끈 세르비아 세력이 오스만과 맞붙은 싸움터(F5)로 쓰기. 싸움 이름에 답이 들어 있으니 이름은 부르지 않기",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "2008년 2월 17일 세르비아에서 독립을 선언했다",
+      "scope": {
+       "who": "이 지역",
+       "limit": "2008년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "세르비아는 이 독립을 승인하지 않고 있다",
+      "scope": {
+       "who": "세르비아 정부",
+       "limit": "현재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "러시아·중국 등도 비슷한 입장이어서 이 나라는 유엔에 가입하지 못하고 있다",
+      "scope": {
+       "who": "이 나라(세르비아가 아님)",
+       "limit": "현재"
+      },
+      "certainty": "fact",
+      "causal": "문서: 세르비아가 승인하지 않고 안보리 상임이사국 러시아·중국도 비슷한 입장이어서",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "수도는 프리슈티나다",
+      "scope": {
+       "who": "이 지역",
+       "limit": "현재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "1389년 라자르 공이 이끈 군대와 오스만 제국의 침공군이 맞붙은 싸움이 이곳에서 벌어졌다",
+      "scope": {
+       "who": "라자르 공(모라바 세르비아의 지배자)의 군대",
+       "limit": "1389년 · 통일 왕국이 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kosovo&action=raw",
+      "quote": "declared its independence]] from [[Serbia]] on 17 February 2008"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kosovo&action=raw",
+      "quote": "Serbia does not officially recognise Kosovo as a sovereign state"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%94%EC%86%8C%EB%B3%B4&action=raw",
+      "quote": "[[유엔]]에 가입하지 못하고 있다"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kosovo&action=raw",
+      "quote": "Kosovo's capital and [[List of cities and towns in Kosovo#List|most populous city]] is [[Pristina]]"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Kosovo&action=raw",
+      "quote": "between an army led by the [[Serbia in the Middle Ages|Serbian]] Prince [[Lazar of Serbia|Lazar Hrebeljanović]] and an invading army of the [[Ottoman Empire]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "코소보",
+      "코소바",
+      "코소보 공화국",
+      "공화국"
+     ],
+     "paraphrase": [
+      "Kosovo",
+      "Kosova",
+      "검은새 들판"
+     ],
+     "claims": [
+      "1389년 세르비아 왕국",
+      "세르비아가 유엔에 가입하지 못했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3272,
+    "status": "written",
+    "hint": "수도는 프리슈티나입니다. 1389년 라자르 공이 이끈 세르비아 군대와 오스만 제국의 침공군이 맞붙은 싸움터이기도 합니다.",
+    "explain": "코소보는 2008년 세르비아에서 독립을 선언했지만, 세르비아는 이를 승인하지 않고 있습니다. 러시아와 중국 등도 비슷한 입장이어서 코소보는 유엔에 가입하지 못하고 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "수도는 프리슈티나입니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "1389년 라자르 공이 이끈 세르비아 군대와 오스만 제국의 침공군이 맞붙은 싸움터이기도 합니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "코소보는 2008년 세르비아에서 독립을 선언했지만, 세르비아는 이를 승인하지 않고 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "러시아와 중국 등도 비슷한 입장이어서 코소보는 유엔에 가입하지 못하고 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain",
+    "hint"
+   ]
+  },
+  {
+   "id": 1274,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1274,
+    "hash": "1f2b80e6ce29a4c3",
+    "grade": 3,
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "original": {
+     "question": "1942년 미국이 일본 항공모함 네 척을 격침해 태평양 전쟁의 전환점으로 꼽히는 해전은 무엇일까요?",
+     "answer": "미드웨이 해전",
+     "also": [
+      "미드웨이 전투"
+     ],
+     "hint": "미국 암호 해독반이 공격 날짜와 장소를 알아내 매복을 준비했습니다.",
+     "explain": "일본은 항공모함뿐 아니라 쉽게 보충하기 어려운 숙련 조종사들도 많이 잃었습니다."
+    },
+    "answerScope": {
+     "kind": "태평양 전쟁의 해전",
+     "mustDistinguish": [
+      "산호해 해전(한 달 전)",
+      "레이테만 해전(1944) — 1942년 일본 항공모함 네 척 격침으로 가름"
+     ],
+     "finalAnswers": [
+      "미드웨이 해전",
+      "미드웨이 전투"
+     ]
+    },
+    "purpose": "이 답을 알면 태평양 전쟁의 흐름이 어디서 바뀌었는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1942년 미국이 일본 항공모함 네 척을 격침, 태평양 전쟁의 전환점"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "미국 암호 해독반이 공격 날짜와 장소를 알아내 매복"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E5",
+      "text": "숙련 조종사도 많이 잃었다",
+      "why": "반론이 있는 설을 사실처럼 씀",
+      "direction": "조종사 손실 대목은 버리고, 일본은 이 섬을 차지하며 미국 함대를 꾀어내려 했다(F1)와 한 달 전 크게 다친 미국 항공모함 요크타운이 급히 고쳐 나와 큰 몫을 했다(F2)로 쓰기. 섬 이름은 답 조각이니 \"이 섬\"으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "일본의 야마모토는 이 섬을 점령하고 미국 항공모함을 꾀어내 없애려 했다",
+      "scope": {
+       "who": "일본 연합함대의 계획",
+       "limit": "1942년 작전 구상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "산호해에서 크게 다친 요크타운은 진주만에서 급히 수리하고 나와 일본 항공모함을 찾아내 격침하는 데 결정적인 몫을 했다",
+      "scope": {
+       "who": "미국 항공모함 요크타운",
+       "limit": "1942년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "미국도 이 싸움에서 항공모함 요크타운을 잃었다",
+      "scope": {
+       "who": "미국 해군",
+       "limit": "이 해전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Midway&action=raw",
+      "quote": "Yamamoto had intended to capture Midway and lure out and destroy the U.S."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Midway&action=raw",
+      "quote": "following hasty repairs at Pearl Harbor, ''Yorktown'' sortied and ultimately played a critical role"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Midway&action=raw",
+      "quote": "lost the carrier {{USS|Yorktown|CV-5|2}}"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미드웨이 해전",
+      "미드웨이 전투",
+      "미드웨이",
+      "해전",
+      "전투"
+     ],
+     "paraphrase": [
+      "Midway",
+      "중간 지점 섬"
+     ],
+     "claims": [
+      "숙련 조종사를 많이 잃어 다시 채우지 못했다",
+      "이 싸움 하나로 전쟁이 끝났다"
+     ]
+    },
+    "short": [
+     "조종사 손실 평가는 문서 안에서 갈려 재료에서 뺌"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1274,
+    "status": "written",
+    "explain": "일본은 미드웨이섬을 점령하고 미국 항공모함을 꾀어내 없애려 했습니다. 앞서 산호해에서 크게 다친 미국 항공모함 요크타운은 급히 수리하고 나와 일본 항공모함을 격침하는 데 결정적인 몫을 했습니다. 미국은 이 싸움에서 요크타운을 잃었습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "일본은 미드웨이섬을 점령하고 미국 항공모함을 꾀어내 없애려 했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "앞서 산호해에서 크게 다친 미국 항공모함 요크타운은 급히 수리하고 나와 일본 항공모함을 격침하는 데 결정적인 몫을 했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "미국은 이 싸움에서 요크타운을 잃었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1280,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1280,
+    "hash": "d1916cdba6c08d71",
+    "grade": 1,
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "original": {
+     "question": "나치 독일이 유대인 등을 계획적으로 학살한 일을 가리키며, 본래 '불에 태워 바치는 제사'라는 뜻을 지닌 말은 무엇일까요?",
+     "answer": "홀로코스트",
+     "also": [],
+     "hint": "유럽 유대인 약 600만 명이 희생됐으며, 가스실이 참상을 상징합니다.",
+     "explain": "히브리어로 '재앙'을 뜻하는 '쇼아'라는 말을 쓰기도 합니다."
+    },
+    "answerScope": {
+     "kind": "역사적 사건을 가리키는 말",
+     "mustDistinguish": [
+      "쇼아 — 히브리어 이름(해설에 있음)",
+      "제노사이드 — 일반 개념, 이 답은 나치의 유대인 학살"
+     ],
+     "finalAnswers": [
+      "홀로코스트"
+     ]
+    },
+    "purpose": "이 답을 알면 추모일과 관련 작품이 가리키는 일을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "나치 독일의 계획적 학살을 가리키며 본래 불에 태워 바치는 제사라는 뜻"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "히브리어로 재앙을 뜻하는 쇼아"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "600만 명·가스실",
+      "why": "질문을 규모와 방법으로 다시 말함",
+      "direction": "유엔이 1월 27일을 국제 추모의 날로 정했고(F1), 그 날짜는 1945년 아우슈비츠 수용소가 해방된 날(F2)이라는 길로 잇기. 추모일 이름에 답이 들어 있으니 이름은 부르지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "유엔 총회는 2005년 결의로 1월 27일을 이 일의 국제 추모일로 정했다",
+      "scope": {
+       "who": "유엔",
+       "limit": "2005년 결의 60/7"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1월 27일은 1945년 붉은 군대가 아우슈비츠 수용소를 해방한 날에 맞춘 것이다",
+      "scope": {
+       "who": "추모일 날짜",
+       "limit": "1945년"
+      },
+      "certainty": "fact",
+      "causal": "문서: 날짜 선택은 1945년 아우슈비츠 해방에 맞춘 것",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Holocaust_Remembrance_Day&action=raw",
+      "quote": "established 27 January as International Holocaust Remembrance Day"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Holocaust_Remembrance_Day&action=raw",
+      "quote": "aligns with the [[Liberation of Auschwitz concentration camp|liberation]] of the [[Auschwitz concentration camp]] by the [[Red Army]] in 1945"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "홀로코스트",
+      "코스트"
+     ],
+     "paraphrase": [
+      "Holocaust",
+      "번제"
+     ],
+     "claims": [
+      "아우슈비츠에서만 벌어진 일",
+      "희생자 수를 한 자리까지 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1280,
+    "status": "written",
+    "hint": "유엔은 1월 27일을 이 일의 희생을 기억하는 국제 추모일로 정했습니다. 1945년 아우슈비츠 수용소가 해방된 날입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "유엔은 1월 27일을 이 일의 희생을 기억하는 국제 추모일로 정했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1945년 아우슈비츠 수용소가 해방된 날입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3143,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3143,
+    "hash": "4f6de528b11eb4be",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "교육·과학·문화의 국제 협력을 맡으며 세계유산을 지키는 일을 돕는 유엔 전문기구는 무엇일까요?",
+     "answer": "유네스코",
+     "also": [
+      "UNESCO",
+      "유엔 교육 과학 문화 기구",
+      "국제연합 교육 과학 문화 기구"
+     ],
+     "hint": "본부는 프랑스 파리에 있습니다.",
+     "explain": "산하 세계유산위원회는 1976년에 생겼고, 세계유산 목록은 1978년부터 발표했습니다."
+    },
+    "answerScope": {
+     "kind": "유엔 전문기구",
+     "mustDistinguish": [
+      "유니세프 — 어린이 구호",
+      "세계지식재산기구 — 저작권·특허"
+     ],
+     "finalAnswers": [
+      "유네스코",
+      "UNESCO",
+      "유엔 교육 과학 문화 기구",
+      "국제연합 교육 과학 문화 기구"
+     ]
+    },
+    "purpose": "이 답을 알면 세계유산·기록유산 소식이 어느 기구의 일인지 안다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "교육·과학·문화의 국제 협력, 세계유산 지키기를 돕는 유엔 전문기구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "세계유산위원회는 1976년, 목록은 1978년부터"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "본부는 파리",
+      "why": "파리의 다른 국제기구에도 맞음",
+      "direction": "훈민정음 해례본(F1)과 직지심체요절(F2)이 올라 있는 세계기록유산 사업을 이곳이 한다는 길로 잇기. 파리를 곁들여도 됨(F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "훈민정음 해례본은 1997년 이 기구의 세계기록유산에 올랐다",
+      "scope": {
+       "who": "훈민정음 해례본",
+       "limit": "1997년 등재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "『불조직지심체요절』 하권도 같은 세계기록유산 목록에 있다",
+      "scope": {
+       "who": "직지 하권",
+       "limit": "세계기록유산 목록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "이 기구의 기록유산 사업에는 1997년부터 국제 등록 목록이 있다",
+      "scope": {
+       "who": "세계기록유산 국제목록",
+       "limit": "1997년부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EA%B3%84%EA%B8%B0%EB%A1%9D%EC%9C%A0%EC%82%B0&action=raw",
+      "quote": "|[[훈민정음]](해례본)"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EA%B3%84%EA%B8%B0%EB%A1%9D%EC%9C%A0%EC%82%B0&action=raw",
+      "quote": "『불조직지심체요절』 하권-佛祖直指心體要節 (下卷)"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=UNESCO&action=raw",
+      "quote": "[[Memory of the World]] International Register, since 1997"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "유네스코",
+      "UNESCO",
+      "유엔 교육 과학 문화 기구",
+      "국제연합 교육 과학 문화 기구",
+      "네스코",
+      "유엔",
+      "국제연합",
+      "교육",
+      "과학",
+      "문화",
+      "기구"
+     ],
+     "paraphrase": [
+      "배움과 학문",
+      "United Nations Educational"
+     ],
+     "claims": [
+      "직지가 프랑스 파리의 이 기구 본부에 있다",
+      "훈민정음이 세계문화유산이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3143,
+    "status": "written",
+    "hint": "훈민정음 해례본과 『불조직지심체요절』 하권이 이곳의 세계기록유산 목록에 올라 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "훈민정음 해례본과 『불조직지심체요절』 하권이 이곳의 세계기록유산 목록에 올라 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6057,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6057,
+    "hash": "7a611f2112e23b08",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+    "original": {
+     "question": "누구에게나 맞을 법한 막연한 성격 풀이를 자기만의 이야기로 믿는 경향으로, 운세나 별자리 풀이에서 볼 수 있는 효과는 무엇일까요?",
+     "answer": "바넘 효과",
+     "also": [
+      "포러 효과"
+     ],
+     "hint": "한 실험에서 학생들은 모두 같은 성격 묘사를 받고도 정확도를 5점 만점에 평균 4.30점으로 평가했습니다.",
+     "explain": "1956년 심리학자 폴 밀이 흥행사 P. T. 바넘의 이름을 따 이 용어를 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "심리 효과 이름",
+     "mustDistinguish": [
+      "확증 편향 — 믿는 것에 맞는 것만 모음",
+      "플라세보 효과 — 가짜 약"
+     ],
+     "finalAnswers": [
+      "바넘 효과",
+      "포러 효과"
+     ]
+    },
+    "purpose": "이 답을 알면 점·성격 풀이가 왜 맞는 것처럼 느껴지는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "누구에게나 맞을 막연한 성격 풀이를 자기 이야기로 믿음, 운세·별자리"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1956년 폴 밀이 흥행사 바넘의 이름을 따 만든 용어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "5점 만점 4.30점",
+      "why": "질문의 내용을 수치로 되풀이",
+      "direction": "점쟁이가 상대를 몰라도 다 아는 듯 말하는 콜드 리딩 기법(F1)이나 \"당신은 남에게 사랑받고 인정받고 싶은 마음이 크다\" 같은 실제 실험 문장(F2)을 들려 주기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "마술사·영매가 이른바 콜드 리딩을 할 때 이 현상을 쓴다고 심리학 교수 번바움이 지적했다",
+      "scope": {
+       "who": "마술사·영매",
+       "limit": "번바움의 지적"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "실험에서 학생들이 받은 문장 하나는 \"당신은 남들이 좋아하고 우러러봐 주기를 크게 바란다\"였다",
+      "scope": {
+       "who": "포러의 실험 문장",
+       "limit": "포러 실험의 한 문장"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Barnum_effect&action=raw",
+      "quote": "is used by [[magician (paranormal)|magicians]] and [[psychic]]s when they give \"[[cold reading]]s\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Barnum_effect&action=raw",
+      "quote": "You have a great need for other people to like and admire you."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "바넘 효과",
+      "포러 효과",
+      "바넘",
+      "포러",
+      "효과"
+     ],
+     "paraphrase": [
+      "Barnum",
+      "Forer"
+     ],
+     "claims": [
+      "모든 사람이 속는다",
+      "콜드 리딩과 같은 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6057,
+    "status": "written",
+    "hint": "한 실험에서 학생들이 받은 문장 하나는 \"당신은 남들이 좋아하고 우러러봐 주기를 크게 바란다\"였습니다. 심리학 교수 번바움은 마술사와 영매도 이른바 콜드 리딩을 할 때 이 현상을 이용한다고 지적했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 실험에서 학생들이 받은 문장 하나는 \"당신은 남들이 좋아하고 우러러봐 주기를 크게 바란다\"였습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "심리학 교수 번바움은 마술사와 영매도 이른바 콜드 리딩을 할 때 이 현상을 이용한다고 지적했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3144,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3144,
+    "hash": "dfc661c1a7b7ab0a",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "보건을 맡는 유엔 전문기구로, 2020년 3월 코로나19가 팬데믹이 됐다고 평가한 기구는 무엇일까요?",
+     "answer": "세계보건기구",
+     "also": [
+      "WHO"
+     ],
+     "hint": "본부는 스위스 제네바에 있습니다.",
+     "explain": "1948년 4월 7일 헌장이 발효되면서 세워졌습니다."
+    },
+    "answerScope": {
+     "kind": "유엔 전문기구",
+     "mustDistinguish": [
+      "유니세프 — 어린이",
+      "국제적십자 — 유엔 기구가 아님"
+     ],
+     "finalAnswers": [
+      "세계보건기구",
+      "WHO",
+      "더블유에이치오"
+     ]
+    },
+    "purpose": "이 답을 알면 감염병 유행 때 어느 기구의 발표를 봐야 하는지 안다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "보건을 맡는 유엔 전문기구, 2020년 3월 코로나19 팬데믹 평가"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1948년 4월 7일 헌장 발효로 설립"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "본부는 제네바",
+      "why": "제네바 기구는 여럿",
+      "direction": "휘장에 뱀이 감긴 아스클레피오스의 지팡이가 있다는 모양(F1)과 천연두를 지구에서 없애는 일을 앞장서 이끌었다는 업적(F2)으로 잇기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 기구의 휘장에는 치유의 상징인 아스클레피오스의 지팡이가 들어 있다",
+      "scope": {
+       "who": "이 기구의 로고",
+       "limit": "현재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "천연두 근절에서 앞장선 역할을 했고, 천연두는 사람의 노력으로 없앤 첫 질병이다",
+      "scope": {
+       "who": "천연두 근절 사업",
+       "limit": "1979년 근절 선언"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Health_Organization&action=raw",
+      "quote": "The logo of the World Health Organization features the [[Rod of Asclepius]] as a symbol for healing."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Health_Organization&action=raw",
+      "quote": "a Global Commission declared in 1979 that smallpox had been eradicated—the first disease in history to be eliminated by human effort"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "세계보건기구",
+      "WHO",
+      "더블유에이치오",
+      "세계",
+      "보건",
+      "기구"
+     ],
+     "paraphrase": [
+      "World Health",
+      "지구촌 건강"
+     ],
+     "claims": [
+      "천연두를 이 기구 혼자 없앴다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3144,
+    "status": "written",
+    "hint": "휘장에는 치유를 상징하는 아스클레피오스의 지팡이가 들어 있습니다. 사람의 노력으로 없앤 첫 질병인 천연두를 뿌리 뽑는 데 앞장섰습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "휘장에는 치유를 상징하는 아스클레피오스의 지팡이가 들어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사람의 노력으로 없앤 첫 질병인 천연두를 뿌리 뽑는 데 앞장섰습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2495,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2495,
+    "hash": "4b039a3980807515",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+    "original": {
+     "question": "첫 투표에서 과반 득표자가 없을 때 상위 두 후보만 다시 투표에 부치는 방식은 무엇일까요?",
+     "answer": "결선투표",
+     "also": [
+      "결선투표제"
+     ],
+     "hint": "2002년 프랑스 대선에서 시라크와 장마리 르 펜이 두 번째 투표에서 맞붙었습니다.",
+     "explain": "과반 유권자의 지지를 받는 당선자를 뽑으려는 제도입니다."
+    },
+    "answerScope": {
+     "kind": "선거 방식",
+     "mustDistinguish": [
+      "즉시 결선(선호) 투표 — 다시 찍지 않고 순위를 매김",
+      "단순 다수제 — 과반이 없어도 1위가 당선"
+     ],
+     "finalAnswers": [
+      "결선투표",
+      "결선투표제",
+      "2회 투표제"
+     ]
+    },
+    "purpose": "이 답을 알면 대통령 선거를 두 번 치르는 나라의 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "첫 투표에서 과반이 없으면 상위 두 후보만 다시 부치는 방식"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2002년 시라크와 르 펜의 두 번째 맞대결",
+      "why": "사례일 뿐이고 질문 되풀이",
+      "direction": "프랑스 대통령 선거가 대표 보기이고 브라질 대선도 이렇게 치른다는 길(F1,F2)로 잇기. 두 번째라는 말은 되풀이이니 빼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "과반 지지의 당선자를 뽑으려는 제도",
+      "why": "질문의 과반 득표자를 되풀이",
+      "direction": "2002년 프랑스 대선에서 1차에 2위로 올라온 르 펜을 막으려고 거의 모든 정당이 지지자들에게 반대표를 당부했고(F3), 시라크가 82% 넘게 얻었다(F4) — 탈락한 쪽 지지자의 표가 옮겨 가는 것을 보여 주기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "프랑스 대통령 선거가 이 방식을 쓴다(의회·지방 선거에도 쓰지만 하원은 방식이 다르다)",
+      "scope": {
+       "who": "프랑스",
+       "limit": "대통령 선거"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "브라질도 이 방식을 채택한 나라 가운데 하나다",
+      "scope": {
+       "who": "브라질 등",
+       "limit": "채택국 목록의 일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "2002년 프랑스 대선에서 르 펜에 대한 항의로 거의 모든 프랑스 정당이 지지자들에게 르 펜에게 반대표를 던지라고 호소했고 특히 사회당이 그랬다",
+      "scope": {
+       "who": "프랑스 정당들",
+       "limit": "2002년 2차"
+      },
+      "certainty": "fact",
+      "causal": "문서: 르 펜에 대한 항의",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "시라크는 82% 넘는 표로 이겼다",
+      "scope": {
+       "who": "자크 시라크",
+       "limit": "2002년 2차"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%B0%EC%84%A0%ED%88%AC%ED%91%9C%EC%A0%9C&action=raw",
+      "quote": "프랑스의 대선과 총선에서 적용되는 결선투표 방식에는 차이가 있다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%B0%EC%84%A0%ED%88%AC%ED%91%9C%EC%A0%9C&action=raw",
+      "quote": "[[불가리아]], [[브라질]], [[세네갈]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=2002_French_presidential_election&action=raw",
+      "quote": "almost all French political parties called for their supporters to vote against Le Pen, most notably the Socialists"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=2002_French_presidential_election&action=raw",
+      "quote": "winning over 82% of the vote"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "결선투표",
+      "결선투표제",
+      "2회 투표제",
+      "결선",
+      "투표",
+      "제도",
+      "2회"
+     ],
+     "paraphrase": [
+      "두 번 뽑",
+      "두 번 찍",
+      "runoff",
+      "run-off",
+      "ballotage"
+     ],
+     "claims": [
+      "이 방식이면 언제나 가장 지지받는 후보가 뽑힌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2495,
+    "status": "written",
+    "hint": "프랑스 대통령 선거가 이 방식으로 치러집니다. 브라질도 이 방식을 채택한 나라입니다.",
+    "explain": "2002년 프랑스 대선에서는 시라크와 르 펜이 마지막에 맞붙었습니다. 사회당을 비롯한 거의 모든 정당이 지지자들에게 르 펜에게 반대표를 던지라고 호소했고, 시라크가 82%가 넘는 표로 이겼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "프랑스 대통령 선거가 이 방식으로 치러집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "브라질도 이 방식을 채택한 나라입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "2002년 프랑스 대선에서는 시라크와 르 펜이 마지막에 맞붙었습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "사회당을 비롯한 거의 모든 정당이 지지자들에게 르 펜에게 반대표를 던지라고 호소했고, 시라크가 82%가 넘는 표로 이겼습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}
