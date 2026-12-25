@@ -1,0 +1,504 @@
+{
+ "rev": "r4",
+ "batch": "material-12",
+ "cards": [
+  {
+   "id": 6663,
+   "hash": "292b9b6df02d12f6",
+   "card": {
+    "question": "국립국어원이 맞춤법과 표준어 규정에 맞춰 펴내며, 1999년 초판이 나온 한국어 사전은 무엇일까요?",
+    "answer": "표준국어대사전",
+    "also": [],
+    "hint": "국어학자 500여 명이 1992년부터 1999년까지 편찬에 참여했습니다.",
+    "explain": "뜻풀이가 서로를 가리키는 순환이 비판받기도 했습니다. 2019년 무렵에는 '음란하다'와 '음탕하다'가 서로를 같은 말로 풀이한 것이 발견되었습니다.",
+    "path": "한국 > 한국어·한글 > 한글 자모·맞춤법",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "편찬 인원과 기간은 답을 모르는 사람에게 이어지지 않고 질문의 1999년과 겹친다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "국어학자 500여 명, 1992~1999년",
+       "why": "맞는 사실: 1992년부터 1999년까지 8년의 편찬 기간에 500여 명이 참여했다(모두 국어학자인 것은 아님)"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "국어학자 500여 명",
+       "why": "맞는 사실: 편찬에 참여한 사람이 500여 명이다(국어학자만 500여 명이 아님)"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "사전이 무엇인지와 상관없는 순환 풀이 사례가 해설 전부를 차지함",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "표준국어대사전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "국립국어원 발행·어문 규정 준수·1999년 초판",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "국립국어원 발행·어문 규정 준수·1999년 초판",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+       "quote": "1999년 10월 1일 초판본이 출판되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "국립국어원이 규정에 맞춰 펴내고 1999년 초판",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+       "quote": "[[국립국어원]]에서 발행하는 [[한국어 사전]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.korean.go.kr/nkview/nknews/199910/15_6.htm",
+      "quote": "국립국어연구원에서 직접 사전을 편찬하게 된 것이다. 편찬 작업을 진행하면서 어문 규정의 적용에는 특별히 많은 노력을 기울였다",
+      "gist": "같은 글: 1999년 10월 9일 상권 발간(당시 기관명 국립국어연구원)"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "국어학자 500여 명, 1992~1999년",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "국어학자 500여 명, 1992~1999년",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+       "quote": "이름난 국어학자 500여 명을 참여시켜"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "500여 명 · 1992~1999",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+       "quote": "92년 8월부터 99년 8월까지 예산 112억원"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "gist": "국립국어원 10년사는 1992~1999년에 ‘500여 명의 인원’이 참여했다고 적음(국어학자라고 하지 않음). 새국어소식 1999.10 은 집필·교열한 국어국문학 전공자 200여 명 + 전문어 감수 전문가 120여 명",
+      "url": "https://korean.go.kr/niklintro/10years05_01_02.jsp",
+      "quote": "500여 명의 인원이 편찬에 참여하였으며"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "1999년 초판의 그 사전",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1999년 초판의 그 사전",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+       "quote": "1999년 10월 1일 초판본이 출판되었다"
+      }
+     ],
+     "line": {
+      "key": "rel5",
+      "v": "ok",
+      "url": "https://korean.go.kr/niklintro/10years05_01_02.jsp",
+      "quote": "1999년 10월 9일 표준국어대사전 상권을 발간한 데 이어 같은 해 11월 말 중권과 하권을 발간함으로써"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "국어학자 500여 명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "국어학자 500여 명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EC%A4%80%EA%B5%AD%EC%96%B4%EB%8C%80%EC%82%AC%EC%A0%84&action=raw",
+       "quote": "이름난 국어학자 500여 명을 참여시켜"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "differ",
+      "gist": "국립국어원 10년사는 ‘500여 명의 인원’. 국어학자 500여 명이라는 말은 못 찾음. 새국어소식 1999.10 은 국어국문학 전공자 200여 명 + 분야 전문가 120여 명",
+      "url": "https://korean.go.kr/niklintro/10years05_01_02.jsp",
+      "quote": "500여 명의 인원이 편찬에 참여하였으며"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5910,
+   "hash": "01f4c4d14bcffbae",
+   "card": {
+    "question": "1933년 조선어학회가 발표해 지금 남북한 맞춤법의 바탕이 된 규범은 무엇일까요?",
+    "answer": "한글 맞춤법 통일안",
+    "also": [
+     "한글 마춤법 통일안",
+     "맞춤법 통일안"
+    ],
+    "hint": "3년간 논의한 뒤 1933년 10월 29일에 발표했습니다.",
+    "explain": "제정 과정에서 주시경 등의 한글파와 박승빈 등의 정음파가 맞섰습니다. 정음파는 소리 나는 대로 적는 표음주의와 ㅅ계 합용 병서를 주장했습니다.",
+    "path": "한국 > 한국어·한글 > 한글 자모·맞춤법",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "논의 기간과 발표일은 답을 모르는 사람에게 이어지지 않고 질문의 1933년과 겹친다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "제정 과정(1930~1933)에서 주시경이 한글파를 이끌어 맞섰다 — 주시경은 1914년에 사망",
+       "why": "맞는 사실: 주시경의 제자들이 주도한 조선어학회(한글파)와 박승빈 등의 정음파가 맞섰다. 주시경은 1914년에 이미 사망했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "한글 맞춤법 통일안",
+    "한글 마춤법 통일안",
+    "맞춤법 통일안"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1933년 조선어학회 발표·남북 맞춤법의 바탕",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1933년 조선어학회 발표·남북 맞춤법의 바탕",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B8%80_%EB%A7%9E%EC%B6%A4%EB%B2%95_%ED%86%B5%EC%9D%BC%EC%95%88&action=raw",
+       "quote": "에서 쓰는 맞춤법의 바탕이 되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1933년 조선어학회 발표 · 남북 맞춤법의 바탕",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B8%80%20%EB%A7%9E%EC%B6%A4%EB%B2%95%20%ED%86%B5%EC%9D%BC%EC%95%88&action=raw",
+       "quote": "현재 [[대한민국]]과 [[조선민주주의인민공화국]]에서 쓰는 맞춤법의 바탕이 되었다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hangul&action=raw",
+      "quote": "because their current orthographies are based on the 1933",
+      "gist": "남북의 현행 맞춤법이 1933년 조선어학회 통일안에 바탕"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "3년 논의 뒤 1933년 10월 29일 발표",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "3년 논의 뒤 1933년 10월 29일 발표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B8%80_%EB%A7%9E%EC%B6%A4%EB%B2%95_%ED%86%B5%EC%9D%BC%EC%95%88&action=raw",
+       "quote": "한글 맞춤법 통일안은 3년 동안의 논의를 거쳐"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "3년 논의 뒤 1933년 10월 29일 발표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B8%80%20%EB%A7%9E%EC%B6%A4%EB%B2%95%20%ED%86%B5%EC%9D%BC%EC%95%88&action=raw",
+       "quote": "3년 동안의 논의를 거쳐 [[1933년]] [[10월 29일]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0061514",
+      "quote": "3개년에 걸쳐 125회의 회의를 거듭한 결실이었다. 1933년 10월 29일 한글날"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "제정 과정(1930~1933)에서 주시경이 한글파를 이끌어 맞섰다 — 주시경은 1914년에 사망",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%8B%9C%EA%B2%BD&action=raw",
+       "quote": "7월 27일 사망하였다"
+      }
+     ],
+     "arb": {
+      "n": "g64",
+      "v": "wrong",
+      "why": "통일안 제정은 1930년 12월 총회 결의로 시작했는데 주시경은 1914년에 사망해 이 과정에서 맞설 수 없다. 원안 작성 위원 명단에도 없고, 맞선 쪽은 그의 제자들이 주도한 조선어학회다.",
+      "right": "주시경의 제자들이 주도한 조선어학회(한글파)와 박승빈 등의 정음파가 맞섰다. 주시경은 1914년에 이미 사망했다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%8B%9C%EA%B2%BD&action=raw",
+      "quote": "사후 주시경에게서 배운 제자들이 주도하여 [[조선어학회]]가 결성되었다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 6291,
+   "hash": "d13cad11ba5f0e08",
+   "card": {
+    "question": "휴전선이 지나고 6·25 격전지 백마고지가 있는 강원도의 군은 어디일까요?",
+    "answer": "철원",
+    "also": [
+     "철원군"
+    ],
+    "hint": "전쟁의 흔적이 남은 노동당사 건물이 있습니다.",
+    "explain": "광복 뒤 이곳의 읍은 강원도 인민위원회 소재지가 되어 시로 승격했다가, 위원회가 원산으로 옮겨 가면서 다시 군에 속했습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "정답 군이 아니라 읍의 잠깐 시 승격과 환원 이야기라 곁가지",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "철원",
+    "철원군"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 1047,
+   "hash": "77e62876b3aeb005",
+   "card": {
+    "question": "두 사람이 다투는 사이 엉뚱한 사람이 애쓰지 않고 얻는 이익을 뜻하는 사자성어는 무엇일까요?",
+    "answer": "어부지리",
+    "also": [
+     "어인지공"
+    ],
+    "hint": "선거에서 다른 두 후보의 경쟁 덕에 제삼자가 이득을 볼 때 쓰는 표현입니다.",
+    "explain": "도요새가 조개의 속살을 먹으려 부리를 넣자 조개가 껍데기를 다물었습니다. 둘이 놓아주지 않고 다투는 틈에 어부가 둘 다 잡았다는 이야기에서 왔습니다.",
+    "path": "한국 > 한국어·한글 > 사자성어",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "두 사람이 다투는 사이의 이익을 선거 말로 바꿔 다시 말함",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "어부지리",
+    "어인지공",
+    "견토지쟁",
+    "전부지공"
+   ],
+   "values": {
+    "addAlso": [
+     "견토지쟁",
+     "전부지공"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6320,
+   "hash": "3d650179a4d07da5",
+   "card": {
+    "question": "당백전에서 유래한 말로, 아주 적은 돈조차 없을 때 '한 푼 없다' 앞에 붙이는 두 글자 말은 무엇일까요?",
+    "answer": "땡전",
+    "also": [],
+    "hint": "유래가 된 동전은 법정 가치가 상평통보의 100배였지만 실제 가치는 5~6배였습니다.",
+    "explain": "당백전은 1866년 11월부터 이듬해 4월까지 금위영에서 만들었습니다. 화폐 가치가 떨어지는 부작용이 생기자 주조를 중단했습니다.",
+    "path": "한국 > 한국어·한글 > 속담·관용어",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "동전의 액면가 이야기는 낱말 땡전을 떠올리게 하지 않는다",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "당백전 주조 이야기뿐이고 땡전이라는 말이 어떻게 생겼는지 잇지 않음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "땡전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "땡전이 당백전에서 유래",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "땡전이 당백전에서 유래"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "땡전은 당백전에서 유래"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.khan.co.kr/article/201011052155525",
+      "quote": "‘땡전’은 바로 당백전에서 유래된 말이다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "법정 가치 100배, 실제 5~6배",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "법정 가치 100배, 실제 5~6배",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+       "quote": "실제 가치는 5~6배에 불과하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "법정 가치 100배 · 실제 5~6배",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+       "quote": "100배에 해당하였으나, 실제 가치는 5~6배에 불과하였다"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0013889",
+      "quote": "실질 가치는 상평통보의 5·6배에 지나지 않았으나, 100배의 명목 가치로 통용시키기 위해 주조되었다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1866년 11월~1867년 4월 금위영 주조",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1866년 11월~1867년 4월 금위영 주조",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+       "quote": "1866년 11월부터 1867년 4월까지 [[금위영]]에서 주조했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1866년 11월~이듬해 4월 금위영 주조",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+       "quote": "1866년 11월부터 1867년 4월까지 [[금위영]]에서 주조했다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0013889",
+      "quote": "1866년 11월부터 금위영(禁衛營) 에서 당백전을 주조하기 시작해, 이듬해 4월까지"
+     }
+    }
+   ]
+  }
+ ]
+}
