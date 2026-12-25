@@ -1,0 +1,3331 @@
+{
+ "rev": "r4",
+ "batch": "review-04-2",
+ "cards": [
+  {
+   "id": 6096,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6096,
+    "hash": "1633640a47a2cac4",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "닭가슴살·베이컨·삶은 달걀·아보카도 등을 잘게 썰어 흔히 줄지어 놓으며, 할리우드 식당 주인의 이름을 딴 샐러드는 무엇일까요?",
+     "answer": "콥 샐러드",
+     "also": [
+      "코브 샐러드"
+     ],
+     "hint": "식당 주인이 자정 무렵까지 끼니를 거르다가 주방에 남은 재료를 섞어 만들었다는 이야기가 있습니다.",
+     "explain": "치과 치료를 받아 잘 씹지 못하던 시드 그로먼을 위해 재료를 잘게 썰었다는 이야기도 전합니다. 누가 처음 만들었는지는 설이 갈립니다."
+    },
+    "answerScope": {
+     "kind": "샐러드 이름",
+     "mustDistinguish": [
+      "니수아즈 — 참치·올리브, 프랑스 니스",
+      "시저 샐러드 — 로메인·크루통·파르메산"
+     ],
+     "finalAnswers": [
+      "콥 샐러드",
+      "코브 샐러드"
+     ]
+    },
+    "purpose": "식당 메뉴에서 여러 재료를 줄지어 담은 샐러드를 알아볼 때 그 이름과 유래 설을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "닭가슴살·베이컨·달걀·아보카도를 잘게 썰어 줄지어 놓는 모습, 할리우드 식당 주인 이름을 딴 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "만든 사연은 샐러드의 이름을 떠올리게 하지 않는다",
+      "direction": "만든 사연 대신 눈과 혀로 떠올리는 재료(F1)로 — 블루치즈와 레드와인 드레싱. 질문에 있는 재료는 되풀이하지 않는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "잘게 썰었다는 이야기도 전합니다",
+      "why": "널리 도는 설 → \"라는 이야기도 있습니다\"",
+      "direction": "원문 사실을 살리고 \"~라는 이야기도 있습니다\"로. 누가 처음 만들었는지 설이 갈림은 F4 로 구체화해도 된다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "블루치즈(흔히 로크포르)가 들어가고 레드와인 비네그레트를 뿌리는 것이 전형이다",
+      "scope": {
+       "who": "이 샐러드의 전형적 재료",
+       "limit": "판본에 따라 다른 치즈를 쓰거나 치즈를 빼기도 함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "1937년 할리우드 브라운 더비 식당에서 생겨 대표 메뉴가 됐다는 이야기가 있다",
+      "scope": {
+       "who": "이 샐러드의 기원 설 하나",
+       "limit": "여러 설 가운데 하나(1929년 주방장 창안설도 있음)"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "식당 주인 밥 코브가 흥행사 시드 그로먼에게 만들어 줬고, 그로먼이 막 치과 치료를 받아 잘 씹지 못해 잘게 썰었다는 이야기가 있다",
+      "scope": {
+       "who": "시드 그로먼에게 만들어 줬다는 설",
+       "limit": "널리 도는 설 하나"
+      },
+      "certainty": "legend",
+      "causal": "문서가 말한 까닭(설 안에서): 치과 치료로 잘 씹지 못해 잘게 썰었다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "주방장 로버트 크라이스가 1929년에 만들고 코브의 이름을 붙였다는 설도 있다",
+      "scope": {
+       "who": "이 샐러드를 누가 만들었나",
+       "limit": "설 하나"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cobb_salad&action=raw",
+      "quote": "[[blue cheese]] (often [[Roquefort]]; some versions use other cheeses"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cobb_salad&action=raw",
+      "quote": "came about in 1937 at the [[Brown Derby#Hollywood Brown Derby|Hollywood Brown Derby]] restaurant, where it became a signature dish."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cobb_salad&action=raw",
+      "quote": "It was finely chopped, because Grauman had just had dental work done, and couldn't chew well."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cobb_salad&action=raw",
+      "quote": "[[executive chef]] at the restaurant, created the salad in 1929"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "콥",
+      "코브"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "누가 만들었는지를 하나로 단정",
+      "자정 이야기를 사실로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6096,
+    "status": "written",
+    "hint": "블루치즈를 더하고 레드와인 비네그레트 드레싱을 뿌려 내는 것이 전형적인 모습입니다.",
+    "explain": "식당 주인 밥 코브가 흥행사 시드 그로먼에게 콥 샐러드를 만들어 줬다는 이야기가 있습니다. 그로먼이 막 치과 치료를 받아 잘 씹지 못해서 재료를 잘게 썰었다는 것입니다. 주방장 로버트 크라이스가 1929년에 만들고 코브의 이름을 붙였다는 이야기도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "블루치즈를 더하고 레드와인 비네그레트 드레싱을 뿌려 내는 것이 전형적인 모습입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "식당 주인 밥 코브가 흥행사 시드 그로먼에게 콥 샐러드를 만들어 줬다는 이야기가 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그로먼이 막 치과 치료를 받아 잘 씹지 못해서 재료를 잘게 썰었다는 것입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "주방장 로버트 크라이스가 1929년에 만들고 코브의 이름을 붙였다는 이야기도 있습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9370,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9370,
+    "hash": "c6dd4494f2e4e554",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "보통 껌보다 잘 늘어나 입으로 불어 크게 부풀릴 수 있는 껌은 무엇일까요?",
+     "answer": "풍선껌",
+     "also": [
+      "버블껌",
+      "버블검"
+     ],
+     "hint": "껌 회사의 회계 담당자 월터 디머가 새 배합을 시험하다 만들었습니다.",
+     "explain": "월터 디머가 만든 껌은 처음엔 칙칙한 회색이었습니다. 손에 있던 색소를 넣어 분홍색이 됐고, 그 색이 이 껌을 떠올리게 하는 특징이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "껌 종류",
+     "mustDistinguish": [
+      "추잉 껌 — 불기용 배합이 아님"
+     ],
+     "finalAnswers": [
+      "풍선껌",
+      "버블껌",
+      "버블검"
+     ]
+    },
+    "purpose": "껌으로 크게 방울을 만드는 놀이를 말할 때 그 껌의 이름과 배합 차이를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "보통 껌보다 잘 늘어나 입으로 불어 크게 부풀릴 수 있다는 점"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "월터 디머가 만든 첫 껌이 회색이었고 색소를 넣어 분홍색이 됐다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "만든 사람의 직업과 이름은 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "사람 이름 대신 터지는 장면(F2)이나 방울 크기 겨루기(F1)로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "손을 대지 않고 만든 가장 큰 방울의 기네스 기록(20인치, 약 50cm)이 2004년에 세워졌다",
+      "scope": {
+       "who": "채드 펠의 기록",
+       "limit": "2004년 4월 24일에 달성한 기록(지금도 최고인지는 확인 안 함)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1970년대까지는 방울이 터지면 얼굴에 달라붙기 쉬웠다",
+      "scope": {
+       "who": "이 껌",
+       "limit": "1970년대까지의 제품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bubble_gum&action=raw",
+      "quote": "record for \"Largest Hands-free Bubblegum Bubble\" at {{convert|20|in|cm}}, achieved on 24 April 2004."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bubble_gum&action=raw",
+      "quote": "Until the 1970s, bubble gum still tended to stick to one's face as a bubble popped."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [
+      "불면 부푸는",
+      "방울을 만드는 껌"
+     ],
+     "claims": [
+      "지금도 모두 얼굴에 달라붙는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9370,
+    "status": "written",
+    "hint": "1970년대까지는 빵 터지는 순간 얼굴에 들러붙기 쉬웠습니다. 손을 대지 않고 약 50cm 크기까지 불어 기네스 기록을 세운 사람도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1970년대까지는 빵 터지는 순간 얼굴에 들러붙기 쉬웠습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "손을 대지 않고 약 50cm 크기까지 불어 기네스 기록을 세운 사람도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4792,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4792,
+    "hash": "200e7caf4b48d1f2",
+    "grade": 2,
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "original": {
+     "question": "워크맨과 플레이스테이션을 내놓은 일본 전자 회사로, 이부카 마사루와 모리타 아키오가 함께 세운 회사는 어디일까요?",
+     "answer": "소니",
+     "also": [
+      "Sony"
+     ],
+     "hint": "일본 최초의 테이프 녹음기 'G형'을 내놓았습니다.",
+     "explain": "1946년 도쿄 니혼바시의 백화점 건물 안 전자 작업장에서 출발했으며, 첫 제품은 전기밥솥이었습니다."
+    },
+    "answerScope": {
+     "kind": "일본 전자 회사",
+     "mustDistinguish": [
+      "파나소닉·샤프·도시바 — 워크맨·플레이스테이션은 이 회사 것"
+     ],
+     "finalAnswers": [
+      "소니",
+      "Sony"
+     ]
+    },
+    "purpose": "전자·게임·영화·음악에 걸친 이 회사의 이름을 볼 때 이름의 유래와 출발을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "워크맨·플레이스테이션, 이부카 마사루·모리타 아키오 공동 창업"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "첫 녹음기 모델 이름은 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "녹음기 모델명 대신 사람들이 아는 다른 장면(F1 영화사, F2 음반사)으로. 영화사·음반사 새 이름 속 브랜드 글자는 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "첫 제품은 전기밥솥",
+      "why": "맞는 사실: 전기밥솥은 1946년 회사를 세우기 전 이부카의 도쿄통신연구소가 만들다 실패한 시제품이다(밥이 고르게 익지 않음)",
+      "direction": "전기밥솥을 \"첫 제품\"이라 하지 않는다. 창립 전 실패한 시제품(F4)으로 고치거나 이름 유래(F3)를 쓴다",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1989년에 할리우드 영화사 컬럼비아 픽처스를 인수해 영화와 방송으로 사업을 넓혔다",
+      "scope": {
+       "who": "이 회사",
+       "limit": "1989년 인수"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1988년에 CBS 레코드를 인수해 세계 음악 산업에 발을 넓혔다",
+      "scope": {
+       "who": "이 회사",
+       "limit": "1988년 인수"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "브랜드 이름은 소리를 뜻하는 라틴어 sonus 와 1950년대 미국에서 어린 소년을 부르던 속어 sonny 를 섞어 지었다",
+      "scope": {
+       "who": "브랜드 이름의 유래",
+       "limit": "1950년대의 속어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "전기밥솥은 1946년 회사를 세우기 전 이부카의 연구소가 만들다 실패한 시제품이다",
+      "scope": {
+       "who": "이부카의 도쿄통신연구소 시제품",
+       "limit": "창립 전, 제품이 되지 못함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "1946년 도쿄 니혼바시의 백화점 안 작업장에서 출발했다",
+      "scope": {
+       "who": "회사의 출발",
+       "limit": "1946년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sony&action=raw",
+      "quote": "in 1989 it acquired [[Columbia Pictures]], marking a major expansion into [[film]] and [[Television show|television]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sony&action=raw",
+      "quote": "acquired [[Columbia Records|CBS Records]], expanding its presence in the global music industry"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sony&action=raw",
+      "quote": "The name \"Sony\" was chosen for the brand as a mix of two words"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/1-01.html",
+      "quote": "became Ibuka's \"Failed Prototype No. 1.\""
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sony&action=raw",
+      "quote": "an electronics workshop in a department st"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "Sony",
+      "SONY",
+      "소닉"
+     ],
+     "paraphrase": [
+      "소리와 소년"
+     ],
+     "claims": [
+      "첫 제품은 전기밥솥",
+      "전기밥솥을 팔았다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4792,
+    "status": "written",
+    "hint": "할리우드 영화사 컬럼비아 픽처스와 음반사 CBS 레코드를 사들여 영화와 음악으로도 사업을 넓혔습니다.",
+    "explain": "소니라는 이름은 두 낱말을 섞어 지었습니다. 하나는 소리를 뜻하는 라틴어 '소누스'이고, 다른 하나는 1950년대 미국에서 어린 소년을 부르던 속어 '소니'입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "할리우드 영화사 컬럼비아 픽처스와 음반사 CBS 레코드를 사들여 영화와 음악으로도 사업을 넓혔습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "소니라는 이름은 두 낱말을 섞어 지었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "하나는 소리를 뜻하는 라틴어 '소누스'이고, 다른 하나는 1950년대 미국에서 어린 소년을 부르던 속어 '소니'입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 8888,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8888,
+    "hash": "12f2ee623dac8d9f",
+    "grade": 1,
+    "path": "생활·상식 > 의복·패션 > 의류 명칭",
+    "original": {
+     "question": "머리와 목을 덮는 모자가 달린 스웨트셔츠를 무엇이라고 할까요?",
+     "answer": "후드티",
+     "also": [
+      "후디",
+      "후드 티셔츠",
+      "후드 스웨트셔츠"
+     ],
+     "hint": "영어권에서는 1990년대에 이 옷을 가리키는 지금의 이름이 널리 쓰이기 시작했습니다.",
+     "explain": "모자가 달린 이 옷은 1930년대 미국의 추운 작업장을 위해 나왔습니다. 당시 챔피언이 로체스터에서 만든 옷은 뉴욕주 북부의 추위 속에서 일하는 노동자들에게 팔렸습니다."
+    },
+    "answerScope": {
+     "kind": "옷 이름",
+     "mustDistinguish": [
+      "맨투맨(스웨트셔츠) — 모자가 없음",
+      "바람막이·파카 — 스웨트셔츠 천이 아님"
+     ],
+     "finalAnswers": [
+      "후드티",
+      "후디",
+      "후드 티셔츠",
+      "후드 스웨트셔츠"
+     ]
+    },
+    "purpose": "옷을 고를 때 모자 달린 스웨트셔츠를 가리키는 말과 쓰임을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "머리와 목을 덮는 모자가 달린 스웨트셔츠"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1930년대 미국 추운 작업장용, 챔피언이 로체스터에서 만듦"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "1990년대라는 연도와 이름의 유행은 답을 모르는 사람을 옷 이름으로 데려가지 않는다",
+      "direction": "연도·이름 유행 대신 눈에 보이는 모양(F1 앞 캥거루 주머니·조임끈)이나 록키의 훈련 장면(F2)으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "머리를 쓰고 내리는 모자 입구는 끈을 당겨 조이고, 머리부터 입는 형태는 배 앞에 캥거루 주머니가 하나 크게 있는 일이 많다",
+      "scope": {
+       "who": "이 옷의 흔한 모양",
+       "limit": "머리부터 입는 형태에 흔함(지퍼형은 주머니 둘)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1976년 영화 「록키」에 두드러지게 나오며 운동 문화에서 더 인기를 얻었다",
+      "scope": {
+       "who": "이 옷의 대중화",
+       "limit": "영화 록키와 운동 문화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hoodie&action=raw",
+      "quote": "Pullover-style hoodies often include a single large [[kangaroo pocket]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hoodie&action=raw",
+      "quote": "especially following its prominent appearance in the 1976 film ''[[Rocky]]''."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "후드",
+      "후디",
+      "hood"
+     ],
+     "paraphrase": [
+      "모자 달린 티",
+      "두건 달린"
+     ],
+     "claims": [
+      "록키가 이 옷을 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8888,
+    "status": "written",
+    "hint": "머리부터 입는 형태에는 배 앞에 커다란 캥거루 주머니가 하나 달린 경우가 많습니다. 얼굴 둘레는 끈을 당겨 조입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "머리부터 입는 형태에는 배 앞에 커다란 캥거루 주머니가 하나 달린 경우가 많습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "얼굴 둘레는 끈을 당겨 조입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11334,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11334,
+    "hash": "05931c3b0068710c",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 세계 명절·축제",
+    "original": {
+     "question": "씨름과 경마, 활쏘기 세 경기가 열리는 몽골의 국민 축제는 무엇일까요?",
+     "answer": "나담",
+     "also": [
+      "나담 축제"
+     ],
+     "hint": "경기장 주변에서는 발효한 말젖으로 만든 전통 음료도 내놓습니다.",
+     "explain": "나담의 세 경기 종목은 이미 13세기 문헌 『몽골비사』에 등장합니다. 훗날 이 경기들은 군사를 전투에 대비시키는 훈련에도 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "몽골의 축제",
+     "mustDistinguish": [
+      "차강사르 — 몽골의 설 명절, 세 경기 축제가 아님"
+     ],
+     "finalAnswers": [
+      "나담",
+      "나담 축제"
+     ]
+    },
+    "purpose": "몽골의 여름 국경일 풍경을 볼 때 그 축제 이름과 세 경기를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "씨름·경마·활쏘기 세 경기가 열리는 몽골의 국민 축제"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "세 종목이 13세기 『몽골비사』에 등장, 훗날 군사 훈련에 쓰임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "발효한 말젖은 질문에 이미 나온 몽골의 음료일 뿐 축제 이름으로 이어지지 않는다",
+      "direction": "음료 대신 7월 국경일 연휴에 수도 경기장에서 열린다는 달력·장소 장면(F1). F2 의 \"남자의 세 가지\" 는 경기 이름이 정답을 품으므로 현지어는 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가장 큰 대회는 해마다 7월 11일부터 13일까지 국경일 연휴에 울란바토르 국립 경기장에서 열린다",
+      "scope": {
+       "who": "국가 대회",
+       "limit": "수도의 국가 행사 기준(지방은 7~8월)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "씨름·경마·활쏘기를 아울러 \"남자의 세 가지 놀이\"라고도 부른다",
+      "scope": {
+       "who": "현지의 부름말",
+       "limit": "현지에서의 다른 이름(몽골어 이름에 정답 낱말이 들어 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Naadam&action=raw",
+      "quote": "during the National Holiday from 11 to 13 July, in the [[National Sports Stadium (Mongolia)|National Sports Stadium]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Naadam&action=raw",
+      "quote": "the three games of men"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "Naadam",
+      "나아담"
+     ],
+     "paraphrase": [
+      "놀이라는 뜻",
+      "남자의 세 가지 놀이"
+     ],
+     "claims": [
+      "지금도 남자만 참가"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11334,
+    "status": "written",
+    "hint": "해마다 7월 11일부터 사흘 동안 이어지는 국경일 연휴에, 수도 울란바토르의 국립 경기장에서 가장 큰 대회가 열립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "해마다 7월 11일부터 사흘 동안 이어지는 국경일 연휴에, 수도 울란바토르의 국립 경기장에서 가장 큰 대회가 열립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9031,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9031,
+    "hash": "7dbd908afff37f52",
+    "grade": 1,
+    "path": "생활·상식 > 절기·기념일·축제 > 세계 명절·축제",
+    "original": {
+     "question": "우리나라에서 5월 5일에 아이들을 존중하는 마음을 되새기는 기념일은 무엇일까요?",
+     "answer": "어린이날",
+     "also": [
+      "어린이의 날"
+     ],
+     "hint": "1973년에 기념일로 지정됐고 1975년부터는 공휴일이 됐습니다.",
+     "explain": "전국 규모로 열린 첫 어린이날은 1923년 5월 1일이었습니다. 행사는 1938년부터 중단됐다가 광복 이후 아이들을 존중하는 뜻을 되살려 1946년 5월 5일에 다시 열렸습니다."
+    },
+    "answerScope": {
+     "kind": "한국의 기념일",
+     "mustDistinguish": [
+      "어버이날 — 5월 8일, 부모",
+      "스승의 날 — 5월 15일"
+     ],
+     "finalAnswers": [
+      "어린이날",
+      "어린이의 날"
+     ]
+    },
+    "purpose": "5월 5일 기념일이 생긴 배경과 사람을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "5월 5일, 아이들을 존중하는 마음을 되새기는 기념일"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1923년 5월 1일 첫 전국 행사, 1938년 중단, 광복 뒤 1946년 5월 5일 재개"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "기념일·공휴일 지정 연도는 답을 모르는 사람을 이름으로 데려가지 않는다",
+      "direction": "지정 연도 대신 사람으로 — 방정환과 색동회(F1). 윤석중 노래(F2)는 제목에 정답이 있어 \"기념 노래\"로만",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "방정환을 비롯한 일본 유학생 모임 색동회가 주축이 되어 1923년 이 날을 정했다",
+      "scope": {
+       "who": "첫 지정(1923년 5월 1일)",
+       "limit": "1923년의 처음 지정(날짜는 뒤에 바뀜)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아동문학가 윤석중이 이 날을 위한 노래의 노랫말을 썼다(윤석중이 지은 작품 목록에 이 날 노래가 있음)",
+      "scope": {
+       "who": "윤석중의 작품",
+       "limit": "문서의 작품 나열"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0035938",
+      "quote": "1923년 방정환(方定煥)을 포함한 일본유학생 모임인"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%84%9D%EC%A4%91&action=raw",
+      "quote": "어린이날 노래"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "어린이",
+      "아동"
+     ],
+     "paraphrase": [
+      "아이들의 날",
+      "아이의 날"
+     ],
+     "claims": [
+      "방정환 혼자 만들었다"
+     ]
+    },
+    "short": [
+     "hint: 방정환 말고 둘째 길은 약함(한국의 선물·놀이 풍습을 적은 문서를 못 찾음)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9031,
+    "status": "written",
+    "hint": "방정환을 비롯한 일본 유학생 모임 '색동회'가 주축이 되어 처음 정한 날입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "방정환을 비롯한 일본 유학생 모임 '색동회'가 주축이 되어 처음 정한 날입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4866,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4866,
+    "hash": "0e91f68f86b4fc49",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "뜨거운 커피에 위스키와 설탕을 넣고 크림을 띄워, 크림 아래로 커피를 마시는 칵테일은 무엇일까요?",
+     "answer": "아이리시 커피",
+     "also": [
+      "아이리쉬 커피"
+     ],
+     "hint": "샌프란시스코의 부에나비스타 카페가 1952년부터 판매했습니다.",
+     "explain": "포인스 비행정 터미널의 주방장 조 셰리든이 승객의 커피에 위스키를 넣어 줬다는 유래가 전합니다."
+    },
+    "answerScope": {
+     "kind": "커피 칵테일",
+     "mustDistinguish": [
+      "깔루아 밀크·베일리스 커피 — 위스키 아닌 크림 리큐어",
+      "비엔나 커피 — 술이 없음"
+     ],
+     "finalAnswers": [
+      "아이리시 커피",
+      "아이리쉬 커피"
+     ]
+    },
+    "purpose": "따뜻한 커피 술을 주문할 때 만드는 법과 생긴 이야기를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뜨거운 커피에 위스키·설탕을 넣고 크림을 띄워 크림 아래로 마심"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "샌프란시스코의 한 카페가 판 해는 그 카페를 아는 사람에게만 이어진다",
+      "direction": "카페와 연도 대신 마시는 그릇과 만드는 손놀림(F1·F2). 나라·공항 이름은 답을 준다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "위스키를 넣어 줬다는 유래가 전합니다",
+      "why": "전승을 말하는 문장이라 \"~라고 전해집니다\"가 맞다",
+      "direction": "\"~라고 전해집니다\"로. 승객 사연(F3) 뒤에 셰리든의 이후(F4)를 덧붙여도 된다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "데워 둔 손잡이 잔에 커피를 붓고 만든다",
+      "scope": {
+       "who": "전통적인 만드는 법",
+       "limit": "흔한 조리법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "생크림은 스푼 뒷면을 타고 조심스레 부어 층을 띄운다",
+      "scope": {
+       "who": "크림 올리는 법",
+       "limit": "흔한 조리법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1942~43년쯤 포인스 비행정 터미널 식당의 주방장 조 셰리든이 위스키를 넣었다는 이야기가 있다",
+      "scope": {
+       "who": "기원 설 하나",
+       "limit": "여러 설 가운데 하나(One version)"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "조 셰리든은 뒤에 샌프란시스코의 부에나비스타 카페로 건너가 일했다",
+      "scope": {
+       "who": "셰리든의 이후",
+       "limit": "카페에서 일함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_coffee&action=raw",
+      "quote": "Pour the coffee into a preheated glass"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_coffee&action=raw",
+      "quote": "Thick cream is carefully poured over the back of a spoon"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_coffee&action=raw",
+      "quote": "One version is attributed to a Joe Sheridan, head [[chef]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_coffee&action=raw",
+      "quote": "Sheridan later emigrated to work at the Buena Vista Cafe."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아이리",
+      "아일랜드",
+      "Irish",
+      "게일",
+      "섀넌"
+     ],
+     "paraphrase": [
+      "초록 섬나라",
+      "성 패트릭"
+     ],
+     "claims": [
+      "기원을 하나로 단정",
+      "승객이 무슨 커피냐 물었다는 대화"
+     ]
+    },
+    "short": [
+     "hint: 질문과 완전히 다른 길이 약함(가장 강한 단서인 나라 이름은 답이 샘)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4866,
+    "status": "written",
+    "hint": "미리 데워 둔 손잡이 잔에 만듭니다. 마지막에는 생크림을 숟가락 뒷면에 대고 조심스레 흘려 부어 층을 만듭니다.",
+    "explain": "아이리시 커피의 유래로는 1942~43년쯤 포인스 비행정 터미널 식당에서 주방장 조 셰리든이 커피에 위스키를 넣었다는 이야기가 전해집니다. 셰리든은 훗날 샌프란시스코의 부에나비스타 카페로 건너가 일했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미리 데워 둔 손잡이 잔에 만듭니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "마지막에는 생크림을 숟가락 뒷면에 대고 조심스레 흘려 부어 층을 만듭니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "아이리시 커피의 유래로는 1942~43년쯤 포인스 비행정 터미널 식당에서 주방장 조 셰리든이 커피에 위스키를 넣었다는 이야기가 전해집니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "셰리든은 훗날 샌프란시스코의 부에나비스타 카페로 건너가 일했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2594,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2594,
+    "hash": "6884ad1bcff915de",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+    "original": {
+     "question": "고기를 구운 뒤 곧바로 썰지 않고 잠시 두어 남은 열로 속 온도가 고르게 되도록 하는 과정은 무엇일까요?",
+     "answer": "레스팅",
+     "also": [
+      "휴지"
+     ],
+     "hint": "스테이크 조리에서 불을 끈 뒤 5~20분쯤 기다리는 단계입니다.",
+     "explain": "불에서 내려도 겉의 열이 안쪽으로 옮겨 가 더 익습니다. 속 온도가 3~14℃ 더 오를 수 있어 조리할 때 이를 감안해야 합니다."
+    },
+    "answerScope": {
+     "kind": "조리 과정 이름",
+     "mustDistinguish": [
+      "캐리오버 쿠킹 — 남은 열로 익는 현상 자체",
+      "시어링 — 겉면을 굽는 것"
+     ],
+     "finalAnswers": [
+      "레스팅",
+      "휴지"
+     ]
+    },
+    "purpose": "스테이크를 구운 뒤 바로 썰지 않는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "구운 뒤 잠시 두어 남은 열로 속 온도가 고르게 되는 과정"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "겉의 열이 안으로 옮겨 더 익고 속 온도가 3~14℃ 오를 수 있음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "불을 끈 뒤 기다린다는 말은 질문의 \"곧바로 썰지 않고 잠시 두어\"를 다시 말한 것이다",
+      "direction": "불 끈 뒤 시간 대신 접시 위 장면 — 바로 썰면 흘러나오는 육즙(F1, \"~고들 말합니다\")이나 포일을 덮는 손길(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바로 썰면 눌려 있던 육즙이 도마로 흘러나간다고 요리 안내에서 말한다(효과에는 반론도 있음)",
+      "scope": {
+       "who": "바로 썬 고기",
+       "limit": "통설 — 영문 위키는 최근 연구가 풍미·육즙에 직접 영향이 없다고 적음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이때 고기에 쿠킹포일을 느슨하게 덮어 두기도 한다",
+      "scope": {
+       "who": "일부 조리법",
+       "limit": "덮는 것은 선택이며 겉 바삭함이 물러질 수 있음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://recipes-daily.com/guides/concepts/carryover-cooking-vs-resting",
+      "quote": "pressurized juice runs straight out onto the board"
+     },
+     {
+      "id": "S2",
+      "url": "https://recipes-daily.com/guides/concepts/carryover-cooking-vs-resting",
+      "quote": "Tenting slows how fast the surface cools and traps some steam"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "resting"
+     ],
+     "paraphrase": [
+      "쉬게",
+      "휴식"
+     ],
+     "claims": [
+      "기다리면 육즙이 반드시 늘어난다",
+      "과학적으로 입증됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2594,
+    "status": "written",
+    "hint": "굽자마자 칼을 대면 고기 속 육즙이 도마로 흘러나온다고들 말합니다. 이때 고기 위에 쿠킹포일을 느슨하게 덮어 두기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "굽자마자 칼을 대면 고기 속 육즙이 도마로 흘러나온다고들 말합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이때 고기 위에 쿠킹포일을 느슨하게 덮어 두기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9355,
+   "newIs": {
+    "hint": "Y",
+    "question": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9355,
+    "hash": "06a53d0ffd7d7a91",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+    "original": {
+     "question": "프랑스 노르망디의 한 마을에서 이름을 따온 부드러운 연질 치즈는 무엇일까요?",
+     "answer": "카망베르",
+     "also": [
+      "카망베르 치즈"
+     ],
+     "hint": "노르망디 농부 마리 아렐이 1791년 처음 만들었다는 이야기가 전해집니다.",
+     "explain": "부드러운 이 치즈를 멀리 나르는 데 나무 상자가 한몫했습니다. 1890년 기술자 리델이 운반 상자를 고안한 덕분에 미국 같은 먼 곳에도 보낼 수 있었고 그곳에서 인기를 얻었습니다."
+    },
+    "answerScope": {
+     "kind": "프랑스 치즈",
+     "mustDistinguish": [
+      "브리 — 지름이 훨씬 큰 원반, 부채꼴로 잘라 팖",
+      "퐁레베크 — 네모꼴",
+      "리바로 — 주황빛 씻은 껍질",
+      "뇌샤텔 — 하트 모양 등"
+     ],
+     "finalAnswers": [
+      "카망베르",
+      "카망베르 치즈",
+      "까망베르",
+      "까망베르 치즈"
+     ]
+    },
+    "purpose": "치즈 진열대에서 흰곰팡이 껍질의 작은 원반을 보고 이름과 브리와의 차이를 말할 수 있다",
+    "rewrite": [
+     "hint",
+     "question",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question",
+     "explain"
+    ],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "마리 아렐이라는 낯선 사람 이름은 치즈를 모르는 사람을 답으로 데려가지 않는다",
+      "direction": "낯선 이름 대신 달리의 녹는 시계(F4). \"치즈\" 글자는 써도 되나 이름은 안 된다",
+      "uses": [
+       "F4"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "카망베르만의 특징을 질문에 넣는다 — 흰곰팡이로 숙성한 납작하고 둥근 치즈이며 둥근 나무 상자에 담아 팔고 브리와 자주 견준다는 것. 퐁레베크(네모꼴)·리바로(주황빛 씻은 껍질)·뇌샤텔이 함께 막힌다",
+      "direction": "흰곰팡이 껍질(F1)·납작한 원반(F2)·나무 상자(F6)·브리와의 견줌(F3)으로 노르망디의 다른 치즈를 막는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1890년 리델의 나무 상자",
+      "why": "맞는 사실: 나무 상자는 1890년 무렵부터 쓰여 먼 거리 운반을 가능하게 했다. 기술자 리델이 고안했다고 전해지지만 발명자는 확실하지 않다",
+      "direction": "상자 발명자를 단정하지 않는다(F6 \"전해지지만 확실하지 않다\"). 1차 대전 지급(F5)을 함께 쓸 수 있다",
+      "uses": [
+       "F5",
+       "F6"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "겉에 페니실륨 카멤베르티 곰팡이를 뿌려 숙성해 먹을 수 있는 흰 껍질과 크림 같은 속을 만든다",
+      "scope": {
+       "who": "이 치즈의 숙성",
+       "limit": "겉껍질이 흰 것이 표준이 된 것은 1970년대 중반(그전에는 색이 제각각)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "무게 약 250g 의 납작한 원기둥 모양이다",
+      "scope": {
+       "who": "이 치즈 한 덩이",
+       "limit": "일반적 크기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "브리와 함께 소젖으로 만드는 비슷한 연질 치즈이지만 브리보다 작다",
+      "scope": {
+       "who": "브리와의 견줌",
+       "limit": "전통적 크기 기준(브리에도 작은 원기둥형이 일부 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "화가 달리는 녹아내리는 시계의 착상이 햇볕에 녹는 이 치즈를 본 초현실주의적 지각이었다고 답했다",
+      "scope": {
+       "who": "달리의 「기억의 지속」",
+       "limit": "달리 본인의 말"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "제1차 세계대전 때 프랑스 군대에 지급되면서 프랑스 대중문화에 깊이 자리 잡았다",
+      "scope": {
+       "who": "이 치즈",
+       "limit": "1차 대전 병사 지급"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 병사에게 지급돼 대중문화에 자리 잡았다",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "나무 상자는 1890년 무렵부터 쓰여 먼 거리 운반을 가능하게 했고, 기술자 리델이 고안했다고 전해지지만 발명자는 확실하지 않다",
+      "scope": {
+       "who": "운반용 나무 상자",
+       "limit": "발명자 미확정"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Camembert&action=raw",
+      "quote": "is then sprayed with an aqueous suspension of the [[Mold (fungus)|mold]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Camembert&action=raw",
+      "quote": "contains a flat, cylindrical, solid cheese mass weighing generally 250 grams"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Camembert&action=raw",
+      "quote": "[[Brie (cheese)|Brie]] and Camembert are two similar soft cheeses that are both made from cow's milk."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Persistence_of_Memory&action=raw",
+      "quote": "by the surrealist perception of a [[Camembert]] melting in the [[sun]]."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Camembert&action=raw",
+      "quote": "The cheese was famously issued to French troops during [[World War I]]"
+     },
+     {
+      "id": "S6",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Camembert_de_Normandie&action=raw",
+      "quote": "sans source fiable, il est impossible d'attribuer l’invention de la boîte"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "camembert",
+      "camemberti",
+      "카멩베르"
+     ],
+     "paraphrase": [
+      "카멤 마을"
+     ],
+     "claims": [
+      "1890년 리델이 발명했다고 단정",
+      "마리 아렐이 발명했다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9355,
+    "status": "written",
+    "question": "프랑스 노르망디의 한 마을에서 이름을 딴 부드러운 치즈입니다. 흰곰팡이 껍질에 싸인 둥글납작한 모양으로, 브리와 비슷하지만 크기가 더 작은 이 치즈는 무엇일까요?",
+    "hint": "화가 달리는 그림 「기억의 지속」 속 녹아내리는 시계를 두고, 햇볕에 녹는 이 치즈를 본 데서 착상했다고 말했습니다.",
+    "explain": "카망베르는 1890년 무렵부터 나무 상자에 담기면서 먼 곳까지 나를 수 있게 됐습니다. 제1차 세계대전 때는 프랑스 군대에 지급되면서 프랑스 대중문화에 깊이 자리 잡았습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "프랑스 노르망디의 한 마을에서 이름을 딴 부드러운 치즈입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "흰곰팡이 껍질에 싸인 둥글납작한 모양으로, 브리와 비슷하지만 크기가 더 작은 이 치즈는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "화가 달리는 그림 「기억의 지속」 속 녹아내리는 시계를 두고, 햇볕에 녹는 이 치즈를 본 데서 착상했다고 말했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "카망베르는 1890년 무렵부터 나무 상자에 담기면서 먼 곳까지 나를 수 있게 됐습니다.",
+       "f": [
+        "F6"
+       ]
+      },
+      {
+       "s": "제1차 세계대전 때는 프랑스 군대에 지급되면서 프랑스 대중문화에 깊이 자리 잡았습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question",
+    "explain"
+   ]
+  },
+  {
+   "id": 13949,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13949,
+    "hash": "05e62f8b989e2071",
+    "grade": 1,
+    "path": "생활·상식 > 의복·패션 > 의류 명칭",
+    "original": {
+     "question": "호놀룰루에서 휴양지 차림으로 즐겨 입는 화려한 무늬의 윗옷으로 보통 밑단을 밖으로 내놓는 옷은 무엇일까요?",
+     "answer": "알로하 셔츠",
+     "also": [
+      "하와이안 셔츠",
+      "하와이 셔츠"
+     ],
+     "hint": "야자수 아래에서 목에 꽃목걸이를 걸고 입은 모습을 떠올려 보세요.",
+     "explain": "알로하 셔츠는 호놀룰루의 한 가게에서 알록달록한 일본 무늬 천으로 옷을 만들면서 시작됐다는 이야기가 있습니다. 1937년에는 ‘알로하 셔츠’라는 이름이 상표로 등록돼 한 업체가 20년 동안 그 이름에 대한 권리를 가졌습니다."
+    },
+    "answerScope": {
+     "kind": "옷 이름",
+     "mustDistinguish": [
+      "폴로·피케 셔츠 — 화려한 무늬의 단추 셔츠가 아님",
+      "쿠바 셔츠 — 호놀룰루가 아님"
+     ],
+     "finalAnswers": [
+      "알로하 셔츠",
+      "하와이안 셔츠",
+      "하와이 셔츠",
+      "하와이언 셔츠"
+     ]
+    },
+    "purpose": "휴양지 옷차림이나 캐주얼 프라이데이를 말할 때 이 셔츠의 이름과 내력을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "호놀룰루 휴양지의 화려한 무늬, 밑단을 내놓는 윗옷"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "호놀룰루 가게의 일본 무늬 천에서 시작했다는 이야기, 1937년 상표 등록과 20년 권리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "야자수와 꽃목걸이는 질문의 호놀룰루 휴양지 차림을 다시 그린 것",
+      "direction": "야자수·꽃목걸이 장면 대신 직장의 캐주얼 프라이데이(F1)나 주머니 무늬를 맞춘 손길(F2). 지명과 인사말은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "금요일에 편하게 입는 \"캐주얼 프라이데이\" 풍습은 이 옷을 알리려던 노력에서 자라났다",
+      "scope": {
+       "who": "이 옷의 홍보",
+       "limit": "문서가 말한 기원"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 이 셔츠를 알리려는 노력에서 생겨남",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "대개 왼쪽 가슴에 주머니가 있는데 무늬가 끊기지 않게 맞춰 달 때가 많다",
+      "scope": {
+       "who": "이 옷의 디자인",
+       "limit": "흔한 특징"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aloha_shirt&action=raw",
+      "quote": "initially grew out of an effort to promote aloha shirts."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aloha_shirt&action=raw",
+      "quote": "often with attention to ensure the printed pattern remains continuous."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "알로하",
+      "하와이",
+      "Aloha",
+      "Hawaii"
+     ],
+     "paraphrase": [
+      "인사말 셔츠",
+      "섬 인사"
+     ],
+     "claims": [
+      "캐주얼 프라이데이가 이 옷 하나 때문에만 생겼다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13949,
+    "status": "written",
+    "hint": "금요일에 편하게 입는 '캐주얼 프라이데이' 풍습은 이 옷을 알리려던 노력에서 자라났습니다. 이 옷의 왼쪽 가슴 주머니는 무늬가 끊기지 않게 맞춰 다는 경우가 많습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "금요일에 편하게 입는 '캐주얼 프라이데이' 풍습은 이 옷을 알리려던 노력에서 자라났습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 옷의 왼쪽 가슴 주머니는 무늬가 끊기지 않게 맞춰 다는 경우가 많습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5325,
+   "newIs": {
+    "hint": "Y",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5325,
+    "hash": "2db2c901484dde3e",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "증기 압력으로 뜨거운 물을 커피 가루에 통과시키는 기구로, 비알레티 부자가 1933년부터 널리 퍼뜨린 주전자는 무엇일까요?",
+     "answer": "모카 포트",
+     "also": [],
+     "hint": "브랜드의 상징은 콧수염 난 작은 남자입니다.",
+     "explain": "회사를 키운 레나토 비알레티가 세상을 떠난 뒤, 그의 유해를 커다란 이 기구에 담아 묻었다고 보도됐습니다."
+    },
+    "answerScope": {
+     "kind": "커피 추출 기구",
+     "mustDistinguish": [
+      "프렌치 프레스 — 눌러서 우림, 증기 압력 없음",
+      "에스프레소 머신 — 전기 기계"
+     ],
+     "finalAnswers": [
+      "모카 포트",
+      "에스프레소 주전자"
+     ]
+    },
+    "purpose": "가스레인지에 올리는 커피 주전자를 보고 원리와 누가 퍼뜨렸는지 말할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "회사를 키운 레나토 비알레티의 유해를 커다란 이 기구에 담아 묻었다는 보도"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "브랜드 그림은 비알레티 제품을 이미 아는 사람에게만 이어진다",
+      "direction": "콧수염 그림 대신 추출이 끝날 때 나는 소리(F3)와 알루미늄 몸통(F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "사실",
+      "text": "증기 압력으로 물을 커피에 통과, 1933년부터 비알레티 부자가 퍼뜨림",
+      "why": "맞는 사실: 알폰소 비알레티가 1933년에 만들었고, 널리 퍼뜨린 것은 제2차 세계 대전 뒤 회사를 맡은 아들 레나토다",
+      "direction": "1933년은 아버지의 발명, 널리 퍼뜨린 것은 전후 아들 레나토(F2). 증기 압력 원리(F1)는 그대로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "아래 물통이 데워지면 증기 압력이 물을 커피 가루 바구니를 지나 위 칸으로 밀어 올린다",
+      "scope": {
+       "who": "이 기구의 원리",
+       "limit": "가스레인지 등에 올려 씀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "1933년에 알폰소 비알레티가 가정용으로 내놓기 시작했고, 전쟁 뒤 아들 레나토가 널리 퍼뜨렸다",
+      "scope": {
+       "who": "비알레티 부자",
+       "limit": "1933년은 아버지, 대중화는 2차 대전 뒤 아들"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "아래 물이 거의 비면 증기 방울이 섞여 올라오며 꼬르륵 소리를 낸다",
+      "scope": {
+       "who": "추출이 끝나 갈 때",
+       "limit": "끓임을 멈추라는 신호"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "원형 모델과 지금의 많은 제품이 알루미늄 몸통에 베이클라이트 손잡이로 만들어진다",
+      "scope": {
+       "who": "원조 모델과 많은 현행 제품",
+       "limit": "스테인리스 제품도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Moka_pot&action=raw",
+      "quote": "steam pressure pushes the water through a basket containing ground coffee"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.bialetti.com/it_en/inspiration/post/An-idea-with-a-mustache-do-you-know-who-invented-the-moka",
+      "quote": "it is his son Renato who is responsible for its worldwide success"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Moka_pot&action=raw",
+      "quote": "producing a characteristic gurgling noise"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Moka_pot&action=raw",
+      "quote": "many current models are made from [[aluminium]] with [[Bakelite]] handles"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "모카",
+      "moka",
+      "Mokha",
+      "에스프레소"
+     ],
+     "paraphrase": [
+      "예멘 항구 이름"
+     ],
+     "claims": [
+      "비알레티 부자가 1933년부터 널리 퍼뜨림"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5325,
+    "status": "written",
+    "question": "불에 올리면 증기 압력이 아래 칸의 물을 커피 가루 사이로 밀어 올리는 주전자입니다. 1933년 알폰소 비알레티가 가정용으로 내놓기 시작한 이 커피 기구는 무엇일까요?",
+    "hint": "커피가 다 되어 갈 때 꼬르륵 소리가 납니다. 몸통을 알루미늄으로 만든 제품이 많습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "불에 올리면 증기 압력이 아래 칸의 물을 커피 가루 사이로 밀어 올리는 주전자입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1933년 알폰소 비알레티가 가정용으로 내놓기 시작한 이 커피 기구는 무엇일까요?",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "커피가 다 되어 갈 때 꼬르륵 소리가 납니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "몸통을 알루미늄으로 만든 제품이 많습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 5737,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5737,
+    "hash": "6dc54408ce333e59",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 세계 명절·축제",
+    "original": {
+     "question": "11월 초 해골과 금잔화로 제단을 꾸며 세상을 떠난 가족을 기리는 멕시코 명절은 무엇일까요?",
+     "answer": "망자의 날",
+     "also": [
+      "죽은 자의 날",
+      "디아 데 무에르토스",
+      "디아 데 로스 무에르토스",
+      "죽음의 날",
+      "죽은 자들의 날"
+     ],
+     "hint": "해골 여인 '카트리나'가 이 명절을 상징합니다.",
+     "explain": "영화 '007 스펙터'의 거리 행렬은 당시 멕시코시티에 없던 행사였습니다. 영화가 관심을 모으자 2016년 실제 행렬이 열렸습니다."
+    },
+    "answerScope": {
+     "kind": "멕시코 명절",
+     "mustDistinguish": [
+      "할로윈 — 10월 31일, 분장 놀이",
+      "추석·청명 — 멕시코 명절이 아님"
+     ],
+     "finalAnswers": [
+      "망자의 날",
+      "죽은 자의 날",
+      "디아 데 무에르토스",
+      "디아 데 로스 무에르토스",
+      "죽음의 날",
+      "죽은 자들의 날"
+     ]
+    },
+    "purpose": "멕시코의 제단 풍경을 볼 때 명절의 이름과 뜻을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "11월 초 해골·금잔화 제단, 세상을 떠난 가족을 기리는 멕시코 명절"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "007 스펙터의 행렬은 영화 속 것이었고 2016년 실제 행렬이 열림"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "카트리나라는 이름은 이 명절을 이미 아는 사람에게만 이어지고 해골은 질문에 이미 나왔다",
+      "direction": "카트리나 대신 영화 「코코」의 배경(F1)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "디즈니·픽사 영화 「코코」가 이 명절에서 착상을 얻었다",
+      "scope": {
+       "who": "영화 코코",
+       "limit": "착상의 원천"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "「코코」는 아카데미 장편 애니메이션상과 주제가상을 받았다",
+      "scope": {
+       "who": "영화 코코",
+       "limit": "90회 아카데미"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coco_(2017_film)&action=raw",
+      "quote": "is inspired by the Mexican holiday [[Day of the Dead]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coco_(2017_film)&action=raw",
+      "quote": "''Coco'' received awards for [[Academy Award for Best Animated Feature|Best Animated Feature]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "망자",
+      "죽은",
+      "죽음",
+      "무에르토"
+     ],
+     "paraphrase": [
+      "저승",
+      "돌아가신 분의 날"
+     ],
+     "claims": [
+      "코코가 이 명절을 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5737,
+    "status": "written",
+    "hint": "디즈니·픽사의 애니메이션 영화 「코코」가 이 명절에서 착상을 얻었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "디즈니·픽사의 애니메이션 영화 「코코」가 이 명절에서 착상을 얻었습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7438,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7438,
+    "hash": "3e7b1897e30363c6",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+    "original": {
+     "question": "중국집 주방에서 볶기·찌기·튀기기 등 여러 조리에 쓰는 손잡이 달린 팬을 광둥어 이름으로 무엇이라고 할까요?",
+     "answer": "웍",
+     "also": [
+      "중화팬",
+      "웍팬"
+     ],
+     "hint": "표준 중국어로는 ‘궈’라고 부릅니다.",
+     "explain": "광둥 요리에는 이 팬의 ‘숨결’을 뜻하는 독특한 맛의 전통이 있습니다. 코팅한 팬은 길들인 무쇠나 강철 팬처럼 탄화와 길들임이 없어 그 맛을 내지 못합니다."
+    },
+    "answerScope": {
+     "kind": "조리 도구 이름",
+     "mustDistinguish": [
+      "프라이팬 — 바닥이 평평하고 얕음",
+      "궁중팬 — 한국 이름"
+     ],
+     "finalAnswers": [
+      "웍",
+      "웍팬"
+     ]
+    },
+    "purpose": "중식 볶음 요리를 말할 때 이 팬의 모양과 쓰임을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "중국집 주방에서 여러 조리에 쓰는 손잡이 팬의 광둥어 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "광둥 요리의 불맛(\"숨결\") 전통, 코팅 팬은 그 맛을 못 냄"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "표준 중국어 이름은 중국어를 모르는 사람에게 웍으로 이어지지 않는다",
+      "direction": "표준 중국어 이름 대신 둥글게 오목한 바닥과 휙 뒤집는 손목(F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바닥이 둥근 것은 긴 주걱이나 국자로 음식을 바닥에서 모두 떠 올려 뒤집기 좋다",
+      "scope": {
+       "who": "둥근 바닥 팬",
+       "limit": "평평한 바닥은 어려움"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "둥근 바닥 팬은 받침 고리에 올려 균형을 잡아 쓰기도 한다",
+      "scope": {
+       "who": "가스불 위의 둥근 팬",
+       "limit": "받침 고리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wok&action=raw",
+      "quote": "A round-bottom wok enables the traditional round spatula or ladle to pick all the food up at the bottom of the wok and toss it around easily"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wok&action=raw",
+      "quote": "the round-bottomed wok is balanced on a wok-ring"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "wok",
+      "궈",
+      "중화팬"
+     ],
+     "paraphrase": [
+      "중화 냄비"
+     ],
+     "claims": [
+      "모든 이 팬은 바닥이 둥글다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7438,
+    "status": "written",
+    "hint": "바닥이 둥근 것은 긴 주걱이나 국자로 재료를 바닥부터 모두 떠 올려 휙휙 뒤집기 좋습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바닥이 둥근 것은 긴 주걱이나 국자로 재료를 바닥부터 모두 떠 올려 휙휙 뒤집기 좋습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5326,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5326,
+    "hash": "892ae1a5b43935b5",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "에스프레소에 얇은 마이크로폼을 올린 우유 커피로, 라테보다 에스프레소 비율이 높은 커피는 무엇일까요?",
+     "answer": "플랫 화이트",
+     "also": [],
+     "hint": "호주 시드니와 뉴질랜드 오클랜드의 카페들이 처음 만들었다고 주장합니다.",
+     "explain": "앨런 프레스턴은 1985년 시드니의 무어스 에스프레소 바에서 상시 메뉴에 올렸습니다. 스타벅스는 2015년 미국 매장에 이 커피를 들였습니다."
+    },
+    "answerScope": {
+     "kind": "커피 음료",
+     "mustDistinguish": [
+      "라테 — 거품이 더 많고 우유 비율이 큼",
+      "카푸치노 — 거품이 두꺼움"
+     ],
+     "finalAnswers": [
+      "플랫 화이트"
+     ]
+    },
+    "purpose": "카페 메뉴의 이 우유 커피와 라테의 차이, 퍼진 과정을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "에스프레소에 얇은 마이크로폼을 올린, 라테보다 에스프레소 비율 높은 커피"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "시드니와 오클랜드 카페들이 처음 만들었다고 주장"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "무어스 에스프레소 바에서 상시 메뉴에 올렸습니다",
+      "why": "무엇을 올렸는지 목적어가 빠져 문장이 서지 않는다",
+      "direction": "무엇을 올렸는지 목적어를 넣는다 — \"이 커피를\"(F1)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "앨런 프레스턴은 1985년 시드니의 무어스 에스프레소 바에서 이 음료를 상시 메뉴에 올렸다",
+      "scope": {
+       "who": "프레스턴의 가게",
+       "limit": "1985년 상시 메뉴(처음 만든 곳이라는 뜻은 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "스타벅스는 2015년 1월 미국 매장에 이 음료를 들였다",
+      "scope": {
+       "who": "스타벅스 미국 매장",
+       "limit": "2015년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Flat_white&action=raw",
+      "quote": "At Moors Espresso Bar in Sydney, Alan Preston added the beverage to his permanent menu in 1985."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Flat_white&action=raw",
+      "quote": "Starbucks introduced the flat white in American stores on 6 January 2015."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "프레스턴이 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5326,
+    "status": "written",
+    "explain": "앨런 프레스턴은 1985년 시드니에 있는 자기 가게 무어스 에스프레소 바에서 플랫 화이트를 상시 메뉴에 올렸습니다. 30년 뒤인 2015년에는 스타벅스가 미국 매장에 이 커피를 들였습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "앨런 프레스턴은 1985년 시드니에 있는 자기 가게 무어스 에스프레소 바에서 플랫 화이트를 상시 메뉴에 올렸습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "30년 뒤인 2015년에는 스타벅스가 미국 매장에 이 커피를 들였습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1645,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1645,
+    "hash": "99d8bfb7011f6c34",
+    "grade": 1,
+    "path": "생활·상식 > 의복·패션 > 패션 브랜드·디자이너",
+    "original": {
+     "question": "디자이너가 새 옷과 소품을 선보이고, 모델들이 그 옷을 입고 런웨이를 걷는 행사를 무엇이라고 할까요?",
+     "answer": "패션쇼",
+     "also": [],
+     "hint": "바이어와 언론을 상대로 다음 계절의 새 컬렉션을 보여 줍니다.",
+     "explain": "전통적으로 2~3월에는 가을·겨울 옷을, 9~10월에는 봄·여름 옷을 미리 선보였습니다."
+    },
+    "answerScope": {
+     "kind": "행사 이름",
+     "mustDistinguish": [
+      "팝업 스토어·전시회 — 모델이 걷지 않음"
+     ],
+     "finalAnswers": [
+      "패션쇼"
+     ]
+    },
+    "purpose": "패션 주간 뉴스를 볼 때 이 행사의 진행 모습을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "디자이너가 새 옷·소품을 선보이고 모델이 런웨이를 걷는 행사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2~3월 가을·겨울, 9~10월 봄·여름 옷을 미리 선보임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "새 컬렉션을 보여 준다는 말은 새 옷을 선보인다는 질문의 되풀이",
+      "direction": "새 컬렉션 말 대신 객석 사이 좁은 길(F1)과 음악·영상의 연출(F2). \"런웨이\"는 질문에 있으니 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "무대는 객석 의자 줄 사이의 좁은 길처럼 단순하기도 하고 여러 캣워크를 세우기도 한다",
+      "scope": {
+       "who": "행사 무대",
+       "limit": "흔히 실내"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정교한 무대 장치에 생음악이나 영상 배경을 더한 연극 같은 연출을 하는 디자이너가 많다",
+      "scope": {
+       "who": "많은 현대 디자이너",
+       "limit": "일부 연출"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fashion_show&action=raw",
+      "quote": "A runway may be as basic as a narrow space between rows of chairs"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fashion_show&action=raw",
+      "quote": "produce their shows as theatrical productions, with elaborate sets and added elements such as live music"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "패션",
+      "fashion"
+     ],
+     "paraphrase": [
+      "옷 발표 무대"
+     ],
+     "claims": [
+      "모든 행사에 생음악이 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1645,
+    "status": "written",
+    "hint": "객석 의자 줄 사이로 낸 좁은 길이 그대로 무대가 되기도 합니다. 정교한 무대 장치에 생음악이나 영상을 더해 연극처럼 꾸미는 디자이너도 많습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "객석 의자 줄 사이로 낸 좁은 길이 그대로 무대가 되기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "정교한 무대 장치에 생음악이나 영상을 더해 연극처럼 꾸미는 디자이너도 많습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5624,
+   "newIs": {
+    "hint": "Y",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5624,
+    "hash": "51089719505211ae",
+    "grade": 2,
+    "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+    "original": {
+     "question": "부드러운 커스터드 위에 얇고 딱딱한 캐러멜 층이 덮여 있는 디저트는 무엇일까요?",
+     "answer": "크렘 브륄레",
+     "also": [
+      "크림 브륄레",
+      "크렘 브룰레"
+     ],
+     "hint": "영국 트리니티 칼리지에서는 달군 인두로 대학 문장을 윗면에 찍기도 했습니다.",
+     "explain": "알려진 가장 이른 조리법은 1691년 마시알로의 요리책에 실렸습니다. 1980년대에는 뉴욕 식당 르 시르크가 유행시킨 것으로 보입니다."
+    },
+    "answerScope": {
+     "kind": "디저트 이름",
+     "mustDistinguish": [
+      "크레마 카탈라나 — 카탈루냐의 비슷한 디저트",
+      "플랑·푸딩 — 윗면이 딱딱한 설탕막이 아님"
+     ],
+     "finalAnswers": [
+      "크렘 브륄레",
+      "크림 브륄레",
+      "크렘 브룰레"
+     ]
+    },
+    "purpose": "디저트 윗면의 설탕 막을 깨 먹을 때 이름의 뜻과 역사를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "1691년 마시알로 요리책의 가장 이른 조리법, 1980년대 뉴욕 르 시르크 유행"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "영국 대학의 문장 일화는 디저트 이름을 모르는 사람에게 이어지지 않는다",
+      "direction": "대학 문장 대신 숟가락으로 깨는 아멜리에 장면(F1)이나 토치(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "프랑스어로 \"태운(그을린) 크림\"이라는 뜻의 이름임을 넣는다(카탈루냐의 크레마 카탈라나를 막음)",
+      "direction": "프랑스어 이름이 \"태운 것\"이라는 뜻임을 넣는다(F3·F4). 질문에 \"크림\" 낱말을 넣으면 답 절반이 드러나니 \"그을렸다는 뜻의 프랑스어 이름\" 식으로",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영화 「아멜리에」의 주인공이 숟가락으로 이 디저트의 윗면을 깨는 것을 소소한 즐거움으로 삼는다",
+      "scope": {
+       "who": "아멜리에",
+       "limit": "영화 속 장면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "설탕을 뿌린 뒤 토치나 달군 쇠원반으로 녹여 캐러멜 막을 만든다",
+      "scope": {
+       "who": "윗면 만드는 법",
+       "limit": "흔한 방법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "core",
+      "text": "영어로는 \"태운 크림(burnt cream)\"이라고도 부른다(이름의 뜻)",
+      "scope": {
+       "who": "이 디저트의 다른 이름",
+       "limit": "영어 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "카탈루냐의 크레마 카탈라나와 거의 똑같다",
+      "scope": {
+       "who": "비슷한 디저트",
+       "limit": "카탈루냐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Am%C3%A9lie&action=raw",
+      "quote": "cracking [[crème brûlée]] with a spoon"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cr%C3%A8me_br%C3%BBl%C3%A9e&action=raw",
+      "quote": "then [[caramelized]] under a red-hot"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cr%C3%A8me_br%C3%BBl%C3%A9e&action=raw",
+      "quote": "also known as '''burnt cream'''"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cr%C3%A8me_br%C3%BBl%C3%A9e&action=raw",
+      "quote": "virtually identical to ''[[crema catalana]]''"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "크렘",
+      "브륄레",
+      "브룰레",
+      "brûlée"
+     ],
+     "paraphrase": [
+      "불에 그을린 크림"
+     ],
+     "claims": [
+      "영국·프랑스·카탈루냐 가운데 어디가 원조인지 단정"
+     ]
+    },
+    "short": [
+     "question: 가름의 \"태운 크림\" 뜻풀이는 인정 답 \"크림 브륄레\"의 크림과 겹침 — 뜻풀이에서 크림을 빼는 쪽을 권함"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5624,
+    "status": "written",
+    "question": "부드러운 커스터드 위에 얇고 딱딱한 캐러멜 층이 덮인 디저트입니다. 프랑스어 이름에 '태운'이라는 뜻이 들어 있는 이 디저트는 무엇일까요?",
+    "hint": "영화 「아멜리에」의 주인공은 숟가락으로 이 디저트의 윗면을 깨는 것을 소소한 즐거움으로 삼습니다. 윗면은 설탕을 뿌린 뒤 토치로 녹여 만들기도 합니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "부드러운 커스터드 위에 얇고 딱딱한 캐러멜 층이 덮인 디저트입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "프랑스어 이름에 '태운'이라는 뜻이 들어 있는 이 디저트는 무엇일까요?",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "영화 「아멜리에」의 주인공은 숟가락으로 이 디저트의 윗면을 깨는 것을 소소한 즐거움으로 삼습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "윗면은 설탕을 뿌린 뒤 토치로 녹여 만들기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 9390,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9390,
+    "hash": "f9ffd0fc91c32cc0",
+    "grade": 2,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "균형과 힘, 유연성을 발휘해 여러 동작을 수행하는 운동 종목 묶음은 무엇일까요?",
+     "answer": "체조",
+     "also": [],
+     "hint": "고대 그리스의 연습에는 말을 타고 내리는 기술도 포함됐습니다.",
+     "explain": "이 운동을 뜻하는 영어 단어의 뿌리는 고대 그리스어에서 옷을 입지 않고 훈련한다는 뜻이었습니다. 당시 선수들은 운동하고 경기할 때 옷을 입지 않았기에 그런 뜻이 생겼습니다."
+    },
+    "answerScope": {
+     "kind": "운동 종목 묶음",
+     "mustDistinguish": [
+      "트램펄린·피겨·다이빙 — 기구 구성으로 가름",
+      "육상 — 기구 연기가 아님"
+     ],
+     "finalAnswers": [
+      "체조"
+     ]
+    },
+    "purpose": "올림픽에서 마루·평균대·안마 경기를 묶어 부르는 이름을 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "영어 낱말의 뿌리가 옷을 입지 않고 훈련한다는 고대 그리스어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "",
+      "why": "'균형과 힘, 유연성'과 '여러 동작'은 여러 운동에 두루 맞는 말이라 대표 장면이 하나도 없다 / 모자란 단서: 평균대 · 철봉 · 뜀틀 · 마루처럼 이 종목 하면 먼저 떠오르는 기구나 장면",
+      "direction": "평균대·뜀틀·철봉·마루처럼 대표 기구를 넣는다(F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "말을 타고 내리는 옛 연습은 답을 모르는 사람을 체조로 데려가지 않는다",
+      "direction": "말 타는 옛 연습 대신 14세 선수의 첫 10점 만점 장면(F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "가장 흔한 경기 형태에서 여자는 마루·도마·이단 평행봉·평균대, 남자는 마루·도마·링·안마·평행봉·철봉을 한다",
+      "scope": {
+       "who": "경기 기계 종목",
+       "limit": "기계 종목(artistic) 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1976년 몬트리올 올림픽에서 14세의 코마네치가 올림픽 사상 처음 10.0 만점을 받았다",
+      "scope": {
+       "who": "나디아 코마네치",
+       "limit": "1976년 올림픽"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "도마에서는 25m 도움닫기 길을 달려 구름판을 밟고 뛴다",
+      "scope": {
+       "who": "도마 종목",
+       "limit": "도마"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gymnastics&action=raw",
+      "quote": "Men compete on six events"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nadia_Com%C4%83neci&action=raw",
+      "quote": "was the first gymnast to be awarded a [[perfect 10 (gymnastics)|perfect score of 10.0]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gymnastics&action=raw",
+      "quote": "gymnasts sprint down a {{convert|25|m|ft}} runway"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "gymnast"
+     ],
+     "paraphrase": [
+      "맨몸 운동",
+      "벗고 훈련"
+     ],
+     "claims": [
+      "코마네치 점수판이 1.00 으로 표시됐다(확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9390,
+    "status": "written",
+    "question": "마루, 도마, 평균대, 철봉 같은 종목에서 균형과 힘, 유연성을 발휘해 여러 동작을 펼치는 운동은 무엇일까요?",
+    "hint": "1976년 몬트리올 올림픽에서 열네 살 선수 코마네치가 올림픽 사상 처음으로 10점 만점을 받은 운동입니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "마루, 도마, 평균대, 철봉 같은 종목에서 균형과 힘, 유연성을 발휘해 여러 동작을 펼치는 운동은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "1976년 몬트리올 올림픽에서 열네 살 선수 코마네치가 올림픽 사상 처음으로 10점 만점을 받은 운동입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5825,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5825,
+    "hash": "d88c7690c18d5e96",
+    "grade": 3,
+    "path": "스포츠·게임 > 축구 > 유럽 리그",
+    "original": {
+     "question": "잉글랜드의 축구 선수 보비 무어가 뛰었던 런던 동부 구단으로, 엇갈린 두 망치를 엠블럼에 쓰는 팀은 어디일까요?",
+     "answer": "웨스트햄 유나이티드",
+     "also": [
+      "웨스트햄",
+      "웨스트햄 유나이티드 FC"
+     ],
+     "hint": "2023년 유로파 콘퍼런스리그에서 우승했습니다.",
+     "explain": "1895년 템스 아이언웍스 조선소의 공장팀으로 출발했습니다. 엠블럼의 망치는 배를 만들 때 쓰던 리벳 망치입니다."
+    },
+    "answerScope": {
+     "kind": "잉글랜드 축구 구단",
+     "mustDistinguish": [
+      "밀월 — 런던 동부 라이벌, 사자 엠블럼",
+      "아스널 — 북런던, 대포"
+     ],
+     "finalAnswers": [
+      "웨스트햄 유나이티드",
+      "웨스트햄",
+      "웨스트햄 유나이티드 FC",
+      "해머스",
+      "망치 군단"
+     ]
+    },
+    "purpose": "런던 구단 이야기를 할 때 이 팀의 응원가·색·구장으로 구분할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "보비 무어가 뛴 런던 동부 구단, 엇갈린 두 망치 엠블럼"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1895년 템스 아이언웍스 공장팀 출발, 망치는 배 만드는 리벳 망치"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "특정 해의 대회 우승 이력이라 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "우승 연도 대신 비눗방울 응원가(F1)와 클라렛·하늘색 유니폼(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "응원가는 비눗방울 노래 \"I'm Forever Blowing Bubbles\" 이다",
+      "scope": {
+       "who": "이 구단 팬의 응원가",
+       "limit": "1920년대부터 불렀다고 전하나 기록은 1940년부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "자줏빛 도는 클라렛 색 상의에 하늘색 소매가 전통 유니폼이다",
+      "scope": {
+       "who": "유니폼 색",
+       "limit": "1904년에 처음 나타난 가장 흔한 형태"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "2016년부터 런던 올림픽 주경기장이었던 곳을 홈으로 쓴다",
+      "scope": {
+       "who": "홈구장",
+       "limit": "2016-17 시즌부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=I'm_Forever_Blowing_Bubbles&action=raw",
+      "quote": "it is now one of the most recognisable club anthems"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=West_Ham_United_F.C.&action=raw",
+      "quote": "with the most common iteration of a claret shirt and sky blue sleeves"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=West_Ham_United_F.C.&action=raw",
+      "quote": "West Ham secured a 99-year lease deal on the [[London Stadium|Olympic Stadium]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "웨스트",
+      "West Ham",
+      "해머",
+      "Hammer"
+     ],
+     "paraphrase": [
+      "서쪽 햄",
+      "망치 군단"
+     ],
+     "claims": [
+      "팬이 1920년대부터 불렀다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5825,
+    "status": "written",
+    "hint": "응원가는 비눗방울을 노래하는 'I'm Forever Blowing Bubbles'입니다. 전통 유니폼은 자줏빛 상의에 하늘색 소매가 달렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "응원가는 비눗방울을 노래하는 'I'm Forever Blowing Bubbles'입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "전통 유니폼은 자줏빛 상의에 하늘색 소매가 달렸습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2458,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2458,
+    "hash": "be67d625df54cd22",
+    "grade": 2,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "남녀가 한 팀을 이루어 출전하는 경기 종목을 가리키는 말은 무엇일까요?",
+     "answer": "혼성",
+     "also": [
+      "혼성 경기",
+      "혼성전"
+     ],
+     "hint": "한 팀 안의 성별 인원을 같게 정하는 경우가 많습니다.",
+     "explain": "혼성 4×400m 계주는 2020년 하계 올림픽에 추가됐습니다. 양궁에서도 혼성 단체전을 볼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "경기 구분 말",
+     "mustDistinguish": [
+      "단체전 — 성별 섞임을 뜻하지 않음",
+      "복식 — 두 명 한 조일 뿐 남녀 구분 아님"
+     ],
+     "finalAnswers": [
+      "혼성",
+      "혼성 경기",
+      "혼성전"
+     ]
+    },
+    "purpose": "올림픽 중계에서 남녀가 한 팀인 종목 표기를 읽을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "남녀가 한 팀을 이루어 출전하는 경기 종목을 가리키는 말"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "혼성 4×400m 계주 2020 올림픽 추가, 양궁 혼성 단체전"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "'한 팀 안의 성별 인원'은 질문의 '남녀가 한 팀'을 다시 말한 것",
+      "direction": "성별 인원 말 대신 2008 베이징의 이용대·이효정 장면(F1). \"복식\" 앞에 붙는 말은 정답이니 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2008년 베이징 올림픽 배드민턴에서 이용대·이효정이 한 조로 금메달을 땄다",
+      "scope": {
+       "who": "한국 배드민턴 조",
+       "limit": "남녀 2인조 종목(2008년)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Badminton_at_the_2008_Summer_Olympics_%E2%80%93_Mixed_doubles&action=raw",
+      "quote": "gold = [[Lee Yong-dae]]<br>[[Lee Hyo-jung (badminton)|Lee Hyo-jung]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "혼합",
+      "믹스",
+      "mixed"
+     ],
+     "paraphrase": [
+      "섞인",
+      "섞어서"
+     ],
+     "claims": [
+      "이용대·이효정이 최초"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2458,
+    "status": "written",
+    "hint": "2008년 베이징 올림픽 배드민턴에서 이용대와 이효정이 한 조로 금메달을 딴 종목도 여기에 듭니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2008년 베이징 올림픽 배드민턴에서 이용대와 이효정이 한 조로 금메달을 딴 종목도 여기에 듭니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4749,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4749,
+    "hash": "f448ba224c910fe0",
+    "grade": 3,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "original": {
+     "question": "단식 커리어 골든 슬램을 이루고, 2001년부터 슈테피 그라프와 부부가 된 남자 테니스 선수는 누구일까요?",
+     "answer": "앤드리 애거시",
+     "also": [
+      "안드레 애거시",
+      "애거시",
+      "안드레 아가시"
+     ],
+     "hint": "1990년 프랑스 오픈 결승 패배를 두고, 가발이 벗겨질까 걱정한 탓이라고 책에 썼습니다.",
+     "explain": "그의 아버지는 테헤란 출신 아르메니아계로, 올림픽에 출전한 복싱 선수였습니다."
+    },
+    "answerScope": {
+     "kind": "남자 테니스 선수",
+     "mustDistinguish": [
+      "나달·조코비치 — 단식 커리어 골든 슬램은 셋, 그라프의 남편은 한 명"
+     ],
+     "finalAnswers": [
+      "앤드리 애거시",
+      "안드레 애거시",
+      "애거시",
+      "안드레 아가시",
+      "아가시",
+      "앤드리 아가시"
+     ]
+    },
+    "purpose": "테니스 4대 대회 이야기를 할 때 이 선수의 부침과 업적을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "단식 커리어 골든 슬램, 2001년부터 그라프의 남편인 남자 테니스 선수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "한 선수의 결승 일화라 답을 모르면 이름으로 이어지지 않는다",
+      "direction": "한 결승 일화 대신 밀어 버린 머리와 가발 고백(F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "해설 전체가 아버지의 출신과 복싱 이력이라 정답 선수에 관해 새로 얻는 것이 없다",
+      "direction": "아버지 이야기 대신 141위까지 추락했다가 1999년 정상에 복귀한 굴곡(F3·F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1995년 머리숱이 줄던 머리를 밀어 \"이미지가 전부\"라던 예전 스타일과 결별했다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "1995년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "책에서 선수 생활 초기에 가발을 썼다고 밝혔다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "자서전 고백"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1996년 애틀랜타 올림픽 금메달을 딴 뒤 1997년 세계 순위가 141위까지 떨어졌다",
+      "scope": {
+       "who": "이 선수의 부침",
+       "limit": "1996~1997년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1999년 프랑스 오픈 우승으로 커리어 골든 슬램을 완성하고 세계 1위에 복귀했다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "1999년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andre_Agassi&action=raw",
+      "quote": "In 1995, Agassi shaved his balding head, breaking with his old \"image is everything\" style."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andre_Agassi&action=raw",
+      "quote": "He also said he wore a hairpiece earlier in his career"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andre_Agassi&action=raw",
+      "quote": "Agassi's ranking declined to as low as No."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andre_Agassi&action=raw",
+      "quote": "after completing the career Golden Slam at the [[1999 French Open – Men's singles|French Open]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "애거시",
+      "아가시",
+      "Agassi"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "가발 때문에 결승에서 졌다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4749,
+    "status": "written",
+    "hint": "1995년 숱이 줄던 머리를 밀어 버리고 예전 스타일과 결별했습니다. 선수 생활 초기에는 가발을 썼다고 책에서 밝혔습니다.",
+    "explain": "애거시는 1996년 애틀랜타 올림픽에서 금메달을 땄지만, 이듬해 세계 순위가 141위까지 떨어졌습니다. 1999년에는 프랑스 오픈 우승으로 커리어 골든 슬램을 완성하고 세계 1위에 복귀했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1995년 숱이 줄던 머리를 밀어 버리고 예전 스타일과 결별했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "선수 생활 초기에는 가발을 썼다고 책에서 밝혔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "애거시는 1996년 애틀랜타 올림픽에서 금메달을 땄지만, 이듬해 세계 순위가 141위까지 떨어졌습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "1999년에는 프랑스 오픈 우승으로 커리어 골든 슬램을 완성하고 세계 1위에 복귀했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}
