@@ -1,0 +1,1783 @@
+{
+ "rev": "r4",
+ "batch": "material-09",
+ "cards": [
+  {
+   "id": 6293,
+   "hash": "5053e8b3d601f29a",
+   "card": {
+    "question": "올림픽 주경기장과 프로야구장이 있는 종합운동장으로 알려졌으며 서울 송파구의 동네는 어디일까요?",
+    "answer": "잠실",
+    "also": [
+     "잠실동"
+    ],
+    "hint": "한때 자양동 쪽에서 떨어져 나온 한강의 섬이었습니다.",
+    "explain": "섬 남쪽의 한강 본류였던 송파강을 1971년 매립한 뒤 그 자리에 석촌호수가 남았습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "섬이었다는 내력은 답을 모르는 사람을 송파구의 특정 동네로 이어 주지 않는다",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "섬 남쪽의 한강 본류였던 송파강",
+       "why": "해설만 읽으면 앞에 섬 이야기가 없어 \"섬\"이 무엇을 가리키는지 알 수 없음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "잠실",
+    "잠실동"
+   ],
+   "values": {
+    "grade": 1
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1971년 송파강을 매립",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1971년 송파강을 매립",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A0%EC%8B%A4%EB%8F%99&action=raw",
+       "quote": "남쪽으로 굽어돌던 송파강을 메워"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1971년 송파강 매립과 석촌호수",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A0%EC%8B%A4%EB%8F%99&action=raw",
+       "quote": "메우지 않아 [[석촌호수]]로 남아 있다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2020/07/28/20200728022008",
+      "quote": "1971년 한강 공유수면 매립사업으로 물막이 공사를 하면서 육지로 변했다. 이때 송파강의 일부가 남고"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "hash": "a56c305b1abcddc0",
+   "card": {
+    "question": "우리나라가 8월 15일 일본의 식민 통치에서 벗어나 광복을 맞은 해는 몇 년일까요?",
+    "answer": "1945",
+    "also": [
+     "1945년",
+     "1945년도",
+     "45년"
+    ],
+    "hint": "같은 해 12월 모스크바에서 미국·영국·소련 외무장관이 한반도 신탁통치 문제를 논의했습니다.",
+    "explain": "그해 9월 2일 도쿄만의 미주리호 갑판에서 일본의 항복 문서 서명이 이뤄졌습니다.",
+    "path": "한국 > 한국사 > 개항기·일제강점기",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "같은 해 12월의 다른 사건은 광복 해를 모르는 사람에게 새 길을 주지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "1945",
+    "1945년",
+    "1945년도",
+    "45년"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "8월 15일 일본 식민통치에서 벗어난 해",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "8월 15일 일본 식민통치에서 벗어난 해",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EB%B3%B5%EC%A0%88&action=raw",
+       "quote": "[[1945년]] [[8월 15일]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059769",
+      "quote": "8·15광복은 1945년 8월 15일 우리나라가 일제의 식민통치로부터 벗어나 독립을 되찾은 사건이다"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 해가 1945",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 해가 1945",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EB%B3%B5%EC%A0%88&action=raw",
+       "quote": "해방되어 [[일본 제국|일본 제국주의자]]들에게 빼앗겼던 나라의 주권"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "광복을 맞은 해가 1945",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EB%B3%B5%EC%A0%88&action=raw",
+       "quote": "해방년도인 1945년과 정부 수립 년도인 1948년"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059769",
+      "quote": "8·15광복은 1945년 8월 15일 우리나라가 일제의 식민통치로부터 벗어나 독립을 되찾은 사건이다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "같은 해 12월 모스크바 외무장관 회의",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "같은 해 12월 모스크바 외무장관 회의",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%A8%EC%8A%A4%ED%81%AC%EB%B0%94_%EC%82%BC%EA%B5%AD_%EC%99%B8%EC%83%81_%ED%9A%8C%EC%9D%98&action=raw",
+       "quote": "1945년 12월 16일부터 26일까지"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1945년 12월 모스크바 외무장관 회의",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%A8%EC%8A%A4%ED%81%AC%EB%B0%94_%EC%82%BC%EA%B5%AD_%EC%99%B8%EC%83%81_%ED%9A%8C%EC%9D%98&action=raw",
+       "quote": "1945년 12월 16일부터 26일까지"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0066402",
+      "quote": "모스크바삼상회의는 1945년 12월 16일부터 25일까지"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "9월 2일 도쿄만 미주리호에서 항복 문서 서명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "9월 2일 도쿄만 미주리호에서 항복 문서 서명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Japanese_Instrument_of_Surrender&action=raw",
+       "quote": "The signing took place on the deck of"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+      "quote": "on the deck of the USS Missouri in Tokyo Bay",
+      "gist": "1945년 9월 2일"
+     }
+    },
+    {
+     "at": "q",
+     "text": "8월 15일 해방된 해",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "8월 15일 해방된 해",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EB%B3%B5%EC%A0%88&action=raw",
+       "quote": "해방년도인 1945년과 정부 수립 년도인 1948년 모두 8월 15일"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059769",
+      "quote": "8·15광복은 1945년 8월 15일 우리나라가 일제의 식민통치로부터 벗어나 독립을 되찾은 사건이다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "9월 2일 미주리호 항복 서명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "9월 2일 미주리호 항복 서명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%B3%B8%EC%9D%98_%ED%95%AD%EB%B3%B5&action=raw",
+       "quote": "선상에서 일본 대표"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+      "quote": "on the deck of the USS Missouri in Tokyo Bay",
+      "gist": "1945년 9월 2일 항복 문서 서명"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11164,
+   "hash": "df651bfcac93178a",
+   "card": {
+    "question": "대한민국에서 인구가 100만 명 이상인 일반 도시에 추가 행정 권한을 줄 때 붙이는 명칭은 무엇일까요?",
+    "answer": "특례시",
+    "also": [],
+    "hint": "도지사의 권한 일부가 이 도시의 시장에게 넘어갑니다.",
+    "explain": "특례시는 새로운 종류의 지방자치단체를 뜻하는 명칭이 아니어서 주소나 안내판에 따로 표기하지 않습니다. 행정 조직에는 부시장을 두 명 둘 수 있습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "도지사 권한이 시장에게 간다는 말은 질문의 '추가 행정 권한'을 다시 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "특례시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "인구 100만 이상 시에 추가 권한을 주는 명칭",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "인구 100만 이상 시에 추가 권한을 주는 명칭",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B9%EB%A1%80%EC%8B%9C_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)&action=raw",
+       "quote": "인구 100만 명 이상인 [[기초지방자치단체]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "100만 이상 시에 붙이는 명칭",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B9%EB%A1%80%EC%8B%9C_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)&action=raw",
+       "quote": "추가적 특례를 적용 받을 수 있다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148855276",
+      "quote": "인구 100만 이상의 대도시에 별도의"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "주소·안내판에 표기하지 않음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "주소·안내판에 표기하지 않음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B9%EB%A1%80%EC%8B%9C_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)&action=raw",
+       "quote": "안내판 등에서 '특례시'라는 명칭이 드러나지는 않는다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "주소·안내판에 드러나지 않고 부시장 2명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B9%EB%A1%80%EC%8B%9C_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD)&action=raw",
+       "quote": "공부·주소·안내판 등에서 '특례시'라는 명칭이 드러나지는 않는다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148855276",
+      "quote": "안내판도 종전과 동일"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5383,
+   "hash": "190a7dd318158830",
+   "card": {
+    "question": "내장산 단풍으로 유명하고, 1894년 동학 농민 혁명으로 번진 고부 봉기가 일어난 전북의 도시는 어디일까요?",
+    "answer": "정읍",
+    "also": [
+     "정읍시"
+    ],
+    "hint": "2019년 유네스코 세계유산에 오른 무성서원이 있습니다.",
+    "explain": "이 고장 이름이 들어간 『정읍사』는 지금까지 전하는 유일한 백제의 노래입니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "무성서원이라는 낯선 서원은 답을 모르는 사람에게 도시 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "정읍",
+    "정읍시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1894년 고부 봉기가 동학 농민 혁명으로 번짐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1894년 고부 봉기가 동학 농민 혁명으로 번짐",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%95%EC%9D%8D%EC%8B%9C&action=raw",
+       "quote": "이 민란은 이후 [[동학 농민 혁명]]으로 확산되었다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003613",
+      "quote": "고부민란은 동학 운동의 시발점이 되었다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "2019년 세계유산 무성서원",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2019년 세계유산 무성서원",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%95%EC%9D%8D_%EB%AC%B4%EC%84%B1%EC%84%9C%EC%9B%90&action=raw",
+       "quote": "[[2019년]] 7월 10일 [[유네스코]] [[세계유산|세계문화유산]]으로 등재"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2019년 세계유산 무성서원",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%95%EC%9D%8D_%EB%AC%B4%EC%84%B1%EC%84%9C%EC%9B%90&action=raw",
+       "quote": "[[2019년]] 7월 10일 [[유네스코]]"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0019088",
+      "quote": "무성서원은 2019년 7월 “한국의 서원"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5388,
+   "hash": "86e84a78187d8535",
+   "card": {
+    "question": "금강 하구에서 일제강점기 쌀 수출항으로 성장했으며, 새만금 방조제가 닿는 전북 도시는 어디일까요?",
+    "answer": "군산",
+    "also": [
+     "군산시"
+    ],
+    "hint": "1995년 옥구군과 합쳐진 도농복합시입니다.",
+    "explain": "군산이라는 이름은 원래 지금의 고군산군도를 가리켰습니다. 육지인 옥구에 군산진이 새로 설치되면서 옛 군산도는 고군산도라 불렸습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "옥구군과의 통합은 답을 모르는 사람에게 군산으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "군산",
+    "군산시"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5486,
+   "hash": "b7ec17ceafa0eff7",
+   "card": {
+    "question": "리듬에 맞춰 발을 옮기며 다리걸기와 발차기로 겨루고, 2011년 유네스코 인류무형문화유산에 오른 한국 전통 무예는 무엇일까요?",
+    "answer": "택견",
+    "also": [
+     "태껸"
+    ],
+    "hint": "송덕기가 조선 말기 임호에게 배워 현대에 전한 무예입니다.",
+    "explain": "1983년 중요무형문화재가 됐습니다. '택견'이라는 표기는 2011년 8월 31일부터 복수 표준어로 인정됐습니다.",
+    "path": "한국 > 한국 전통문화·풍습 > 민속놀이",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "송덕기·임호라는 전승자 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "택견",
+    "태껸"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "2011년 유네스코 인류무형문화유산",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2011년 유네스코 인류무형문화유산",
+       "url": "https://en.wikipedia.org/w/index.php?title=Taekkyon&action=raw",
+       "quote": "In November 2011"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059123",
+      "quote": "2011년에 택견은 유네스코 문화유산으로 등재되기에 이른다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1983년 중요무형문화재",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1983년 중요무형문화재",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%9D%EA%B2%AC&action=raw",
+       "quote": "1983년 국가무형문화재 제76호로 등재"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059123",
+      "quote": "1983년 대한민국 중요무형문화재(현, 국가무형유산) 제76호로 등록"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2011년 8월 31일부터 복수 표준어",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2011년 8월 31일부터 복수 표준어",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%9D%EA%B2%AC&action=raw",
+       "quote": "[[8월 31일]]부터 복수 표준어로 인정되었다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=997771",
+      "quote": "8월 31일 공식 표준어로 인정됐기 때문이다",
+      "gist": "짜장면 · 택견 · 품새를 복수 표준어로 인정한 2011년 발표를 다룬 기사"
+     }
+    },
+    {
+     "at": "q",
+     "text": "리듬 스텝, 다리걸기·발차기, 2011 유네스코",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "리듬 스텝, 다리걸기·발차기, 2011 유네스코",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%9D%EA%B2%AC&action=raw",
+       "quote": "독특한 리듬으로 스텝을 밟으며 다리걸기, 발차기"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059123",
+      "quote": "상대를 발로 차거나 넘기는 기술을 사용하는 전통무예 … 2011년에 택견은 유네스코 문화유산으로 등재",
+      "gist": "리듬(품밟기 3박자)도 같은 문서"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1983년 지정, 2011년 복수 표준어",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1983년 지정, 2011년 복수 표준어",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%ED%83%9D%EA%B2%AC%ED%9A%8C&action=raw",
+       "quote": "1983.06.01. 택견, 중요무형문화재 제76호 지정"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059123",
+      "quote": "1983년 대한민국 중요무형문화재(현, 국가무형유산) 제76호로 등록",
+      "gist": "2011년 8월 31일 복수 표준어는 https://knnews.co.kr/news/articleView.php?idxno=997771"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11281,
+   "hash": "e2f811b68fd7be40",
+   "card": {
+    "question": "충북 단양의 남한강이 굽이치는 곳에 장군봉을 중심으로 솟은 봉우리 경관은 어디일까요?",
+    "answer": "도담삼봉",
+    "also": [
+     "단양 도담삼봉"
+    ],
+    "hint": "단양국가지질공원의 지질유산이며 고생대에 쌓인 암석층으로 이뤄져 있습니다.",
+    "explain": "도담삼봉에는 단양군수를 지낸 이황과 화가 김홍도 등이 시나 그림을 남겼습니다. 정도전은 이곳을 아껴 스스로 삼봉이라는 호를 썼다는 이야기도 있습니다.",
+    "path": "한국 > 한국 지리 > 산·강·호수",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "지질공원·고생대 지층은 단양의 다른 지질 명소에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "도담삼봉",
+    "단양 도담삼봉"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 6289,
+   "hash": "a17c1cc09bdb4c15",
+   "card": {
+    "question": "오이도와 바닷물이 드나드는 갯골생태공원이 있는 경기도 서해안 도시는 어디일까요?",
+    "answer": "시흥",
+    "also": [
+     "시흥시"
+    ],
+    "hint": "1989년 소래읍·수암면·군자면 일원을 묶어 시가 되었습니다.",
+    "explain": "이름을 물려받은 옛 고을의 중심은 지금의 서울 금천구 일대였습니다. 오늘날의 시와 조선 시대의 고을은 서로 다른 지역입니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "읍·면을 묶었다는 행정 내력은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "시흥",
+    "시흥시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1989년 소래읍·수암면·군자면으로 시 설치",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1989년 소래읍·수암면·군자면으로 시 설치",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%9C%ED%9D%A5%EC%8B%9C&action=raw",
+       "quote": "일원을 관할로 시흥시가 설치되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1989년 소래읍·수암면·군자면",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%9C%ED%9D%A5%EC%8B%9C&action=raw",
+       "quote": "일원을 관할로 시흥시가 설치되었다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0032537",
+      "quote": "시흥군 소래읍과 군자면·수암면이 합쳐져서 시흥시로 승격되었다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "옛 고을 중심이 금천구",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "옛 고을 중심이 금천구"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://geumcheon.go.kr/haenggung/contents.do?key=4949",
+      "quote": "조선시대 시흥현(始興縣)의 중심지이자, 시흥행궁이 위치하였던 우리 지역"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13037,
+   "hash": "6a9faf9f61d48f91",
+   "card": {
+    "question": "대전에 있던 충청남도의회와 교육청 등이 옮겨 간 곳으로, 홍성군과 예산군에 걸친 신도시는 어디일까요?",
+    "answer": "내포신도시",
+    "also": [
+     "충남도청 신도시",
+     "충남도청 이전 신도시"
+    ],
+    "hint": "이 지역이 속한 도의 북서부 문화권을 대표하는 중심지라는 점을 이름에 담았습니다.",
+    "explain": "내포신도시로 옮겨 온 기관 중에는 충청남도청도 있었습니다. 도청과 도의회는 2013년 1월 2일 새 청사에서 시무식을 열고 한 해 업무를 시작했죠.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "북서부 문화권의 이름이 '내포'임을 이미 알아야 이어진다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "내포신도시",
+    "충남도청 신도시",
+    "충남도청 이전 신도시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "충청남도청도 옮겨 옴, 2013년 1월 2일 시무식",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "충청남도청도 옮겨 옴, 2013년 1월 2일 시무식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%ED%8F%AC%EC%8B%A0%EB%8F%84%EC%8B%9C&action=raw",
+       "quote": "[[1월 2일]] 내포신도시 신청사에서 시무식을 가졌다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2013년 1월 2일 시무식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%ED%8F%AC%EC%8B%A0%EB%8F%84%EC%8B%9C&action=raw",
+       "quote": "내포신도시 신청사에서 시무식을 가졌다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "MBC(imnews 2013 nw1800 3211970) · 한국일보 · 서울신문 · 밥상뉴스는 충남도청의 2013-01-02 시무식만 확인. 도의회도 그날 시무식을 열었다는 대목은 다른 문서에서 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10034,
+   "hash": "663d2b5f5559f73a",
+   "card": {
+    "question": "실을 양손에 걸고 두 사람이 번갈아 받아 여러 모양을 만드는 놀이는 무엇일까요?",
+    "answer": "실뜨기",
+    "also": [],
+    "hint": "별다른 도구 없이 노끈 한 가닥으로도 할 수 있습니다.",
+    "explain": "실뜨기처럼 손에 고리를 걸어 모양을 만드는 놀이는 여러 문화권에 널리 퍼져 있습니다. 그 흔한 놀이가 우리나라에서는 문헌 기록으로 남아 있지 않습니다.",
+    "path": "한국 > 한국 전통문화·풍습 > 민속놀이",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "노끈으로 한다는 말은 질문의 '실'을 바꿔 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "실뜨기"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "국내 문헌 기록 없음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "국내 문헌 기록 없음"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://www.mcst.go.kr/usr/child/enter/play/silttegi.jsp",
+      "quote": "실뜨기에 대한 우리나라 문헌 기록은 없다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5904,
+   "hash": "2dd271039cf4f3e0",
+   "card": {
+    "question": "1905년 을사조약 체결이 강요됐으며, 원래 황실 도서관 수옥헌으로 지었던 건물은 무엇일까요?",
+    "answer": "중명전",
+    "also": [],
+    "hint": "1904년 경운궁 대화재 뒤 고종이 거처를 옮기며 지금 이름으로 바꿨습니다.",
+    "explain": "1899년 준공 때는 서양식 단층 건물이었습니다. 1901년 불에 탄 뒤 사바틴 설계로 2층 벽돌 건물로 다시 지었습니다.",
+    "path": "한국 > 한국사 > 개항기·일제강점기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "화재와 개명 내력은 답을 모르는 사람을 건물 이름으로 이어 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "중명전",
+    "덕수궁 중명전"
+   ],
+   "values": {
+    "addAlso": [
+     "덕수궁 중명전"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1904년 대화재 뒤 고종이 옮기며 개명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1904년 대화재 뒤 고종이 옮기며 개명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EB%AA%85%EC%A0%84&action=raw",
+       "quote": "거처를 수옥헌으로 옮기고 이름을 중명전으로 바꾸어"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%88%98%EC%98%A5%ED%97%8C(%E6%BC%B1%E7%8E%89%E8%BB%92)",
+      "quote": "1906년(광무 10) 이후 수옥헌 대신에 중명전(重明殿)이라는 이름으로 등장한다",
+      "gist": "실록위키는 1904년 화재 뒤 거처는 맞다고 하나 중명전이라는 이름은 1906년 이후 역사서에 나온다고 적음. 국가유산 위키(dh_edu)도 1904년 이후 중명전으로 불렸다고만 함"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1899년 준공 때 서양식 단층",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "1899년 준공 때 서양식 단층"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://dh.aks.ac.kr/~heritage/wiki/index.php/덕수궁_중명전",
+      "quote": "원래 1층의 서양식 건물이었으나, 1901년 화재 이후 지금과 같은 2층 건물로 재건되었다",
+      "gist": "1899년 무렵 지었다고 같은 문단에 있음. 민족문화대백과(E0053748)는 1901년 지었다고 적음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1901년 화재 뒤 사바틴 설계 2층 벽돌로 재건",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1901년 화재 뒤 사바틴 설계 2층 벽돌로 재건",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EB%AA%85%EC%A0%84&action=raw",
+       "quote": "설계로 2층 벽돌 건물로 재건되었다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%88%98%EC%98%A5%ED%97%8C(%E6%BC%B1%E7%8E%89%E8%BB%92)",
+      "quote": "러시아 건축가인 사바틴([沙婆眞, 薩巴丁], Sabatine, A.S.)이 만들었다고 알려져 있다",
+      "gist": "1901년 화재 뒤 중층 조적식 건물로 재건도 같은 문서"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1904년 화재 뒤 개명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1904년 화재 뒤 개명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EB%AA%85%EC%A0%84&action=raw",
+       "quote": "이곳으로 거처를 옮기게 되면서 중명전으로 이름을 바꾸었다"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "differ",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%88%98%EC%98%A5%ED%97%8C(%E6%BC%B1%E7%8E%89%E8%BB%92)",
+      "quote": "1906년(광무 10) 이후 수옥헌 대신에 중명전(重明殿)이라는 이름으로 등장한다",
+      "gist": "실록위키는 1904년 화재 뒤 거처는 맞다고 하나 중명전이라는 이름은 1906년 이후 역사서에 나온다고 적음. 국가유산 위키(dh_edu)도 1904년 이후 중명전으로 불렸다고만 함"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1899년 1층, 1901년 2층 재건",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1899년 1층, 1901년 2층 재건",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EB%AA%85%EC%A0%84&action=raw",
+       "quote": "1899년 준공된 옛 전각은 서양식 1층 건물이었으며"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://dh.aks.ac.kr/~heritage/wiki/index.php/덕수궁_중명전",
+      "quote": "원래 1층의 서양식 건물이었으나, 1901년 화재 이후 지금과 같은 2층 건물로 재건되었다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4939,
+   "hash": "667ad8905bb258f8",
+   "card": {
+    "question": "충북 최남단에 있으며, 포도와 곶감이 유명하고 해마다 와인 축제와 국악 축제가 열리는 군은 어디일까요?",
+    "answer": "영동",
+    "also": [
+     "영동군",
+     "충북 영동",
+     "충북 영동군"
+    ],
+    "hint": "황간면에는 '달도 머물다 가는 곳'이라는 뜻의 월류봉이 있습니다.",
+    "explain": "세종 때 궁정 음악을 정비한 박연이 이곳 심천면에서 태어났으며, 1973년부터 해마다 난계예술제가 열립니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "월류봉이라는 낯선 봉우리는 답을 모르는 사람에게 군 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1973년부터 난계예술제",
+       "why": "맞는 사실: 난계예술제는 1965년에 시작했다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "박연과 1973년 난계예술제",
+       "why": "맞는 사실: 난계예술제는 1965년에 시작했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "영동",
+    "영동군",
+    "충북 영동",
+    "충북 영동군"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1973년부터 난계예술제",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1973년부터 난계예술제",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%97%B0_(1378%EB%85%84)&action=raw",
+       "quote": "매년 연례 행사로 [[난계예술제]]를 지내고 있으며"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "wrong",
+      "url": "https://encykorea.aks.ac.kr/Article/E0072468",
+      "quote": "1965년에 난계예술제라는 칭호로 행사가 시작되었다",
+      "gist": "한국민족문화대백과(난계국악축제)는 1965년에 난계예술제라는 이름으로 시작했다고 적음. 서울신문 1993-08-29도 \"65년부터 난계예술제가 매년\". 1973년은 백과의 난계사 항목상 사당을 재건한 해"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "박연과 1973년 난계예술제",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "박연과 1973년 난계예술제",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%97%B0_(1378%EB%85%84)&action=raw",
+       "quote": "1973년부터 매년 연례 행사로 난계예술제를"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "wrong",
+      "url": "https://www.seoul.co.kr/news/1993/08/29/19930829009002",
+      "quote": "지난 65년부터 그를 기리는「난계예술제」가 매년 열리고 있다",
+      "gist": "한국민족문화대백과(난계국악축제)는 1965년에 난계예술제라는 이름으로 시작했다고 적음. 서울신문 1993-08-29도 \"65년부터 난계예술제가 매년\". 1973년은 백과의 난계사 항목상 사당을 재건한 해"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11902,
+   "hash": "ff14946dc30b2a01",
+   "card": {
+    "question": "태안·원주·충주 등이 시범 대상에 포함됐던 국내의 민간 주도 지역 개발 유형은 무엇일까요?",
+    "answer": "기업도시",
+    "also": [],
+    "hint": "2005년 전국경제인연합회가 법안을 제출하면서 국내 사업이 시작됐습니다.",
+    "explain": "기업도시의 시범 대상은 여섯 곳이었지만 모두 사업으로 이어지지는 않았습니다. 무주와 무안의 시범 사업은 무산됐습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2005년 전경련이 법안 제출",
+       "why": "맞는 사실: 전국경제인연합회의 제안으로 시작됐고, 기업도시개발특별법은 2004년 12월 31일 제정돼 2005년 5월 1일 시행됐다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "기업도시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2005년 전경련이 법안 제출",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2005년 전경련이 법안 제출",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%EC%97%85%EB%8F%84%EC%8B%9C&action=raw",
+       "quote": "법안을 [[건설교통부]]에 제출함으로써 시작되었고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2005년 전경련 법안 제출",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%EC%97%85%EB%8F%84%EC%8B%9C&action=raw",
+       "quote": "법안을 [[건설교통부]]에 제출함으로써 시작되었고"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "wrong",
+      "url": "https://m.seoul.co.kr/news/plan/2005/01/06/20050106002001",
+      "quote": "지난해 전국경제인연합회의 제안으로 시작된 기업도시가 올해 가시화된다",
+      "gist": "2005-01-06 기사: 전경련의 제안은 2004년 또는 그 전이고 기업도시법은 이때 이미 통과됨(2005년 5월 시행). 2003년 10월 제안을 전한 서울신문 기사도 검색에 있었음. \"2005년에 전경련이 법안을 제출하며 시작\"은 시기가 어긋남"
+     }
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "hash": "6bcf72e39f137183",
+   "card": {
+    "question": "2012년 출범한 대한민국 유일의 특별자치시로, 행정중심복합도시가 조성되어 여러 정부기관이 이전한 곳은 어디일까요?",
+    "answer": "세종특별자치시",
+    "also": [
+     "세종시",
+     "세종"
+    ],
+    "hint": "아래에 시·군·구를 두지 않는 단층제 광역자치단체입니다.",
+    "explain": "세종특별자치시의 이름은 국민 공모로 정했습니다. 조선 세종의 묘호를 따 세상의 으뜸이라는 뜻을 담았습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "단층제라는 행정 구조는 답을 모르는 사람에게 세종으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "단층제라는 말은 제주 같은 다른 곳에도 걸치는 제도 설명이라 세종을 떠올리게 하지 못함",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "세종특별자치시",
+    "세종시",
+    "세종"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "묘호를 따 세상의 으뜸이라는 뜻",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "묘호를 따 세상의 으뜸이라는 뜻"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C&action=raw",
+      "quote": "[[세종]]의 [[묘호]]를 따라서 '''세상'''(世)의 '''으뜸'''(宗)이라는 의미를 담고 있다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10259,
+   "hash": "73e7d251923d56d9",
+   "card": {
+    "question": "조선이 1881년 일본을 본떠 옛 오군영의 지원자 80명으로 창설한 신식 부대는 무엇일까요?",
+    "answer": "별기군",
+    "also": [
+     "왜별기"
+    ],
+    "hint": "일본인 교관 호리모토 레이조가 훈련을 맡았습니다.",
+    "explain": "별기군은 구식 군인보다 급료와 피복에서 나은 대우를 받았습니다. 이 차별은 구식 군인들이 이듬해 임오군란을 일으킨 원인 가운데 하나가 됐습니다.",
+    "path": "한국 > 한국사 > 개항기·일제강점기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "일본인 교관 한 사람의 이름은 답을 모르는 사람에게 부대 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "별기군",
+    "왜별기"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1881년 일본을 본떠 오군영 지원자 80명으로 창설",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1881년 일본을 본떠 오군영 지원자 80명으로 창설",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%84%EA%B8%B0%EA%B5%B0&action=raw",
+       "quote": "옛 [[오군영]]으로부터 몸이 튼튼한 80명의 지원자를 뽑아"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0023007",
+      "quote": "오군문(五軍門)에서 신체가 강건한 지원자 80여 명을 특별히 선발하여 무위영(武衛營)에 소속시켜 창설하여",
+      "gist": "1881년(고종 18) 설치, 일본 육군병학교 출신 교사(호리모도)"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1881년 80명의 신식 부대",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1881년 80명의 신식 부대",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%84%EA%B8%B0%EA%B5%B0&action=raw",
+       "quote": "80명의 지원자를 뽑아"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0023007",
+      "quote": "별기군은 1881년(고종 18)에 설치된 신식 군대이다",
+      "gist": "같은 항목에 지원자 80여 명"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11903,
+   "hash": "35d7fb1d620a0e4c",
+   "card": {
+    "question": "인천 연수구 앞바다를 메워 조성하는 경제자유구역은 어디일까요?",
+    "answer": "송도국제도시",
+    "also": [
+     "송도",
+     "송도신도시"
+    ],
+    "hint": "10공구 매립지는 2015년 분쟁조정위원회 결정으로 연수구 관할이 됐습니다.",
+    "explain": "송도국제도시 이름에 들어간 송도라는 지명은 이 일대의 섬 이름에서 온 것이 아닙니다. 일본 군함에서 따 왔다는 설이 있습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "매립지 관할 다툼은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "송도국제도시",
+    "송도",
+    "송도신도시",
+    "인천 송도"
+   ],
+   "values": {
+    "addAlso": [
+     "인천 송도"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "10공구 매립지 2015년 연수구 관할",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "10공구 매립지 2015년 연수구 관할",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EB%8F%84%EC%8B%9C&action=raw",
+       "quote": "10공구 매립지가 [[연수구]] 관할임을 의결하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "10공구 2015년 연수구 관할",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EB%8F%84%EC%8B%9C&action=raw",
+       "quote": "10공구 매립지가 [[연수구]] 관할임을 의결하였다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.ajunews.com/view/20151222111715628",
+      "quote": "21일 회의를 열어 송도10공구 매립지 일원에 대한 관할권을 연수구에 귀속한다고 결정했다",
+      "gist": "2015-12-22 기사, 행자부 중앙분쟁조정위원회"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5417,
+   "hash": "12aaba2fb64ce128",
+   "card": {
+    "question": "1968년 1월 23일 북한이 동해 공해상에서 미 해군 정찰함을 나포한 사건은 무엇일까요?",
+    "answer": "푸에블로호 사건",
+    "also": [
+     "푸에블로함 피랍 사건",
+     "푸에블로호 피랍 사건",
+     "푸에블로호 나포 사건",
+     "푸에블로 사건",
+     "푸에블로호 납치 사건",
+     "푸에블로호 납치",
+     "푸에블로함 사건"
+    ],
+    "hint": "함장 로이드 부커는 억류 중 자백을 강요받으며 모의 총살을 겪었습니다.",
+    "explain": "승무원들은 선전 사진에서 몰래 가운뎃손가락을 펴 억류에 항의했고, 그 뜻을 묻자 하와이의 행운 표시라고 둘러댔습니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "함장 한 사람이 겪은 일화라 이름을 모르는 사람에게 배 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "푸에블로호 사건",
+    "푸에블로함 피랍 사건",
+    "푸에블로호 피랍 사건",
+    "푸에블로호 나포 사건",
+    "푸에블로 사건",
+    "푸에블로호 납치 사건",
+    "푸에블로호 납치",
+    "푸에블로함 사건"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1968년 1월 23일 동해 공해상 정찰함 나포",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1968년 1월 23일 동해 공해상 정찰함 나포",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%B8%EC%97%90%EB%B8%94%EB%A1%9C%ED%95%A8_%ED%94%BC%EB%9E%8D_%EC%82%AC%EA%B1%B4&action=raw",
+       "quote": "1968년 1월 23일"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1968년 1월 23일 동해 공해상 정찰함 나포",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%B8%EC%97%90%EB%B8%94%EB%A1%9C%ED%95%A8_%ED%94%BC%EB%9E%8D_%EC%82%AC%EA%B1%B4&action=raw",
+       "quote": "1968년 1월 23일 [[미국 해군|미 해군]] 소속 정찰함"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=USS_Pueblo_(AGER-2)&action=raw",
+      "quote": "On 23 January 1968, the ship was attacked and captured by a North Korean vessel"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5425,
+   "hash": "42d88c6ed5a1a7d7",
+   "card": {
+    "question": "1968년 북한 124부대원 31명이 박정희 대통령을 암살하려고 청와대를 기습한 무장 침투 사건은 무엇일까요?",
+    "answer": "1·21 사태",
+    "also": [
+     "김신조 사건",
+     "1.21 사태",
+     "121 사태",
+     "1ㆍ21 사태",
+     "청와대 습격 미수 사건",
+     "1·21 사건",
+     "김신조 무장공비 사건",
+     "1·21 공비 사건",
+     "일이일 사태"
+    ],
+    "hint": "이 사건 뒤 육군 복무 기간이 2년 6개월에서 3년으로 늘었습니다.",
+    "explain": "중앙정보부가 보복을 위해 만든 684부대는 계획이 무산된 뒤 실미도 사건으로 이어졌습니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "복무 기간 연장은 그 까닭을 이미 아는 사람에게만 사건으로 이어진다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "1·21 사태",
+    "김신조 사건",
+    "1ㆍ21 사태",
+    "청와대 습격 미수 사건",
+    "1·21 사건",
+    "김신조 무장공비 사건",
+    "1·21 공비 사건",
+    "일이일 사태",
+    "청와대 습격 사건"
+   ],
+   "values": {
+    "addAlso": [
+     "청와대 습격 사건"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1968년 124부대 31명의 청와대 기습",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1968년 124부대 31명의 청와대 기습",
+       "url": "https://ko.wikipedia.org/w/index.php?title=1%C2%B721_%EC%82%AC%ED%83%9C&action=raw",
+       "quote": "124부대 소속 무장군인 31명이 청와대(구 본관)을 기습하여"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1968년 124부대 31명의 청와대 기습",
+       "url": "https://ko.wikipedia.org/w/index.php?title=1%C2%B721_%EC%82%AC%ED%83%9C&action=raw",
+       "quote": "124부대 소속 무장군인 31명이 청와대(구 본관)을 기습하여"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Blue_House_raid&action=raw",
+      "quote": "A 31-man team of the [[Korean People's Army]] (KPA) infiltrated the [[Korean Demilitarized Zone|DMZ]]",
+      "gist": "1968년 1월, Unit 124, 박정희 암살 목적"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 사건이 1·21 사태",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 사건이 1·21 사태",
+       "url": "https://ko.wikipedia.org/w/index.php?title=1%C2%B721_%EC%82%AC%ED%83%9C&action=raw",
+       "quote": "미수에 그친 사건으로 당시 유일하게 생포되었던"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Blue_House_raid&action=raw",
+      "quote": "also known in South Korea as the '''January 21 Incident'''"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "684부대와 실미도 사건",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "684부대와 실미도 사건",
+       "url": "https://ko.wikipedia.org/w/index.php?title=1%C2%B721_%EC%82%AC%ED%83%9C&action=raw",
+       "quote": "복수를 위해 특수부대인 684부대를 창설하였으나 계획이 취소되며"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Unit_684&action=raw",
+      "quote": "The assassination mission was cancelled in 1971 and the unit mutinied",
+      "gist": "684부대 = 실미도 부대, 청와대 습격 보복용"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "684부대 창설",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "684부대 창설",
+       "url": "https://ko.wikipedia.org/w/index.php?title=1%C2%B721_%EC%82%AC%ED%83%9C&action=raw",
+       "quote": "중앙정보부는 복수를 위해 특수부대인 684부대를 창설하였으나"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Unit_684&action=raw",
+      "quote": "was founded on 1 April 1968 by the [[National Intelligence Service (South Korea)|Korean Central Intelligence Agency]] (KCIA)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6648,
+   "hash": "69147cfeffc8e4d1",
+   "card": {
+    "question": "645년 당 태종의 대군이 고구려의 성을 두 달가량 포위했지만 끝내 함락하지 못한 싸움은 무엇일까요?",
+    "answer": "안시성 전투",
+    "also": [
+     "안시성 싸움",
+     "안시성"
+    ],
+    "hint": "수비를 이끈 성주는 흔히 양만춘으로 알려져 있습니다.",
+    "explain": "성주의 실제 이름은 역사서에 없습니다. ‘양만춘’이라는 이름은 16세기 명나라 소설에 처음 등장합니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "645년 당 태종의 두 달가량 포위 실패",
+       "why": "맞는 사실: 포위는 88일, 곧 석 달 가까이 이어졌다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "안시성 전투",
+    "안시성 싸움",
+    "안시성",
+    "안시성 대첩"
+   ],
+   "values": {
+    "addAlso": [
+     "안시성 대첩"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "645년 당 태종의 두 달가량 포위 실패",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "645년 당 태종의 두 달가량 포위 실패",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%8B%9C%EC%84%B1_%EC%A0%84%ED%88%AC&action=raw",
+       "quote": "2개월 가량 [[안시성]]을 포위하고 공격했으나"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "645년 당 태종이 두 달가량 포위",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%8B%9C%EC%84%B1_%EC%A0%84%ED%88%AC&action=raw",
+       "quote": "2개월 가량 [[안시성]]을 포위하고 공격했으나"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "wrong",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034848",
+      "quote": "당은 할 수 없이 88일간의 포위를 풀고 그 해 9월 18일 서둘러 퇴각하였다",
+      "gist": "포위는 88일(약 석 달). 영문 위키(Siege of Ansi)도 645년 6월 20일~9월 18일 약 석 달. 60일은 토산을 쌓은 기간. 문장은 \"석 달 가까이\"가 맞음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "16세기 명나라 소설 첫 등장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "16세기 명나라 소설 첫 등장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%91%EB%A7%8C%EC%B6%98&action=raw",
+       "quote": "이름이 최초로 등장하는 것은"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "16세기 명나라 소설에 처음 등장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%91%EB%A7%8C%EC%B6%98&action=raw",
+       "quote": "최초로 등장하는 것은 [[16세기]] [[명나라]]의 [[소설]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20200514150309773",
+      "quote": "'당서지전통속연의'는 명나라 때 웅대목(熊大木)이 지은 연의식 소설이었다",
+      "gist": "같은 글: 16세기 중후반 작가, 양만춘 이름의 가장 이른 출처. 백과 E0035506도 이 소설에서 창작됐다고 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1022,
+   "hash": "2122f671285c8065",
+   "card": {
+    "question": "1970년대 새마을운동의 세 가지 기본 정신 가운데 여럿이 함께 힘을 모으는 태도를 뜻하는 말은 무엇일까요?",
+    "answer": "협동",
+    "also": [],
+    "hint": "이 운동은 초기에 기본 생활 여건을 개선하는 데 힘을 쏟았습니다.",
+    "explain": "협동을 내건 새마을운동의 노래에는 ‘초가집도 없애고 마을 길도 넓히고’라는 가사가 나옵니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "운동의 초기 사업 이야기라 근면·자조·협동 어느 것에나 똑같이 맞는다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "운동 초기의 사업 이야기라 셋 가운데 어느 정신인지로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "노래 가사는 초가집과 길 이야기라 협동이 무엇인지·왜 정신에 들었는지 보태지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "협동"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}
