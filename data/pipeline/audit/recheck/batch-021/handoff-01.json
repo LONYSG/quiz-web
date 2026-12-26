@@ -1,0 +1,2431 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 9164,
+   "hash": "77c4d05d9b22cd8d",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+   "original": {
+    "question": "다른 영상으로 이어질 듯한 링크를 눌렀는데 〈Never Gonna Give You Up〉의 뮤직비디오가 나오는 인터넷 장난은 무엇일까요?",
+    "answer": "릭롤링",
+    "also": [
+     "릭롤"
+    ],
+    "hint": "2007년에 한 이용자가 《그랜드 테프트 오토 IV》 예고편인 것처럼 링크를 올리며 시작됐습니다.",
+    "explain": "장난이 유행하기 시작할 무렵 릭 애스틀리도 미국에 있던 친구에게서 이메일을 받았습니다. 그 역시 친구의 장난에 속아 넘어갔고, 그 일을 계기로 자기 노래가 인터넷에서 어떻게 쓰이는지 알았습니다."
+   },
+   "answerScope": {
+    "kind": "인터넷 장난(낚시 링크)의 이름",
+    "mustDistinguish": [
+     "덕롤링 — 바퀴 달린 오리 사진으로 가던 앞선 장난",
+     "일반 낚시 링크·피싱 — 릭 애스틀리 뮤직비디오로 가는 것만"
+    ],
+    "finalAnswers": [
+     "릭롤링",
+     "릭롤"
+    ]
+   },
+   "purpose": "이 답을 알면 엉뚱한 뮤직비디오가 나오는 링크를 볼 때 무슨 장난인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "다른 영상처럼 보인 링크를 누르면 Never Gonna Give You Up 뮤직비디오가 나온다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "애스틀리 본인도 친구 메일에 속아 알게 된 일화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "2007년에 한 이용자가 … 예고편인 것처럼",
+     "why": "게임 예고편 일화는 이름으로 이어지지 않는다",
+     "direction": "오리 사진 낚시를 가수가 이어받았다는 흐름, 트렌치코트를 입고 춤추는 모습",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 장난은 2006년 4chan에서 유행한, 바퀴 달린 오리 사진으로 속이던 장난에서 이어졌다",
+     "scope": {
+      "who": "4chan 이용자들의 낚시 링크",
+      "limit": "2006년 4chan의 앞선 장난"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "뮤직비디오에서 애스틀리는 트렌치코트를 입고 어색하게 춤을 추며 노래한다",
+     "scope": {
+      "who": "Never Gonna Give You Up 뮤직비디오",
+      "limit": "영상 속 모습"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rickrolling&action=raw",
+     "quote": "The meme grew out of a similar bait-and-switch trick called \"duckrolling\" that was popular on the website [[4chan]] in 2006."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rickrolling&action=raw",
+     "quote": "performing the song while awkwardly [[dancing]], wearing a [[trenchcoat]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "릭",
+     "롤",
+     "Rick",
+     "roll",
+     "덕롤",
+     "Duckroll"
+    ],
+    "paraphrase": [
+     "가수 이름에 굴린다는 말을 붙인 이름"
+    ],
+    "claims": [
+     "오리 장난의 이름을 그대로 쓰는 것(롤이 샌다)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8907,
+   "hash": "64a7ab5a80fe6399",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "컴퓨터 네트워크를 통해 디지털 메시지를 주고받는 우편 방식은 무엇일까요?",
+    "answer": "이메일",
+    "also": [
+     "전자우편",
+     "전자 메일"
+    ],
+    "hint": "1971년 처음 아파넷으로 보낸 메시지의 내용은 남아 있지 않습니다.",
+    "explain": "1971년 아파넷으로 메시지를 보내면서 사용자와 시스템 주소를 나눌 표지가 필요했습니다. 사용자 이름이나 당시 TENEX 프로그래밍에서 쓰지 않던 ‘@’를 고른 결과 오늘날 익숙한 주소 형태가 생겼습니다."
+   },
+   "answerScope": {
+    "kind": "네트워크 우편 방식의 이름",
+    "mustDistinguish": [
+     "문자 메시지 — 전화번호로 보내는 것",
+     "메신저 — 실시간 대화창"
+    ],
+    "finalAnswers": [
+     "이메일",
+     "전자우편",
+     "전자 메일",
+     "email",
+     "메일"
+    ]
+   },
+   "purpose": "이 답을 알면 받은 편지함·참조·스팸을 다룰 때 무엇을 쓰는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "네트워크로 디지털 메시지를 주고받는 우편"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1971년 아파넷에서 @ 표지를 고른 까닭"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "첫 메시지의 내용은 남아 있지 않습니다",
+     "why": "보존 여부는 답으로 이어지지 않는다",
+     "direction": "숨은 참조와 스팸함이라는 쓰는 장면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "보낼 때 다른 받는 사람을 참조(Cc, 카본 카피)나 숨은 참조(Bcc)에 넣을 수 있고, 숨은 참조 주소는 보통 머리말에 드러나지 않는다",
+     "scope": {
+      "who": "메시지의 받는 사람 칸",
+      "limit": "일반적인 동작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "스팸 필터가 골라낸 것은 따로 된 폴더에 들어가 사용자가 직접 확인해야 하기도 한다",
+     "scope": {
+      "who": "스팸 필터를 쓰는 서비스",
+      "limit": "폴더로 분류하거나 버릴 수도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Email&action=raw",
+     "quote": "''Bcc'': [[Blind carbon copy]]; addresses are usually only specified during SMTP delivery, and not usually listed in the message header."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Email&action=raw",
+     "quote": "classified as [[email spam|spam]] by a [[spam filter]] may be sorted into a separate folder which the recipient must check manually"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "메일",
+     "mail",
+     "전자",
+     "편지",
+     "@"
+    ],
+    "paraphrase": [
+     "인터넷 우체통·컴퓨터로 보내는 편지",
+     "골뱅이 주소를 쓰는 것(해설 몫)"
+    ],
+    "claims": [
+     "첫 메시지의 내용"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 208,
+   "hash": "1f2229f3c81d93f3",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "사람이 읽기 쉬운 도메인 이름을 숫자로 된 IP 주소로 바꿔 주는 시스템은 무엇일까요?",
+    "answer": "DNS",
+    "also": [
+     "도메인 네임 시스템",
+     "Domain Name System",
+     "디엔에스",
+     "도메인 네임 서버"
+    ],
+    "hint": "인터넷의 '전화번호부'에 비유되며, 이 체계가 멈추면 사이트 이름으로 접속하기 어렵습니다.",
+    "explain": "1983년 폴 모카페트리스가 USC 정보과학연구소에서 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "이름을 주소로 바꿔 주는 체계",
+    "mustDistinguish": [
+     "DHCP — 기기에 IP를 나눠 주는 것",
+     "URL — 주소 문자열 자체"
+    ],
+    "finalAnswers": [
+     "DNS",
+     "도메인 네임 시스템",
+     "Domain Name System",
+     "디엔에스",
+     "도메인 네임 서버"
+    ]
+   },
+   "purpose": "이 답을 알면 사이트 이름이 어떻게 서버를 찾아가는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "도메인 이름을 IP 주소로 바꾼다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1983년 모카페트리스가 USC 정보과학연구소에서 만듦"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "인터넷의 전화번호부",
+     "why": "질문의 이름→번호 변환을 되풀이",
+     "direction": "파일 하나를 받아 쓰던 시절이 있었다는 길과 공유기의 임시 저장",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 체계 전에는 SRI가 HOSTS.TXT라는 텍스트 파일 하나에 컴퓨터 이름과 숫자 주소를 적어 관리했다",
+     "scope": {
+      "who": "아파넷",
+      "limit": "이 체계가 나오기 전 아파넷"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "많은 가정용 공유기가 조회 결과를 잠시 저장해 두어 다음 접속을 빠르게 한다",
+     "scope": {
+      "who": "가정용 네트워크 공유기",
+      "limit": "많은 기기에서, 전부는 아님"
+     },
+     "certainty": "fact",
+     "causal": "문서: to improve efficiency in the local network",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Domain_Name_System&action=raw",
+     "quote": "maintained a text file named [[hosts (file)|HOSTS.TXT]] that mapped host names to the numerical addresses of computers on the ARPANET."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Domain_Name_System&action=raw",
+     "quote": "many home networking routers implement DNS caches and recursion to improve efficiency in the local network."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "DNS",
+     "도메인",
+     "Domain",
+     "네임",
+     "디엔에스"
+    ],
+    "paraphrase": [
+     "이름과 번호를 이어 주는 전화번호부·안내원"
+    ],
+    "claims": [
+     "이 체계가 멈춘 특정 사건"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 892,
+   "hash": "edd4797532144a83",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "정상적인 인증 등 보안 장치를 우회해 컴퓨터 시스템에 들어가게 하는 비밀 통로를 무엇이라고 할까요?",
+    "answer": "백도어",
+    "also": [],
+    "hint": "관리 편의 때문에 일부러 만들기도 하지만 공격자가 악성 소프트웨어로 몰래 심기도 합니다.",
+    "explain": "1993년 미국 정부는 수사·안보 기관이 들어갈 수 있는 통로를 넣은 암호 칩 '클리퍼 칩'을 보급하려 했습니다."
+   },
+   "answerScope": {
+    "kind": "보안을 우회하는 숨은 접근로",
+    "mustDistinguish": [
+     "트로이 목마 — 정상 프로그램인 척하는 악성 프로그램",
+     "취약점 — 의도하지 않은 결함"
+    ],
+    "finalAnswers": [
+     "백도어",
+     "backdoor",
+     "트랩도어"
+    ]
+   },
+   "purpose": "이 답을 알면 제조사나 공격자가 몰래 남긴 접근 통로 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "인증을 우회해 시스템에 들어가는 비밀 통로"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1993년 클리퍼 칩의 수사기관용 통로"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "관리 편의 때문에 일부러 만들기도",
+     "why": "일반 설명이고 질문의 반복",
+     "direction": "영화 「워게임」의 설계자가 암호 없는 계정을 남긴 장면. 원문보다 낫지 않으면 원문 유지",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1983년 영화 「워게임」(WarGames)에서는 컴퓨터 설계자가 암호 없이 들어가는 계정을 심어 둔 것이 이야기 장치로 쓰였다",
+     "scope": {
+      "who": "영화 속 WOPR 컴퓨터",
+      "limit": "영화 속 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Backdoor_(computing)&action=raw",
+     "quote": "An example of this sort of backdoor was used as a plot device in the [[1983 in film|1983]] film ''[[WarGames]]'', in which the architect of the \"[[WOPR]]\" computer system had inserted a hardcoded password-less account"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "백도어",
+     "백 도어",
+     "뒷문",
+     "backdoor",
+     "트랩",
+     "trap",
+     "door"
+    ],
+    "paraphrase": [
+     "집 뒤쪽 출입구처럼 몰래 드나드는 곳"
+    ],
+    "claims": [
+     "영화에서 주인공이 알아낸 암호 낱말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5307,
+   "hash": "bb820432325136ee",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 미국 코믹스·히어로",
+   "original": {
+    "question": "아캄 정신병원 의사였다가 환자 조커에게 조종당해 그의 공범이자 연인이 된 「배트맨」의 캐릭터는 누구일까요?",
+    "answer": "할리 퀸",
+    "also": [
+     "할린 퀸젤",
+     "Harley Quinn"
+    ],
+    "hint": "1992년 TV 애니메이션에 조커의 부하로 처음 등장했고, 원래 한 편에만 나올 예정이었습니다.",
+    "explain": "폴 디니는 대학 친구 알린 소킨이 드라마에서 광대 역을 한 모습을 보고 착상했습니다. 소킨은 이 캐릭터의 목소리도 맡았습니다."
+   },
+   "answerScope": {
+    "kind": "배트맨 만화의 인물",
+    "mustDistinguish": [
+     "포이즌 아이비 — 식물을 다루는 여성 악당",
+     "캣우먼 — 고양이 도둑"
+    ],
+    "finalAnswers": [
+     "할리 퀸",
+     "할린 퀸젤",
+     "Harley Quinn"
+    ]
+   },
+   "purpose": "이 답을 알면 조커 곁의 광대 분장 캐릭터가 나오는 영화를 볼 때 누구인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아캄 병원 의사였다가 조커의 공범·연인이 됨"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "디니가 친구 소킨의 광대 연기에서 착상, 소킨이 목소리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "원래 한 편에만 나올 예정",
+     "why": "제작 뒷이야기는 인물을 떠올리게 하지 않는다",
+     "direction": "커다란 망치와 마고 로비",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "대표 무기는 아주 커다란 나무망치(말렛)다",
+     "scope": {
+      "who": "만화 속 캐릭터",
+      "limit": "광대풍 장난감 무기 가운데 대표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "영화에서는 마고 로비가 「수어사이드 스쿼드」(2016)와 「버즈 오브 프레이」(2020)에서 연기했다",
+     "scope": {
+      "who": "DC 실사 영화",
+      "limit": "DC 확장 유니버스 작품(레이디 가가도 따로 연기)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Harley_Quinn&action=raw",
+     "quote": "with an oversized [[mallet]] serving as her signature weapon."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Harley_Quinn&action=raw",
+     "quote": "In film, she has been portrayed by [[Margot Robbie]] in the [[DC Extended Universe]] (DCEU) films ''[[Suicide Squad (2016 film)|Suicide Squad]]'' (2016), ''[[Birds of Prey (2020 film)|Birds of Prey]]'' (2020)"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "할리",
+     "할린",
+     "퀸",
+     "Harley",
+     "Quinn",
+     "퀸젤"
+    ],
+    "paraphrase": [
+     "이탈리아 희극의 어릿광대 이름에서 딴 말장난(이름이 샘)"
+    ],
+    "claims": [
+     "조커를 부르는 애칭 「푸딩」(이번에 문서에서 확인 못 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9539,
+   "hash": "a21ffe51391aba2f",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "컴퓨서브가 1987년에 다운로드용 컬러 이미지를 위해 내놓은 파일 형식은 무엇일까요?",
+    "answer": "GIF",
+    "also": [
+     "Graphics Interchange Format",
+     "그래픽스 인터체인지 포맷",
+     "지아이에프"
+    ],
+    "hint": "개발사에는 땅콩버터 광고 문구를 흉내 낸 사내 유행어가 있었습니다.",
+    "explain": "개발자 스티브 윌하이트는 GIF를 땅콩버터 상표 ‘지프’처럼 첫소리를 ‘ㅈ’으로 읽었습니다. 발음을 두고 의견이 갈렸을 때도 자신은 줄곧 ‘지프’로 읽어야 한다고 주장했습니다."
+   },
+   "answerScope": {
+    "kind": "이미지 파일 형식의 이름",
+    "mustDistinguish": [
+     "PNG — 움직이지 않는 대표 형식, 투명 지원",
+     "JPEG — 사진용 손실 압축"
+    ],
+    "finalAnswers": [
+     "GIF",
+     "Graphics Interchange Format",
+     "그래픽스 인터체인지 포맷",
+     "지아이에프",
+     "기프"
+    ]
+   },
+   "purpose": "이 답을 알면 메신저에서 움직이는 짤을 주고받을 때 어떤 파일인지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "개발자 윌하이트의 「지프」 발음 주장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "컬러 이미지를 위해 내놓은 파일 형식",
+     "why": "움직임이 없어 떠올리기 어렵다",
+     "direction": "1987년 컴퓨서브 형식에 「여러 장을 담아 짧게 움직이게 할 수 있다」를 더하기",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "땅콩버터 광고 문구를 흉내 낸 사내 유행어",
+     "why": "답으로 이어지지 않는다",
+     "direction": "256색 제한과 메신저 반응·움짤",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "한 파일에 여러 장의 그림을 담아 애니메이션을 만들 수 있다",
+     "scope": {
+      "who": "이 형식",
+      "limit": "간단한 애니메이션"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "한 장면에 쓸 수 있는 색은 최대 256가지다",
+     "scope": {
+      "who": "이 형식의 프레임별 색상표",
+      "limit": "프레임마다 별도 색상표 가능"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "메신저에서 감정을 움직이는 그림으로 전하는 반응용으로 쓰인다",
+     "scope": {
+      "who": "온라인 메시지",
+      "limit": "쓰임 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "움직이는 짤을 「움짤」이라 부른다",
+     "scope": {
+      "who": "한국 인터넷 말",
+      "limit": "짤방 문서의 설명. 움짤이 모두 이 형식은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=GIF&action=raw",
+     "quote": "It can also represent multiple images in a file, which can be used for [[animation]]s"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=GIF&action=raw",
+     "quote": "allows a separate palette of up to 256 colors for each frame."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=GIF&action=raw",
+     "quote": "or as reactions in online messaging used to convey emotion and feelings in moving pictures."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%A4%EB%B0%A9&action=raw",
+     "quote": "'''짤방'''은 재미있거나 흥미를 끄는 간단한 사진(또는 움직이는 사진, 움짤)"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "GIF",
+     "지프",
+     "기프",
+     "지아이에프",
+     "Graphics",
+     "Interchange",
+     "인터체인지",
+     "땅콩"
+    ],
+    "paraphrase": [
+     "그래픽을 주고받는 형식(풀 이름의 번역)"
+    ],
+    "claims": [
+     "모든 움짤이 이 형식이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1560,
+   "hash": "ceef42a5871523ec",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+   "original": {
+    "question": "거의 모든 현대 컴퓨터에서 쓰며, 보통 0과 1이라는 두 기호만으로 수를 나타내는 기수법은 무엇일까요?",
+    "answer": "이진법",
+    "also": [
+     "이진수",
+     "2진수",
+     "2진법"
+    ],
+    "hint": "우리가 쓰는 수 5를 이 방식으로 적으면 101이 됩니다.",
+    "explain": "이진법은 논리 게이트로 전자 회로에 쉽게 구현할 수 있고, 물리적으로 구현할 때 잡음에도 강합니다."
+   },
+   "answerScope": {
+    "kind": "수를 적는 기수법의 이름",
+    "mustDistinguish": [
+     "십진법 — 기호 열 개",
+     "십육진법 — 기호 열여섯 개"
+    ],
+    "finalAnswers": [
+     "이진법",
+     "2진법"
+    ]
+   },
+   "purpose": "이 답을 알면 컴퓨터가 비트와 바이트로 수를 다루는 방식을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "컴퓨터에서 0과 1로 수를 나타내는 기수법"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "논리 게이트 구현이 쉽고 잡음에 강함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "5를 적으면 101",
+     "why": "질문의 0과 1 설명으로 돌아감",
+     "direction": "주역의 괘와 견준 라이프니츠. 원문 보기가 더 쉽고 분명하면 원문 유지",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "라이프니츠는 1700년 선교사 부베와 편지를 주고받으며 이 표기법을 설명했고, 부베는 《주역》이 같은 원리를 따로 만들어 냈다고 보았다",
+     "scope": {
+      "who": "라이프니츠와 부베",
+      "limit": "두 사람의 해석"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 방식의 한 자리(비트) 여덟 개를 묶어 1바이트라 부른다",
+     "scope": {
+      "who": "컴퓨터의 저장 단위",
+      "limit": "오늘날의 일반적 8비트 바이트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Binary_number&action=raw",
+     "quote": "Leibniz explained his binary notation, and Bouvet demonstrated in his 1701 letters that the ''I Ching'' was an independent, parallel invention"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bit&action=raw",
+     "quote": "A group of eight bits is called one ''[[byte]]''"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이진",
+     "2진",
+     "바이너리",
+     "binary"
+    ],
+    "paraphrase": [
+     "두 개씩 올라가는 셈법",
+     "둘을 밑으로 하는 수"
+    ],
+    "claims": [
+     "주역이 실제로 이 수 체계를 만들었다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3517,
+   "hash": "63b2b3c479a2063c",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "고대 로마 장군의 이름이 붙은 방식으로, 알파벳을 정해진 칸 수만큼 밀어 A를 D로 바꾸듯 암호화하는 방식은 무엇일까요?",
+    "answer": "카이사르 암호",
+    "also": [
+     "시저 암호",
+     "카이저 암호",
+     "케사르 암호",
+     "시저 사이퍼"
+    ],
+    "hint": "세 칸 밀면 HELLO가 KHOOR로 바뀝니다.",
+    "explain": "수에토니우스에 따르면 군사상 중요한 글을 지키는 데 세 칸 밀기를 썼습니다. 13칸 미는 ROT13은 온라인에서 스포일러를 가리는 데 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "글자를 밀어 쓰는 암호의 이름",
+    "mustDistinguish": [
+     "비제네르 암호 — 밀 칸 수가 열쇠말에 따라 바뀜",
+     "ROT13 — 13칸 고정"
+    ],
+    "finalAnswers": [
+     "카이사르 암호",
+     "시저 암호",
+     "카이저 암호",
+     "케사르 암호",
+     "시저 사이퍼"
+    ]
+   },
+   "purpose": "이 답을 알면 글자를 밀어 만든 암호가 왜 쉽게 풀리는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "로마 장군 이름이 붙은, A를 D로 밀어 쓰는 암호"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "세 칸 밀면 HELLO가 KHOOR",
+     "why": "질문의 보기와 같다",
+     "direction": "후계자 아우구스투스는 한 칸만 밀었다, 또는 25가지뿐이라 다 넣어 보면 풀림",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "군사상 중요한 글",
+     "why": "원전은 사적인 편지",
+     "direction": "사적인 집안일 편지로 고치고 ROT13 문장은 살리기",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 장군의 뒤를 이은 아우구스투스는 오른쪽으로 한 칸만 미는 식으로 썼다고 수에토니우스는 적었다",
+     "scope": {
+      "who": "아우구스투스",
+      "limit": "수에토니우스의 기록"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "알파벳에서는 밀 수 있는 경우가 25가지뿐이라 하나씩 다 넣어 보면 풀린다",
+     "scope": {
+      "who": "영어 알파벳에 적용할 때",
+      "limit": "영어 26자 기준"
+     },
+     "certainty": "fact",
+     "causal": "경우의 수가 적어서",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "수에토니우스에 따르면 그는 키케로와 친구들에게 집안일을 적은 편지에서 비밀이 필요하면 암호로 썼다",
+     "scope": {
+      "who": "율리우스 카이사르",
+      "limit": "사적인 편지"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "13칸 미는 ROT13은 농담의 결말이나 줄거리를 가리는 데 쓰였다",
+     "scope": {
+      "who": "온라인 게시판 등",
+      "limit": "ROT13"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caesar_cipher&action=raw",
+     "quote": "used the cipher with a right shift of one"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caesar_cipher&action=raw",
+     "quote": "Since there are only a limited number of possible shifts (25 in English), an attacker can mount a [[brute force attack]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.perseus.tufts.edu/hopper/text?doc=Suet.+Jul.+56&fromdoc=Perseus%3Atext%3A1999.02.0132",
+     "quote": "and others to his friends, concerning his domestic affairs; in which, if there was occasion for secrecy, he wrote in cyphers"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caesar_cipher&action=raw",
+     "quote": "used to obscure text (such as joke punchlines and story"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카이사르",
+     "시저",
+     "카이저",
+     "케사르",
+     "율리우스",
+     "Caesar"
+    ],
+    "paraphrase": [
+     "주사위는 던져졌다고 말한 사람의 암호"
+    ],
+    "claims": [
+     "군사 명령에 썼다는 말",
+     "폭군·황제였다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7226,
+   "hash": "e2699f9682b8dcbb",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "회의나 강의에서 한 장씩 넘겨 보여 줄 발표 슬라이드를 만드는 마이크로소프트 오피스 프로그램은 무엇일까요?",
+    "answer": "파워포인트",
+    "also": [
+     "PowerPoint",
+     "PPT",
+     "피피티",
+     "마이크로소프트 파워포인트",
+     "MS 파워포인트",
+     "Microsoft PowerPoint",
+     "MS PowerPoint"
+    ],
+    "hint": "1987년 포서트에서 출시했고, 석 달 뒤 약 1,400만 달러에 인수됐습니다.",
+    "explain": "개발 중에는 ‘프레젠터’라고 불렀습니다. 출시 직전 상표 등록을 확인했더니 이미 다른 사람이 쓰는 이름이어서 바꿔야 했습니다."
+   },
+   "answerScope": {
+    "kind": "발표 자료 프로그램의 이름",
+    "mustDistinguish": [
+     "키노트 — 애플",
+     "구글 슬라이드 — 웹 기반"
+    ],
+    "finalAnswers": [
+     "파워포인트",
+     "PowerPoint",
+     "PPT",
+     "피피티",
+     "마이크로소프트 파워포인트",
+     "MS 파워포인트",
+     "Microsoft PowerPoint",
+     "MS PowerPoint"
+    ]
+   },
+   "purpose": "이 답을 알면 발표 자료를 만들고 넘길 때 어떤 프로그램을 쓰는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "한 장씩 넘기는 발표 슬라이드를 만드는 MS 오피스 프로그램"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "개발 중 이름 프레젠터, 상표 때문에 바꿈"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "포서트 출시·1,400만 달러 인수",
+     "why": "답으로 이어지지 않는다",
+     "direction": "발표자 화면의 다음 장·메모와 화면 전환 효과",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "발표 때 발표자 화면에는 지금 슬라이드, 다음 슬라이드, 발표자 메모가 함께 보인다",
+     "scope": {
+      "who": "발표자 보기",
+      "limit": "청중 화면과 다른 발표자 화면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "화면이 흐려지며 사라지거나 녹아들듯 바뀌는 전환 효과와 글자·그림 애니메이션을 넣는다",
+     "scope": {
+      "who": "이 프로그램",
+      "limit": "한 버전부터 추가된 기능"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Microsoft_PowerPoint&action=raw",
+     "quote": "the computer's screen shows a \"presenter view\" with current slide, next slide, speaker's notes"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Microsoft_PowerPoint&action=raw",
+     "quote": "This version added fades, dissolves, and other transitions, as well as animation of text and pictures"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "파워",
+     "포인트",
+     "Power",
+     "Point",
+     "PPT",
+     "피피티",
+     "pptx",
+     "프레젠터"
+    ],
+    "paraphrase": [
+     "힘 있는 요점"
+    ],
+    "claims": [
+     "F5 키 등 단축키(이번에 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2209,
+   "hash": "f5e3547d08c2ba3b",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "물리적 컴퓨터 자원을 나누어 여러 개의 독립된 환경을 만드는 기술을 무엇이라고 할까요?",
+    "answer": "가상화",
+    "also": [
+     "가상화 기술",
+     "버추얼라이제이션"
+    ],
+    "hint": "VMware 같은 하이퍼바이저를 이용해 한 컴퓨터 안에서 별도의 컴퓨터 환경을 실행합니다.",
+    "explain": "1960년대 IBM의 CP/CMS에서 시작됐으며, 1967년 CP-40 연구 시스템에서 선보였습니다."
+   },
+   "answerScope": {
+    "kind": "컴퓨터 자원 나누기 기술",
+    "mustDistinguish": [
+     "클라우드 컴퓨팅 — 이를 바탕으로 한 서비스",
+     "멀티태스킹 — 한 운영체제 안에서 여러 일"
+    ],
+    "finalAnswers": [
+     "가상화",
+     "가상화 기술",
+     "버추얼라이제이션"
+    ]
+   },
+   "purpose": "이 답을 알면 서버 한 대를 여러 대처럼 쓰는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "물리 자원을 나눠 독립 환경 여러 개를 만든다"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "VMware 같은 하이퍼바이저로 별도 컴퓨터 환경 실행"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "CP/CMS·CP-40",
+     "why": "낯선 이름과 연도뿐",
+     "direction": "서버를 모아 비용을 아끼고 서로 격리해 쓴다는 쓸모",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "잘 놀고 있는 여러 전용 서버의 일을 한 대에 모아 비용을 아낄 수 있다(서버 통합)",
+     "scope": {
+      "who": "데이터센터 서버",
+      "limit": "주된 동인"
+     },
+     "certainty": "fact",
+     "causal": "서버를 덜 쓰는 여러 대를 한 대로 모아 비용을 아낄 수 있어서",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "완전 가상화에서는 손대지 않은 손님 운영체제가 서로 완전히 격리된 채 돌아간다",
+     "scope": {
+      "who": "전체 가상화의 가상머신",
+      "limit": "full virtualization"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Virtualization&action=raw",
+     "quote": "virtualization allowed a single server to cost-efficiently consolidate compute power on multiple underutilized dedicated servers."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Virtualization&action=raw",
+     "quote": "an unmodified guest [[operating system]] (using the same [[instruction set]] as the host machine) effectively executes in complete isolation."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "CP/CMS"
+    ],
+    "paraphrase": [
+     "이미 질문을 되풀이한 「자원을 나눈다」만으로 끝내지 않기"
+    ],
+    "claims": [
+     "한 가상머신이 멈춰도 다른 것은 절대 영향 없다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13940,
+   "hash": "12fb246ca72886cb",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+   "original": {
+    "question": "의뢰인을 대신해 인터넷에 남은 원치 않는 사진이나 글을 지워 주는 직업을 무엇이라 할까요?",
+    "answer": "디지털 장의사",
+    "also": [
+     "디지털 세탁소",
+     "디지털 세탁"
+    ],
+    "hint": "검색창에 자기 이름을 칠 때마다 따라다니는 과거를 지우려는 ‘잊힐 권리’와 관련이 있습니다.",
+    "explain": "디지털 장의사를 찾는 의뢰인 중에는 기업과 단체도 있습니다. 이들을 근거 없이 비방하거나 허위 사실을 퍼뜨리는 게시물을 지우는 일도 맡습니다."
+   },
+   "answerScope": {
+    "kind": "온라인 기록을 지워 주는 직업의 이름",
+    "mustDistinguish": [
+     "평판 관리사 — 이미지를 꾸미는 일 중심",
+     "사이버 수사관 — 범죄를 수사"
+    ],
+    "finalAnswers": [
+     "디지털 장의사",
+     "사이버 장의사",
+     "인터넷 장의사"
+    ]
+   },
+   "purpose": "이 답을 알면 지우고 싶은 게시물이 있을 때 어떤 전문 서비스를 찾을지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "의뢰인 대신 인터넷의 원치 않는 사진·글을 지움"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기업·단체 의뢰와 비방·허위 글 삭제"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "과거를 지우려는 잊힐 권리",
+     "why": "질문의 지워 준다는 말의 반복",
+     "direction": "유출이나 비방 글로 고통받는 사람이 찾는 곳이라는 장면. 이름으로 가는 다른 길은 확인 못 함",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "국내에는 2020년 말 기준 업체가 20여 곳 있고, 관련 자격증도 제공된다",
+     "scope": {
+      "who": "대한민국",
+      "limit": "2020년 말 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "원치 않는 정보로 고통받는 피해자의 상처를 치유해 주는 일로 설명된다",
+     "scope": {
+      "who": "이 직업",
+      "limit": "백과 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%94%94%EC%A7%80%ED%84%B8_%EC%9E%A5%EC%9D%98%EC%82%AC&action=raw",
+     "quote": "2020년 말 기준으로 대한민국의 디지털 장의사 업체는 20여곳이 있으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%94%94%EC%A7%80%ED%84%B8_%EC%9E%A5%EC%9D%98%EC%82%AC&action=raw",
+     "quote": "원치 않는 정보로 고통을 받는 피해자들의 상처를 치유해주는 직업이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "장의",
+     "장례",
+     "디지털",
+     "사이버",
+     "세탁"
+    ],
+    "paraphrase": [
+     "죽은 사람을 수습하는 직업에 빗댄 이름",
+     "온라인 상조·염습",
+     "인터넷 흔적의 마지막을 치르는 사람"
+    ],
+    "claims": [
+     "고인의 계정 정리를 주로 한다는 말(확인 못 함)"
+    ]
+   },
+   "short": [
+    "hint: 질문과 다른 길의 직접 단서를 문서에서 못 찾음(이름의 유래를 말하면 답이 샘). F2 는 질문과 가까워 원문보다 낫다고 보장 못 함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6215,
+   "hash": "d6b75c9d00d961d4",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "평범한 프로그램인 척 속이며, 요즘에는 대개 공격자에게 뒷문을 열어 주는 악성 프로그램은 무엇일까요?",
+    "answer": "트로이 목마",
+    "also": [
+     "트로이아 목마",
+     "트로잔",
+     "트로이 목마 바이러스"
+    ],
+    "hint": "켄 톰프슨의 튜링상 수상 강연 '신뢰를 믿는 것에 대한 성찰'로도 널리 알려졌습니다.",
+    "explain": "1971년 첫 유닉스 매뉴얼은 독자가 이미 이 용어를 안다고 여겼습니다. 1974년 미국 공군의 멀틱스 취약점 보고서에도 등장합니다."
+   },
+   "answerScope": {
+    "kind": "악성 프로그램 종류의 이름",
+    "mustDistinguish": [
+     "컴퓨터 바이러스·웜 — 스스로 복제·전파",
+     "백도어 — 숨은 접근 통로 자체"
+    ],
+    "finalAnswers": [
+     "트로이 목마",
+     "트로이아 목마",
+     "트로잔",
+     "트로이 목마 바이러스",
+     "Trojan"
+    ]
+   },
+   "purpose": "이 답을 알면 멀쩡해 보이는 앱이 왜 위험할 수 있는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "평범한 프로그램인 척하며 뒷문을 열어 주는 악성 프로그램"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "켄 톰프슨의 튜링상 강연",
+     "why": "전공자가 아니면 이어지지 않음",
+     "direction": "그리스군이 선물처럼 보인 것을 성 안에 들이게 해 도시가 함락된 옛이야기(「목마」·「트로이」 없이)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "1971년 유닉스 매뉴얼",
+     "why": "용어 등장 시점뿐",
+     "direction": "그리스 신화에서 온 이름이며, 바이러스와 달리 스스로 퍼지지 않고 사람을 속여 들어온다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름의 유래인 옛 그리스 이야기는 속임수가 트로이 성의 함락으로 이어진 이야기다",
+     "scope": {
+      "who": "그리스 신화",
+      "limit": "전설"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "바이러스나 웜과 달리 대체로 다른 파일에 끼어들거나 스스로 퍼지려 하지 않는다",
+     "scope": {
+      "who": "이 악성 프로그램",
+      "limit": "generally — 대체로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "흔히 사회공학, 즉 사람을 속이는 수법으로 퍼진다",
+     "scope": {
+      "who": "이 악성 프로그램",
+      "limit": "generally"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trojan_horse_(computing)&action=raw",
+     "quote": "The term is derived from the [[Ancient Greece|ancient Greek]] story of the deceptive [[Trojan Horse]] that led to the fall of the city of [[Troy]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trojan_horse_(computing)&action=raw",
+     "quote": "Unlike [[computer virus]]es and [[Computer worm|worms]], trojans generally do not attempt to inject themselves into other files or otherwise propagate themselves."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trojan_horse_(computing)&action=raw",
+     "quote": "Trojans are generally spread by some form of [[social engineering (security)|social engineering]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "트로이",
+     "트로잔",
+     "목마",
+     "Troj",
+     "Troy"
+    ],
+    "paraphrase": [
+     "속이 빈 나무 말",
+     "그리스군이 만든 말 모양 선물"
+    ],
+    "claims": [
+     "1971년 유닉스 매뉴얼(출처 하나뿐)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4839,
+   "hash": "1e8a23d00bcaa7e0",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 일본 만화",
+   "original": {
+    "question": "가스카베를 무대로 다섯 살 노하라 신노스케의 이야기를 그리며, 한국에서는 1999년 SBS에서 방영한 만화는 무엇일까요?",
+    "answer": "짱구는 못말려",
+    "also": [],
+    "hint": "1990년 ‘주간 만화 액션’에서 시작해 ‘만화 타운’으로 옮겨 연재했습니다.",
+    "explain": "작가 우스이 요시토가 2009년 아라후네산에서 떨어져 숨진 뒤, 2010년 여름부터 그의 팀이 새 만화를 이어 그렸습니다."
+   },
+   "answerScope": {
+    "kind": "일본 만화(애니메이션) 작품 이름",
+    "mustDistinguish": [
+     "아따맘마 — 주부 엄마 중심",
+     "검정 고무신 — 한국 1960년대 배경"
+    ],
+    "finalAnswers": [
+     "짱구는 못말려"
+    ]
+   },
+   "purpose": "이 답을 알면 떡잎마을의 다섯 살 말썽꾸러기 이야기가 무슨 작품인지 말할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "작가 우스이의 2009년 추락사와 이후 팀의 새 만화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "가스카베·노하라 신노스케·1999년",
+     "why": "일본판 이름과 연도로 에두름",
+     "direction": "떡잎마을에 사는 다섯 살 말썽꾸러기의 엉덩이 춤",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "연재 잡지를 옮김",
+     "why": "이어지지 않는다",
+     "direction": "초코비를 좋아하고 흰둥이를 키운다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "한국판에서 주인공이 사는 곳은 떡잎마을(떡잎동)로 바뀌어 있다",
+     "scope": {
+      "who": "SBS·투니버스 한국어판",
+      "limit": "한국어판의 가명 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "SBS 방영 때 주인공의 엉덩이 춤이 선정성 시비가 되었다",
+     "scope": {
+      "who": "SBS 방영분",
+      "limit": "편집·시청 지도 조치 대상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "주인공은 초코비라는 과자를 좋아한다",
+     "scope": {
+      "who": "주인공",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "집에서 흰둥이라는 개를 키운다(일본판 이름 시로)",
+     "scope": {
+      "who": "주인공 가족",
+      "limit": "흰둥이는 한국판 이름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%B1%EA%B5%AC%EB%8A%94_%EB%AA%BB%EB%A7%90%EB%A0%A4_(%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98)&action=raw",
+     "quote": "떡잎마을(떡잎동)"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%B1%EA%B5%AC%EB%8A%94_%EB%AA%BB%EB%A7%90%EB%A0%A4_(%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98)&action=raw",
+     "quote": "의 엉덩이 춤(편집 및 보호자의 시청 지도 조치"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shin-chan&action=raw",
+     "quote": "He is fond of attractive older women and the snack Chocobi"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%B1%EA%B5%AC%EB%8A%94_%EB%AA%BB%EB%A7%90%EB%A0%A4_(%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98)&action=raw",
+     "quote": "흰둥이가 짖거나"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "짱구",
+     "짱",
+     "못말려",
+     "Shin",
+     "신짱",
+     "크레용"
+    ],
+    "paraphrase": [
+     "머리통이 튀어나온 아이(이름 뜻)",
+     "아무도 못 말리는 아이"
+    ],
+    "claims": [
+     "한국 방영이 처음부터 온전했다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1788,
+   "hash": "b32ea1d9ee7739fe",
+   "grade": 1,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "감염병이 여러 대륙에 걸쳐 전 세계로 퍼지는 대유행을 무엇이라고 할까요?",
+    "answer": "팬데믹",
+    "also": [
+     "세계적 대유행",
+     "범유행",
+     "세계적 유행"
+    ],
+    "hint": "WHO가 2020년 3월 코로나19의 확산 상황을 이 말로 규정했습니다.",
+    "explain": "고대 그리스어로 '모두'를 뜻하는 pan-과 '사람들'을 뜻하는 demos에서 온 말입니다."
+   },
+   "answerScope": {
+    "kind": "감염병 확산 단계를 이르는 말",
+    "mustDistinguish": [
+     "에피데믹 — 한 지역에서의 급증",
+     "엔데믹 — 한 지역에 계속 머무는 풍토병"
+    ],
+    "finalAnswers": [
+     "팬데믹",
+     "세계적 대유행",
+     "범유행",
+     "세계적 유행",
+     "판데믹",
+     "팬더믹"
+    ]
+   },
+   "purpose": "이 답을 알면 뉴스에서 감염병이 어느 규모로 번졌다는 말인지 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "WHO가 2020년 3월 코로나19를 이 말로 규정"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "그리스어 pan(모두)+demos(사람들)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "전 세계로 퍼지는 대유행",
+     "why": "인정 답이 질문 낱말로 조립됨",
+     "direction": "1918년 스페인 독감이나 2009년 신종 플루처럼 감염병이 여러 대륙으로 번져 많은 사람이 앓는 상황",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1918년 스페인 독감(H1N1 인플루엔자)이 대표 사례이며 역사상 가장 많은 목숨을 앗은 사례로 꼽힌다",
+     "scope": {
+      "who": "1918~20년 스페인 독감",
+      "limit": "당시엔 이 용어를 쓰지 않았고 뒤에 적용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2009년 신종 인플루엔자(돼지 독감)도 그 사례다",
+     "scope": {
+      "who": "2009 H1N1",
+      "limit": "최근 사례 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pandemic&action=raw",
+     "quote": "more commonly known as the [[Spanish flu]]—which is the [[Deadliest pandemics in history|deadliest pandemic in history]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pandemic&action=raw",
+     "quote": "the [[2009 swine flu pandemic]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "팬데믹",
+     "판데믹",
+     "팬더믹",
+     "세계",
+     "대유행",
+     "유행",
+     "범",
+     "pan"
+    ],
+    "paraphrase": [
+     "온 지구·전 지구적 창궐",
+     "온 누리에 번짐"
+    ],
+    "claims": [
+     "WHO가 공식 선언 절차로 지정하는 단계라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7157,
+   "hash": "474774f6fdb4f45a",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 20세기 문학",
+   "original": {
+    "question": "1992년 닐 스티븐슨의 SF 소설 『스노 크래시』에서 처음 나온 말입니다. 사용자가 조종하는 아바타가 사는 가상세계를 가리킨 이 말은 무엇일까요?",
+    "answer": "메타버스",
+    "also": [
+     "확장 가상 세계"
+    ],
+    "hint": "2021년 페이스북 회사는 사명을 바꾸고 이 분야 개발에 힘쓰겠다고 했습니다.",
+    "explain": "2003년 나온 '세컨드 라이프'가 흔히 첫 사례로 불립니다. 『스노 크래시』는 처음에는 화가 토니 시더와 함께 컴퓨터 그래픽 노블로 만들 계획이었습니다."
+   },
+   "answerScope": {
+    "kind": "아바타가 사는 가상세계를 이르는 말",
+    "mustDistinguish": [
+     "가상현실(VR) — 기술·장치",
+     "멀티버스 — 여러 우주"
+    ],
+    "finalAnswers": [
+     "메타버스",
+     "확장 가상 세계"
+    ]
+   },
+   "purpose": "이 답을 알면 아바타로 만나 노는 온라인 공간 이야기를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스노 크래시에서 처음 나온, 아바타가 사는 가상세계"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "2021년 페이스북이 사명을 바꿈"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "그래픽 노블로 만들 계획",
+     "why": "개념과 무관한 뒷이야기",
+     "direction": "3차원 공간에서 아바타로 어울리고 경제활동, 게임 보기. 첫 문장(세컨드 라이프)은 살리기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "아바타로 나타난 이용자들이 주로 3차원 공간에서 서로 어울리며, 사회·경제 활동이 강조된다",
+     "scope": {
+      "who": "이 개념의 일반 정의",
+      "limit": "typically — 보통"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "로블록스·포트나이트·마인크래프트 같은 게임이 그 일부로 거론된다",
+     "scope": {
+      "who": "인기 게임들",
+      "limit": "「~로 묘사된다」 수준"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "meta와 universe를 합친 말이다",
+     "scope": {
+      "who": "용어",
+      "limit": "1992년 소설에서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Metaverse&action=raw",
+     "quote": "typically in a three-dimensional environment, with an emphasis on social and economic interaction."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Metaverse&action=raw",
+     "quote": "Popular games described as part of the metaverse include"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Metaverse&action=raw",
+     "quote": "as a [[portmanteau]] of"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "지금도 업계가 이 분야에 힘쓴다는 단정",
+     "로블록스 등이 확실히 이것이라는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 515,
+   "hash": "3effab746725d876",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 19세기 소설",
+   "original": {
+    "question": "캐서린과 히스클리프의 사랑과 복수를 그렸으며 에밀리 브론테의 유일한 소설은 무엇일까요?",
+    "answer": "폭풍의 언덕",
+    "also": [
+     "워더링 하이츠"
+    ],
+    "hint": "웨스트요크셔 황야의 언쇼가와 린턴가, 두 집안이 이야기의 중심입니다.",
+    "explain": "《폭풍의 언덕》은 1847년 엘리스 벨이라는 필명으로 처음 출간됐습니다. 작가는 이듬해 세상을 떠났습니다."
+   },
+   "answerScope": {
+    "kind": "영국 장편소설 제목",
+    "mustDistinguish": [
+     "제인 에어 — 샬럿 브론테의 작품",
+     "오만과 편견 — 제인 오스틴"
+    ],
+    "finalAnswers": [
+     "폭풍의 언덕",
+     "워더링 하이츠"
+    ]
+   },
+   "purpose": "이 답을 알면 히스클리프를 빗댄 말이나 이 소설을 바탕으로 한 노래를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "캐서린과 히스클리프의 사랑과 복수, 에밀리 브론테의 유일한 소설"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1847년 엘리스 벨 필명, 이듬해 사망"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "언쇼가·린턴가",
+     "why": "읽은 사람만 아는 이름",
+     "direction": "창밖의 유령이 들여보내 달라고 우는 장면과 케이트 부시의 노래",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "케이트 부시가 이 소설을 바탕으로 1978년 만든 데뷔 싱글은 영국 차트 1위를 4주 했다",
+     "scope": {
+      "who": "케이트 부시의 노래",
+      "limit": "1978년 영국 싱글 차트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 노래는 유령이 된 캐서린이 히스클리프의 창밖에서 들여보내 달라고 애원하는 내용이다",
+     "scope": {
+      "who": "노래의 화자",
+      "limit": "노래의 시점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wuthering_Heights_(song)&action=raw",
+     "quote": "\"Wuthering Heights\" spent 14 weeks in the [[UK singles chart]], including four weeks at number one in March 1978."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wuthering_Heights_(song)&action=raw",
+     "quote": "a ghost pleading at [[Heathcliff (Wuthering Heights)|Heathcliff]]'s window to be allowed in."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "폭풍",
+     "언덕",
+     "워더링",
+     "Wuthering",
+     "Heights",
+     "하이츠"
+    ],
+    "paraphrase": [
+     "바람 사나운 고지대의 집",
+     "거센 비바람 치는 동산"
+    ],
+    "claims": [
+     "노래 제목을 그대로 말하는 것(답이 샌다)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 878,
+   "hash": "3947af6b56f20959",
+   "grade": 1,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "주호민의 웹툰을 원작으로 하며 ‘죄와 벌’과 ‘인과 연’이 모두 천만 관객을 넘긴 영화 시리즈는 무엇일까요?",
+    "answer": "신과함께",
+    "also": [],
+    "hint": "첫 영화 「죄와 벌」은 2017년 12월 20일 개봉했습니다.",
+    "explain": "원작 웹툰 신과함께는 저승·이승·신화를 각각 다룬 세 부분으로 이뤄져 있습니다."
+   },
+   "answerScope": {
+    "kind": "영화 시리즈 제목",
+    "mustDistinguish": [
+     "도깨비 — 저승사자가 나오는 드라마",
+     "극한직업 — 다른 천만 관객 영화"
+    ],
+    "finalAnswers": [
+     "신과함께"
+    ]
+   },
+   "purpose": "이 답을 알면 49일 재판 설정의 한국 판타지 영화가 무엇인지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "주호민 웹툰 원작, 죄와 벌·인과 연 모두 천만"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "원작은 저승·이승·신화 세 부분"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "2017년 12월 20일 개봉",
+     "why": "답으로 이어지지 않는다",
+     "direction": "49일 동안 일곱 번 재판과 하정우의 저승 차사",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "죽은 소방관이 49일 동안 일곱 지옥에서 일곱 번 재판을 받는 이야기다",
+     "scope": {
+      "who": "첫 영화 「죄와 벌」의 김자홍",
+      "limit": "1편 줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "하정우가 저승 차사 강림을 연기했다",
+     "scope": {
+      "who": "1편 출연",
+      "limit": "강림은 영화에서 변호 역할도 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A0%EA%B3%BC%ED%95%A8%EA%BB%98-%EC%A3%84%EC%99%80_%EB%B2%8C&action=raw",
+     "quote": "삼차사와 49일 동안 7개의 지옥에서 7개의 재판을 받으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A0%EA%B3%BC%ED%95%A8%EA%BB%98-%EC%A3%84%EC%99%80_%EB%B2%8C&action=raw",
+     "quote": "[[하정우]] : [[강림도령|강림]] 역"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "신과",
+     "신과함께",
+     "함께"
+    ],
+    "paraphrase": [
+     "하느님과 더불어"
+    ],
+    "claims": [
+     "속편 줄거리를 1편처럼 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4066,
+   "hash": "7baac675e10dc07d",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 미국 코믹스·히어로",
+   "original": {
+    "question": "부모를 잃은 브루스 웨인을 길러 내고, 배트맨의 집사이자 아버지 같은 보호자로 곁을 지키는 인물은 누구일까요?",
+    "answer": "알프레드",
+    "also": [
+     "알프레드 페니워스",
+     "앨프리드",
+     "앨프레드",
+     "알프레드 집사"
+    ],
+    "hint": "영국 출신 인물로, 영화에서는 마이클 케인이 연기했습니다.",
+    "explain": "1943년 '배트맨' 16호에 처음 등장했습니다. '비글'이라는 성은 1945년부터, '페니워스'는 1969년부터 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "배트맨 만화 속 집사의 이름",
+    "mustDistinguish": [
+     "제임스 고든 — 경찰",
+     "루시우스 폭스 — 웨인 기업의 장비 담당"
+    ],
+    "finalAnswers": [
+     "알프레드",
+     "알프레드 페니워스",
+     "앨프리드",
+     "앨프레드",
+     "알프레드 집사",
+     "페니워스"
+    ]
+   },
+   "purpose": "이 답을 알면 배트맨 곁의 집사가 누구인지 알고 영화 속 조언자 장면을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "브루스를 길러 낸 집사이자 보호자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1943년 16호 첫 등장, 비글·페니워스 성의 변천"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "마이클 케인이 연기",
+     "why": "배우 이름은 배역 이름을 아는 사람에게만",
+     "direction": "다쳐 돌아온 주인을 치료하는 솜씨 + 배트케이브를 아는 사람. 원문보다 낫지 않으면 원문 유지",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "만화 설정에서 그는 응급 치료 기술과 컴퓨터에 능숙하다",
+     "scope": {
+      "who": "만화 속 인물",
+      "limit": "설정은 판본마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "첫 등장 이야기에서 도둑과 싸우다 우연히 스위치를 건드려 배트케이브로 가는 통로를 열고 정체를 알게 된다",
+     "scope": {
+      "who": "1943년 「배트맨」 16호",
+      "limit": "옛 판본(1957년에 바뀜)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alfred_Pennyworth&action=raw",
+     "quote": "Proficiency in first aid medical techniques and computer systems"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alfred_Pennyworth&action=raw",
+     "quote": "he accidentally hit a switch and opened a sliding panel leading to the [[Batcave]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "알프레드",
+     "앨프",
+     "페니워스",
+     "Alfred",
+     "비글"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 영화에서 상처를 꿰맨다는 말",
+     "「도련님」 호칭 등 번역 대사(확인 안 함)"
+    ]
+   },
+   "short": [
+    "hint: 원문(마이클 케인)보다 확실히 나은 직접 단서는 약함 — 원문 유지도 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5308,
+   "hash": "e771936b7050aae2",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 미국 코믹스·히어로",
+   "original": {
+    "question": "실험용 슈퍼 솔저 혈청으로 강해진 스티브 로저스로, 성조기에서 따온 옷과 방패가 상징인 마블 히어로는 누구일까요?",
+    "answer": "캡틴 아메리카",
+    "also": [],
+    "hint": "조 사이먼과 잭 커비가 만들었고, 첫 만화는 100만 부 가까이 팔렸습니다.",
+    "explain": "1940년 나온 만화 1호 표지에는 히틀러를 주먹으로 치는 모습이 실렸습니다. 작가들에게 협박이 쏟아지자 경찰 보호가 붙고 뉴욕 시장도 지지를 전했습니다."
+   },
+   "answerScope": {
+    "kind": "마블 히어로의 이름",
+    "mustDistinguish": [
+     "윈터 솔져 — 동료 버키",
+     "슈퍼맨 — DC 히어로"
+    ],
+    "finalAnswers": [
+     "캡틴 아메리카",
+     "캡아"
+    ]
+   },
+   "purpose": "이 답을 알면 어벤져스 영화의 냉동에서 깨어난 병사가 누구인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "혈청을 맞은 스티브 로저스, 성조기 옷과 방패"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1호 표지의 히틀러, 협박과 경찰 보호·시장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "만든 작가와 판매 부수",
+     "why": "이어지지 않는다",
+     "direction": "얼음 속에서 수십 년 잠들었다가 어벤져스에게 발견됨",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제2차 세계대전 막바지 사고로 얼어붙어 가사 상태가 되었다가 현대에 깨어난다",
+     "scope": {
+      "who": "만화 속 설정",
+      "limit": "설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "수십 년 뒤 어벤져스가 얼음 덩어리 속에서 그를 발견한다",
+     "scope": {
+      "who": "만화 설정",
+      "limit": "설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Captain_America&action=raw",
+     "quote": "an accident left Captain America frozen in a state of [[suspended animation]] until he was revived in modern times."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Captain_America&action=raw",
+     "quote": "Rogers is found decades later by the superhero team the [[Avengers (comics)|Avengers]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "캡틴",
+     "아메리카",
+     "캡아",
+     "America",
+     "Captain"
+    ],
+    "paraphrase": [
+     "미국의 대장"
+    ],
+    "claims": [
+     "영화 속 대사"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7221,
+   "hash": "84723d5ff6c20a7a",
+   "grade": 1,
+   "path": "문화·예술 > 만화·웹툰 > 미국 코믹스·히어로",
+   "original": {
+    "question": "진실의 올가미와 부서지지 않는 팔찌를 지닌 DC의 여성 영웅으로, 아마존 섬의 공주 다이애나는 누구일까요?",
+    "answer": "원더우먼",
+    "also": [
+     "Wonder Woman"
+    ],
+    "hint": "린다 카터와 갤 가돗 등이 실사 작품에서 연기했습니다.",
+    "explain": "창작자 마스턴이 사랑으로 이기는 새 영웅을 구상하자 아내 엘리자베스가 ‘좋아요, 그런데 여자로 해요’라고 했다고 전합니다."
+   },
+   "answerScope": {
+    "kind": "DC 여성 히어로의 이름",
+    "mustDistinguish": [
+     "슈퍼걸 — 슈퍼맨의 사촌",
+     "캡틴 마블 — 마블"
+    ],
+    "finalAnswers": [
+     "원더우먼",
+     "Wonder Woman"
+    ]
+   },
+   "purpose": "이 답을 알면 올가미를 든 아마존 공주가 누구인지 알 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "올가미·팔찌의 아마존 공주 다이애나"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "린다 카터·갤 가돗이 연기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "했다고 전합니다",
+     "why": "전하는 주체가 없는 꼴",
+     "direction": "내용은 그대로 두고 끝을 「~라고 전해집니다」로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "마스턴은 주먹이나 화력이 아니라 사랑으로 이기는 새 영웅을 떠올렸고, 아내 엘리자베스가 좋다며 여자로 하라고 말했다는 일화가 전해진다",
+     "scope": {
+      "who": "윌리엄 몰턴 마스턴과 엘리자베스",
+      "limit": "전해 오는 일화"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wonder_Woman&action=raw",
+     "quote": "\"But make her a woman.\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "원더우먼",
+     "Wonder"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "대화를 실제 기록처럼 단정하기"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
