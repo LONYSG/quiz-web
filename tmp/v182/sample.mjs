@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const d='data/pipeline/audit/recheck/batch-017/',J=f=>JSON.parse(fs.readFileSync(d+f,'utf8'));
+const B=new Map(JSON.parse(fs.readFileSync('data/pipeline/audit/recheck/base-1225.json','utf8')).cards.map(c=>[c.id,c]));
+const F=new Map(J('final.json').cards.map(c=>[c.id,c])),Z=new Map(J('closure.json').cards.map(c=>[c.id,c])),C=new Map(J('closed.json').cards.map(c=>[c.id,c])),M=J('merged.json').cards;
+const K=JSON.parse(fs.readFileSync('data/pipeline/audit/recheck/r4/batch-017-key.json','utf8')),skip=new Set([...K.gold,...K.seeded]);
+const now=(id,p)=>Z.get(id)?.parts?.[p]?.text??(F.get(id)?.parts[p]&&['pass','retryPass'].includes(F.get(id).parts[p].result)?F.get(id).parts[p].text:undefined);
+let s=1717;const r=()=>(s=(s*48271)%2147483647)/2147483647;
+const pool=[...F.keys()].filter(i=>!skip.has(i)&&now(i,'hint')&&now(i,'explain')),a=pool[Math.floor(r()*pool.length)];let b=a;while(b===a)b=pool[Math.floor(r()*pool.length)];
+const split=M.find(m=>!skip.has(m.id)&&m.arbiter.some(x=>x.k==='question')&&now(m.id,'question')).id;
+const show=(title,id)=>{const c=B.get(id);const L=[`### ${title} — #${id} ${c.a}`];for(const [p,n,old] of [['question','질문',c.q],['hint','힌트',c.hint],['explain','해설',c.exp]]){const t=now(id,p);if(t&&t!==old)L.push(`- ${n} 전: ${old}`,`- ${n} 후: ${t}`);else L.push(`- ${n}(그대로): ${old}`)}const v=C.get(id).values??{};if(v.addAlso?.length)L.push(`- 더한 인정 답: ${v.addAlso.join(' · ')}`);if(v.removeAlso?.length)L.push(`- 뺀 인정 답: ${v.removeAlso.join(' · ')}`);return L.join('\n')};
+const txt=['','# V182 표본 — 묶음 017 (다섯 장)',show('무작위 1',a),show('무작위 2',b),show('두 판정이 갈린 글',split),show('인정 답 경계(영단어를 물어 "셀카" 뺌)',7232),show('원문이 남은 장(힌트)',1383)].join('\n\n');
+fs.appendFileSync('ai-out/V182-표본.md',txt+'\n');console.log(txt);
