@@ -1,0 +1,1234 @@
+{
+ "rev": "r4",
+ "batch": "material-10",
+ "cards": [
+  {
+   "id": 11287,
+   "hash": "ccddca2f1089bf7d",
+   "card": {
+    "question": "달러와 기름값, 금리가 함께 낮아진 덕에 1986년부터 1989년까지 한국 경제가 누린 호황은 무엇일까요?",
+    "answer": "3저 호황",
+    "also": [
+     "삼저 호황",
+     "3저 현상"
+    ],
+    "hint": "이 시기 앞서 미국은 일본 엔과 독일 마르크의 가치를 높이는 플라자 합의를 체결했습니다.",
+    "explain": "3저 호황기인 1986년에는 한국의 경상수지가 사상 처음 흑자를 냈습니다. 흑자 규모는 46억 달러였습니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "플라자 합의는 질문의 \"달러가 낮아진\"의 배경이라 답을 모르는 사람에게 이름으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "저달러·저유가·저금리 1986~1989 호황",
+       "why": "맞는 사실: 3저 호황은 1986년부터 1988년까지 이어졌고 1989년에는 호황이 사라졌다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "3저 호황",
+    "삼저 호황"
+   ],
+   "values": {
+    "removeAlso": [
+     "3저 현상"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "저달러·저유가·저금리 1986~1989 호황",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "저달러·저유가·저금리 1986~1989 호황",
+       "url": "https://ko.wikipedia.org/w/index.php?title=3%EC%A0%80_%ED%98%B8%ED%99%A9&action=raw",
+       "quote": "저달러·저유가·저금리의 이른바"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "저달러·저유가·저금리, 1986~1989 호황",
+       "url": "https://ko.wikipedia.org/w/index.php?title=3%EC%A0%80_%ED%98%B8%ED%99%A9&action=raw",
+       "quote": "1989년까지"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "differ",
+      "gist": "저금리·저유가·저달러와 1986년 시작은 같으나 끝이 갈림: 대백과는 “1986년 이후 … 이후 3년 동안” 고도성장이라 1986~1988년이고, 경향신문(khan.co.kr/article/201601172058315)도 1986~1988년 수치를 듦. 대백과도 호황이 사라진 해는 1989년이라 적음",
+      "url": "https://encykorea.aks.ac.kr/Article/E0073420",
+      "quote": "1986년 이후 저금리, 저유가, 저달러라는 3저 호황의 호재를 만나 이후 3년 동안"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "3저 호황",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "3저 호황",
+       "url": "https://ko.wikipedia.org/w/index.php?title=3%EC%A0%80_%ED%98%B8%ED%99%A9&action=raw",
+       "quote": "대한민국의 경제]]가 유례없는 호황을 누렸던 것을"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "그것이 3저 호황",
+       "url": "https://ko.wikipedia.org/w/index.php?title=3%EC%A0%80_%ED%98%B8%ED%99%A9&action=raw",
+       "quote": "이른바 <3저현상>에 의해"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0073420",
+      "quote": "저금리, 저유가, 저달러라는 3저 호황의 호재를 만나"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1986년 첫 흑자 46억 달러",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1986년 첫 흑자 46억 달러",
+       "url": "https://ko.wikipedia.org/w/index.php?title=3%EC%A0%80_%ED%98%B8%ED%99%A9&action=raw",
+       "quote": "수지]] 46억달러 흑자로 전환했고"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0073420",
+      "quote": "1986년에는 최초로 46억 달러의 경상수지 흑자를 기록했다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1986년 경상수지 46억 달러 첫 흑자",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1986년 경상수지 46억 달러 첫 흑자",
+       "url": "https://ko.wikipedia.org/w/index.php?title=3%EC%A0%80_%ED%98%B8%ED%99%A9&action=raw",
+       "quote": "46억달러 흑자로 전환했고"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0073420",
+      "quote": "1986년에는 최초로 46억 달러의 경상수지 흑자를 기록했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11167,
+   "hash": "6deb74c481be9b71",
+   "card": {
+    "question": "신라에서 내물왕이나 눌지왕 무렵부터 지증왕 때까지 쓰인 군주의 칭호는 무엇일까요?",
+    "answer": "마립간",
+    "also": [
+     "매금"
+    ],
+    "hint": "여러 품계 가운데 으뜸가는 자리를 가리키는 말로 풀이됩니다.",
+    "explain": "마립간이 언제부터 쓰였는지는 《삼국유사》와 《삼국사기》의 기록이 서로 다릅니다. 지증왕은 나라 이름을 신라로 고치면서 호칭도 ‘왕’으로 바꿨습니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "으뜸이라는 뜻은 임금의 칭호 어디에나 맞아 이웃 칭호와 가르지 못한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마립간",
+    "매금",
+    "누한"
+   ],
+   "values": {
+    "addAlso": [
+     "누한"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 9658,
+   "hash": "85d18ac0aa42096d",
+   "card": {
+    "question": "세계에서 가장 오래된 고래잡이 장면을 담았다고 평가받는 울산의 바위 그림은 무엇일까요?",
+    "answer": "반구대 암각화",
+    "also": [
+     "울주 대곡리 반구대 암각화",
+     "대곡리 암각화",
+     "울주 반구대 암각화",
+     "울주 대곡리 암각화",
+     "대곡리 반구대 암각화",
+     "울산 반구대 암각화",
+     "반구대 바위그림",
+     "울산 대곡리 반구대 암각화"
+    ],
+    "hint": "귀신고래와 혹등고래의 모습은 물론 사냥에 쓰인 작살과 물에 띄우는 도구도 볼 수 있습니다.",
+    "explain": "반구대 암각화에는 배를 타고 고래를 쫓아 잡는 과정이 새겨져 있습니다. 이 장면을 품은 바위 자체도 사연댐의 수위에 따라 물에 잠깁니다. 댐의 물을 낮추면 그림이 잠기는 일을 줄일 수 있지만, 사연댐은 울산 시민의 식수를 공급하는 곳이기도 합니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "고래 종류와 도구는 질문의 \"고래잡이 장면\"을 펼쳐 말한 것이라 새 길이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "반구대 암각화",
+    "울주 대곡리 반구대 암각화",
+    "대곡리 암각화",
+    "울주 반구대 암각화",
+    "울주 대곡리 암각화",
+    "대곡리 반구대 암각화",
+    "울산 반구대 암각화",
+    "반구대 바위그림",
+    "울산 대곡리 반구대 암각화",
+    "울산대곡리암각화"
+   ],
+   "values": {
+    "addAlso": [
+     "울산대곡리암각화"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6649,
+   "hash": "31a5a656fac9c3d0",
+   "card": {
+    "question": "진흥왕의 영토 확장과 순행을 기념해 서울 비봉에 세웠으며, 김정희가 정체를 밝혀낸 비석은 무엇일까요?",
+    "answer": "북한산 순수비",
+    "also": [
+     "북한산비",
+     "진흥왕 순수비",
+     "북한산 진흥왕 순수비",
+     "북한산 신라 진흥왕 순수비",
+     "진흥왕 북한산 순수비"
+    ],
+    "hint": "조선 시대에는 무학대사의 비로 알려지기도 했습니다.",
+    "explain": "김정희는 1816년 탁본하고 이듬해 다시 조사했습니다. 보존을 위해 원래 자리에서 옮겨져 1970년부터 국립중앙박물관이 소장하고 있습니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "무학대사 비로 여겨졌다는 일화는 이 비를 이미 아는 사람에게만 이어진다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1970년부터 국립중앙박물관",
+       "why": "맞는 사실: 1972년 8월 경복궁으로 옮겨졌고 지금은 국립중앙박물관이 소장하고 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "북한산 순수비",
+    "북한산비",
+    "북한산 진흥왕 순수비",
+    "북한산 신라 진흥왕 순수비",
+    "진흥왕 북한산 순수비"
+   ],
+   "values": {
+    "removeAlso": [
+     "진흥왕 순수비"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1816 탁본 · 이듬해 조사",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1816 탁본 · 이듬해 조사",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84&action=raw",
+       "quote": "비문을 탁본하고, 이듬해에"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0024795",
+      "quote": "1816년(순조 16) 7월에 김정희(金正喜)가 김경연(金敬淵)과 함께 이 비석을 조사하고, 다시 이듬 해 6월"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1970년부터 국립중앙박물관",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1970년부터 국립중앙박물관",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84&action=raw",
+       "quote": "1970년부터 [[국립중앙박물관]]이 소장하고 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1970년부터 국립중앙박물관 소장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84&action=raw",
+       "quote": "1970년부터 현재"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "wrong",
+      "gist": "1972년 8월에야 북한산 비봉에서 경복궁(국립중앙박물관)으로 옮김. 1970년부터 박물관 소장일 수 없음(서울시 mediahub 2001386 도 1972년)",
+      "url": "https://theme.archives.go.kr/next/daily/viewMain.do?selectDay=19720825",
+      "quote": "1972년 8월 16일부터 이전작업이 벌어졌고 8월 25일 경복궁으로 이전을 마쳤다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1816년 탁본, 이듬해 재조사",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1816년 탁본, 이듬해 재조사",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84&action=raw",
+       "quote": "함께 비문을 탁본하고, 이듬해에"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0024795",
+      "quote": "1816년(순조 16) 7월에 김정희(金正喜)가 김경연(金敬淵)과 함께 이 비석을 조사하고, 다시 이듬 해 6월"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11459,
+   "hash": "ecef06915ad59327",
+   "card": {
+    "question": "베트남에 한국군을 추가로 보내는 조건으로 미국의 안보와 경제 지원 약속 16개 항목을 담은 문서는 무엇일까요?",
+    "answer": "브라운 각서",
+    "also": [],
+    "hint": "이 문서에는 베트남에서 생긴 전사자와 부상자의 보상금을 종전 합의의 두 배로 지급한다는 내용이 들어 있습니다.",
+    "explain": "브라운 각서에는 베트남에 파병된 한국군이 쓸 물자와 장비를 가능한 한 한국에서 사겠다는 약속도 담겼습니다. 문서 내용은 정부가 2005년 베트남전 관련 문서를 공개하면서 자세히 알려졌습니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "보상금 조항은 문서 이름을 떠올리게 하지 않는 세부 조항이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "브라운 각서"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "추가 파병 조건 16개항",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "추가 파병 조건 16개항",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4_%EA%B0%81%EC%84%9C&action=raw",
+       "quote": "추가 파병을 조건으로 국가 안보와 대한민국의 경제 발전에 대한 16개항의 내용이 들어 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "추가 파병 조건, 16개항",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4_%EA%B0%81%EC%84%9C&action=raw",
+       "quote": "16개항의 내용이 들어 있다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=1537059",
+      "quote": "모두16개항의 先行條件을 담고있었다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "전사상자 보상 2배",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "전사상자 보상 2배",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4_%EA%B0%81%EC%84%9C&action=raw",
+       "quote": "합의된 액수의 2배 비율로"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "전사상자 보상금 2배",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4_%EA%B0%81%EC%84%9C&action=raw",
+       "quote": "월남에서 발생하는 전사상자에 대해서는"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0073395",
+      "quote": "월남에서 발생하는 전사상자에 대하여 한미합동군사위원회에서 합의된 액수의 2배 비율로 보상금을 지불한다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2005년 공개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2005년 공개",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4_%EA%B0%81%EC%84%9C&action=raw",
+       "quote": "정부의 베트남전 관련 문서 공개로"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EA%B5%AD%EA%B5%B0%EC%9D%98_%EB%B2%A0%ED%8A%B8%EB%82%A8_%EC%A0%84%EC%9F%81_%EC%B0%B8%EC%A0%84&action=raw",
+      "quote": "2005년 8월 26일 대한민국 정부가 베트남전 관련 문서를 공개하면서"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2005년 문서 공개",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2005년 문서 공개",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4_%EA%B0%81%EC%84%9C&action=raw",
+       "quote": "정부의 베트남전 관련 문서 공개로"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EA%B5%AD%EA%B5%B0%EC%9D%98_%EB%B2%A0%ED%8A%B8%EB%82%A8_%EC%A0%84%EC%9F%81_%EC%B0%B8%EC%A0%84&action=raw",
+      "quote": "2005년 8월 26일 대한민국 정부가 베트남전 관련 문서를 공개하면서"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8787,
+   "hash": "b7bc552ee8c4c278",
+   "card": {
+    "question": "팔이나 다리를 잃은 뒤에도 그 부위가 아직 있는 것처럼 감각을 느끼는 현상은 무엇일까요?",
+    "answer": "환상지",
+    "also": [
+     "환상 사지",
+     "헛팔다리",
+     "환각지"
+    ],
+    "hint": "통증과 함께 나타날 수 있지만 통증이 없는 감각을 느끼는 사람도 있습니다.",
+    "explain": "군의관 미첼이 쓴 소설에서 병사 조지 데들로는 이미 잃은 왼손의 새끼손가락이 아프다고 털어놓습니다. 독자들이 데들로를 만나러 병원까지 찾아왔는데, 미첼은 실제 부상병들에게서 접한 이 현상에 훗날 ‘환상지’라는 이름을 붙였습니다.",
+    "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+    "grade": 3
+   },
+   "protected": [
+    {
+     "field": "q",
+     "text": "팔이나 다리를 잃은 뒤에도 그 부위가 아직 있는 것처럼 감각을 느끼는 현상은 무엇일까요?"
+    },
+    {
+     "field": "hint",
+     "text": "통증과 함께 나타날 수 있지만 통증이 없는 감각을 느끼는 사람도 있습니다."
+    }
+   ],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "통증이 있든 없든 감각을 느낀다는 말은 질문의 '감각을 느끼는 현상'을 다시 푼 것",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "병원까지 찾아왔는데, 미첼은",
+       "why": "'-는데'로 이은 앞뒤 절이 서로 이어지지 않아 문장을 나눠 다시 세워야 함",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "환상지",
+    "환상 사지",
+    "헛팔다리",
+    "환각지"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 9656,
+   "hash": "53d77404d04f1002",
+   "card": {
+    "question": "조선에서 왕을 보좌하던 비서 기관이 왕의 말과 행동 그리고 정사를 적어 남긴 기록은 무엇일까요?",
+    "answer": "승정원일기",
+    "also": [
+     "후원일기"
+    ],
+    "hint": "왕의 국정 활동을 담았다는 점에서 오늘날의 대통령 기록에 비유됩니다.",
+    "explain": "승정원일기에서 조선 초기의 기록은 볼 수 없습니다. 조선 초기부터 선조 때까지 쓰인 일기는 임진왜란 때 불타 없어졌습니다. 사라진 기록은 이후에도 복구되지 못했습니다.",
+    "path": "한국 > 한국사 > 조선 후기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "왕의 국정 활동을 담았다는 것과 대통령 기록 비유는 실록 같은 다른 왕실 기록에도 맞는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "'왕의 국정 활동을 담았다'는 질문의 '왕의 말과 행동·정사 기록'을 다시 말한 것",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "승정원일기",
+    "후원일기"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "오늘날의 대통령 기록에 비유",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "오늘날의 대통령 기록에 비유"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "오늘날 대통령 기록에 비유"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://weekly.khan.co.kr/article/201002121526031",
+      "quote": "왕의 언동과 정사를 기술한 승정원일기는 오늘날의 대통령 기록에 비유할 수 있다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "사라진 초기 기록은 복구되지 못함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "사라진 초기 기록은 복구되지 못함"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0032244",
+      "quote": "현재 1623년(인조 1) 3월부터 1910년(융희 4) 8월까지의 기록이 남아",
+      "gist": "남은 기록이 1623년 이후뿐이라 임진왜란 때 탄 조선 전기분은 되살리지 못한 것. 같은 항목의 인조 때 보수는 1592년 이후분에 대한 것"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "남은 것은 1623년 이후",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "남은 것은 1623년 이후",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%B9%EC%A0%95%EC%9B%90%EC%9D%BC%EA%B8%B0&action=raw",
+       "quote": "까지의 기록이 현존하며"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0032244",
+      "quote": "현재 1623년(인조 1) 3월부터 1910년(융희 4) 8월까지의 기록이 남아"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4465,
+   "hash": "66cde278679f997b",
+   "card": {
+    "question": "김정희가 북한산 비봉의 비석을 조사해, 새 영토를 돌아본 기념비를 세운 인물임을 밝혀낸 신라 왕은 누구일까요?",
+    "answer": "진흥왕",
+    "also": [
+     "신라 진흥왕",
+     "진흥대왕",
+     "삼맥종"
+    ],
+    "hint": "백제의 한강 중류를 차지해 영토를 넓혔으며, 화랑도를 국가 조직으로 개편했습니다.",
+    "explain": "그 비석은 한때 무학대사의 비로 알려졌습니다. 보존을 위해 옮긴 뒤 1970년부터 국립중앙박물관이 소장하고 있습니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1970년부터 국립중앙박물관 소장",
+       "why": "맞는 사실: 비석은 보존을 위해 1972년 경복궁으로 옮겨졌고, 지금은 국립중앙박물관에 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "진흥왕",
+    "신라 진흥왕",
+    "진흥대왕",
+    "삼맥종",
+    "진흥태왕"
+   ],
+   "values": {
+    "addAlso": [
+     "진흥태왕"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1970년부터 국립중앙박물관 소장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1970년부터 국립중앙박물관 소장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84&action=raw",
+       "quote": "1970년부터 [[국립중앙박물관]]이 소장하고 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1970년부터 국립중앙박물관 소장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84&action=raw",
+       "quote": "1970년부터 [[국립중앙박물관]]이 소장"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "wrong",
+      "url": "https://encykorea.aks.ac.kr/Article/E0024796",
+      "quote": "1972년 8월 17일에 경복궁으로 옮겨지게 되었다",
+      "gist": "비석을 비봉에서 옮긴 것이 1972년 8월이라 옮긴 뒤 1970년부터 박물관이 소장했다는 말은 성립하지 않음(서울시 내 손안에 서울 1054750 도 1972년 경복궁 이전 · 지금 국립중앙박물관 보관). 맞는 말: 1972년에 옮겼고 지금 국립중앙박물관 소장"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1707,
+   "hash": "671e903d9da8ad06",
+   "card": {
+    "question": "부여 능산리 절터에서 발견됐으며, 용 받침과 연꽃 몸체 위로 산과 봉황을 꾸민 백제 공예품은 무엇일까요?",
+    "answer": "백제금동대향로",
+    "also": [
+     "금동대향로",
+     "금동용봉봉래산향로",
+     "백제 금동용봉봉래산향로",
+     "백제대향로"
+    ],
+    "hint": "국보로 지정돼 국립부여박물관에 있으며, 높이는 61.8cm입니다.",
+    "explain": "1993년 12월 12일, 주차장 공사가 임박한 능산리 발굴 현장에서 나왔습니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "국보 지정·소장처·높이 수치는 답을 모르는 사람을 이름으로 데려가지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "백제금동대향로",
+    "금동대향로",
+    "금동용봉봉래산향로",
+    "백제 금동용봉봉래산향로",
+    "백제대향로",
+    "금동용봉향로"
+   ],
+   "values": {
+    "addAlso": [
+     "금동용봉향로"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "높이 61.8cm",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "높이 61.8cm",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%A0%9C_%EA%B8%88%EB%8F%99%EB%8C%80%ED%96%A5%EB%A1%9C&action=raw",
+       "quote": "높이 61.8cm, 무게 11.8kg"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "높이 61.8cm",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%A0%9C_%EA%B8%88%EB%8F%99%EB%8C%80%ED%96%A5%EB%A1%9C&action=raw",
+       "quote": "전체 높이가 61.8cm"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2023/12/12/20231212500190",
+      "quote": "높이 61.8㎝, 무게 11.8㎏이나 되는 대형 향로"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1993년 12월 12일 주차장 공사 앞두고 출토",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1993년 12월 12일 주차장 공사 앞두고 출토",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%A0%9C_%EA%B8%88%EB%8F%99%EB%8C%80%ED%96%A5%EB%A1%9C&action=raw",
+       "quote": "주차장 공사가 임박한 시점에 출토된 것이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1993년 12월 12일 주차장 공사 임박 때 출토",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%A0%9C_%EA%B8%88%EB%8F%99%EB%8C%80%ED%96%A5%EB%A1%9C&action=raw",
+       "quote": "주차장 공사가 임박한 시점에 출토된 것이다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.khan.co.kr/article/200310131538011",
+      "quote": "부여군은 이 절터 부근에 주차장을 마련하려 했고…17일 만인 12월12일"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5878,
+   "hash": "f653a1369006bc9b",
+   "card": {
+    "question": "1921년 경주에서 집 공사 중 발견된 무덤으로, 금관과 황금 귀고리·허리띠 등이 출토된 돌무지덧널무덤은 무엇일까요?",
+    "answer": "금관총",
+    "also": [
+     "경주 금관총"
+    ],
+    "hint": "출토된 칼집에서 '이사지왕'이라는 글자가 확인됐습니다.",
+    "explain": "발견 당시 집터를 고르려고 주변 언덕의 흙을 파냈고, 아이들이 그 흙에서 구슬을 찾아 갖고 놀았습니다.",
+    "path": "한국 > 한국사 > 삼국·통일신라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "칼집 명문 '이사지왕'은 답을 모르는 사람에게 금관총으로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q9",
+       "by": "arb",
+       "text": "금관과 황금 귀고리·허리띠 등이 출토된",
+       "why": "질문이 돌무지덧널무덤을 물으면서 '금관'을 그대로 적어, 무덤을 뜻하는 '총'만 붙이면 답이 완성됨. 1921년·집 공사 단서는 남겨도 됨 / 보탤 것: '금관'이라는 낱말을 덜고, 그 낱말 없이 이 무덤을 알아볼 대표 특징으로 바꿈"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "금관총",
+    "경주 금관총"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1921년 발견, 금관·귀고리·허리띠 출토",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1921년 발견, 금관·귀고리·허리띠 출토",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%88%EA%B4%80%EC%B4%9D&action=raw",
+       "quote": "[[1921년]]에 발견되어 “금관”을 비롯하여 황금 귀고리"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0007603",
+      "quote": "이 고분은 1921년 9월에 경주시 노서리 현지점에서 가옥공사 중 우연히 발견된 돌무지덧널무덤…금관 이외에도 순금제귀고리, 금제와 은제의 팔찌, 반지 등과 각종구슬, 금제와 은제의 허리띠"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1921년 집 짓다 발견",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1921년 집 짓다 발견",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%88%EA%B4%80%EC%B4%9D&action=raw",
+       "quote": "1921년 9월 어느 날 경주의 중심가였던 노서동에서 집을 짓고 있었다"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0007603",
+      "quote": "이 고분은 1921년 9월에 경주시 노서리 현지점에서 가옥공사 중 우연히 발견된 돌무지덧널무덤"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13654,
+   "hash": "35033db5a2086b43",
+   "card": {
+    "question": "조선 학자 정약전이 흑산도에 유배돼 그곳 바다에 사는 생물을 조사해 쓴 책은 무엇일까요?",
+    "answer": "자산어보",
+    "also": [
+     "현산어보"
+    ],
+    "hint": "영화 제목으로도 쓰인 이 책의 이름은 첫 한자를 ‘자’로 읽을지 ‘현’으로 읽을지 의견이 갈립니다.",
+    "explain": "《자산어보》는 바다 생물 155종을 비늘이나 딱딱한 껍질이 있는지 등에 따라 네 부류로 나눴습니다. 오늘날 어떤 생물을 가리키는지 분명하지 않은 기록도 있는데요. 비늘이 없는 생물을 모은 대목에는 ‘인어’까지 등장합니다.",
+    "path": "한국 > 한국사 > 조선 후기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "첫 글자가 '자' 또는 '현'임을 그대로 알려 준다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "자산어보",
+    "현산어보"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "155종을 네 부류로",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "155종을 네 부류로",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EC%82%B0%EC%96%B4%EB%B3%B4&action=raw",
+       "quote": "총 155종의 생물을 설명했다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%90%EC%82%B0%EC%96%B4%EB%B3%B4",
+      "quote": "155종의 수산 동식물의 이름과 분포, 형태, 습속 따위를 기록",
+      "gist": "네 부류(인류·무인류·개류·잡류)는 한국민족문화대백과 E0047944 에서 확인"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "155종·네 부류",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "155종·네 부류",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EC%82%B0%EC%96%B4%EB%B3%B4&action=raw",
+       "quote": "총 155종의 생물을 설명했다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0047944",
+      "quote": "제1권 인류(鱗類), 제2권 무인류(無鱗類) 및 개류(介類), 제3권 잡류(雜類)",
+      "gist": "155종은 표준국어대사전 「자산어보」 풀이에서 확인(백과는 55항목으로 셈)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9120,
+   "hash": "e519cdc6d546a1ff",
+   "card": {
+    "question": "조선에서 물건을 봇짐이나 등짐으로 지고 여러 곳을 돌아다니며 팔던 장사꾼을 통틀어 무엇이라 부를까요?",
+    "answer": "보부상",
+    "also": [
+     "부보상"
+    ],
+    "hint": "위화도 회군 때 군량미 운반을 도왔다는 이야기가 전해집니다.",
+    "explain": "보부상의 규율에는 ‘병구사장’이 있었습니다. 동료가 병들면 돌봐 주고, 숨지면 장례를 치러 주라는 규율입니다.",
+    "path": "한국 > 한국사 > 조선 후기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "회군 때 군량을 날랐다는 일화는 답을 모르는 사람을 이름으로 데려가지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "보부상",
+    "부보상"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 13266,
+   "hash": "eadf1305d2290791",
+   "card": {
+    "question": "고려 말 요동 정벌에 나선 이성계가 압록강의 섬에서 군대를 돌려 개경에서 정변을 일으킨 사건은 무엇일까요?",
+    "answer": "위화도 회군",
+    "also": [
+     "무진회군"
+    ],
+    "hint": "이성계는 작은 나라가 큰 나라를 공격할 수 없다며 정벌에 반대했습니다.",
+    "explain": "위화도 회군 당시 이성계의 군대는 평양에서 위화도까지 가는 데 19일이 걸렸습니다. 큰비로 강물이 넘치고 병사들 사이에 환자도 생겼죠. 위화도에 머문 기간은 14일이었는데 돌아오는 데는 9일밖에 걸리지 않았습니다.",
+    "path": "한국 > 한국사 > 조선 전기",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "4불가론의 한 구절은 이미 아는 사람만 잇는 이력",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "위화도 회군",
+    "무진회군"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "19일 진군, 14일 체류, 9일 회군",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "19일 진군, 14일 체류, 9일 회군",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%84%ED%99%94%EB%8F%84_%ED%9A%8C%EA%B5%B0&action=raw",
+       "quote": "위화도]]에서 14일 체류하였으나 회군에는 9일밖에"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0041212",
+      "quote": "4월 18일에 이성계와 조민수가 좌 · 우군을 이끌고 출진하였다.…이들이 위화도에 도착한 것은 5월 7일이었다.…결국 5월 22일에 이성계는 조민수와 상의한 후 독단으로 회군을 결정하였다.…10일만인 6월 1일에 개경 인근에 도착",
+      "gist": "날짜로 세면 4/18→5/7 19일, 5/7→5/22 약 14~15일, 5/22→6/1 9일(이 문서는 첫날을 넣어 10일로 적음). 세는 방식 차이"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "19일·14일·9일",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "19일·14일·9일",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%84%ED%99%94%EB%8F%84_%ED%9A%8C%EA%B5%B0&action=raw",
+       "quote": "19일이 걸렸고"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0041212",
+      "quote": "4월 18일에 이성계와 조민수가 좌 · 우군을 이끌고 출진하였다.…이들이 위화도에 도착한 것은 5월 7일이었다.…결국 5월 22일에 이성계는 조민수와 상의한 후 독단으로 회군을 결정하였다.…10일만인 6월 1일에 개경 인근에 도착",
+      "gist": "날짜로 세면 4/18→5/7 19일, 5/7→5/22 약 14~15일, 5/22→6/1 9일(이 문서는 첫날을 넣어 10일로 적음). 세는 방식 차이"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5408,
+   "hash": "218382ffc69f337c",
+   "card": {
+    "question": "1467년 세조의 지방 통제 강화에 불만을 품은 함길도 길주의 호족들이 일으킨 반란은 무엇일까요?",
+    "answer": "이시애의 난",
+    "also": [
+     "이시애 난",
+     "이시애 반란"
+    ],
+    "hint": "반란군은 강효문이 한명회·신숙주와 역모를 꾀했다고 주장하며 그를 죽였습니다.",
+    "explain": "진압 뒤 길주가 강등되고 경성이 중심지가 된 일은, 훗날 함길도가 함경도라는 이름을 굳히는 원인이 되었습니다.",
+    "path": "한국 > 한국사 > 조선 전기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "강효문 살해는 답을 모르는 사람에게 난의 이름으로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "이시애의 난",
+    "이시애 난",
+    "이시애 반란"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1467년 지방 통제 강화에 불만, 길주 호족의 반란",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1467년 지방 통제 강화에 불만, 길주 호족의 반란",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%8B%9C%EC%95%A0%EC%9D%98_%EB%82%9C&action=raw",
+       "quote": "세조가 지방에 대한 통제력을 강화하기 위해"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1467년 함길도 길주 호족의 반란",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%8B%9C%EC%95%A0%EC%9D%98_%EB%82%9C&action=raw",
+       "quote": "길주목]]의 [[이시애]]를 비롯한"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EC%8B%9C%EC%95%A0%EC%9D%98%20%EB%82%9C",
+      "quote": "조선 세조 13년(1467)에 길주(吉州)의 토호(土豪) 이시애가 북도(北道)의 수령을 남도 사람으로 임명하는 것에 불만을 품고 일으킨 난"
+     }
+    }
+   ]
+  }
+ ]
+}
