@@ -1,0 +1,4450 @@
+{
+ "rev": "r4",
+ "batch": "review-21-2",
+ "cards": [
+  {
+   "id": 2799,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2799,
+    "hash": "ad9b7219263d35ce",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+    "original": {
+     "question": "비밀번호가 맞으면 들여보내고 틀리면 막듯이, 프로그램의 상태에 따라 실행할 명령을 나누는 구조는 무엇일까요?",
+     "answer": "조건문",
+     "also": [
+      "조건 분기",
+      "조건 구문"
+     ],
+     "hint": "if와 else, switch와 case 같은 키워드가 쓰입니다.",
+     "explain": "ALGOL 계열의 일부 언어는 if–then–else를 값을 내놓는 식으로도 쓸 수 있게 했습니다."
+    },
+    "answerScope": {
+     "kind": "프로그래밍 제어 구조",
+     "mustDistinguish": [
+      "반복문 — 같은 일을 되풀이",
+      "조건 연산식 — 값을 내놓는 식"
+     ],
+     "finalAnswers": [
+      "조건문",
+      "조건 분기",
+      "조건 구문"
+     ]
+    },
+    "purpose": "이 답을 알면 프로그램이 상황에 따라 다른 일을 하는 원리를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "비밀번호 맞음/틀림 장면 · 상태에 따라 실행할 명령을 나누는 구조"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "if·else, switch·case 키워드"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "조건문은 참·거짓에 따라 두 갈래 가운데 하나를 고르는 구조입니다.",
+      "why": "F2는 구조적 프로그램 정리 안의 '고르기' 정의인데 조건문 일반을 두 갈래 구조라고 넓혔다. 힌트의 switch·case처럼 여러 갈래도 있어 앞칸과 어긋난다. 정리의 세 구조 가운데 '고르기'에 해당한다는 틀 안에서 말해야 한다.",
+      "direction": "지난 새 글: \"조건문은 참·거짓에 따라 두 갈래 가운데 하나를 고르는 구조입니다. 여기에 '순서대로 실행하기'와 '되풀이하기'를 더한 세 구조만 조합해도, 계산 가능한 함수는 무엇이든 계산할 수 있다는 정리가 있습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "순서대로 실행 · 고르기 · 되풀이 세 가지 구조만 조합해도 계산 가능한 어떤 함수든 계산할 수 있다는 정리가 있다(구조적 프로그램 정리)",
+      "scope": {
+       "who": "제어 흐름 그래프의 한 부류",
+       "limit": "계산 가능한 함수에 대한 이론 · 보조 변수가 필요할 수 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "그 세 구조 가운데 고르기는 참·거짓 식의 값에 따라 두 부분 프로그램 가운데 하나를 실행하는 것이다",
+      "scope": {
+       "who": "구조적 프로그램 정리",
+       "limit": "정리 안의 정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Structured_program_theorem&action=raw",
+      "quote": "can compute any [[computable function]] using only the following three [[control structure]]s"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Structured_program_theorem&action=raw",
+      "quote": "; Selection: Executing one of two subprograms according to the value of a [[Boolean data type|boolean]] expression"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "조건문",
+      "조건 분기",
+      "조건 구문"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "조건문 하나만으로 모든 프로그램을 짠다고 하기",
+      "switch·if를 다시 늘어놓기(힌트 몫)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2799,
+    "status": "written",
+    "explain": "순서대로 실행하기, 고르기, 되풀이하기만 조합해도 계산 가능한 함수는 무엇이든 계산할 수 있다는 정리가 있습니다. 조건문은 이 세 구조 가운데 참·거짓에 따라 실행할 부분을 정하는 ‘고르기’에 해당합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "순서대로 실행하기, 고르기, 되풀이하기만 조합해도 계산 가능한 함수는 무엇이든 계산할 수 있다는 정리가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "조건문은 이 세 구조 가운데 참·거짓에 따라 실행할 부분을 정하는 ‘고르기’에 해당합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6493,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6493,
+    "hash": "53c41fbb73d3cdd3",
+    "grade": 2,
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "original": {
+     "question": "런던 국회의사당의 시계탑을 가리킬 때 흔히 쓰지만, 본래는 그 안의 큰 종에 붙은 별명은 무엇일까요?",
+     "answer": "빅벤",
+     "also": [],
+     "hint": "이 종 곁에는 15분마다 선율을 치는 작은 종 네 개가 매달려 있습니다. 그 선율은 일본과 동아시아의 여러 학교에서 수업 종소리로 쓰입니다.",
+     "explain": "지금의 빅벤은 두 번째로 만든 종입니다. 첫 종은 시험 도중 금이 갔고, 두 번째 종도 1859년에 망치를 맞고 금이 갔습니다. 이번에는 종을 8분의 1바퀴 돌려 새 망치가 다른 부분을 치게 했습니다."
+    },
+    "answerScope": {
+     "kind": "별명(종 · 시계탑)",
+     "mustDistinguish": [
+      "엘리자베스 타워 — 시계탑의 공식 이름",
+      "웨스트민스터 차임 — 15분마다 울리는 선율 이름"
+     ],
+     "finalAnswers": [
+      "빅벤"
+     ]
+    },
+    "purpose": "이 답을 알면 런던 시계탑과 그 종을 가리키는 말을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "런던 국회의사당 시계탑 · 본래는 안의 큰 종의 별명"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 이 종 곁에는 15분마다 선율을 치는 작은 종 네 개가 매달려 있습니다. 그 선율은 일본과 동아시아의 여러 학교에서 수업 종소리로 쓰입니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "종을 돌려 새 망치가 다른 곳을 치게 했습니다",
+      "why": "앞에서 망치 때문에 금이 갔다는 말이 빠져 '새 망치'가 왜 나오는지, 무엇을 바꾼 것인지 알 수 없다. 금이 망치에 맞아 생겼다는 것을 넣어야 이어진다.",
+      "direction": "지난 새 글: \"빅벤이라는 별명은 종의 설치를 감독한 키 큰 벤저민 홀 경에게서 왔다고 합니다. 첫 종은 시험하던 중 금이 가서 새로 만들었습니다. 지금의 두 번째 종도 1859년에 금이 가서, 종을 돌려 새 망치가 다른 곳을 치게 했습니다.\" — 검수 지적을 고쳐 다시(재료: F5)",
+      "uses": [
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "그 곁에 매달린 네 개의 작은 종이 15분마다 치는 선율은 일본과 동아시아 여러 학교의 수업 종소리로 쓰인다",
+      "scope": {
+       "who": "웨스트민스터 차임(작은 종 넷)",
+       "limit": "선율은 큰 종이 아니라 작은 종들이 친다 · 일본·동아시아 학교 다수"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "종소리는 BBC 라디오로 하루 두 번 생중계된다",
+      "scope": {
+       "who": "영국 방송",
+       "limit": "현재 편성 · 일요일 추가"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "별명은 설치를 감독한 키 큰 벤저민 홀 경에게서 왔다고 한다",
+      "scope": {
+       "who": "별명의 유래",
+       "limit": "유래 설명 — 전하는 말 투로"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "첫 종은 시험 중 고칠 수 없게 금이 가서 새로 만들었다",
+      "scope": {
+       "who": "첫 종",
+       "limit": "1850년대 제작 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "두 번째 종도 1859년에 망치에 금이 갔고, 금 둘레를 깎아낸 뒤 종을 돌려 새 망치가 다른 곳을 치게 했다",
+      "scope": {
+       "who": "지금의 종",
+       "limit": "돌린 각도는 자료가 갈려 적지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "시계탑의 공식 이름은 2012년 여왕 즉위 60주년을 기려 엘리자베스 타워로 바뀌었다",
+      "scope": {
+       "who": "시계탑",
+       "limit": "이전 이름은 Clock Tower"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Westminster_Quarters&action=raw",
+      "quote": "Most schools in Japan and East Asia play the chimes to signal the end and beginning of classes."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Big_Ben&action=raw",
+      "quote": "The tolling of the bells is broadcast live in the UK on [[BBC Radio 4]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Big_Ben&action=raw",
+      "quote": "derives from the tall [[Benjamin Hall, 1st Baron Llanover|Sir Benjamin Hall]], who oversaw its installation."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Big_Ben&action=raw",
+      "quote": "during testing, it cracked beyond repair and a replacement had to be made"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Big_Ben&action=raw",
+      "quote": "the bell given an eighth of a turn so the new hammer struck in a different place"
+     },
+     {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/w/index.php?title=Big_Ben&action=raw",
+      "quote": "was renamed the '''Elizabeth Tower''' in 2012"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "빅벤",
+      "빅 벤",
+      "Big Ben"
+     ],
+     "paraphrase": [
+      "덩치 큰 벤 아저씨",
+      "힌트에는 벤저민 홀 이름과 빅 · 벤 글자를 쓰지 않는다(해설에는 써도 된다)"
+     ],
+     "claims": [
+      "학교 종 선율을 큰 종이 친다고 하기",
+      "8분의 1 · 4분의 1바퀴 각도",
+      "유래가 확정이라고 단정",
+      "한국 모든 학교가 이 선율을 쓴다고 하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6493,
+    "status": "written",
+    "explain": "빅벤이라는 별명은 종의 설치를 감독한 키 큰 벤저민 홀 경에게서 왔다고 합니다. 첫 종은 시험하던 중 금이 가서 새로 만들었습니다. 두 번째로 만든 지금의 종도 1859년에 망치에 맞아 금이 갔습니다. 금 간 둘레를 깎아 낸 뒤, 종을 돌려 새 망치가 다른 자리를 치게 했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "빅벤이라는 별명은 종의 설치를 감독한 키 큰 벤저민 홀 경에게서 왔다고 합니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "첫 종은 시험하던 중 금이 가서 새로 만들었습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "두 번째로 만든 지금의 종도 1859년에 망치에 맞아 금이 갔습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "금 간 둘레를 깎아 낸 뒤, 종을 돌려 새 망치가 다른 자리를 치게 했습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4836,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4836,
+    "hash": "0693246b7968590f",
+    "grade": 2,
+    "path": "문화·예술 > 만화·웹툰 > 일본 만화",
+    "original": {
+     "question": "1997년부터 『주간 소년 점프』에 해적 만화 『원피스』를 연재한 일본 만화가는 누구일까요?",
+     "answer": "오다 에이치로",
+     "also": [
+      "오다 에이이치로"
+     ],
+     "hint": "『바람의 검심』 작가 와쓰키 노부히로의 어시스턴트로 일했습니다.",
+     "explain": "오다 에이치로는 2016년 지진 피해를 입은 고향 구마모토에 모두 8억 엔을 기부했습니다. 보도에 따르면 이 돈은 2년에 걸쳐 5억 엔과 3억 엔으로 나눠 익명으로 냈습니다. 그 가운데 5억 엔은 『원피스』 주인공 루피의 이름으로 보냈습니다."
+    },
+    "answerScope": {
+     "kind": "일본 만화가(사람 이름)",
+     "mustDistinguish": [
+      "와쓰키 노부히로 — 바람의 검심 작가"
+     ],
+     "finalAnswers": [
+      "오다 에이치로",
+      "오다 에이이치로"
+     ]
+    },
+    "purpose": "이 답을 알면 원피스를 그린 작가를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1997년부터 주간 소년 점프 · 해적 만화 원피스 연재"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 오다 에이치로는 2016년 지진 피해를 입은 고향 구마모토에 모두 8억 엔을 기부했습니다. 보도에 따르면 이 돈은 2년에 걸쳐 5억 엔과 3억 엔으로 나눠 익명으로 냈습니다. 그 가운데 5억 엔은 『원피스』 주인공 루피의 이름으로 보냈습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 작가의 만화 단행본 67권은 초판만 405만 부를 찍어",
+      "why": "'단행본 67권은'은 책 67권을 통틀어 405만 부로 읽힐 수 있다. 재료는 제67권 한 권의 초판 부수다. '제67권'처럼 권 번호임을 밝혀야 한다.",
+      "direction": "지난 새 글: \"한 작가가 그린 같은 만화 시리즈로 가장 많은 부수를 펴내 기네스 세계 기록에 올랐습니다. 이 작가의 만화 단행본 67권은 초판만 405만 부를 찍어 당시 일본 출판 최고 기록을 세웠습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2015년 '단일 작가의 같은 만화 시리즈 최다 발행 부수'로 기네스 세계 기록에 올랐다",
+      "scope": {
+       "who": "작가 본인",
+       "limit": "2015년 등재 · 2022년에도 같은 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "단행본 67권은 초판 405만 부로 일본 출판 최고 초판 기록을 세웠다",
+      "scope": {
+       "who": "원피스 67권",
+       "limit": "발행 당시 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "2016년 지진 피해를 입은 고향 구마모토에 모두 8억 엔을 기부했다",
+      "scope": {
+       "who": "고향 구마모토현",
+       "limit": "2016년 지진 뒤의 기부 — 2016년 한 해에 낸 것은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "2년에 걸쳐 루피 이름으로 익명 기부해 5억 엔과 3억 엔을 냈고, 현 지사의 의회 답변에서 정체가 알려졌다",
+      "scope": {
+       "who": "오다의 기부",
+       "limit": "자유시보 보도"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eiichiro_Oda&action=raw",
+      "quote": "2015: [[Guinness World Record]] for \"the most copies published for the same comic book series by a single author\""
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8B%A4_%EC%97%90%EC%9D%B4%EC%B9%98%EB%A1%9C&action=raw",
+      "quote": "단행본 제67권은 초판 405만 부를 발행해 일본 출판 역사상 최고 초판 발행 부수 기록을 세웠다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eiichiro_Oda&action=raw",
+      "quote": "Oda's ¥800M donation was offered in two separate gifts, one for ¥500M under [[Luffy]]'s name"
+     },
+     {
+      "id": "S4",
+      "url": "https://news.ltn.com.tw/news/world/breakingnews/2629991",
+      "quote": "連2年分別匿名捐出5億及3億日幣為家鄉賑災"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오다 에이치로",
+      "오다 에이이치로",
+      "오다",
+      "에이치로",
+      "Oda",
+      "尾田"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "2016년에 한 번에 8억 엔을 냈다",
+      "8억 엔 전부가 루피 이름이었다",
+      "두 기부의 정확한 연도"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4836,
+    "status": "written",
+    "hint": "혼자 그린 만화 한 시리즈로 세계에서 가장 많은 부수를 펴낸 작가로 기네스 세계 기록에 올랐습니다. 그 만화의 단행본 제67권은 초판을 405만 부 찍어, 초판 부수로 당시 일본 출판 최고 기록을 세웠습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "혼자 그린 만화 한 시리즈로 세계에서 가장 많은 부수를 펴낸 작가로 기네스 세계 기록에 올랐습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그 만화의 단행본 제67권은 초판을 405만 부 찍어, 초판 부수로 당시 일본 출판 최고 기록을 세웠습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9165,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9165,
+    "hash": "c916565308646beb",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+    "original": {
+     "question": "팝타르트 과자를 몸통으로 한 고양이가 무지개 자국을 남기며 우주를 나는 인터넷 밈은 무엇일까요?",
+     "answer": "냥캣",
+     "also": [
+      "Nyan Cat",
+      "닌캣"
+     ],
+     "hint": "영상은 2011년 유튜브 조회수 순위에서 다섯 번째에 올랐습니다.",
+     "explain": "과자와 고양이를 합친 그림이 며칠 뒤 움직이는 GIF로 발전했습니다. 영상에 들어간 노래는 그보다 먼저 2010년 7월 일본의 니코니코동화에 올라와 있었습니다. 두 가지가 하나로 합쳐지면서 우주를 나는 고양이 영상이 탄생했습니다."
+    },
+    "answerScope": {
+     "kind": "인터넷 밈 이름",
+     "mustDistinguish": [
+      "키보드 캣 — 건반을 치는 고양이",
+      "그럼피 캣 — 뚱한 표정의 고양이"
+     ],
+     "finalAnswers": [
+      "냥캣",
+      "Nyan Cat",
+      "닌캣"
+     ]
+    },
+    "purpose": "이 답을 알면 2010년대 초 인터넷 문화를 이야기할 때 그 장면을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "팝타르트 몸통 고양이가 무지개 자국을 남기며 우주를 남"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "그림이 며칠 뒤 GIF가 되고, 2010년 7월 니코니코동화에 올라온 노래와 합쳐져 영상이 탄생"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "영상에 깔린 노래는 가상 가수 하츠네 미쿠의 목소리로 만들었습니다",
+      "why": "F2의 범위는 daniwell의 원곡이다. 영상에 깔린 소리로 넓혔고, 출처 문서에는 UTAU 음원 모모네 모모가 부른 2011년 커버가 따로 나온다. 원곡의 목소리라고 좁혀야 한다",
+      "direction": "지난 새 글: \"영상에 깔린 노래는 가상 가수 하츠네 미쿠의 목소리로 만들었습니다. 이 노래를 10시간 내리 반복해 듣는 영상까지 나왔습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "인기에 힘입어 배경 노래를 10시간 연속으로 반복해 듣는 영상까지 나왔다",
+      "scope": {
+       "who": "이 영상의 파생 영상",
+       "limit": "일부 파생 영상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "배경 노래는 가상 가수 하츠네 미쿠의 목소리로 만들어졌다",
+      "scope": {
+       "who": "원곡",
+       "limit": "daniwell의 원곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=Nyan_Cat&action=raw",
+      "quote": "개중에는 원본 노래를 10시간 연속으로 반복해 듣는 영상도 있다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nyan_Cat&action=raw",
+      "quote": "The song features the [[Vocaloid]] virtual singer [[Hatsune Miku]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "냥캣",
+      "Nyan Cat",
+      "닌캣",
+      "냥",
+      "냐",
+      "Nyan",
+      "nya",
+      "야옹"
+     ],
+     "paraphrase": [
+      "고양이 울음소리를 흉내 낸 이름",
+      "일본어로 야옹 하는 고양이"
+     ],
+     "claims": [
+      "가장 많이 본 영상이라는 주장",
+      "노래 조회수 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9165,
+    "status": "written",
+    "hint": "영상에 깔린 노래를 10시간 내리 반복해 들려주는 파생 영상까지 나왔습니다. 그 노래의 원곡을 부른 목소리는 가상 가수 하츠네 미쿠입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영상에 깔린 노래를 10시간 내리 반복해 들려주는 파생 영상까지 나왔습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그 노래의 원곡을 부른 목소리는 가상 가수 하츠네 미쿠입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5124,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5124,
+    "hash": "5135cbcb36497581",
+    "grade": 3,
+    "path": "문화·예술 > 팝·록 음악 > 밴드·아티스트",
+    "original": {
+     "question": "첫 싱글 『Creep』의 세계적 히트와 1997년 음반 『OK Computer』로 알려진 영국 록 밴드는 어디일까요?",
+     "answer": "라디오헤드",
+     "also": [
+      "Radiohead",
+      "레이디오헤드"
+     ],
+     "hint": "학교 친구들이 금요일 연습에서 이름을 따 처음에는 'On a Friday'로 활동했습니다.",
+     "explain": "음반사 요청으로 밴드 이름을 바꿨습니다. 새 이름은 토킹 헤즈의 1986년 앨범 『True Stories』에 실린 곡에서 가져왔습니다."
+    },
+    "answerScope": {
+     "kind": "밴드",
+     "mustDistinguish": [
+      "다른 영국 록 밴드 — Creep · OK Computer"
+     ],
+     "finalAnswers": [
+      "라디오헤드",
+      "Radiohead",
+      "레이디오헤드"
+     ]
+    },
+    "purpose": "이 답을 알면 1990년대 이후 영국 록의 변화와 음반을 값 정해 사게 한 실험을 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "첫 싱글 Creep 의 세계적 히트 · 1997년 OK Computer · 영국 록 밴드"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "음반사 요청으로 이름을 바꿈 · 새 이름은 토킹 헤즈 1986년 앨범 True Stories 곡에서"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "2007년 앨범 〈In Rainbows〉는 내려받는 사람이 값을 직접 정하게 했습니다.",
+      "why": "앨범이 누구에게 무엇을 하게 했다는 번역 투다. 이 밴드가 앨범을 스스로 내놓으며 값을 사는 사람에게 맡겼다는 주어와 동작이 드러나지 않는다.",
+      "direction": "지난 새 글: \"이 밴드의 보컬은 톰 요크입니다. 2007년 앨범 〈In Rainbows〉는 내려받는 사람이 값을 직접 정하게 했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 밴드의 보컬은 톰 요크다",
+      "scope": {
+       "who": "이 밴드",
+       "limit": "현재 구성 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2007년 일곱 번째 앨범 In Rainbows 를 내려받는 사람이 값을 직접 정하는 방식으로 스스로 내놓았다",
+      "scope": {
+       "who": "이 밴드",
+       "limit": "2007년 내려받기 판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Radiohead&action=raw",
+      "quote": "The members are [[Thom Yorke]] (vocals, guitar, keyboards)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Radiohead&action=raw",
+      "quote": "for which customers could [[Pay what you want|set their own price]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "라디오헤드",
+      "레이디오헤드",
+      "Radiohead",
+      "라디오",
+      "Radio"
+     ],
+     "paraphrase": [],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5124,
+    "status": "written",
+    "hint": "이 밴드의 보컬은 톰 요크입니다. 밴드는 2007년 앨범 『In Rainbows』를 스스로 내놓으면서, 값은 내려받는 사람이 직접 정하도록 맡겼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 밴드의 보컬은 톰 요크입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "밴드는 2007년 앨범 『In Rainbows』를 스스로 내놓으면서, 값은 내려받는 사람이 직접 정하도록 맡겼습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10564,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10564,
+    "hash": "ff2fc5d8eea404e5",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "감귤류의 즙과 껍질을 설탕과 물에 함께 넣고 졸여 만드는 새콤달콤한 잼은 무엇일까요?",
+     "answer": "마멀레이드",
+     "also": [
+      "마말레이드"
+     ],
+     "hint": "포르투갈어에서 다른 과일로 만든 잼을 가리키던 말과 어원이 이어집니다.",
+     "explain": "마멀레이드라는 이름은 '마르멜로'라는 과일을 뜻하는 포르투갈어에서 왔고, 원래는 그 과일로 만들었습니다. 영어에서는 1480년에 쓴 편지에 이미 이 말이 보입니다. 메리 여왕이 아플 때 시녀들이 한 말에서 이름이 생겼다는 이야기도 있지만, 이는 전설입니다."
+    },
+    "answerScope": {
+     "kind": "잼의 한 갈래 이름",
+     "mustDistinguish": [
+      "일반 과일잼 — 감귤류 즙과 껍질을 넣었는가",
+      "유자청 — 설탕에 졸인 잼인가 재운 청인가"
+     ],
+     "finalAnswers": [
+      "마멀레이드",
+      "마말레이드"
+     ]
+    },
+    "purpose": "아침 식탁이나 영국 문화를 다루는 이야기에서 감귤 껍질이 든 잼을 가려 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "감귤류 즙과 껍질을 설탕·물에 졸인 새콤달콤한 잼"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 마멀레이드라는 이름은 '마르멜로'라는 과일을 뜻하는 포르투갈어에서 왔고, 원래는 그 과일로 만들었습니다. 영어에서는 1480년에 쓴 편지에 이미 이 말이 보입니다. 메리 여왕이 아플 때 시녀들이 한 말에서 이름이 생겼다는 이야기도 있지만, 이는 전설입니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-되풀이",
+      "text": "패딩턴이 유난히 좋아하는 음식입니다. 패딩턴은 이것을 넣은 샌드위치도 무척 좋아합니다.",
+      "why": "두 문장이 '패딩턴이 …좋아한다'를 거의 그대로 되풀이한다. 새로 주는 것은 '샌드위치'뿐이라 한 문장으로 묶이거나 둘째 문장의 말이 달라져야 한다",
+      "direction": "지난 새 글: \"영국 동화 속 곰 패딩턴이 유난히 좋아하는 음식입니다. 패딩턴은 이것을 넣은 샌드위치도 무척 좋아합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "동화 속 곰 패딩턴이 이것과 이것을 넣은 샌드위치를 유난히 좋아한다.",
+      "scope": {
+       "who": "패딩턴 베어",
+       "limit": "영국 동화·영화의 캐릭터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "영어에 이 말이 처음 보이는 기록은 1480년의 편지다(옥스퍼드 영어사전 기준).",
+      "scope": {
+       "who": "영어 낱말",
+       "limit": "사전이 찾은 첫 기록. 그때 처음 생겼다는 뜻이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "어원은 '마르멜로(quince)'를 뜻하는 포르투갈어 marmelo 이고, 원래는 마르멜로로 만들었다.",
+      "scope": {
+       "who": "이 낱말과 옛 음식",
+       "limit": "유래 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "메리 여왕이 아플 때 시녀들의 말에서 이름이 왔다는 이야기가 전한다.",
+      "scope": {
+       "who": "메리 여왕",
+       "limit": "전설. 사실 어원이 아니다"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Paddington_Bear&action=raw",
+      "quote": "he has a characteristic fondness for [[marmalade]] and marmalade sandwiches"
+     },
+     {
+      "id": "S2",
+      "url": "https://grammarphobia.com/blog/2011/08/marmalade.html",
+      "quote": "was in a 1480 letter about a gift of oranges and marmalade"
+     },
+     {
+      "id": "S3",
+      "url": "https://grammarphobia.com/blog/2011/08/marmalade.html",
+      "quote": "derived from marmelo , the Portuguese word for"
+     },
+     {
+      "id": "S4",
+      "url": "https://grammarphobia.com/blog/2011/08/marmalade.html",
+      "quote": "When Mary was ill, according to legend, her French-speaking attendants would bring her citrus preserves"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마멀레이드",
+      "마말레이드",
+      "marmalade",
+      "marmelada"
+     ],
+     "paraphrase": [
+      "오렌지 껍질 잼을 그대로 풀어 쓴 말"
+     ],
+     "claims": [
+      "16세기에 처음 들어온 이름",
+      "메리 여왕 이야기를 사실 어원으로 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10564,
+    "status": "written",
+    "hint": "영국 동화 속 곰 패딩턴은 이 잼을 넣은 샌드위치를 유난히 좋아합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영국 동화 속 곰 패딩턴은 이 잼을 넣은 샌드위치를 유난히 좋아합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12068,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12068,
+    "hash": "30f07eb4bd1b5923",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 패션 브랜드·디자이너",
+    "original": {
+     "question": "뉴욕 맨해튼에서 해마다 열리는 패션 자선 행사로 2024년 입장료가 7만 5천 달러였던 행사는 무엇일까요?",
+     "answer": "멧 갈라",
+     "also": [
+      "메트 갈라",
+      "Met Gala"
+     ],
+     "hint": "매년 5월 첫 번째 월요일에 열립니다.",
+     "explain": "멧 갈라를 조직하는 곳은 패션 잡지 《보그》입니다. 참석자들은 그해 미술관 전시 주제에 맞춰 예복을 고릅니다."
+    },
+    "answerScope": {
+     "kind": "연례 패션 자선 행사 이름",
+     "mustDistinguish": [
+      "칸 영화제 레드카펫 — 영화제인가 미술관 자선 행사인가",
+      "패션 위크 — 컬렉션 발표 주간"
+     ],
+     "finalAnswers": [
+      "멧 갈라",
+      "메트 갈라",
+      "Met Gala",
+      "코스튬 인스티튜트 베네핏"
+     ]
+    },
+    "purpose": "해마다 5월 화제가 되는 스타들의 의상 사진이 어떤 행사인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "맨해튼의 해마다 열리는 패션 자선 행사, 2024년 입장료 7만 5천 달러"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "《보그》가 조직, 그해 미술관 전시 주제에 맞춘 예복"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "'패션계의 가장 큰 밤'이라고도 불립니다.",
+      "why": "주어가 빠져 앞 문장의 '스타들의 옷차림'이 '가장 큰 밤'으로 불리는 것처럼 읽힌다. 불리는 것이 이 행사임이 드러나야 한다",
+      "direction": "지난 새 글: \"레드카펫에 선 스타들의 옷차림이 널리 사진에 찍히고 평가를 받습니다. '패션계의 가장 큰 밤'이라고도 불립니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "레드카펫의 의상이 널리 찍히고 평가받고 따라 입힌다.",
+      "scope": {
+       "who": "참석자",
+       "limit": "행사 당일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "'패션계의 가장 큰 밤'으로 불린다.",
+      "scope": {
+       "who": "이 행사",
+       "limit": "별명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "애나 윈터가 1995년부터(1996년 제외) 의장이나 공동 의장을 맡아 왔다.",
+      "scope": {
+       "who": "애나 윈터",
+       "limit": "1996년 제외. 문서 시점 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Met_Gala&action=raw",
+      "quote": "The event's red carpet fashions are widely photographed, reviewed, critiqued, and emulated."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%A7_%EA%B0%88%EB%9D%BC&action=raw",
+      "quote": "\"패션계의 가장 큰 밤\"으로 알려져 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Met_Gala&action=raw",
+      "quote": "has chaired or co-chaired the Met Gala since 1995, except for the 1996 Met Gala"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "멧",
+      "메트",
+      "갈라",
+      "Met",
+      "Gala",
+      "코스튬 인스티튜트",
+      "베네핏",
+      "메트로폴리탄",
+      "멧 갈라",
+      "메트 갈라",
+      "Met Gala",
+      "코스튬 인스티튜트 베네핏"
+     ],
+     "paraphrase": [
+      "의상 연구소 자선 행사(Costume Institute Benefit 직역)",
+      "미술관의 축제 만찬"
+     ],
+     "claims": [
+      "파격 의상 착용이 의무"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12068,
+    "status": "written",
+    "hint": "참석한 스타들이 레드카펫에서 선보인 옷차림은 사진에 널리 찍히고 평가를 받습니다. 이 행사는 ‘패션계의 가장 큰 밤’이라고도 불립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "참석한 스타들이 레드카펫에서 선보인 옷차림은 사진에 널리 찍히고 평가를 받습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 행사는 ‘패션계의 가장 큰 밤’이라고도 불립니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12014,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12014,
+    "hash": "8bf51f4d6b9a12c9",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 패션 브랜드·디자이너",
+    "original": {
+     "question": "《보그》가 1926년에 ‘샤넬의 포드’라고 부른 단순한 재단의 저녁 예복은 무엇일까요?",
+     "answer": "리틀 블랙 드레스",
+     "also": [
+      "LBD"
+     ],
+     "hint": "영화 《티파니에서 아침을》에서 오드리 헵번이 입은 한 벌은 2006년 경매에서 41만 파운드에 팔렸습니다.",
+     "explain": "리틀 블랙 드레스 등 샤넬의 디자인은 검은색을 상복의 이미지에서 떼어 내는 데 한몫했습니다. 컬러 영화 제작자도 다른 색이 화면에서 왜곡돼 보일 때 이 옷을 활용했습니다."
+    },
+    "answerScope": {
+     "kind": "옷(원피스)의 이름",
+     "mustDistinguish": [
+      "이브닝드레스 — 길고 화려한 예복인가 단순하고 짧은 기본 옷인가",
+      "시프트 드레스 — 형태 이름, 색을 정하지 않음"
+     ],
+     "finalAnswers": [
+      "리틀 블랙 드레스",
+      "LBD"
+     ]
+    },
+    "purpose": "옷장의 기본 아이템을 말할 때 그 이름이 가리키는 옷을 알 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "《티파니에서 아침을》 헵번의 의상이 2006년 41만 파운드에 팔림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "검은색을 상복 이미지에서 떼어 냄, 컬러 영화에서 활용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "낮에는 재킷을, 저녁에는 화려한 장신구를 더해 입으며 1926년 《보그》가 '샤넬의 포드'라고 부른 이 옷은 무엇일까요?",
+      "why": "'입는 법'과 '1926년 보그가 붙인 별명'은 서로 상관없는 말인데 '-으며'로 이어져 무엇이 '이 옷'을 꾸미는지 흐려진다. 두 내용을 다른 문장으로 나누거나 이음을 고쳐야 한다",
+      "direction": "지난 새 글: \"옷장에 한 벌은 꼭 있어야 한다고들 하는, 흔히 짧고 단순하게 재단한 원피스입니다. 낮에는 재킷을, 저녁에는 화려한 장신구를 더해 입으며 1926년 《보그》가 '샤넬의 포드'라고 부른 이 옷은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F3)",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "단순하게 재단하고 흔히 짧은 이브닝·칵테일용 원피스다.",
+      "scope": {
+       "who": "이 옷",
+       "limit": "흔히 짧지만 길이는 다양"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "제대로 된 옷장에는 꼭 있어야 할 옷으로 여겨진다.",
+      "scope": {
+       "who": "여성 옷장",
+       "limit": "패션계의 통념"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "상황에 따라 꾸미거나 덜어 입는다. 낮에는 재킷과 구두로, 저녁에는 화려한 장신구로.",
+      "scope": {
+       "who": "이 옷의 입는 법",
+       "limit": "예시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Little_black_dress&action=raw",
+      "quote": "cut simply and often short"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Little_black_dress&action=raw",
+      "quote": "is considered essential to a complete [[Clothing|wardrobe]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Little_black_dress&action=raw",
+      "quote": "can be [[Formal wear|dressed up]] or down depending on the occasion"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "리틀",
+      "블랙",
+      "드레스",
+      "LBD",
+      "black",
+      "dress",
+      "리틀 블랙 드레스"
+     ],
+     "paraphrase": [
+      "검은 원피스",
+      "검정 원피스",
+      "작은 검은 옷"
+     ],
+     "claims": [
+      "샤넬이 혼자 발명했다고 단정",
+      "반드시 무릎 위 길이"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12014,
+    "status": "written",
+    "question": "옷장에 한 벌은 꼭 있어야 한다고들 하는 단순한 원피스로, 낮에는 재킷을 걸치고 저녁에는 화려한 장신구를 더해 입습니다. 1926년 《보그》가 ‘샤넬의 포드’라고 부른 이 옷은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "옷장에 한 벌은 꼭 있어야 한다고들 하는 단순한 원피스로, 낮에는 재킷을 걸치고 저녁에는 화려한 장신구를 더해 입습니다.",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "1926년 《보그》가 ‘샤넬의 포드’라고 부른 이 옷은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5240,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5240,
+    "hash": "ecf3a12b97776381",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "야구 수비수가 공을 받으려고 한 손에 끼는 가죽 장비입니다. 미국 선수 찰리 웨이트가 1875년에 낀 살색 제품이 초기 사례로 알려진 이 장비는 무엇일까요?",
+     "answer": "글러브",
+     "also": [
+      "야구 글러브",
+      "글로브",
+      "야구 글로브",
+      "야구장갑"
+     ],
+     "hint": "처음에는 회의적이던 앨버트 스폴딩이 내야수들도 쓰도록 이끌었습니다.",
+     "explain": "1920년 카디널스 투수 빌 도크가 엄지와 검지 사이에 그물을 달자고 제안했습니다."
+    },
+    "answerScope": {
+     "kind": "야구 수비 장비 이름",
+     "mustDistinguish": [
+      "배팅 장갑 — 타자가 낀다",
+      "미트 — 포수·1루수용으로 모양이 다르다"
+     ],
+     "finalAnswers": [
+      "글러브",
+      "야구 글러브",
+      "글로브",
+      "야구 글로브",
+      "야구장갑"
+     ]
+    },
+    "purpose": "이 답을 알면 야구 수비수가 손에 낀 장비를 부르고 미트와 구별할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 야구 수비수가 공을 받으려고 한 손에 끼는 가죽 장비입니다. 미국 선수 찰리 웨이트가 1875년에 낀 살색 제품이 초기 사례로 알려진 이 장비는 무엇일까요?"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1920년 빌 도크의 엄지-검지 그물 제안"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "포수가 쓰는 훨씬 크고 손 전체를 덮는 것",
+      "why": "‘훨씬 크고’의 비교 대상이 빠졌다. 재료는 ‘손보다’ 훨씬 크다는 것인데 지금 글은 답의 장비보다 훨씬 크다는 말로 읽힌다",
+      "direction": "지난 새 글: \"가죽으로 된 새것은 손에 맞게 길들이는 데 시간이 걸립니다. 포수가 쓰는 훨씬 크고 손 전체를 덮는 것은 ‘미트’라고 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "야구 수비수가 공을 받으려고 손에 끼는 가죽 장비로, 확인된 첫 사용은 1875년 살색을 낀 찰리 웨이트다",
+      "scope": {
+       "who": "수비수·찰리 웨이트",
+       "limit": "확인된 첫 사용(그 전 착용설은 따로 있을 수 있다)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "포수는 손보다 훨씬 크고 손 전체를 덮는 ‘미트’라는 것을 쓴다",
+      "scope": {
+       "who": "포수",
+       "limit": "포수용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "가죽 제품은 새것을 손에 맞게 길들이는 데 시간이 걸린다",
+      "scope": {
+       "who": "가죽으로 된 것",
+       "limit": "길들인 채 파는 제품도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baseball_glove&action=raw",
+      "quote": "The first confirmed glove use was by [[Charlie Waitt]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baseball_glove&action=raw",
+      "quote": "The catcher's mitt, a glove designed to be much larger than the hand and to cover it entirely"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baseball_glove&action=raw",
+      "quote": "These leather gloves usually take more time for the player to break in."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "글러브",
+      "야구 글러브",
+      "글로브",
+      "야구 글로브",
+      "야구장갑",
+      "장갑",
+      "glove"
+     ],
+     "paraphrase": [
+      "손에 끼는 가죽 손싸개"
+     ],
+     "claims": [
+      "웨이트가 세계 최초로 발명"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5240,
+    "status": "written",
+    "hint": "가죽으로 된 새 제품은 손에 맞게 길들이는 데 시간이 걸립니다. 포수는 손보다 훨씬 크고 손 전체를 덮는 ‘미트’를 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "가죽으로 된 새 제품은 손에 맞게 길들이는 데 시간이 걸립니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "포수는 손보다 훨씬 크고 손 전체를 덮는 ‘미트’를 씁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10123,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10123,
+    "hash": "c517007f2e3269d9",
+    "grade": 2,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+    "original": {
+     "question": "미국 프로농구가 금지한 운동화라는 이야기로 나이키가 홍보한 농구화는 무엇일까요?",
+     "answer": "에어 조던",
+     "also": [
+      "조던 1",
+      "조던",
+      "에어 조던 1",
+      "에어 조던 시리즈",
+      "조던 시리즈",
+      "나이키 에어 조던"
+     ],
+     "hint": "광고에서 나이키는 리그도 사람들이 이 신발을 신는 것까지 막을 수는 없다고 했습니다.",
+     "explain": "미국 프로농구(NBA)가 실제로 문제 삼은 신발은 나이키 에어십이었습니다. 나이키는 이 일화를 가져와 에어 조던 1을 여러 해 동안 ‘금지된 신발’로 홍보했습니다."
+    },
+    "answerScope": {
+     "kind": "농구화 상품 계열 이름",
+     "mustDistinguish": [
+      "에어십 — 실제 NBA가 문제 삼은 신발",
+      "에어 조던 — 광고로 ‘금지’를 내세운 농구화"
+     ],
+     "finalAnswers": [
+      "에어 조던",
+      "조던 1",
+      "조던",
+      "에어 조던 1",
+      "에어 조던 시리즈",
+      "조던 시리즈",
+      "나이키 에어 조던"
+     ]
+    },
+    "purpose": "이 답을 알면 점프하는 선수 그림이 붙은 농구화와 ‘금지된 신발’ 마케팅 이야기를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "NBA가 금지했다는 이야기로 나이키가 홍보한 농구화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "실제 문제 신발은 에어십, 에어 조던 1을 ‘금지된 신발’로 홍보"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 브랜드의 로고는",
+      "why": "질문에 나온 브랜드 이름은 나이키뿐이라 ‘이 브랜드’가 나이키로 읽힌다(점프맨은 나이키의 대표 로고가 아니다). 답인 농구화 계열의 로고임이 드러나야 한다",
+      "direction": "지난 새 글: \"이 브랜드의 로고는 농구공을 든 선수가 다리를 벌리고 날아오르는 그림자 모양입니다. 이 로고를 ‘점프맨’이라고 부릅니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 브랜드의 ‘점프맨’ 로고는 농구공을 들고 다리를 벌려 날아오르는 선수의 실루엣이다",
+      "scope": {
+       "who": "브랜드 로고",
+       "limit": "로고는 1988년 세 번째 모델부터. 첫 모델의 로고가 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "1984년 신인이던 선수가 아디다스·컨버스·나이키의 신발 계약 제안을 받았다",
+      "scope": {
+       "who": "당시 신인 선수",
+       "limit": "1984년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jumpman_(logo)&action=raw",
+      "quote": "logo is a [[silhouette]] of [[basketball]] player"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Air_Jordan&action=raw",
+      "quote": "entered his rookie year in 1984, he was approached to sign a shoe deal with"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "에어 조던",
+      "조던 1",
+      "조던",
+      "에어 조던 1",
+      "에어 조던 시리즈",
+      "조던 시리즈",
+      "나이키 에어 조던",
+      "에어",
+      "마이클",
+      "Jordan",
+      "Air"
+     ],
+     "paraphrase": [
+      "시카고 불스의 23번(선수를 바로 준다)"
+     ],
+     "claims": [
+      "NBA가 에어 조던 1을 실제로 금지했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10123,
+    "status": "written",
+    "hint": "이 농구화 시리즈의 로고는 농구공을 든 선수가 다리를 벌리고 날아오르는 그림자 모양입니다. 로고의 이름은 ‘점프맨’입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 농구화 시리즈의 로고는 농구공을 든 선수가 다리를 벌리고 날아오르는 그림자 모양입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "로고의 이름은 ‘점프맨’입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3556,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3556,
+    "hash": "110fcdf7d019173a",
+    "grade": 1,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 고전 게임(1980~90년대)",
+    "original": {
+     "question": "소련에서 만들어진 퍼즐 게임으로, 떨어지는 블록을 돌려 맞추고 가로줄을 채워 지우는 게임은 무엇일까요?",
+     "answer": "테트리스",
+     "also": [],
+     "hint": "이름은 '넷'을 뜻하는 접두사와 개발자가 좋아하던 운동 테니스를 합쳐 지었습니다.",
+     "explain": "테트리스에서는 조각마다 모양은 달라도 이루는 블록 수는 모두 네 개입니다. 이렇게 정사각형 네 개를 이어 만든 조각을 테트로미노라고 합니다."
+    },
+    "answerScope": {
+     "kind": "퍼즐 비디오 게임 이름",
+     "mustDistinguish": [
+      "뿌요뿌요 — 같은 색 뭉치기",
+      "콜럼스 — 보석 세 개 맞추기",
+      "블록을 돌려 가로줄을 지우는 소련 게임"
+     ],
+     "finalAnswers": [
+      "테트리스"
+     ]
+    },
+    "purpose": "이 답을 알면 떨어지는 블록 게임과 그 음악을 알아보고 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소련산, 떨어지는 블록을 돌려 가로줄 지우기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "조각이 모두 네 칸, 테트로미노"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "1989년 미국에서는 휴대용 게임기 게임보이와 한 묶음으로 팔렸습니다",
+      "why": "주어가 빠졌고 앞 문장의 주어가 ‘코로베이니키’라 노래가 게임기와 묶여 팔린 것처럼 읽힌다. 팔린 것이 이 게임임을 밝혀야 한다",
+      "direction": "지난 새 글: \"게임보이판에 흐르던 러시아 민요 ‘코로베이니키’가 이 게임의 주제곡처럼 굳었습니다. 1989년 미국에서는 휴대용 게임기 게임보이와 한 묶음으로 팔렸습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "게임보이판의 대표 배경음악 A는 러시아 민요 ‘코로베이니키’이고, 이 곡은 이 게임의 주제곡처럼 굳었다",
+      "scope": {
+       "who": "이 게임의 음악",
+       "limit": "게임보이판 음악 A, 이후 주요 판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1989년 휴대용 게임기 게임보이에 담겨 함께 팔리며 게임기의 성공을 도왔다",
+      "scope": {
+       "who": "게임보이판",
+       "limit": "1989년, 미국에선 묶음 판매"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tetris&action=raw",
+      "quote": "The Game Boy version has the 1860s Russian folk tune \"[[Korobeiniki]]\" for Music A"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tetris&action=raw",
+      "quote": "contributed to the success of the Game Boy and popularized"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "테트리스",
+      "테트",
+      "테니스",
+      "트리스",
+      "Tetris",
+      "tetra"
+     ],
+     "paraphrase": [
+      "‘넷’을 뜻하는 접두사",
+      "테트로미노(해설 몫이자 이름 조각)"
+     ],
+     "claims": [
+      "게임보이가 첫 출시 기기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3556,
+    "status": "written",
+    "hint": "이 게임은 1989년 미국에서 휴대용 게임기 게임보이와 한 묶음으로 팔렸습니다. 게임보이판에 흐르던 러시아 민요 ‘코로베이니키’는 이 게임의 주제곡처럼 굳었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 게임은 1989년 미국에서 휴대용 게임기 게임보이와 한 묶음으로 팔렸습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "게임보이판에 흐르던 러시아 민요 ‘코로베이니키’는 이 게임의 주제곡처럼 굳었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8832,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8832,
+    "hash": "2932bd0ebfdb59c8",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+    "original": {
+     "question": "무작위로 구성되는 던전을 턴제로 탐험하고 캐릭터가 죽으면 되살릴 수 없는 전통적인 게임 장르는 무엇일까요?",
+     "answer": "로그라이크",
+     "also": [
+      "로그라이크 게임"
+     ],
+     "hint": "처음에는 1980~1990년대 대학생과 컴퓨터 프로그래머 사이에서 원조 게임과 파생작이 인기였습니다.",
+     "explain": "이 장르의 출발점으로는 1980년에 나온 《로그》가 꼽힙니다. 《하데스》나 《슬레이 더 스파이어》 같은 작품은 전통적인 형식과 구별해 ‘로그라이트’라고 부르기도 합니다."
+    },
+    "answerScope": {
+     "kind": "게임 장르 이름",
+     "mustDistinguish": [
+      "로그라이트 — 일부 요소만 따르고 성장이 남는다",
+      "전통적 형식의 장르 이름"
+     ],
+     "finalAnswers": [
+      "로그라이크",
+      "로그라이크 게임"
+     ]
+    },
+    "purpose": "이 답을 알면 죽으면 처음부터, 지도는 매번 새로인 게임의 장르를 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "무작위 던전·턴제·영구 죽음의 전통 장르"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1980년 《로그》 출발점, 로그라이트 구분"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "글자만으로 화면을 그리던 시절의 작품에서는 주인공을 거의 언제나 골뱅이(@) 하나로",
+      "why": "재료는 문자 화면인 ‘이 장르’ 작품에 한한 말인데 장르 한정이 빠져 그 시절 모든 게임의 일로 넓어졌다",
+      "direction": "지난 새 글: \"글자만으로 화면을 그리던 시절의 작품에서는 주인공을 거의 언제나 골뱅이(@) 하나로 나타냈습니다. 벽과 괴물, 물건도 아스키 문자로 표현했습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "글자만으로 화면을 그리던 시절의 작품들에서는 주인공을 거의 언제나 골뱅이(@) 기호 하나로 나타냈다",
+      "scope": {
+       "who": "문자 기반 작품의 주인공 표시",
+       "limit": "문자 화면 작품. 요즘 그래픽 작품은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "벽·괴물·물건까지 아스키 문자를 조합해 던전을 표현했다",
+      "scope": {
+       "who": "문자 기반 작품",
+       "limit": "전통적 표현 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roguelike&action=raw",
+      "quote": "The player's character was nearly always represented by the <code>@</code> character across text-based roguelikes"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roguelike&action=raw",
+      "quote": "characters to visually represent elements of the dungeon levels, creatures, and items"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로그라이크",
+      "로그라이크 게임",
+      "로그",
+      "라이크",
+      "rogue",
+      "like",
+      "로그라이트"
+     ],
+     "paraphrase": [
+      "《로그》 같은(해설 몫이자 이름 풀이)"
+     ],
+     "claims": [
+      "모든 작품이 문자 화면"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8832,
+    "status": "written",
+    "hint": "이 장르에서 글자만으로 화면을 그리던 작품들은 주인공을 거의 언제나 골뱅이(@) 하나로 나타냈습니다. 벽과 괴물, 물건도 아스키 문자로 표현했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 장르에서 글자만으로 화면을 그리던 작품들은 주인공을 거의 언제나 골뱅이(@) 하나로 나타냈습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "벽과 괴물, 물건도 아스키 문자로 표현했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5798,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5798,
+    "hash": "a9f659f4f9086927",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 경제사",
+    "original": {
+     "question": "1602년 설립돼 아시아 무역 독점권을 받은 회사입니다. 세계 첫 주식회사 가운데 하나로 꼽히는 이 회사는 무엇일까요?",
+     "answer": "네덜란드 동인도 회사",
+     "also": [
+      "VOC",
+      "네덜란드 연합 동인도 회사",
+      "동인도 연합 회사"
+     ],
+     "hint": "지금의 자카르타인 바타비아를 거점으로 향신료 무역에서 큰 이익을 냈습니다.",
+     "explain": "네덜란드 동인도 회사는 1609년 아시아로 가는 동쪽 항로를 찾는 일을 항해가 헨리 허드슨에게 맡겼습니다. 그런데 그해 회사의 배 반달호를 탄 허드슨이 탐사한 곳은 대서양 건너 북아메리카의 오늘날 뉴욕 일대였습니다."
+    },
+    "answerScope": {
+     "kind": "역사 속 무역 회사 이름",
+     "mustDistinguish": [
+      "영국 동인도 회사 — 1600년",
+      "네덜란드 서인도 회사 — 대서양",
+      "1602년 설립 아시아 무역 독점"
+     ],
+     "finalAnswers": [
+      "네덜란드 동인도 회사",
+      "VOC",
+      "네덜란드 연합 동인도 회사",
+      "동인도 연합 회사"
+     ]
+    },
+    "purpose": "이 답을 알면 주식과 배당이 어떻게 큰 회사를 움직였는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1602년 설립, 아시아 무역 독점권, 초기 주식회사"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "바타비아 거점과 향신료 무역 이익"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "연 배당은 평균 자본의 약 18%였습니다",
+      "why": "재료는 ‘자본의 평균 약 18%’ 배당인데 어순이 바뀌어 ‘평균 자본’의 18%로 읽힌다",
+      "direction": "지난 새 글: \"네덜란드 동인도 회사의 투자자는 암스테르담 증권거래소에서 다른 사람에게 주식을 팔아 현금으로 바꿀 수 있었습니다. 회사가 거의 200년 동안 준 연 배당은 평균 자본의 약 18%였습니다. 그러나 18세기 말 밀수와 부패, 늘어난 관리비에 눌려 파산했고 1799년 해산했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "그러나 18세기 말 … 파산했고 1799년 해산했습니다",
+      "why": "앞 문장의 주어가 ‘연 배당’이라 무엇이 파산·해산했는지 주어가 빠졌다",
+      "direction": "지난 새 글: \"네덜란드 동인도 회사의 투자자는 암스테르담 증권거래소에서 다른 사람에게 주식을 팔아 현금으로 바꿀 수 있었습니다. 회사가 거의 200년 동안 준 연 배당은 평균 자본의 약 18%였습니다. 그러나 18세기 말 밀수와 부패, 늘어난 관리비에 눌려 파산했고 1799년 해산했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이 회사의 지분을 중간에 현금으로 바꾸려는 투자자는 암스테르담 증권거래소에서 다른 사람에게 주식을 팔았다",
+      "scope": {
+       "who": "이 회사 주주",
+       "limit": "회사 운영기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "거의 200년 동안 자본 대비 평균 약 18%의 연 배당을 줬다",
+      "scope": {
+       "who": "배당",
+       "limit": "장기 평균, 해마다 같았다는 뜻이 아니다"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "18세기 말 밀수·부패·늘어난 관리비에 눌려 파산했고 1799년 해산했다",
+      "scope": {
+       "who": "회사의 끝",
+       "limit": "18세기 말"
+      },
+      "certainty": "fact",
+      "causal": "밀수·부패·늘어난 관리비에 눌려 파산",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dutch_East_India_Company&action=raw",
+      "quote": "could only do this by selling their share to others on the [[Euronext Amsterdam|Amsterdam Stock Exchange]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dutch_East_India_Company&action=raw",
+      "quote": "paid annual dividends that averaged about 18% of the capital for almost 200 years"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dutch_East_India_Company&action=raw",
+      "quote": "Weighed down by smuggling, corruption and growing administrative costs in the late 18th century, the company went bankrupt and was formally dissolved in 1799."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "네덜란드 동인도 회사",
+      "VOC",
+      "네덜란드 연합 동인도 회사",
+      "동인도 연합 회사",
+      "동인도",
+      "네덜란드",
+      "연합"
+     ],
+     "paraphrase": [
+      "동쪽 인도 무역 상사",
+      "더치 상사"
+     ],
+     "claims": [
+      "해마다 18% 배당",
+      "세계 최초의 주식회사라고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5798,
+    "status": "written",
+    "explain": "네덜란드 동인도 회사의 투자자는 암스테르담 증권거래소에서 다른 사람에게 주식을 팔아 현금으로 바꿀 수 있었습니다. 이 회사가 거의 200년 동안 준 배당은 연평균으로 자본의 약 18%였습니다. 그러나 회사는 18세기 말 밀수와 부패, 늘어난 관리비에 눌려 파산했고 1799년 해산했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "네덜란드 동인도 회사의 투자자는 암스테르담 증권거래소에서 다른 사람에게 주식을 팔아 현금으로 바꿀 수 있었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 회사가 거의 200년 동안 준 배당은 연평균으로 자본의 약 18%였습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그러나 회사는 18세기 말 밀수와 부패, 늘어난 관리비에 눌려 파산했고 1799년 해산했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13697,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13697,
+    "hash": "9a6e3d68615007de",
+    "grade": 1,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 고전 게임(1980~90년대)",
+    "original": {
+     "question": "작은 기기에 달린 버튼 세 개로 화면 속 반려동물에게 밥을 주며 키우는 장난감은 무엇일까요?",
+     "answer": "다마고치",
+     "also": [
+      "다마곳치"
+     ],
+     "hint": "밥을 제때 주지 않고 돌보는 일을 소홀히 하면 화면 속 동물이 죽기도 합니다.",
+     "explain": "반다이에 따르면 다마고치의 이름에는 두 물건이 들어 있습니다. 일본어로 달걀을 뜻하는 ‘다마고’에 시계를 뜻하는 ‘워치’를 합쳤죠."
+    },
+    "answerScope": {
+     "kind": "휴대용 육성 장난감 이름",
+     "mustDistinguish": [
+      "디지몬 펫 등 다른 휴대 육성기 — 버튼 세 개에 밥 주는 원조 장난감"
+     ],
+     "finalAnswers": [
+      "다마고치",
+      "다마곳치",
+      "타마고치"
+     ]
+    },
+    "purpose": "1990년대 휴대용 가상 반려동물 유행을 이야기할 때 무엇을 말하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "버튼 세 개짜리 작은 기기 속 반려동물에게 밥을 주며 키우는 장난감"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름의 유래 — 달걀(다마고)과 시계(워치)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "한창 유행할 때 아이들이 학교에 자주 가져갔고",
+      "why": "무엇이 유행했고 무엇을 가져갔는지가 빠졌습니다. 앞 문장은 화면 속 동물·똥·병 이야기라 동물을 가져간 것처럼 읽힙니다. 정답 이름 없이 ‘이 장난감’처럼 가리키는 말이 필요합니다.",
+      "direction": "지난 새 글: \"화면 속 동물이 남긴 똥을 치워 주지 않으면 병이 들기도 합니다. 한창 유행할 때 아이들이 학교에 자주 가져갔고, 수업에 방해가 된다며 금지한 학교도 많았습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "화면 속 동물은 때때로 배설물을 남기며, 치워 주지 않으면 병이 들 수 있다",
+      "scope": {
+       "who": "다마고치의 가상 반려동물",
+       "limit": "제품 설명. 버전마다 규칙 차이 가능"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "유행이 절정일 때 아이들이 학교에 자주 가져갔고, 수업 방해 때문에 많은 학교가 금지했다",
+      "scope": {
+       "who": "원조 다마고치 유행기의 아이들과 학교",
+       "limit": "초기 1·2세대 시기. 모든 학교는 아니다"
+      },
+      "certainty": "fact",
+      "causal": "문서: 초기 세대는 돌보지 않으면 반나절 안에 죽을 수 있어 학교에 가져갔다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "열쇠고리만 한 크기의 가상 반려동물 게임기다",
+      "scope": {
+       "who": "다마고치 기기",
+       "limit": "일반 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tamagotchi&action=raw",
+      "quote": "The pet will leave [[feces|droppings]] around the screen from time to time and can become sick if they are not cleaned up."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tamagotchi&action=raw",
+      "quote": "this eventually led many schools to ban the product."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tamagotchi&action=raw",
+      "quote": "Tamagotchi is a [[keychain]]-sized [[digital pet|virtual pet]] simulation game."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "다마고",
+      "타마고",
+      "고치",
+      "Tamagotchi",
+      "달걀",
+      "계란",
+      "워치",
+      "다마고치",
+      "다마곳치",
+      "타마고치"
+     ],
+     "paraphrase": [
+      "알 모양 장난감",
+      "알에서 태어나는",
+      "손목시계처럼"
+     ],
+     "claims": [
+      "모든 버전에서 반나절 만에 죽는다",
+      "전 세계 모든 학교가 금지했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13697,
+    "status": "written",
+    "hint": "화면 속 동물은 똥을 치워 주지 않으면 병이 들기도 합니다. 한창 유행할 때는 아이들이 이 장난감을 학교에 자주 가져갔고, 수업에 방해가 된다며 금지한 학교도 많았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "화면 속 동물은 똥을 치워 주지 않으면 병이 들기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "한창 유행할 때는 아이들이 이 장난감을 학교에 자주 가져갔고, 수업에 방해가 된다며 금지한 학교도 많았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 944,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 944,
+    "hash": "1d1c087631bd10aa",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+    "original": {
+     "question": "게임은 무료로 제공하고 아이템이나 꾸미기 요소를 팔아 수익을 내는 방식은 무엇일까요?",
+     "answer": "부분 유료화",
+     "also": [
+      "프리투플레이",
+      "F2P"
+     ],
+     "hint": "월 정액제와 구별되며, 많은 이용자를 모은 뒤 일부 이용자의 결제로 수익을 냅니다.",
+     "explain": "넥슨이 이 방식을 크게 알렸으며, 넥슨에서 처음 적용한 게임은 1999년 나온 '퀴즈퀴즈'였습니다."
+    },
+    "answerScope": {
+     "kind": "게임 과금 방식 이름",
+     "mustDistinguish": [
+      "월정액제 — 정해진 요금을 내야 이용",
+      "패키지 판매 — 처음에 사야 이용",
+      "페이 투 윈 — 돈을 쓰면 유리해지는 성격이지 요금 방식 이름이 아님"
+     ],
+     "finalAnswers": [
+      "부분 유료화",
+      "프리투플레이",
+      "F2P"
+     ]
+    },
+    "purpose": "게임을 돈 안 내고 시작하는데 회사가 어떻게 버는지 설명할 때 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "게임은 무료, 아이템·꾸미기를 팔아 버는 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "넥슨이 크게 알렸고 1999년 퀴즈퀴즈가 첫 적용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 방식을 쓰는 게임 가운데 돈을 낸 사람이 더 유리해지는 일부 게임은",
+      "why": "앞 문장 끝의 ‘이 방식을 씁니다’를 바로 되풀이하고 ‘게임 가운데 … 일부 게임은’이 겹말이라 한 번에 읽히지 않습니다. 돈을 내면 더 유리해지는 게임이 ‘페이 투 윈’ 소리를 듣기도 한다는 한 줄기로 짧게 해야 합니다. 앞에 든 세 게임이 그렇다는 뜻으로 읽히면 안 됩니다.",
+      "direction": "지난 새 글: \"포트나이트, 발로란트, 리그 오브 레전드가 이 방식을 씁니다. 이 방식을 쓰는 게임 가운데 돈을 낸 사람이 더 유리해지는 일부 게임은 ‘페이 투 윈’이라는 말을 듣기도 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "포트나이트, 발로란트, 리그 오브 레전드 같은 게임이 이 방식을 쓴다",
+      "scope": {
+       "who": "예로 든 게임들",
+       "limit": "문서가 든 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "돈을 내면 더 유리해지는 게임은 이 방식 가운데서도 ‘페이 투 윈’이라는 말을 듣기도 한다",
+      "scope": {
+       "who": "이 방식을 쓰는 일부 게임",
+       "limit": "일부 게임에 붙는 평가"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Free-to-play&action=raw",
+      "quote": "The model has been used by games such as ''[[Star Wars: The Old Republic]]'', ''[[Apex Legends]],'' ''[[Fortnite]],'' ''[[VALORANT]]'', ''[[League of Legends]], and [[Roblox]].''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Free-to-play&action=raw",
+      "quote": "Certain free-to-play games have also been labeled as \"[[pay-to-win]]\"—that is, that players can pay to obtain competitive advantages over other players."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "부분유료",
+      "부분 유료",
+      "유료",
+      "무료",
+      "프리투플레이",
+      "프리 투 플레이",
+      "free-to-play",
+      "F2P",
+      "freemium",
+      "프리미엄",
+      "부분 유료화"
+     ],
+     "paraphrase": [
+      "공짜로 하고 필요한 것만 돈 내는",
+      "일부만 돈을 받는",
+      "기본 이용은 값을 안 받고"
+     ],
+     "claims": [
+      "리그 오브 레전드가 페이 투 윈이다",
+      "이 방식은 모두 페이 투 윈이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 944,
+    "status": "written",
+    "hint": "포트나이트, 발로란트, 리그 오브 레전드 같은 게임이 이 방식을 씁니다. 다만 돈을 내면 더 유리해지는 게임에는 ‘페이 투 윈’이라는 말이 따로 붙기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "포트나이트, 발로란트, 리그 오브 레전드 같은 게임이 이 방식을 씁니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "다만 돈을 내면 더 유리해지는 게임에는 ‘페이 투 윈’이라는 말이 따로 붙기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11344,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11344,
+    "hash": "ecd3142d9d70916b",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+    "original": {
+     "question": "역할수행 게임에서 눈앞에 적이 보이지 않다가 이동하는 도중 예고 없이 무작위로 전투나 위험이 발생하는 방식은 무엇일까요?",
+     "answer": "랜덤 인카운터",
+     "also": [
+      "무작위 조우",
+      "랜덤 조우",
+      "랜덤 배틀"
+     ],
+     "hint": "위험한 곳에 오래 머문 인물에게 회복약이나 마법을 소모하게 하는 역할도 합니다.",
+     "explain": "랜덤 인카운터는 비디오게임 이전에도 쓰였습니다. 탁상 역할수행 게임 「던전스 앤드 드래곤스」에서도 1970년대 초창기부터 이 규칙이 있었습니다."
+    },
+    "answerScope": {
+     "kind": "게임 전투 발생 방식 용어",
+     "mustDistinguish": [
+      "심볼 인카운터 — 적이 화면에 보이는 채로 부딪치는 방식",
+      "고정 배치 전투 — 정해진 자리에서 발생"
+     ],
+     "finalAnswers": [
+      "랜덤 인카운터",
+      "무작위 조우",
+      "랜덤 조우",
+      "랜덤 배틀",
+      "랜덤 전투"
+     ]
+    },
+    "purpose": "옛 일본 롤플레잉에서 길을 걷다 갑자기 싸움이 시작되는 방식을 설명할 때 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "RPG에서 적이 안 보이다 이동 중 예고 없이 무작위로 전투·위험이 생기는 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "비디오게임 전에도 쓰였고 D&D 1970년대 초창기부터 있던 규칙"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이런 일을 겪고 한 걸음 떼자마자 또 겪을 수도 있었습니다",
+      "why": "두 문장에 ‘겪다’가 세 번 나와 늘어지고 읽다가 걸립니다. ‘한 걸음 떼자마자 또 벌어지기도 했다’처럼 한 번에 그려지게 해야 합니다.",
+      "direction": "지난 새 글: \"드래곤 퀘스트, 포켓몬스터, 파이널 판타지 같은 일본 롤플레잉 게임에서 자주 겪는 일입니다. 드래곤 퀘스트 초기작에서는 이런 일을 겪고 한 걸음 떼자마자 또 겪을 수도 있었습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "드래곤 퀘스트 초기작에서는 이런 일이 한 걸음마다 연달아 일어날 수도 있었다",
+      "scope": {
+       "who": "드래곤 퀘스트 시리즈 초기작",
+       "limit": "초기작에 한함. 늘 그런 것은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "드래곤 퀘스트, 포켓몬스터, 파이널 판타지 같은 일본 롤플레잉 게임에서 자주 일어난다",
+      "scope": {
+       "who": "이 시리즈들",
+       "limit": "모든 작품은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Random_encounter&action=raw",
+      "quote": "The early games in the ''[[Dragon Quest]]'' series, for example, allow random encounters to occur one step after the other."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9E%9C%EB%8D%A4_%EC%9D%B8%EC%B9%B4%EC%9A%B4%ED%84%B0&action=raw",
+      "quote": "[[드래곤 퀘스트 (비디오 게임)]], [[포켓몬스터 (비디오 게임 시리즈)]] 및 [[파이널 판타지]] 시리즈와 같은 일본 롤플레잉 게임에서는 우발적으로 만나는 일이 자주 발생한다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "랜덤",
+      "인카운터",
+      "무작위",
+      "조우",
+      "전투",
+      "배틀",
+      "encounter",
+      "random",
+      "랜덤 인카운터",
+      "무작위 조우",
+      "랜덤 조우",
+      "랜덤 배틀",
+      "랜덤 전투"
+     ],
+     "paraphrase": [
+      "우연히 마주치는 싸움",
+      "갑작스러운 마주침",
+      "아무 때나 덤벼드는 싸움"
+     ],
+     "claims": [
+      "모든 포켓몬 작품이 이 방식만 쓴다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11344,
+    "status": "written",
+    "hint": "드래곤 퀘스트, 포켓몬스터, 파이널 판타지 같은 일본 롤플레잉 게임에서 자주 볼 수 있는 방식입니다. 드래곤 퀘스트 초기작에서는 싸움을 끝내고 한 걸음 떼자마자 또 싸움이 벌어지기도 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "드래곤 퀘스트, 포켓몬스터, 파이널 판타지 같은 일본 롤플레잉 게임에서 자주 볼 수 있는 방식입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "드래곤 퀘스트 초기작에서는 싸움을 끝내고 한 걸음 떼자마자 또 싸움이 벌어지기도 했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11545,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11545,
+    "hash": "195fec7d2dd54940",
+    "grade": 3,
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "original": {
+     "question": "그리스 신화에서 보복을 맡는 여신은 누구일까요?",
+     "answer": "네메시스",
+     "also": [],
+     "hint": "또 다른 이름인 아드라스테이아에는 ‘피할 수 없는’이라는 뜻이 담겼습니다.",
+     "explain": "네메시스는 현대 영어에서 좀처럼 이길 수 없는 상대나 숙적을 가리키는 말로도 쓰입니다."
+    },
+    "answerScope": {
+     "kind": "그리스 신화의 여신",
+     "mustDistinguish": [
+      "에리니에스 — 주로 혈육을 해친 죄를 쫓는 여신들(여럿)",
+      "티시포네 — 그중 하나"
+     ],
+     "finalAnswers": [
+      "네메시스"
+     ]
+    },
+    "purpose": "이 답을 알면 그리스 신화에서 오만에 대한 벌을 이야기할 때 누가 그 일을 맡는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "그리스 신화 · 보복을 맡는 여신"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "현대 영어에서 이길 수 없는 상대 · 숙적을 뜻하는 말로 쓰임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-되풀이",
+      "text": "벌을 내리는 이야기가 나옵니다. … 죄를 벌하는 모습으로 나옵니다.",
+      "why": "이어진 두 문장이 모두 '나옵니다'로 끝나고 '벌'도 겹쳐 같은 틀이 반복된다",
+      "direction": "지난 새 글: \"『변신 이야기』에는 자기 모습에 빠진 나르키소스에게 이 여신이 벌을 내리는 이야기가 나옵니다. 그리스 비극에서는 주로 신들 앞에서 오만하게 구는 죄를 벌하는 모습으로 나옵니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "오비디우스의 『변신 이야기』에서 이 여신은 자기 모습에 빠진 나르키소스에게 벌을 내렸다",
+      "scope": {
+       "who": "나르키소스",
+       "limit": "오비디우스의 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "신들 앞에서 오만하게 구는 죄를 벌하는 존재로 그려졌다",
+      "scope": {
+       "who": "그리스 비극 속의 이 여신",
+       "limit": "비극에서 주로 그렇게 나온다"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nemesis&action=raw",
+      "quote": "In Ovid's [[Metamorphoses]], Nemesis enacted divine retribution on [[Narcissus (mythology)|Narcissus]] for his vanity."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nemesis&action=raw",
+      "quote": "In the [[Greek tragedies]] Nemesis appears chiefly as the avenger of crime and the punisher of [[hubris]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "네메시스",
+      "Nemesis",
+      "숙적(힌트에서)"
+     ],
+     "paraphrase": [
+      "이길 수 없는 상대라는 뜻의 영어 단어가 된 이름"
+     ],
+     "claims": [
+      "나르키소스 벌은 모든 판본에서 이 여신이 내렸다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11545,
+    "status": "written",
+    "hint": "오비디우스의 『변신 이야기』에서 이 여신은 자기 모습에 빠진 나르키소스에게 벌을 내립니다. 그리스 비극에서는 주로 신들 앞에서 오만하게 군 자를 응징하는 모습으로 그려집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "오비디우스의 『변신 이야기』에서 이 여신은 자기 모습에 빠진 나르키소스에게 벌을 내립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그리스 비극에서는 주로 신들 앞에서 오만하게 군 자를 응징하는 모습으로 그려집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9006,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9006,
+    "hash": "cb5bbe6e09f7bd55",
+    "grade": 2,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "original": {
+     "question": "지구에서 가장 오래된 담수호이자 세계에서 가장 깊은 호수는 어디일까요?",
+     "answer": "바이칼호",
+     "also": [
+      "바이칼 호수",
+      "바이칼"
+     ],
+     "hint": "타타르어로 ‘풍요로운 호수’를 뜻하는 말에서 이름이 왔습니다.",
+     "explain": "바이칼호는 약 2,500만 년 전에 형성된 것으로 봅니다. 이곳에 사는 동물과 식물 가운데는 바이칼호에서만 볼 수 있는 종이 있습니다."
+    },
+    "answerScope": {
+     "kind": "호수",
+     "mustDistinguish": [
+      "탕가니카호 — 두 번째로 깊은 담수호(아프리카)",
+      "카스피해 — 더 넓지만 담수호가 아니다"
+     ],
+     "finalAnswers": [
+      "바이칼호",
+      "바이칼 호수",
+      "바이칼"
+     ]
+    },
+    "purpose": "이 답을 알면 지구의 담수와 시베리아의 자연을 이야기할 때 이 호수의 크기를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "가장 오래된 담수호 · 가장 깊은 호수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "약 2,500만 년 전 형성 · 이곳에만 사는 생물 종"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "바다가 아닌 이 민물 호수에",
+      "why": "'바다가 아닌'과 '민물'이 같은 말이고 질문의 '담수호'까지 되풀이한다. 눈에 잡혀야 할 것은 민물에 사는 물범이 이 호수에만 산다는 점이다",
+      "direction": "지난 새 글: \"'시베리아의 진주'라는 별명으로 불립니다. 바다가 아닌 이 민물 호수에 네르파라는 물범이 삽니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "'시베리아의 진주'라는 별명으로 불린다",
+      "scope": {
+       "who": "이 호수",
+       "limit": "별명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "민물에 사는 물범(네르파)이 이 호수에만 산다",
+      "scope": {
+       "who": "네르파 물범",
+       "limit": "이 호수의 고유종"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "지구의 얼지 않은 지표 담수 가운데 22~23%를 담고 있다",
+      "scope": {
+       "who": "지표의 담수",
+       "limit": "지표수만 · 빙하 · 지하수 제외"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Baikal&action=raw",
+      "quote": "The lake, nicknamed \"the Pearl of Siberia\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Baikal&action=raw",
+      "quote": "The [[Baikal seal]] or ''nerpa'' (''Pusa sibirica'') is endemic to Lake Baikal."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Baikal&action=raw",
+      "quote": "containing {{cvt|23615.39|km3|-1}} of water or 22–23% of the world's fresh [[surface water]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "바이칼호",
+      "바이칼 호수",
+      "바이칼",
+      "Baikal",
+      "바이칼물범"
+     ],
+     "paraphrase": [
+      "타타르어 풍요로운 호수"
+     ],
+     "claims": [
+      "지구 담수 전체의 20%라는 말(지표수만이다)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9006,
+    "status": "written",
+    "hint": "‘시베리아의 진주’라는 별명으로 불립니다. 네르파라는 민물 물범은 이 호수에만 삽니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘시베리아의 진주’라는 별명으로 불립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "네르파라는 민물 물범은 이 호수에만 삽니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1234,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1234,
+    "hash": "79b0be6c6299bfae",
+    "grade": 3,
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "original": {
+     "question": "1940년대에 베두인 양치기가 동굴 속 항아리에서 처음 발견한 고대 두루마리들입니다. 구약 성경의 책을 통째로 담은 사본 가운데 지금까지 남은 가장 오래된 것들이 들어 있는 이 유물은 무엇일까요?",
+     "answer": "사해문서",
+     "also": [
+      "사해 사본",
+      "사해 두루마리"
+     ],
+     "hint": "쿰란 일대 동굴 열한 곳에서 나왔으며, 이스라엘 박물관의 '책의 전당'에 보관돼 있습니다.",
+     "explain": "사해문서 가운데 네 점은 광고에 나오기도 했습니다. 네 점을 25만 달러에 사들인 뒤 예루살렘으로 가져왔습니다."
+    },
+    "answerScope": {
+     "kind": "고대 문서 묶음",
+     "mustDistinguish": [
+      "나그함마디 문서 — 이집트에서 나온 영지주의 문헌",
+      "알레포 코덱스 — 10세기의 책 꼴 사본"
+     ],
+     "finalAnswers": [
+      "사해문서",
+      "사해 사본",
+      "사해 두루마리",
+      "쿰란 문서"
+     ]
+    },
+    "purpose": "이 답을 알면 히브리 성경이 오랫동안 어떻게 전해졌는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 1940년대에 베두인 양치기가 동굴 속 항아리에서 처음 발견한 고대 두루마리들입니다. 구약 성경의 책을 통째로 담은 사본 가운데 지금까지 남은 가장 오래된 것들이 들어 있는 이 유물은 무엇일까요?"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "지금 글: 쿰란 일대 동굴 열한 곳에서 나왔으며, 이스라엘 박물관의 '책의 전당'에 보관돼 있습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "히브리 성경 본문이 기원전 2세기부터 대체로 안정되게 전해졌다는 것도 보여 주었습니다.",
+      "why": "재료의 범위는 마소라 본문 전통(지금의 히브리 성경으로 이어지는 본문)이고 이본이 적지 않았다는 점이 짝으로 붙어 있는데, 둘 다 빠져 히브리 성경 본문 전체가 안정됐다는 말로 넓어졌다",
+      "direction": "지난 새 글: \"이 발견 전에는 가장 오래된 히브리어 성경 사본이 10세기 것이었습니다. 사해문서는 그 연대를 1천 년 넘게 앞당겼습니다. 히브리 성경 본문이 기원전 2세기부터 대체로 안정되게 전해졌다는 것도 보여 주었습니다.\" — 검수 지적을 고쳐 다시(재료: F5)",
+      "uses": [
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "1946~47년 무렵 베두인 양치기가 동굴 속 항아리에 든 두루마리를 처음 발견했다",
+      "scope": {
+       "who": "베두인 양치기",
+       "limit": "처음 발견 · 1956년까지 발견이 이어짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "여러 성경 책 전체를 담은 것 가운데 지금까지 남은 가장 오래된 사본들이 들어 있다",
+      "scope": {
+       "who": "히브리 성경 등의 사본",
+       "limit": "기원전 3세기~기원후 1세기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "구리판으로 된 두루마리 하나에는 금은 보물을 숨긴 곳 목록이 적혀 있다",
+      "scope": {
+       "who": "구리 두루마리",
+       "limit": "한 점 · 1952년 3번 동굴"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "이 발견 전에는 가장 오래된 히브리어 성경 사본이 10세기 것이었는데, 그 연대를 1천 년 넘게 앞당겼다",
+      "scope": {
+       "who": "히브리어 성경 사본",
+       "limit": "히브리어 사본에 한함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "significance",
+      "text": "히브리 성경 본문이 기원전 2세기부터 대체로 놀랍도록 안정되게 전해졌음을 보여 주면서, 이본이 적지 않았던 것도 드러냈다",
+      "scope": {
+       "who": "마소라 본문 전통",
+       "limit": "표준화 전 시기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dead_Sea_Scrolls&action=raw",
+      "quote": "The shepherds discovered seven scrolls"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dead_Sea_Scrolls&action=raw",
+      "quote": "the Dead Sea Scrolls include the oldest surviving manuscripts of entire books"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Copper_Scroll&action=raw",
+      "quote": "The text is an inventory of 64 locations; 63 of which are treasures of gold and silver"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dead_Sea_Scrolls&action=raw",
+      "quote": "The Hebrew biblical manuscripts found among the Dead Sea Scrolls push that date back more than a millennium, to the 2nd century BCE."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dead_Sea_Scrolls&action=raw",
+      "quote": "showed that the Masoretic tradition was transmitted with remarkable overall stability from the 2nd century BCE onward"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사해문서",
+      "사해 사본",
+      "사해 두루마리",
+      "쿰란 문서",
+      "쿰란",
+      "사해",
+      "Qumran"
+     ],
+     "paraphrase": [
+      "소금 호수",
+      "죽음의 바다"
+     ],
+     "claims": [
+      "양치기가 돌을 던져 항아리 깨는 소리를 들었다는 이야기를 사실로 말하기",
+      "모든 성경 책이 다 나왔다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1234,
+    "status": "written",
+    "explain": "이 발견 전까지 가장 오래된 히브리어 성경 사본은 10세기 것이었는데, 사해문서가 그 연대를 1천 년 넘게 앞당겼습니다. 지금의 히브리 성경으로 이어지는 마소라 본문이 기원전 2세기부터 대체로 안정되게 전해졌다는 것도 보여 주었습니다. 한편 그와 내용이 다른 이본이 적지 않았다는 사실도 드러났습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "이 발견 전까지 가장 오래된 히브리어 성경 사본은 10세기 것이었는데, 사해문서가 그 연대를 1천 년 넘게 앞당겼습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "지금의 히브리 성경으로 이어지는 마소라 본문이 기원전 2세기부터 대체로 안정되게 전해졌다는 것도 보여 주었습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "한편 그와 내용이 다른 이본이 적지 않았다는 사실도 드러났습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5586,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5586,
+    "hash": "a57f76f204319dfd",
+    "grade": 2,
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "original": {
+     "question": "티베트 불교 지도자의 칭호로, 제14대가 인도에서 망명 생활을 하며 1989년 노벨평화상을 받은 것으로 알려진 이름은 무엇일까요?",
+     "answer": "달라이 라마",
+     "also": [],
+     "hint": "1578년 몽골의 알탄 칸이 소남 갸초에게 처음 준 칭호입니다.",
+     "explain": "앞선 두 승려에게도 사후에 같은 칭호가 붙어 소남 갸초는 제3대가 됐습니다. 제4대 욘텐 갸초는 알탄 칸의 증손자인 몽골인이었습니다."
+    },
+    "answerScope": {
+     "kind": "티베트 불교 지도자의 칭호",
+     "mustDistinguish": [
+      "판첸 라마 — 또 다른 환생 계보의 칭호",
+      "카르마파 — 다른 종파의 환생 지도자"
+     ],
+     "finalAnswers": [
+      "달라이 라마"
+     ]
+    },
+    "purpose": "이 답을 알면 티베트 지도자의 자리가 어떻게 이어지는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "티베트 불교 칭호 · 14대 · 인도 망명 · 1989년 노벨평화상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "앞선 두 승려에게 사후 추증 · 소남 갸초가 3대 · 4대는 몽골인"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "망명 전까지는 티베트 라싸의 포탈라궁을 거처로 삼았습니다.",
+      "why": "앞 문장은 대를 잇는 자리 일반인데 '망명 전까지는'은 14대의 일이라 누가, 누구의 망명 전까지인지 분명하지 않다",
+      "direction": "지난 새 글: \"이 지도자가 세상을 떠나면 다시 태어난다고 믿고, 그 환생을 찾아 자리를 잇게 합니다. 망명 전까지는 티베트 라싸의 포탈라궁을 거처로 삼았습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "포탈라궁을 거처로 삼았습니다",
+      "why": "재료는 겨울 거처로 알려졌다고 한정하는데 한정 없이 거처라고 했고, 언제부터인지(제5대 때 짓기 시작)도 빠졌다",
+      "direction": "지난 새 글: \"이 지도자가 세상을 떠나면 다시 태어난다고 믿고, 그 환생을 찾아 자리를 잇게 합니다. 망명 전까지는 티베트 라싸의 포탈라궁을 거처로 삼았습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 지위는 세상을 떠난 지도자가 다시 태어난다고 믿고 그 환생을 찾아 잇는다",
+      "scope": {
+       "who": "이 칭호의 계승",
+       "limit": "티베트 불교의 믿음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "라싸의 포탈라궁은 제5대 때인 1645년 짓기 시작해 거처가 됐다",
+      "scope": {
+       "who": "역대 이 지위의 거처",
+       "limit": "1959년 망명 전까지의 겨울 거처로 알려짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%AC%EB%9D%BC%EC%9D%B4_%EB%9D%BC%EB%A7%88&action=raw",
+      "quote": "달라이 라마가 죽은 뒤에 차기의 달라이 라마가 다시 환생하였다고 믿는다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dalai_Lama&action=raw",
+      "quote": "In 1645, the Great Fifth began the construction of the [[Potala Palace]] in Lhasa."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "달라이 라마",
+      "Dalai",
+      "라마(힌트에서)"
+     ],
+     "paraphrase": [
+      "바다 같은 스승",
+      "큰 바다 · 스승"
+     ],
+     "claims": [
+      "환생이 사실이라는 말",
+      "중국 정부의 계승 문제를 한쪽 주장으로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5586,
+    "status": "written",
+    "hint": "티베트 불교에서는 이 지도자가 세상을 떠나면 다시 태어난다고 믿고, 그 환생을 찾아 자리를 잇게 합니다. 제5대 때인 1645년에 짓기 시작한 라싸의 포탈라궁은 1959년 제14대가 망명하기 전까지 역대 지도자의 겨울 거처였다고 알려져 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "티베트 불교에서는 이 지도자가 세상을 떠나면 다시 태어난다고 믿고, 그 환생을 찾아 자리를 잇게 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "제5대 때인 1645년에 짓기 시작한 라싸의 포탈라궁은 1959년 제14대가 망명하기 전까지 역대 지도자의 겨울 거처였다고 알려져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12677,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12677,
+    "hash": "fb6bc67a374b7058",
+    "grade": 3,
+    "path": "자연과학 > 물리 > 현대 물리",
+    "original": {
+     "question": "물체의 양쪽에 작용하는 중력이 크게 달라 블랙홀 근처의 물체가 길고 가늘게 늘어나는 현상은 무엇일까요?",
+     "answer": "스파게티화",
+     "also": [
+      "국수 효과"
+     ],
+     "hint": "스티븐 호킹은 책에서 가상의 우주비행사가 머리끝부터 발끝까지 어떤 음식처럼 늘어난다고 빗댔습니다. 그 음식이 이 현상의 이름에 들어 있습니다.",
+     "explain": "스파게티화는 블랙홀에 닿는 경계에서 반드시 체감하는 일은 아닙니다. 초대질량 블랙홀에서는 우주비행사가 큰 조석력을 느끼지 못한 채 사건의 지평선을 넘어갈 수도 있습니다."
+    },
+    "answerScope": {
+     "kind": "블랙홀 근처에서 물체가 늘어나는 현상의 이름",
+     "mustDistinguish": [
+      "조석력 — 원인이 되는 힘 이름이지 늘어나는 현상의 이름이 아니다"
+     ],
+     "finalAnswers": [
+      "스파게티화",
+      "국수 효과"
+     ]
+    },
+    "purpose": "이 답을 알면 블랙홀에 가까이 간 물체가 어떻게 되는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "양쪽 중력 차이 · 블랙홀 근처 · 길고 가늘게 늘어남"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 스티븐 호킹은 책에서 가상의 우주비행사가 머리끝부터 발끝까지 어떤 음식처럼 늘어난다고 빗댔습니다. 그 음식이 이 현상의 이름에 들어 있습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "반면 은하 중심에 있는 것 같은 초대질량 블랙홀에서는",
+      "why": "'있는 것 같은'이 '은하 중심에 있는 듯한'(추측)으로 읽혀 견주는 대상이 흐려진다. '은하 중심의 블랙홀 같은'이라는 뜻이 바로 읽혀야 한다",
+      "direction": "지난 새 글: \"질량이 별만 한 블랙홀에서는 사건의 지평선에 닿기 전에 스파게티화가 일어납니다. 반면 은하 중심에 있는 것 같은 초대질량 블랙홀에서는 몸이 부서지는 지점이 사건의 지평선 안쪽입니다. 그래서 우주비행사가 큰 힘을 못 느낀 채 지평선을 넘을 수도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 현상은 극단적인 조석력의 결과다",
+      "scope": {
+       "who": "블랙홀 근처의 물체",
+       "limit": "중력 차이가 아주 큰 곳"
+      },
+      "certainty": "fact",
+      "causal": "문서: 부위마다 중력 크기가 크게 달라서",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "달이나 태양이 지구 곳곳을 당기는 힘의 차이도 조석력으로 설명한다",
+      "scope": {
+       "who": "지구와 달·태양",
+       "limit": "원리가 같다는 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "호킹은 책에서 가상의 우주비행사가 머리끝부터 발끝까지 음식처럼 늘어난다는 비유를 써 이 이름이 널리 알려졌다(이름이 음식에서 옴)",
+      "scope": {
+       "who": "이 현상의 이름",
+       "limit": "이름 자체는 그 전부터 쓰였다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "은하 중심 같은 초대질량 블랙홀에서는 몸이 부서지는 지점이 사건의 지평선 안쪽이라, 우주비행사가 큰 힘을 못 느낀 채 지평선을 넘을 수 있다",
+      "scope": {
+       "who": "초대질량 블랙홀",
+       "limit": "질량이 아주 큰 블랙홀"
+      },
+      "certainty": "fact",
+      "causal": "문서: 부서지는 지점이 블랙홀 질량에 따라 달라서",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "별 질량 블랙홀에서는 지평선에 닿기 전에 먼저 늘어난다",
+      "scope": {
+       "who": "별 질량 블랙홀",
+       "limit": "견줌용"
+      },
+      "certainty": "fact",
+      "causal": "문서: 지평선에서 시공간 곡률이 훨씬 커서",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EC%88%98%ED%9A%A8%EA%B3%BC&action=raw",
+      "quote": "극단적인 [[조석력]]에 의한 결과이며"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A1%B0%EC%84%9D%EB%A0%A5&action=raw",
+      "quote": "달 또는 태양의 지구 표면에 대한 중력이 차이나는 것은 조석력 때문이라고 알려져 있다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EC%88%98%ED%9A%A8%EA%B3%BC&action=raw",
+      "quote": "[[스티븐 호킹]]이 《[[시간의 역사]]》에서 가상의 [[우주비행사]]가"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spaghettification&action=raw",
+      "quote": "As a result, an astronaut may cross the event horizon without noticing any significant tidal forces."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spaghettification&action=raw",
+      "quote": "the tidal forces would cause the astronaut to undergo spaghettification before the event horizon."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스파게티화",
+      "국수 효과",
+      "스파게티",
+      "국수",
+      "파스타",
+      "면발",
+      "spaghetti",
+      "noodle"
+     ],
+     "paraphrase": [
+      "가늘고 긴 이탈리아 음식",
+      "후루룩 먹는 긴 음식",
+      "포크에 감아 먹는 음식"
+     ],
+     "claims": [
+      "호킹이 이 이름을 처음 지었다",
+      "모든 블랙홀에서 지평선 밖에서 늘어난다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12677,
+    "status": "written",
+    "explain": "질량이 별만 한 블랙홀에서는 사건의 지평선에 닿기 전에 스파게티화가 일어납니다. 반면 은하 중심의 블랙홀처럼 질량이 아주 큰 초대질량 블랙홀에서는 몸이 부서지는 지점이 사건의 지평선 안쪽에 있습니다. 그래서 우주비행사가 큰 힘을 못 느낀 채 지평선을 넘을 수도 있습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "질량이 별만 한 블랙홀에서는 사건의 지평선에 닿기 전에 스파게티화가 일어납니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "반면 은하 중심의 블랙홀처럼 질량이 아주 큰 초대질량 블랙홀에서는 몸이 부서지는 지점이 사건의 지평선 안쪽에 있습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "그래서 우주비행사가 큰 힘을 못 느낀 채 지평선을 넘을 수도 있습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5107,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5107,
+    "hash": "597c58f042c0fc7a",
+    "grade": 2,
+    "path": "자연과학 > 식물 > 나무",
+    "original": {
+     "question": "껍질에 칼집을 내면 흐르는 하얀 라텍스를 모아 이용하는 나무로, 영국의 탐험가 헨리 위컴이 아마존의 씨앗을 큐 식물원에 보낸 나무는 무엇일까요?",
+     "answer": "고무나무",
+     "also": [
+      "파라고무나무"
+     ],
+     "hint": "이 나무에서 얻은 재료는 타이어와 구두창 같은 물건에 쓰입니다.",
+     "explain": "헨리 포드는 자동차 생산에 쓸 고무를 얻으려고 1928년 고무나무의 고향인 아마존에 포르들란지아를 세웠습니다. 재배 사업은 실패해 도시는 1934년 버려졌습니다. 아마존에서 고무나무를 기르는 데에는 이 지역에 자생하는 곰팡이가 일으키는 잎마름병도 큰 걸림돌이었습니다."
+    },
+    "answerScope": {
+     "kind": "라텍스를 얻는 나무",
+     "mustDistinguish": [
+      "인도고무나무 — 실내 화분 식물. 큐 식물원에 간 씨앗은 아마존의 나무"
+     ],
+     "finalAnswers": [
+      "고무나무",
+      "파라고무나무"
+     ]
+    },
+    "purpose": "이 답을 알면 타이어 같은 물건의 원료가 어디서 오는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "칼집 · 하얀 라텍스 · 위컴이 씨앗을 큐 식물원에 보냄"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 이 나무에서 얻은 재료는 타이어와 구두창 같은 물건에 쓰입니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "농장의 중심이 포르들란지아에서 벨테라로 옮겨졌습니다",
+      "why": "'포르들란지아'와 '벨테라'가 앞에서 한 번도 소개되지 않고 마지막 문장에 갑자기 나와, 처음 보는 사람은 무엇에서 무엇으로 옮겼는지 알 수 없다. 첫 문장에서 두 농장의 이름을 밝혀야 한다",
+      "direction": "지난 새 글: \"자동차 회사 포드는 1928년부터 1945년까지 브라질 아마존에 농장을 두고 고무나무 재배를 시도했습니다. 농장은 여러 해 동안 잎병과 해충에 시달렸습니다. 1934년 무렵에는 농장의 중심이 포르들란지아에서 벨테라로 옮겨졌습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "여기서 얻는 재료는 타이어와 구두창 따위에 쓰인다",
+      "scope": {
+       "who": "천연 원료",
+       "limit": "대표 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1839년 찰스 굿이어가 황을 섞어 가열하는 가공법을 다시 개발해 쓰임이 넓어졌다(선택)",
+      "scope": {
+       "who": "원료 가공",
+       "limit": "황 가공"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "포드는 1928년부터 1945년까지 브라질에서 포르들란지아와 벨테라 농장을 운영하며 재배를 시도했다",
+      "scope": {
+       "who": "포드사의 브라질 농장",
+       "limit": "1928~1945"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1934년 무렵 포르들란지아는 버려진 것이 아니라 농장의 중심이 벨테라로 옮겨졌다",
+      "scope": {
+       "who": "포르들란지아",
+       "limit": "박물관의 서술(버려졌다는 문서도 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "1933년까지 여러 해 잎병과 해충에 시달렸고, 공격자 가운데에는 치명적인 잎 곰팡이가 있었다",
+      "scope": {
+       "who": "아마존 농장",
+       "limit": "포드 농장의 사례"
+      },
+      "certainty": "fact",
+      "causal": "문서: 잎병과 해충 때문에 변화가 필요해짐",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EC%97%B0%EA%B3%A0%EB%AC%B4&action=raw",
+      "quote": "타이어에도 쓰이고 있다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Natural_rubber&action=raw",
+      "quote": "[[Charles Goodyear]] redeveloped [[sulfur vulcanization|vulcanization]] in 1839"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/brazilian-rubber-plantations",
+      "quote": "From 1928-1945, the Ford Motor Company built the Fordlandia and Belterra plantations"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/brazilian-rubber-plantations",
+      "quote": "Fordlandia was not abandoned, but the major operations of the plantation were transferred to Belterra."
+     },
+     {
+      "id": "S5",
+      "url": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/brazilian-rubber-plantations",
+      "quote": "By 1933, after years of trouble with leaf diseases and pests, it was clear that changes were needed."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고무나무",
+      "파라고무나무",
+      "고무",
+      "파라",
+      "rubber",
+      "러버"
+     ],
+     "paraphrase": [
+      "탄력 있는 재료를 주는 나무",
+      "지우개의 원료가 되는 나무"
+     ],
+     "claims": [
+      "1934년에 도시가 버려지고 사업이 끝났다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5107,
+    "status": "written",
+    "explain": "자동차 회사 포드는 1928년부터 1945년까지 브라질 아마존의 두 농장, 포르들란지아와 벨테라에서 고무나무를 기르려 했습니다. 농장은 1933년까지 여러 해 동안 잎병과 해충에 시달렸습니다. 1934년 무렵에는 사업의 중심이 포르들란지아에서 벨테라로 옮겨졌습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "자동차 회사 포드는 1928년부터 1945년까지 브라질 아마존의 두 농장, 포르들란지아와 벨테라에서 고무나무를 기르려 했습니다.",
+       "f": [
+        "F3",
+        "F5"
+       ]
+      },
+      {
+       "s": "농장은 1933년까지 여러 해 동안 잎병과 해충에 시달렸습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "1934년 무렵에는 사업의 중심이 포르들란지아에서 벨테라로 옮겨졌습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 10026,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10026,
+    "hash": "139c2b1894a79316",
+    "grade": 2,
+    "path": "한국 > 한국 전통문화·풍습 > 명절·세시풍속",
+    "original": {
+     "question": "설날과 추석에 조상에게 지내는 제사를 무엇이라고 할까요?",
+     "answer": "차례",
+     "also": [
+      "명절 차례",
+      "절사",
+      "차사",
+      "채사"
+     ],
+     "hint": "『주자가례』에서는 상에 술 한 잔과 차 한 잔, 과일 한 쟁반을 올리도록 했습니다.",
+     "explain": "차례라는 이름은 상에 차를 올리던 풍습에서 왔습니다. 기일에 지내는 기제는 늦은 밤에 올리는 데 비해 차례는 오전에 지냈습니다."
+    },
+    "answerScope": {
+     "kind": "명절에 지내는 제사 이름",
+     "mustDistinguish": [
+      "기제 — 돌아가신 날에 지내는 제사(차례는 명절 아침)",
+      "성묘 — 무덤을 찾아가는 일"
+     ],
+     "finalAnswers": [
+      "차례",
+      "명절 차례",
+      "절사",
+      "차사",
+      "채사",
+      "다례"
+     ]
+    },
+    "purpose": "이 답을 알면 설·추석 아침 상차림의 뜻을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "설날·추석에 조상에게 지내는 제사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름이 차 올리던 풍습에서 옴 · 기제는 늦은 밤, 차례는 오전"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "아침 상에",
+      "why": "‘아침상’은 한 낱말이라 붙여 써야 한다",
+      "direction": "지난 새 글: \"집안 풍습에 따라 아침 상에 밥과 국 대신 설에는 떡국을, 추석에는 송편을 올립니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "집안 풍습에 따라 밥과 국 대신 설에는 떡국을, 추석에는 송편을 올린다",
+      "scope": {
+       "who": "설·추석 아침의 상",
+       "limit": "가풍에 따라 — 모든 집이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "설날과 추석에 아침 일찍 지내는 약식 제사다",
+      "scope": {
+       "who": "가정에서",
+       "limit": "약식 — 질문과 겹치므로 아침 장면만"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B0%A8%EB%A1%80&action=raw",
+      "quote": "밥과 국 대신 설에는 [[떡국]]을, 추석에는 [[송편]]을"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B0%A8%EB%A1%80&action=raw",
+      "quote": "[[설날]]과 [[추석]]에 아침 일찍이 지내는 약식"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "차례",
+      "명절 차례",
+      "절사",
+      "차사",
+      "채사",
+      "다례",
+      "차",
+      "다(茶)"
+     ],
+     "paraphrase": [
+      "차를 올린다는 말",
+      "순서를 뜻하는 말과 소리가 같다",
+      "줄을 설 때 지키는 순번"
+     ],
+     "claims": [
+      "모든 집이 떡국·송편을 올린다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10026,
+    "status": "written",
+    "hint": "집안 풍습에 따라 아침상에 밥과 국 대신 설에는 떡국을, 추석에는 송편을 올립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "집안 풍습에 따라 아침상에 밥과 국 대신 설에는 떡국을, 추석에는 송편을 올립니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11129,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11129,
+    "hash": "68cbd00f497a826d",
+    "grade": 3,
+    "path": "한국 > 한국사 > 개항기·일제강점기",
+    "original": {
+     "question": "조선 시대 영남에서 만 명에 가까운 사람들이 뜻을 모아 임금에게 올린 상소를 무엇이라고 할까요?",
+     "answer": "만인소",
+     "also": [
+      "영남 만인소"
+     ],
+     "hint": "철종 때 올라온 것 가운데 길이가 99미터를 넘는 상소문도 있습니다.",
+     "explain": "만인소에 담긴 청원은 시대마다 달랐습니다. 철종 때 유생 이휘병이 앞장선 상소에서는 사도세자의 지위를 사후에 높여 달라고 청했고, 이만손을 중심으로 올린 상소에서는 조정의 개화 정책에 반대했습니다."
+    },
+    "answerScope": {
+     "kind": "상소 이름",
+     "mustDistinguish": [
+      "상소 — 일반 이름(만 명 규모라는 것이 가름)",
+      "통문 — 선비끼리 돌린 알림글"
+     ],
+     "finalAnswers": [
+      "만인소",
+      "영남 만인소"
+     ]
+    },
+    "purpose": "이 답을 알면 조선 선비들의 집단 청원을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "조선 영남의 만 명 가까운 사람이 뜻 모아 올린 상소"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "철종 때 이휘병의 사도세자 지위 청원 · 이만손의 개화 정책 반대"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "1855년에 올린 한 점은",
+      "why": "‘한 점’이 무엇의 한 점인지 앞말이 없다(질문에도 ‘한 점’을 받을 말이 분명하지 않다)",
+      "direction": "지난 새 글: \"1855년에 올린 한 점은 폭 1.11m에 길이가 96.5m나 되는 긴 두루마리입니다. 그 두루마리에는 함께한 사람들의 이름이 올라 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-겹침",
+      "text": "그 두루마리에는 함께한 사람들의 이름이 올라 있습니다.",
+      "why": "질문의 ‘많은 사람이 뜻을 모아 올린 상소’를 다시 말할 뿐 새 단서가 없다",
+      "direction": "지난 새 글: \"1855년에 올린 한 점은 폭 1.11m에 길이가 96.5m나 되는 긴 두루마리입니다. 그 두루마리에는 함께한 사람들의 이름이 올라 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "사도세자 추존 상소는 폭 1.11m, 길이 96.5m의 긴 두루마리다",
+      "scope": {
+       "who": "철종 때(1855) 사도세자 추존 상소 한 점",
+       "limit": "그 한 점의 크기 — 다른 것(1884 복제개혁 반대 100.36m)과 섞지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 두루마리에는 1만 94명이 이름을 함께 올렸다",
+      "scope": {
+       "who": "사도세자 추존 상소 한 점",
+       "limit": "그 한 점의 수"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "1792년부터 19세기 말까지 모두 7차례 이어졌다",
+      "scope": {
+       "who": "영남 선비들의 이런 상소 운동",
+       "limit": "보도 기준 7차례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.imaeil.com/page/view/2018053108563441218",
+      "quote": "폭 1.11m, 길이 96.5m, 무게 16.6kg이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.imaeil.com/page/view/2018053108563441218",
+      "quote": "1만94명이 연명한 상소로"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.imaeil.com/page/view/2018053108563441218",
+      "quote": "19세기 말까지 모두 7차례 진행됐다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "만인소",
+      "영남 만인소",
+      "만인",
+      "萬人",
+      "소(疏)"
+     ],
+     "paraphrase": [
+      "만 사람의 상소",
+      "만 명의 청원"
+     ],
+     "claims": [
+      "길이 99m 이상",
+      "일곱 번 모두의 길이·인원",
+      "해설의 사도세자 · 개화 반대 내용을 힌트로 가져오기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11129,
+    "status": "written",
+    "hint": "이 상소는 1792년부터 19세기 말까지 모두 일곱 차례 이어졌습니다. 그 가운데 1855년에 올린 상소문은 폭 1.11m에 길이가 96.5m나 되는 긴 두루마리입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 상소는 1792년부터 19세기 말까지 모두 일곱 차례 이어졌습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그 가운데 1855년에 올린 상소문은 폭 1.11m에 길이가 96.5m나 되는 긴 두루마리입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 4495,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4495,
+    "hash": "44ae2bff6e198e6d",
+    "grade": 3,
+    "path": "한국 > 한국어·한글 > 속담·관용어",
+    "original": {
+     "question": "조선 시대 귀양지였으며, 우리나라에서 가장 험한 산골로 일컬어지던 북녘의 두 고을을 합쳐 부르는 네 글자 말은 무엇일까요?",
+     "answer": "삼수갑산",
+     "also": [],
+     "hint": "어떤 고통을 겪더라도 할 말은 하겠다고 벼를 때 흔히 ‘○○○○을 갈지언정’이라고 합니다.",
+     "explain": "두 고을은 1954년 10월 량강도에 편입됐습니다."
+    },
+    "answerScope": {
+     "kind": "두 고을 이름을 합친 네 글자 말",
+     "mustDistinguish": [
+      "산수갑산 — 잘못 쓰는 꼴",
+      "개마고원 — 지형 이름이며 두 고을이 아님"
+     ],
+     "finalAnswers": [
+      "삼수갑산"
+     ]
+    },
+    "purpose": "이 답을 알면 최악의 처지도 무릅쓰겠다는 관용 표현을 들을 때 그 뜻을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "조선 시대 귀양지, 가장 험한 산골로 일컬어진 북녘 두 고을을 합쳐 부르는 네 글자"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 어떤 고통을 겪더라도 할 말은 하겠다고 벼를 때 흔히 ‘○○○○을 갈지언정’이라고 합니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "국가기록원 소식지에 따르면, … 사람이 많았다고 합니다",
+      "why": "출처를 앞세운 보도투에 ‘~고 합니다’까지 겹침. 가장 두려워한 유배지였다는 고리가 빠져 죽은 사람 이야기가 이 말의 뜻으로 이어지지 않음",
+      "direction": "지난 새 글: \"국가기록원 소식지에 따르면, 삼수와 갑산에 유배된 신하 가운데는 얼어 죽거나 호랑이에게 물려 간 사람이 많았다고 합니다. 고산 윤선도도 이곳에서 유배 생활을 했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "어떤 고통을 겪더라도, 죽기를 각오하고 할 말은 하겠다는 뜻으로 이 말을 넣어 ‘○○○○을 갈지언정’이라고 흔히 말한다",
+      "scope": {
+       "who": "이 말을 쓰는 화자",
+       "limit": "관용 표현"
+      },
+      "certainty": "fact",
+      "causal": "바로 이 일대의 극한(極寒)에서 비롯되었다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "삼수와 갑산은 산세가 험하고 추위가 혹독해 얼어 죽거나 호랑이에게 물려 가는 신하가 많았다고 하며, 가장 두려워하는 유배지였다",
+      "scope": {
+       "who": "조선 시대 유배된 신하",
+       "limit": "국가기록원 소식지의 서술 · 조선 시대"
+      },
+      "certainty": "claim",
+      "causal": "산세가 험하고 혹한이어서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "고산 윤선도도 이곳에서 유배 생활을 했다",
+      "scope": {
+       "who": "윤선도",
+       "limit": "조선 시대 한 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://theme.archives.go.kr/next/pages/new_newsletter/2017/html/vol_70/sub02.html",
+      "quote": "‘삼수갑산( 三水甲山 )을 갈지언정 …’이라는 표현을 흔히 쓰는데, 바로 이 일대의 극한( 極寒 )에서 비롯되었다"
+     },
+     {
+      "id": "S2",
+      "url": "https://theme.archives.go.kr/next/pages/new_newsletter/2017/html/vol_70/sub02.html",
+      "quote": "삼수와 갑산은 워낙 산세가 험하고 혹한이어서 많은 신료들이 동사하거나 호랑이에게 잡아먹혀 가장 두려워하는 유배지였다"
+     },
+     {
+      "id": "S3",
+      "url": "https://theme.archives.go.kr/next/pages/new_newsletter/2017/html/vol_70/sub02.html",
+      "quote": "고산 윤선도도 삼수갑산에서 유배생활을 했다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "삼수갑산",
+      "삼수",
+      "갑산",
+      "산수갑산"
+     ],
+     "paraphrase": [
+      "세 물줄기와 으뜸가는 산",
+      "두 고을 이름을 풀어 쓴 말"
+     ],
+     "claims": [
+      "장진의 옛 이름이 삼수갑산이라는 말",
+      "김소월이 이곳에 다녀왔다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4495,
+    "status": "written",
+    "explain": "삼수와 갑산은 산세가 험하고 추위가 혹독해, 조선의 신하들이 가장 두려워하는 유배지로 꼽혔습니다. 이곳에서 얼어 죽거나 호랑이에게 물려 간 신하도 많았다고 합니다. 고산 윤선도도 삼수갑산에서 유배 생활을 했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "삼수와 갑산은 산세가 험하고 추위가 혹독해, 조선의 신하들이 가장 두려워하는 유배지로 꼽혔습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이곳에서 얼어 죽거나 호랑이에게 물려 간 신하도 많았다고 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "고산 윤선도도 삼수갑산에서 유배 생활을 했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13012,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13012,
+    "hash": "e5b898128c41c3b1",
+    "grade": 2,
+    "path": "한국 > 한국어·한글 > 말 유래",
+    "original": {
+     "question": "손님이 자리에 앉지 않고 잔을 비우는 것이 관례였던 옛 주점을 무엇이라고 할까요?",
+     "answer": "선술집",
+     "also": [],
+     "hint": "이 말의 짜임은 서서 하는 굿을 가리키는 ‘선굿’이나 서서 하는 절을 가리키는 ‘선절’과 같습니다.",
+     "explain": "선술집이라는 말은 민태원의 1920년 소설 ‘부평초’에서 처음 확인됩니다."
+    },
+    "answerScope": {
+     "kind": "옛 술집의 종류 이름",
+     "mustDistinguish": [
+      "주막 — 잠자리도 내주는 길가 집",
+      "목로주점 — 목로를 차려 놓고 술을 파는 집(한 사전 · 위키는 같은 것으로 적음)",
+      "대폿집 — 큰 잔술을 파는 집이며 서서 마시는 관례와 별개"
+     ],
+     "finalAnswers": [
+      "선술집"
+     ]
+    },
+    "purpose": "이 답을 알면 옛 글이나 드라마의 술청 앞 술자리 장면을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "손님이 앉지 않고 잔을 비우는 것이 관례였던 옛 주점"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1920년 민태원 소설 부평초에서 처음 확인"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "술을 따라 놓으면, 손님은 … 일본에서는 이런 곳을",
+      "why": "‘따라 놓으면’이 조건처럼 읽히고, 앞 문장에 술집이나 장소가 없어 ‘이런 곳’이 가리키는 말이 없음",
+      "direction": "지난 새 글: \"널빤지로 만든 긴 탁자에 술을 따라 놓으면, 손님은 그 탁자 앞에서 술을 마셨습니다. 일본에서는 이런 곳을 ‘타치노미’라고 합니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "일본에서는 이런 곳을 ‘타치노미’라고 합니다",
+      "why": "재료는 타치노미가 이 술집과 같은 꼴이라고만 함. 지금 문장은 긴 탁자에 술을 따라 놓는 곳을 타치노미라 부른다고 새로 정의함",
+      "direction": "지난 새 글: \"널빤지로 만든 긴 탁자에 술을 따라 놓으면, 손님은 그 탁자 앞에서 술을 마셨습니다. 일본에서는 이런 곳을 ‘타치노미’라고 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "술청은 술집에서 술을 따라 놓는 널빤지로 만든 긴 탁자이며, 손님은 그 앞에서 술을 마신다",
+      "scope": {
+       "who": "이 술집의 모습",
+       "limit": "사전의 술청 풀이와 위키의 술집 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "일본의 타치노미가 같은 꼴의 술집이다",
+      "scope": {
+       "who": "일본의 술집",
+       "limit": "위키 사진 설명 한 줄"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%A0%EC%B2%AD",
+      "quote": "술집에서 술을 따라 놓는 널빤지로 만든 긴 탁자. 또는 그런 탁자를 두고 술을 마실 수 있게 한 곳."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A0%EC%88%A0%EC%A7%91&action=raw",
+      "quote": "일본의 선술집(타치노미)."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "선술집",
+      "선술",
+      "서서",
+      "선 채",
+      "서다",
+      "목로주점"
+     ],
+     "paraphrase": [
+      "서서 마시는 술집",
+      "일어선 채 잔을 비우는 곳",
+      "입석 술집"
+     ],
+     "claims": [
+      "서서 마시는 것이 법이었다",
+      "타치노미가 조선에서 건너갔다"
+     ]
+    },
+    "short": [
+     "hint: 목로주점은 사전 · 위키가 거의 같은 술집으로 적음 — 인정 답에 넣을지는 가름 몫, 힌트에는 쓰지 않는다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13012,
+    "status": "written",
+    "hint": "이 술집에는 술을 따라 놓는 ‘술청’이라는 긴 널빤지 탁자가 있었고, 손님은 그 앞에서 술을 마셨습니다. 일본의 ‘타치노미’도 같은 꼴의 술집입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 술집에는 술을 따라 놓는 ‘술청’이라는 긴 널빤지 탁자가 있었고, 손님은 그 앞에서 술을 마셨습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "일본의 ‘타치노미’도 같은 꼴의 술집입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1043,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1043,
+    "hash": "c94dbaa18ce642ff",
+    "grade": 1,
+    "path": "한국 > 한국어·한글 > 사자성어",
+    "original": {
+     "question": "장작 위에 눕고 쓴 쓸개를 맛보며, 복수나 목표를 위해 고난을 참고 견딘다는 사자성어는 무엇일까요?",
+     "answer": "와신상담",
+     "also": [],
+     "hint": "월나라 왕 구천이 오왕 부차에게 충실한 신하처럼 보이며 20년을 기다린 고사와 이어집니다.",
+     "explain": "와신상담의 고사에서 구천은 끝내 부차를 죽이고 오나라를 합병했습니다."
+    },
+    "answerScope": {
+     "kind": "사자성어",
+     "mustDistinguish": [
+      "절치부심 — 이를 갈며 속을 썩임(장작 · 쓸개 없음)",
+      "권토중래 — 실패 뒤 다시 일어섬"
+     ],
+     "finalAnswers": [
+      "와신상담"
+     ]
+    },
+    "purpose": "이 답을 알면 설욕을 위해 고생을 견딘 사람을 두고 하는 말을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "장작 위에 눕고 쓸개를 맛봄, 복수나 목표를 위해 고난을 견딤"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "구천이 끝내 부차를 죽이고 오나라를 합병"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "비슷하게 분함을 품는 말로는",
+      "why": "말이 분함을 품는 꼴이 되어 주어와 서술이 맞지 않는 어색한 표현",
+      "direction": "지난 새 글: \"지난번에 진 상대를 꼭 이기겠다고 벼르며 힘든 시간을 버틸 때 쓰는 말입니다. 비슷하게 분함을 품는 말로는 이를 갈며 속을 썩인다는 ‘절치부심’이 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "비슷하게 분함을 품는 말로 절치부심이 있으며, 몹시 분해 이를 갈며 속을 썩인다는 뜻이다",
+      "scope": {
+       "who": "절치부심",
+       "limit": "사전 풀이 · 두 말이 완전히 같은 뜻은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "원수를 갚거나 마음먹은 일을 이루려고 괴로움을 참고 견딜 때 쓴다",
+      "scope": {
+       "who": "이 말의 쓰임",
+       "limit": "복수뿐 아니라 목표에도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A0%88%EC%B9%98%EB%B6%80%EC%8B%AC",
+      "quote": "몹시 분하여 이를 갈며 속을 썩임."
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%99%80%EC%8B%A0%EC%83%81%EB%8B%B4",
+      "quote": "원수를 갚거나 마음먹은 일을 이루기 위하여 온갖 어려움과 괴로움을 참고 견딤을 비유적으로 이르는 말"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "와신상담",
+      "와신",
+      "상담",
+      "섶",
+      "쓸개",
+      "장작",
+      "눕"
+     ],
+     "paraphrase": [
+      "섶에 눕고 쓸개를 핥는다",
+      "딱딱한 잠자리와 쓴맛"
+     ],
+     "claims": [
+      "구천이 20년을 기다렸다",
+      "절치부심과 뜻이 완전히 같다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1043,
+    "status": "written",
+    "hint": "지난번에 진 상대를 꼭 이기겠다고 벼르며 힘든 시간을 버틸 때 쓰는 말입니다. 비슷한 말로는 몹시 분해 이를 갈며 속을 썩인다는 뜻의 ‘절치부심’이 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "지난번에 진 상대를 꼭 이기겠다고 벼르며 힘든 시간을 버틸 때 쓰는 말입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "비슷한 말로는 몹시 분해 이를 갈며 속을 썩인다는 뜻의 ‘절치부심’이 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
