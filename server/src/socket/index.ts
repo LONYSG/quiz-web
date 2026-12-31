@@ -1572,8 +1572,6 @@ function returnToLobby(room: NonNullable<ReturnType<typeof getRoom>>): void {
   for (const p of room.players.values()) p.score = 0;
   // ★ 직전 설정 복원 (Q-31)
   if (room.lastGameSettings) room.settings = { ...room.lastGameSettings };
-  // ★ R178 — 게임 중에 방장 · 설정이 바뀌었으면 봇은 여기서 나간다(다시 하기도 이 길을 지난다)
-  settleBot(room);
 
   console.log(
     `[game] ${room.id} 로비로 복귀` +
@@ -1591,6 +1589,8 @@ function returnToLobby(room: NonNullable<ReturnType<typeof getRoom>>): void {
     players: playerViews(room),
     activeCount: activeCount(room),
   });
+  // ★ R178 — 게임 중에 방장 · 설정이 바뀌었으면 봇은 여기서 나간다(다시 하기도 이 길을 지난다)
+  settleBot(room);
   // ★ 경험 기록이 늘었으므로 경험률과 출제 가능 수를 다시 계산한다
   void refreshLobbyInfo(room);
 }

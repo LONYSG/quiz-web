@@ -1875,3 +1875,20 @@ select,
 /* ★ R172 — 약한 힌트: 카드 펴기 · 본 횟수 한 줄(사이 8 · 표와 10) */
 .qa-hint-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; }
 .qa-hint-row > * { margin: 0; }
+
+/* ★★★ R178 — 도담 설정: 칸마다 이름 · 입력 묶음 사이를 띄우고, 저장 줄은 두 열을 가로질러 맨 아래 */
+.qa-bot .qa-box.pad {
+  display: grid;
+  gap: var(--gap-block);
+}
+.qa-bot .qa-box.pad > * {
+  margin: 0;
+}
+.qa-bot-end {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--gap-block);
+}
+.qa-bot-end > * {
+  margin: 0;
+}

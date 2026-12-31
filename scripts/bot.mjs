@@ -76,6 +76,7 @@ import { makeR127 } from './bot-r127.mjs';
 import { makeR128 } from './bot-r128.mjs';
 import { makeR129 } from './bot-r129.mjs';
 import { makeR168 } from './bot-r168.mjs';
+import { makeR178, R178_SECRET } from './bot-r178.mjs';
 import { makeR137 } from './bot-r137.mjs';
 import { makeR138 } from './bot-r138.mjs';
 import { makeR139 } from './bot-r139.mjs';
@@ -193,6 +194,9 @@ const SCENARIO_ENV = {
   r137: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000', RESOLVED_WAIT_MS: '200' },
   // ★★★ R168 — 서버를 껐다 켜도 혼자 하기 판이 이어지는지(문제 20초 — 켜는 동안 안 끝나게)
   r168: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '20000' },
+  // ★★★ R178 — 도담의 자리 · 채팅 기록(공방 켬 · 그리는 순서 = 입장순 · 안쪽 API 비밀값)
+  r178chat: { GONGBANG: '1', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
+  r178: { GONGBANG: '1', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '600', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
   r138e: { SONG_MODE_PLAY_MS: '4000', RESOLVED_WAIT_MS: '600', MINIGAME_PHASE_SCALE: '0.05' },
   // ★★★ R139 1-A — 혼자 하기 포기(문제 6초 · 다음 문제 0.15초)
   r139a: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '6000', SOLO_TEST_NEXT_MS: '150' },
@@ -11499,6 +11503,9 @@ const SCENARIOS = {
   // ★★★ R138 — 찬종 12-03 피드백 (scripts/bot-r138.mjs)
   // ★★★ R168 — 서버 다시 켜기(신호 · 갑자기 죽음) · 너그러운 판정 (scripts/bot-r168.mjs)
   r168: () => makeR168({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer, startGame, BASE }).r168(),
+  // ★★★ R178 — 도담의 자리 · 채팅 기록 (scripts/bot-r178.mjs)
+  r178: () => makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, answersForText, log, restartServer, BASE, DATABASE_URL }).seatPart(),
+  r178chat: () => makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, answersForText, log, restartServer, BASE, DATABASE_URL }).chatPart(),
   r138e: async () => {
     await makeR138({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r138e();
     return checkSummary();

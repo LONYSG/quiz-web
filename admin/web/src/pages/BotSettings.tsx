@@ -49,7 +49,7 @@ export function BotSettings() {
   );
   const model = (k: keyof Settings['models'], label: string) => field(label, v.models[k], (s) => set({ models: { ...v.models, [k]: s } }), k);
   return (
-    <div className="qa-detail" data-qa-bot-page>
+    <div className="qa-detail qa-bot" data-qa-bot-page>
       {d.data?.broken && <Result msg={{ ok: false, text: '저장된 설정이 깨져 꺼짐으로 돌고 있어요. 다시 저장해 주세요' }} />}
       <Sec title="여는 범위" box={false}>
         <div className="qa-box pad">
@@ -84,10 +84,12 @@ export function BotSettings() {
           {model('listen', '듣기')}
         </div>
       </Sec>
-      <button type="button" className="primary" disabled={busy} onClick={() => void save()} data-qa-bot-save>
-        저장
-      </button>
-      <Result msg={msg} />
+      <div className="qa-bot-end">
+        <Result msg={msg} />
+        <button type="button" className="primary" disabled={busy} onClick={() => void save()} data-qa-bot-save>
+          저장
+        </button>
+      </div>
     </div>
   );
 }
