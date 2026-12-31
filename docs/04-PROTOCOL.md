@@ -1198,6 +1198,13 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 - `draw.state` 의 `botHold` = 도담이 아직 첫 획 전(시계를 멈춰 보인다 — 첫 획에 새 `phaseEndsAt` 이 온다).
 - 검사 서버만: `draw.testBot { delayMs, silent, fail, deaf, junk, quiet, say, only }` · `draw.testBotSeen`(가짜 머리가 받은 것).
 
+## ★★★ R183 — 도담이 앉는 라이어 게임
+
+- `liar.state` 에 `attempt`(시도 번호 — 바뀌면 문제 번호가 같아도 새 판) · `redo`(앞 시도가 무효). 도담은 `participants` · `order` · `says` · `accused` · `liar` · `scores` 에 `'bot'`.
+- ★ `appealEligible` 은 이의제기 투표에서만 값이 있고 그 밖에는 0(접속자에서 라이어를 뺀 수라 공개 전 정체가 샜다).
+- `room.bot` 의 `seat.score` = 도담의 누적 점수(라이어 게임 중 · 결과까지). 방식을 바꾸면 `room.bot` 이 새 값으로 다시 온다.
+- 머리의 약속 = `server/src/liar/botLook.ts`(LiarLook) · 끼우는 곳 = `setBotBrain(머리, 'liar')`. 검사 서버의 `draw.testBot` 에 `stop` · `liar { say, vote, defense, kill, guess, appeal, appealVote, talk, done }`.
+
 ## ★★★ R181 — 솔로 그림왕 (`server/src/drawsolo/index.ts`)
 
 - 화면 → 서버: `drawsolo.start` · `.sync` · `.stroke { id, color, width, pts, round, rr }` · `.fill` · `.undo` · `.redo` · `.clear` · `.item { n, kind: 'change' | 'time' }` · `.submit { n, auto }` · `.next { n }` · `.resume` · `.quit` · `.close` · `.report { n, text, device }`. n · round = 몇 번째 그림(지난 그림의 것은 버림) · rr = 제시어를 바꾼 횟수.

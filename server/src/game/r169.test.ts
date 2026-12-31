@@ -19,6 +19,11 @@ describe('R169 꺼질 때 도는 방 판', () => {
     expect(fin).toEqual(['77', ['2', '1', '3'], [5, 2, 2], [1, 2, 2], [true, true, false]]);
     expect(query.mock.calls.find((c) => /end_reason/.test(c[0]))![1]).toEqual(['77', 'server_restart', 4]);
   });
+  it('★ R183 — 라이어의 도담도 그 자리에서 정산한다(도는 문제는 무효)', () => {
+    const end = vi.fn();
+    closeGamesForRestart([room([2, 5, 2], { game: { gameId: '77', endedQuestionCount: 0, liar: { bot: { alive: true, end } } } })]);
+    expect(end).toHaveBeenCalledWith('서버 다시 켜기');
+  });
   it('이미 끝난 판 · 판이 없는 방은 건드리지 않는다', () => {
     expect(closeGamesForRestart([room([1], { result: {} }), room([1], { game: null }), room([1], { game: { gameId: null } })])).toBe(0);
     expect(query).not.toHaveBeenCalled();

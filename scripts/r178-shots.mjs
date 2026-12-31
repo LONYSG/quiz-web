@@ -16,7 +16,7 @@ import { DEV_DATABASE_URL } from './test-db.mjs';
 
 const DB = 'quizweb_r178', urlOf = (d) => DEV_DATABASE_URL.replace(/[^/]+$/, d), URL_ = urlOf(DB);
 const PORT = 3178, APORT = 4178, BASE = `http://localhost:${PORT}`, ABASE = `http://localhost:${APORT}`;
-const SECRET = 'r178-shots-internal-secret-0123456789abcdef', OUT = 'docs/design/r178';
+const SECRET = 'r178-shots-internal-secret-0123456789abcdef', OUT = process.env.SHOT_OUT ?? 'docs/design/r178';
 mkdirSync(OUT, { recursive: true });
 let pass = 0, fail = 0;
 const ok = (n, c, d = '') => { c ? (pass += 1) : (fail += 1); console.log(`  ${c ? 'OK  ' : 'FAIL'}  ${n}${c || d === '' ? '' : `  — ${(typeof d === 'string' ? d : JSON.stringify(d)).slice(0, 600)}`}`); };
@@ -34,7 +34,7 @@ try {
   // 실 서버처럼 관리 역할 파일을 깐다(비밀번호 줄은 뺀다 — 역할은 이 PC 에 이미 있다)
   await db.query(readFileSync('ops/server/admin-role.sql', 'utf8').split('\n').filter((l) => !l.startsWith('--') && !l.includes('\\gexec') && !l.includes(":'pw'")).join('\n').replaceAll(':"db"', DB).replaceAll(':"owner"', 'quiz'));
   let out = '';
-  game = spawn(process.execPath, ['server/dist/index.js'], { env: { ...process.env, DATABASE_URL: URL_, QUIZ_TEST_SERVER: '1', PORT: String(PORT), GONGBANG: '1', SOLO: '1', BELT: '1', SESSION_SECRET: 'r178-shots-session-0123456789abcdef', ADMIN_INTERNAL_SECRET: SECRET } });
+  game = spawn(process.execPath, ['server/dist/index.js'], { env: { ...process.env, DATABASE_URL: URL_, QUIZ_TEST_SERVER: '1', PORT: String(PORT), GONGBANG: '1', SOLO: '1', BOT_BRAIN: 'fake', BELT: '1', SESSION_SECRET: 'r178-shots-session-0123456789abcdef', ADMIN_INTERNAL_SECRET: SECRET } });
   for (const s of [game.stdout, game.stderr]) s.on('data', (d) => (out += d));
   for (let i = 0; i < 80 && !(await fetch(`${BASE}/healthz`).then((r) => r.ok).catch(() => false)); i += 1) await sleep(250);
 
@@ -183,7 +183,17 @@ try {
   await sleep(300);
   ok('관리 — 저장 → 열려 있던 로비에 바로 단추(서버를 다시 켜지 않음)', /저장했어요/.test(saved) && (await host.locator('.bot-call-seat').count()) === 1, saved.slice(-80));
   const au = (await db.query(`SELECT action, summary, ok FROM admin_audit WHERE action = '도담 설정' ORDER BY id`)).rows;
-  ok('운영 기록 — 거절 넷 · 저장 하나(앞뒤 값)', au.length === 5 && au.filter((x) => !x.ok).length === 4 && /80달러.*→ 나만.*60달러/.test(au.at(-1).summary), au);
+  ok('운영 기록 — 거절 넷 · 저장 하나(앞뒤 값)', au.length === 5 && au.filter((x) => !x.ok).length === 4 && /캐치마인드 꺼짐.*라이어 꺼짐.*80달러.*→ 캐치마인드 나만.*라이어 꺼짐.*60달러/.test(au.at(-1).summary), au);
+  // ★ R183 — 라이어 게임은 여는 범위 · 값이 따로
+  await ap.click('[data-qa-bot-liar-open=friends]');
+  await ap.fill('[data-qa-bot=liar-price]', 'x');
+  ok('관리 — 라이어 값이 이상하면 거절', /라이어 게임의 부르기 값/.test(await save()));
+  await ap.fill('[data-qa-bot=liar-price]', '9');
+  await save();
+  const kept = (await db.query(`SELECT value FROM game_settings WHERE key = 'bot'`)).rows[0].value;
+  ok('관리 — 라이어만 따로 저장 · 캐치마인드 값은 그대로', kept.liar.open === 'friends' && kept.liar.price === 9 && kept.open === 'owner' && kept.price === 5, kept);
+  await ap.click('[data-qa-bot-liar-open=off]');
+  await save();
   const aScroll = [];
   for (const [w, h] of [[1280, 800], [1920, 1080], [360, 640], [390, 844]]) {
     await ap.setViewportSize({ width: w, height: h });
