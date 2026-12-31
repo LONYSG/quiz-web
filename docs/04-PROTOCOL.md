@@ -1192,4 +1192,8 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 - `draw.state` 의 `draw` 에 도담이 있는 판만 `botNoticed` · `botSolved` · `folds`(접은 차례 수 — 바뀌면 문제 번호가 같아도 새 차례).
 - `game.result` 의 `solo { mine, bot, done, pick }`(혼자 하기만 · pick = 'wait' 이면 뒤에 옴) → `game.botPick { gameId, pick | null }`.
 - 부르기는 머리(`server/src/bot/brain.ts` setBotBrain)가 있을 때만 된다 — 없으면 설정이 열려 있어도 `canAdd: false`.
+- ★★★ R180 — `room.bot` 에 방장(canAdd)에게만 `price { price, priceUnit, orderPrice }` · `order { text, on } | null`(null = 관리 설정이 주문 칸을 끔 · 글은 쓴 사람에게만).
+- `room.botOrder { text, on }`(방장 · 로비 · 도담이 앉아 있을 때 · 200자로 자름). `room.botAdd` 의 거절에 "현재 개발중인 모드입니다"(INVALID_STATE).
+- `game.botPoints { gameId, points: { charged, refunded } }`(값을 낸 사람에게만) · 다시 붙으면 `result.botPoints`(역시 그 사람에게만). `points.changed { balance }` = 시작할 때 뺀 뒤.
+- `draw.state` 의 `botHold` = 도담이 아직 첫 획 전(시계를 멈춰 보인다 — 첫 획에 새 `phaseEndsAt` 이 온다).
 - 검사 서버만: `draw.testBot { delayMs, silent, fail, deaf, junk, quiet, say, only }` · `draw.testBotSeen`(가짜 머리가 받은 것).

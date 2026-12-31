@@ -15,7 +15,7 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
   const internal = (path) => fetch(`${BASE}/internal/admin${path}`, { method: 'POST', headers: { 'x-admin-internal': R178_SECRET, 'content-type': 'application/json' }, body: '{}' });
   /** 관리 페이지가 하는 일과 같다 — 표에 쓰고 · 게임 서버에 다시 읽으라고 */
   const setBot = async (patch, tell = true) => {
-    await withDb((c) => c.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, ...patch })]));
+    await withDb((c) => c.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, price: 0, ...patch })]));
     if (tell) await internal('/bot-settings');
     await sleep(150);
   };

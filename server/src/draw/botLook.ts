@@ -6,15 +6,25 @@
 
 import { BOT_ID, type DrawHintKind } from '@quiz/shared';
 import type { Room } from '../rooms/types.js';
+import type { BotLine } from '../bot/brain.js';
 import { drawView, type DrawGalleryItem, type DrawHints } from './engine.js';
 import { drawPicture } from './picture.js';
 import { thumbToOps, type Warp } from './raster.js';
 
-/** 지난번 생각 뒤에 있었던 일 — who 가 비면 게임 소식 · blocked = 도담이 하려다 막힌 말 */
-export interface BotLine {
-  who: string;
-  x: string;
-  blocked?: true;
+/** 지난번 생각 뒤에 있었던 일 — bot/brain.ts BotLine */
+export type { BotLine };
+/** ★ R180 — 왜 불렀나(듣는 머리만) */
+export interface BotCall {
+  /** mail 온 말에 답 · heart 끼고 싶어서 · room 방에 던져진 말 · look 그림이 바뀜 · idle 조용함 · cheer 방금 맞힘 */
+  why: 'mail' | 'heart' | 'room' | 'look' | 'idle' | 'cheer';
+  mail: BotLine[];
+  /** mail 가운데 한 번 불렀는데 답이 없던 것 */
+  again: BotLine[];
+  room: BotLine[];
+  heart: string | null;
+  cheer: boolean;
+  spokeAgo: number | null;
+  guessAgo: number | null;
 }
 /** 부를 때만 만든다(PNG) */
 type Picture = (size?: number) => Promise<Buffer>;
@@ -26,6 +36,7 @@ interface Base {
   /** 방 사람들 */
   people: string[];
   lines: BotLine[];
+  call?: BotCall;
 }
 /** 도담 차례가 왔다 — 둘 가운데 하나를 고르고({t:'word',use:1|2,shake,speed,skill}) 모양을 낸다({t:'draw',…}) */
 export interface StartLook extends Base {
@@ -51,12 +62,18 @@ export interface GuessLook extends Base {
   noticed: boolean;
   picture: Picture;
 }
+/** ★ R180 — 새 눈: 그림만 처음 보듯이 다시 본다(앞 대화 없이) */
+export interface FreshLook {
+  kind: 'draw.fresh';
+  misses: string[];
+  picture: Picture;
+}
 /** 그림왕 한 표({t:'vote',no}) · 혼자 하기의 한마디({t:'pick',no,x}) — ★ 앞에서 나눈 말을 섞지 말고 이것만 보고 고른다 */
 export interface RateLook {
   kind: 'draw.king' | 'draw.pick';
   drawings: { no: number; keyword: string; picture: Picture }[];
 }
-export type DrawLook = StartLook | MoreLook | GuessLook | RateLook;
+export type DrawLook = StartLook | MoreLook | GuessLook | FreshLook | RateLook;
 
 function base(room: Room, lines: BotLine[]): Base {
   const v = drawView(room, BOT_ID)!;
@@ -70,14 +87,15 @@ const board = (room: Room, warp?: Warp): Picture => {
 export function startLook(room: Room, lines: BotLine[], words: StartLook['words']): StartLook {
   return { kind: 'draw.start', ...base(room, lines), words };
 }
-export function moreLook(room: Room, lines: BotLine[], pen: { drawn: string[]; waiting: string[]; warp: Warp }): MoreLook {
+export function moreLook(room: Room, lines: BotLine[], pen: { drawn: string[]; waiting: string[]; warp: Warp }, call?: BotCall): MoreLook {
   const v = drawView(room, BOT_ID)!;
-  return { kind: 'draw.more', ...base(room, lines), word: v.keyword ?? '', topic: v.nameKo ?? '', drawn: [...pen.drawn], waiting: pen.waiting, hintsLeft: v.hintsLeft, picture: board(room, pen.warp) };
+  return { kind: 'draw.more', ...base(room, lines), word: v.keyword ?? '', topic: v.nameKo ?? '', drawn: [...pen.drawn], waiting: pen.waiting, hintsLeft: v.hintsLeft, picture: board(room, pen.warp), ...(call ? { call } : {}) };
 }
-export function guessLook(room: Room, lines: BotLine[], misses: string[]): GuessLook {
+export const freshLook = (room: Room, misses: string[]): FreshLook => ({ kind: 'draw.fresh', misses: [...misses], picture: board(room) });
+export function guessLook(room: Room, lines: BotLine[], misses: string[], call?: BotCall): GuessLook {
   const v = drawView(room, BOT_ID)!;
   const { length, initial, topic } = v.hints;
-  return { kind: 'draw.guess', ...base(room, lines), drawer: room.players.get(v.drawer)?.nickname ?? '', hints: { length, initial, topic }, misses: [...misses], noticed: v.botNoticed === true, picture: board(room) };
+  return { kind: 'draw.guess', ...base(room, lines), drawer: room.players.get(v.drawer)?.nickname ?? '', hints: { length, initial, topic }, misses: [...misses], noticed: v.botNoticed === true, picture: board(room), ...(call ? { call } : {}) };
 }
 export function rateLook(kind: RateLook['kind'], gallery: readonly DrawGalleryItem[]): RateLook {
   return { kind, drawings: gallery.filter((g) => g.drawer !== BOT_ID).map((g) => ({ no: g.no, keyword: g.keyword, picture: (size = 336) => drawPicture(thumbToOps(g.ops), size) })) };

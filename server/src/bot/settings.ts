@@ -29,10 +29,9 @@ function apply(next: BotSettings): BotSettings {
   const before = current;
   current = next;
   readAt = Date.now();
-  if (before.open !== next.open || before.ownerId !== next.ownerId) {
-    logLine('bot', '여는 범위 바뀜', { from: before.open, to: next.open });
-    changed();
-  }
+  if (before.open !== next.open || before.ownerId !== next.ownerId) logLine('bot', '여는 범위 바뀜', { from: before.open, to: next.open });
+  // ★ R180 — 값 · 주문 칸이 바뀌어도 방장 화면을 새로
+  if ((['open', 'ownerId', 'price', 'priceUnit', 'orderPrice', 'orders'] as const).some((k) => before[k] !== next[k])) changed();
   return next;
 }
 

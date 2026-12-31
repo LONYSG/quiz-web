@@ -176,6 +176,9 @@ export interface ActiveGame {
   liar: import('../liar/engine.js').LiarRun | null;
   /** ★★★ R083 — 캐치마인드 판(방식 draw · D-340). 다른 방식이면 null */
   draw: import('../draw/engine.js').DrawRun | null;
+  /** ★★★ R180 — 이 게임에 쓰는 특별 주문(시작할 때 정해진다 — 게임 중에는 안 바뀐다) · 도담이 끝났을 때 한 번 부를 정산(값을 받을 문제 수) */
+  botOrder?: string | null;
+  botEnd?: (played: number) => void;
   /** ★★★ R096 — 노래 맞히기 판(방식 song · D-353 — 퀴즈 흐름 그대로 · 문항 = 곡). 다른 방식이면 null(없음) */
   song?: import('../song/mode.js').SongRun | null;
   /** 정답 공개 뒤 5초 대기 구간의 정보. QUESTION_RESOLVED 에서만 값이 있다 */
@@ -428,6 +431,10 @@ export interface Room {
    * ★★★ R178 — 봇 자리(도담) 하나 · 없으면 null. 사람 명단(players)과 따로다 — 정원과 색만 같이 센다(rooms/bot.ts).
    */
   bot: import('@quiz/shared').BotSeatView | null;
+  /** ★★★ R180 — 특별 주문: 쓴 방장(by)에게만 보이고 그 사람이 방장일 때만 쓴다 · 방이 살아 있는 동안 남는다 */
+  botOrder?: import('@quiz/shared').BotOrder & { by: string };
+  /** ★★★ R180 — 카운트다운을 시작한 방장이 낼 값(게임이 시작되면 bot_games 줄이 된다) */
+  botDue?: import('../bot/pay.js').BotDue | null;
 
   settings: RoomSettings;
   settingsLocked: boolean;
@@ -601,6 +608,8 @@ export interface GameResultData {
   drawKing: import('../draw/engine.js').DrawKingResult | null;
   /** ★★★ R179 — 도담과 둘이 한 판(순위 없음): 내가 · 도담이 맞힌 수 · 도담의 한마디('wait' = 고르는 중 → game.botPick). 아니면 칸이 없다 */
   solo?: { mine: number; bot: number; done: number; pick: BotPick | 'wait' | null };
+  /** ★★★ R180 — 도담 값 정산(낸 사람에게만 보낸다 — snapshot.ts 가 가린다) */
+  botPoints?: import('@quiz/shared').BotPointsView & { accountId: string };
 }
 
 /** 참가자 한 명의 경험률 (guide 6절 표기: "1,234문제 중 153문제 (12.4%)") */

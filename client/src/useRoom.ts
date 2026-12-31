@@ -10,7 +10,7 @@
 // =============================================================================
 
 import { openGuestGate } from './guest.js';
-import type { BotRoomView, DifficultyLevel, GameTopic, Team, TeamResult } from '@quiz/shared';
+import type { BotPointsView, BotRoomView, DifficultyLevel, GameTopic, Team, TeamResult } from '@quiz/shared';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import type { MinigameKey, MinigamePhase } from '@quiz/shared';
@@ -177,6 +177,7 @@ export interface DrawView {
   /** ★★★ R179 — 도담이 있는 판만: 알아챘나 · 도담이 맞혀 끝났나 · 접은 차례 수 */
   botNoticed?: boolean;
   botSolved?: boolean;
+  botHold?: boolean;
   folds?: number;
 }
 
@@ -404,6 +405,8 @@ export interface GameResultView {
   drawKing?: DrawKingResult | null;
   /** ★★★ R179 — 도담과 둘이 한 판(순위 없음) · pick 'wait' = 도담이 고르는 중(game.botPick 으로 온다) */
   solo?: { mine: number; bot: number; done: number; pick: BotPickView | 'wait' | null };
+  /** ★★★ R180 — 도담 값(낸 사람에게만 온다) */
+  botPoints?: BotPointsView;
   mode?: 'quiz' | 'minigame' | 'liar' | 'draw' | 'song';
   minigameSeries?: { done: number; total: number } | null;
   /** ★★★ R079 — 팀전 판의 팀 점수 · 승패 · 보너스(D-335) */
@@ -1075,6 +1078,14 @@ export function useRoom(socket: Socket | null): RoomHook {
     const onBotPick = (p: { gameId: string | null; pick: BotPickView | null }) =>
       setSnapshot((prev) => (prev?.result?.solo && prev.result.gameId === p.gameId ? { ...prev, result: { ...prev.result, solo: { ...prev.result.solo, pick: p.pick } } } : prev));
     socket.on('game.botPick', onBotPick);
+    // ★★★ R180 — 도담 값 정산(낸 사람에게만) · 포인트가 바뀌면 샵 잔액을 다시 읽는다
+    const onBotPoints = (p: { gameId: string | null; points: BotPointsView }) => {
+      setSnapshot((prev) => (prev?.result && prev.result.gameId === p.gameId ? { ...prev, result: { ...prev.result, botPoints: p.points } } : prev));
+      window.dispatchEvent(new Event('qw:grants'));
+    };
+    const onPointsChanged = () => window.dispatchEvent(new Event('qw:grants'));
+    socket.on('game.botPoints', onBotPoints);
+    socket.on('points.changed', onPointsChanged);
     socket.on('lobby.experienceRates', onExperienceRates);
     socket.on('game.countdownStarted', onCountdownStarted);
     socket.on('game.countdownCancelled', onCountdownCancelled);
@@ -1087,6 +1098,8 @@ export function useRoom(socket: Socket | null): RoomHook {
       socket.off('room.accessUpdated', onAccess);
       socket.off('room.bot', onBot);
       socket.off('game.botPick', onBotPick);
+      socket.off('game.botPoints', onBotPoints);
+      socket.off('points.changed', onPointsChanged);
       socket.off('question.started', onQuestionStarted);
       socket.off('question.experiencedUpdated', onExperiencedUpdated);
       socket.off('question.hint', onHint);

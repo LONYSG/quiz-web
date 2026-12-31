@@ -48,9 +48,11 @@ interface Props {
   botIndex: number;
   onPickBot?: () => void;
   onCallBot?: () => void;
+  /** ★ R180 — 방장에게만: 이 설정으로 한 게임의 값 */
+  botPrice?: string | null;
 }
 
-export default function PeoplePanel({ players, myAccountId, isHost, showScore, rankOf, rateOf, experiencedIds, onPick, canPick, onClose, maxPlayers, locked = false, bot, botIndex, onPickBot, onCallBot }: Props) {
+export default function PeoplePanel({ players, myAccountId, isHost, showScore, rankOf, rateOf, experiencedIds, onPick, canPick, onClose, maxPlayers, locked = false, bot, botIndex, onPickBot, onCallBot, botPrice = null }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -68,7 +70,7 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
   const list = players.some((p) => p.team) ? [...byScore].sort((a, b) => teamRank(a) - teamRank(b)) : byScore;
   const taken = players.length + (bot ? 1 : 0);
   const botAt = showScore ? list.length : botIndex;
-  const botRow = bot && <BotRow bot={bot} onPick={onPickBot} />;
+  const botRow = bot && <BotRow bot={bot} onPick={onPickBot} price={botPrice} />;
   return createPortal(
     <div
       className="modal-back popup-back clear"
@@ -147,7 +149,7 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
           })}
           {botAt >= list.length && botRow}
         </ul>
-        {onCallBot && <BotCallRow onCall={onCallBot} />}
+        {onCallBot && <BotCallRow onCall={onCallBot} price={botPrice} />}
         {players.some((p) => p.accountId !== myAccountId && canPick(p.accountId)) && <p className="people-tip dim">{isHost ? '사람을 누르면 친구 신청, 강퇴, 차단' : '사람을 누르면 친구 신청'}</p>}
       </div>
     </div>,

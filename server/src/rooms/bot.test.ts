@@ -35,10 +35,12 @@ function room(n = 2, max?: number): any {
   return r;
 }
 
+const { setMoneyForTest } = await import('../bot/money.js');
 beforeEach(() => {
   reg.resetRegistryForTest();
   set.setBotSettingsForTest({ open: 'friends' });
   setBotBrain(fakeBrain); // ★ R179 — 머리가 있어야 부를 수 있다
+  setMoneyForTest({ spent: 0, shut: null }); // ★ R180 — 이번 달 쓴 돈을 센 뒤라야 부를 수 있다
   sent.length = 0;
   lines.length = 0;
   query.mockReset();
@@ -219,5 +221,46 @@ describe('설정 읽기', () => {
     late({ rows: [] });
     await old;
     expect(set.botSettings().open).toBe('friends');
+  });
+});
+
+// ★★★ R180 — 막힘(한도 · 크레딧 · 열쇠) · 특별 주문 · 값
+describe('막힘 · 주문 · 값', () => {
+  it('막히면 단추는 그대로 · 누르면 정한 글만', async () => {
+    const r = room();
+    for (const shut of ['credit', 'key', 'model'] as const) {
+      setMoneyForTest({ spent: 0, shut });
+      expect(bot.botViewFor(r, '1')!.canAdd).toBe(true);
+      expect(bot.addBot(r, '1')).toBe('dev');
+    }
+    setMoneyForTest({ spent: 80, shut: null });
+    expect(bot.addBot(r, '1')).toBe('dev');
+    const { BOT_REFUSE_TEXT } = await import('@quiz/shared');
+    expect(BOT_REFUSE_TEXT.dev).toBe('현재 개발중인 모드입니다');
+  });
+  it('주문 — 쓴 방장에게만 보이고 · 켜고 끄기 · 방장이 바뀌면 안 쓴다 · 관리 설정으로 칸을 끈다', () => {
+    const r = room();
+    bot.addBot(r, '1');
+    expect(bot.setBotOrder(r, '2', { text: 'x', on: true })).toBe('not_host');
+    expect(bot.setBotOrder(r, '1', { text: `  할머니\n말투 ${'가'.repeat(300)}`, on: true })).toBeNull();
+    expect(bot.botOrderOf(r)).toMatch(/^할머니 말투 가+$/);
+    expect(bot.botOrderOf(r)!.length).toBe(200);
+    expect(bot.botViewFor(r, '1')!.order).toMatchObject({ on: true });
+    expect(JSON.stringify(bot.botViewFor(r, '2'))).not.toContain('할머니');
+    bot.setBotOrder(r, '1', { text: '할머니', on: false });
+    expect(bot.botOrderOf(r)).toBeNull();
+    expect(bot.botViewFor(r, '1')!.order).toEqual({ text: '할머니', on: false });
+    bot.setBotOrder(r, '1', { text: '할머니', on: true });
+    r.state = 'DRAW';
+    expect(bot.setBotOrder(r, '1', { text: '바꿈', on: true })).toBe('state');
+    r.state = 'LOBBY';
+    r.hostAccountId = '2';
+    r.players.get('2').isFriend = true;
+    expect(bot.botOrderOf(r)).toBeNull();
+    expect(bot.botViewFor(r, '2')!.order).toEqual({ text: '', on: false });
+    r.hostAccountId = '1';
+    set.setBotSettingsForTest({ open: 'friends', orders: false });
+    expect(bot.botOrderOf(r)).toBeNull();
+    expect(bot.botViewFor(r, '1')!.order).toBeNull();
   });
 });

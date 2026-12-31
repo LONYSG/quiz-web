@@ -133,7 +133,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     const iv = setInterval(() => tick((n) => n + 1), 250);
     return () => clearInterval(iv);
   }, []);
-  const left = Math.max(0, Math.ceil((view.phaseEndsAt - serverNow()) / 1000));
+  // ★ R180 — 도담이 그림을 떠올리는 동안은 처음 초에 멈춰 있다(서버도 첫 획부터 센다)
+  const left = view.botHold ? DRAW.ROUND_MS / 1000 : Math.max(0, Math.ceil((view.phaseEndsAt - serverNow()) / 1000));
   const nameOf = (id: string | null) => (id ? (players.find((p) => p.accountId === id)?.nickname ?? '나간 사람') : '');
   const colorOf = (id: string) => `var(--p${players.find((p) => p.accountId === id)?.colorIndex ?? 0})`;
   const pl = (id: string | null) => (id ? players.find((p) => p.accountId === id) : undefined);

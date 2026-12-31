@@ -14342,3 +14342,25 @@ body:has(.solo-play) .update-band > .ub-solo { display: inline; }
 .solo-draw-text { margin-top: 4px !important; font-weight: 700; line-height: 1.4; }
 .solo-draw .ranking li .nick { flex: 0 1 auto; }
 .solo-draw .ranking li .score { margin-left: auto; }
+
+/* =============================================================================
+   ★★★ R180 — 도담 창(특별 주문 · 값 · 내보내기) · 부르기 단추의 값 · 결과의 포인트 줄
+   ============================================================================= */
+.seat-card.bot-call-seat { flex-direction: column; gap: 2px; }
+.bot-call-word { display: inline-flex; align-items: center; gap: 0.4em; }
+.bot-call-seat .seat-rate { font-weight: 500; }
+.bot-call-price { margin-left: 0.5em; font-weight: 500; }
+.bot-modal { display: flex; flex-direction: column; gap: var(--gap-block, 12px); width: min(420px, calc(100vw - 24px)); box-sizing: border-box; }
+.bot-modal .pop-head { margin-bottom: 0; }
+.bot-seg .seg-btn { min-height: 40px; }
+/* 두 보기가 다 보이는 높이 · 끄면 자리는 그대로 두고 흐리게(창 크기가 안 바뀐다) */
+.bot-order { width: 100%; box-sizing: border-box; height: 11.6em; margin: 0; padding: 10px 12px; resize: none; font-size: 0.95rem; line-height: 1.45; color: var(--text); background: var(--surface-2); border: var(--bw) solid var(--border); border-radius: var(--radius-sm); outline: none; }
+.bot-order:focus { border-color: var(--accent); }
+.bot-order::placeholder { color: var(--text-dim); opacity: 1; }
+.bot-order[data-off] { opacity: 0.55; }
+.bot-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.bot-foot button { margin: 0; min-height: 40px; }
+.bot-points { margin: 0; text-align: center; font-size: 0.9rem; }
+.result-card > .info:has(+ .bot-points) { margin-bottom: 0; }
+/* 휴대폰 참여자 창에서 부르다 막히면 알림이 창 뒤 어둠에 묻히지 않게 */
+body:has(.people-modal) .toast-layer { z-index: 90; }

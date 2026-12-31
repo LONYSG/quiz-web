@@ -12,6 +12,7 @@ import { readBodies } from '../agentRecv.js';
 import { cleanSettings, DEFAULT_SETTINGS, deliver, detect, KIND_GROUPS, KIND_LABEL, readSettings, type AlertState, type Vapid } from '../alerts.js';
 import { subProblem } from '../push.js';
 import { feedOf, gptRetry, usageOf, windowsOf, type DeskStatus, type Work } from '../work.js';
+import { readBotState } from './bot.js';
 import { readDesktopStatus, readJobs } from './ops.js';
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import path from 'node:path';
@@ -48,6 +49,7 @@ export function startAlertLoop(d: Deps, everyMs = 30_000): () => void {
         now: new Date(),
         desk: desk(d.cfg.dataDir),
         healthy: await d.game.health(),
+        bot: await readBotState(d.db).catch(() => null),
       });
       await deliver(d.db, vapidOf(d), r.alerts);
       mkdirSync(d.cfg.dataDir, { recursive: true });

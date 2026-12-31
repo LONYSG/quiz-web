@@ -73,6 +73,8 @@ export async function spendPoints(
   reason: string,
   ref: string | null,
   stillOk: () => boolean = () => true,
+  /** ★ R180 — 같은 트랜잭션에서 더 할 것(도담 게임 줄) */
+  also?: (client: import('pg').PoolClient, spendId: string) => Promise<void>,
 ): Promise<{ ok: true; balance: number; spendId: string } | { ok: false; reason: 'insufficient' | 'stale' | 'error' | 'guest'; balance: number }> {
   const client = await getPool().connect();
   try {
@@ -90,6 +92,7 @@ export async function spendPoints(
       return { ok: false, reason: 'insufficient', balance };
     }
     const row = await client.query<{ id: string }>(`INSERT INTO point_spends (account_id, amount, reason, ref) VALUES ($1, $2, $3, $4) RETURNING id::text`, [accountId, amount, reason, ref]);
+    if (also) await also(client, row.rows[0]!.id);
     if (!stillOk()) {
       await client.query('ROLLBACK');
       return { ok: false, reason: 'stale', balance };

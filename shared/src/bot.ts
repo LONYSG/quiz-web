@@ -28,10 +28,37 @@ export interface BotSeatView {
   /** 사람 사이에서의 앉은 차례(사람의 joinOrder 와 같은 자) */
   joinOrder: number;
 }
+/** 부르는 값의 셈 자(botCost 에 그대로 넣는다) */
+export type BotPrice = Pick<BotSettings, 'price' | 'priceUnit' | 'orderPrice'>;
+/** ★ R180 — 특별 주문(방장이 자유롭게 쓴 글) · on = 켬(끄면 글은 남고 기본 도담) */
+export interface BotOrder {
+  text: string;
+  on: boolean;
+}
+export const BOT_ORDER_MAX = 200;
+/** 흐린 보기 글(시험판에서 모두 돌려 보고 고른 여섯 — 둘씩 보인다) */
+export const BOT_ORDER_EXAMPLES: readonly string[] = [
+  '사투리 쓰는 동네 할머니. 다들 손주처럼 챙기고, 그림엔 꼭 꽃을 넣는다',
+  '허세 부리는 천재 화가. 놀리면 발끈해서 그림에 뭔가를 더 그린다',
+  '의심 많은 탐정. 모두를 범인으로 몰고, 그림 어딘가에 발자국을 남긴다',
+  '축구 해설위원. 자기 그림도 남의 오답도 생중계한다',
+  '관심 없는 척 부탁은 다 들어주는 츤데레 고양이. 동그라미로만 그린다',
+  '다섯 살 꼬마. 칭찬하면 신나서 더 그리고, 크레파스로 삐뚤빼뚤 그린다',
+];
+/** 주문 글 다듬기(한 줄 · 200자) */
+export const cleanBotOrder = (v: unknown): string => (typeof v === 'string' ? v.normalize('NFC').replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, BOT_ORDER_MAX) : '');
 /** 방 상태의 봇 칸 — canAdd = 보는 사람이 넣고 뺄 수 있는 방장인가(아니면 단추를 그리지 않는다) */
 export interface BotRoomView {
   seat: BotSeatView | null;
   canAdd: boolean;
+  /** ★ R180 — 아래 둘은 canAdd 인 방장에게만: 값 · 내가 쓴 주문(null = 관리 설정이 주문 칸을 껐다) */
+  price?: BotPrice;
+  order?: BotOrder | null;
+}
+/** ★ R180 — 게임이 끝난 뒤 값을 낸 사람에게만(game.botPoints · 다시 붙을 때의 결과) */
+export interface BotPointsView {
+  charged: number;
+  refunded: number;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -56,6 +83,10 @@ export interface BotSettings {
   orderPrice: number;
   /** 월 한도(달러) */
   monthlyUsd: number;
+  /** ★ R180 — 한 달이 시작하는 날(1~28 · 한국 날짜) = 크레딧이 새로 들어오는 날 */
+  cycleDay: number;
+  /** ★ R180 — 특별 주문 칸을 여나 */
+  orders: boolean;
   /** 모델 이름 — 말 · 밑그림 · 듣기 */
   models: { talk: string; sketch: string; listen: string };
 }
@@ -68,6 +99,8 @@ export const DEFAULT_BOT_SETTINGS: BotSettings = {
   priceUnit: 'question',
   orderPrice: 0,
   monthlyUsd: 80,
+  cycleDay: 1,
+  orders: true,
   models: { talk: 'claude-opus-5-6', sketch: 'claude-sonnet-5-6', listen: 'claude-haiku-5-5' },
 };
 export const BOT_PRICE_MAX = 1000;
@@ -76,7 +109,7 @@ export const BOT_MONTHLY_MAX = 1000;
 const MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,79}$/;
 const isPoint = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= BOT_PRICE_MAX;
 
-/** 설정 검사 — 빠진 칸 · 이상한 값은 고치지 않고 거절한다(저장할 때도 · 읽을 때도 같은 함수) */
+/** 설정 검사 — 빠진 칸 · 이상한 값은 고치지 않고 거절한다(저장할 때도 · 읽을 때도 같은 함수) · R180 에 생긴 두 칸만 없으면 기본값(전에 저장한 줄) */
 export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings } | { ok: false; message: string } {
   const bad = (message: string) => ({ ok: false as const, message });
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return bad('설정 꼴이 아니에요');
@@ -89,6 +122,10 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
   if (!BOT_PRICE_UNITS.includes(o.priceUnit as BotPriceUnit)) return bad('값의 단위를 골라 주세요');
   if (!isPoint(o.orderPrice)) return bad(`특별 주문 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
   if (typeof o.monthlyUsd !== 'number' || !Number.isFinite(o.monthlyUsd) || o.monthlyUsd < 0 || o.monthlyUsd > BOT_MONTHLY_MAX) return bad(`월 한도는 0 ~ ${BOT_MONTHLY_MAX}달러예요`);
+  const cycleDay = o.cycleDay === undefined ? DEFAULT_BOT_SETTINGS.cycleDay : o.cycleDay;
+  if (typeof cycleDay !== 'number' || !Number.isInteger(cycleDay) || cycleDay < 1 || cycleDay > 28) return bad('한 달이 시작하는 날은 1 ~ 28 사이예요');
+  const orders = o.orders === undefined ? DEFAULT_BOT_SETTINGS.orders : o.orders;
+  if (typeof orders !== 'boolean') return bad('특별 주문을 켤지 골라 주세요');
   const m = (o.models && typeof o.models === 'object' ? o.models : {}) as Record<string, unknown>;
   const models = {} as BotSettings['models'];
   for (const [k, label] of [['talk', '말'], ['sketch', '밑그림'], ['listen', '듣기']] as const) {
@@ -105,9 +142,18 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
       priceUnit: o.priceUnit as BotPriceUnit,
       orderPrice: o.orderPrice,
       monthlyUsd: o.monthlyUsd,
+      cycleDay,
+      orders,
       models,
     },
   };
+}
+
+/** 한국 시각으로 이번 달이 시작한 때(cycleDay 일 0시) */
+export function botCycleStart(cycleDay: number, now = Date.now()): number {
+  const k = new Date(now + 9 * 3600_000);
+  const month = k.getUTCDate() >= cycleDay ? k.getUTCMonth() : k.getUTCMonth() - 1;
+  return Date.UTC(k.getUTCFullYear(), month, cycleDay) - 9 * 3600_000;
 }
 
 /** 이 사람이 방장이면 봇을 넣을 수 있나(방 방식 · 자리 · 상태는 서버 rooms/bot.ts 가 따로 본다) */
@@ -121,7 +167,7 @@ export function botHostOk(s: Pick<BotSettings, 'open' | 'ownerId'>, host: { acco
  *   questions = 셈할 문제 수(미리 받을 때 = 정한 문제 수 · 돌려줄 때 = 실제로 한 수) · order = 특별 주문을 썼나.
  *   ★ 나중에 "한 달 이용권"은 여기에 칸 하나(있으면 0)로 끼운다.
  */
-export function botCost(s: Pick<BotSettings, 'price' | 'priceUnit' | 'orderPrice'>, use: { questions: number; order: boolean }): number {
+export function botCost(s: BotPrice, use: { questions: number; order: boolean }): number {
   const each = s.price + (use.order ? s.orderPrice : 0);
   const times = s.priceUnit === 'question' ? Math.max(0, Math.floor(use.questions)) : use.questions > 0 ? 1 : 0;
   return each * times;
@@ -130,10 +176,12 @@ export function botCost(s: Pick<BotSettings, 'price' | 'priceUnit' | 'orderPrice
 // ─────────────────────────────────────────────────────────────────────────────
 // 넣기 거절 까닭(서버가 정하고 화면은 그대로 보인다)
 // ─────────────────────────────────────────────────────────────────────────────
-export type BotRefuse = 'not_host' | 'closed' | 'mode' | 'state' | 'full' | 'already';
+export type BotRefuse = 'not_host' | 'closed' | 'dev' | 'mode' | 'state' | 'full' | 'already';
 export const BOT_REFUSE_TEXT: Record<BotRefuse, string> = {
   not_host: '방장만 할 수 있어요.',
   closed: `지금은 ${BOT_NAME}을 부를 수 없어요.`,
+  // ★ R180 — 월 한도 · 크레딧 · 열쇠(찬종이 정한 글 · 진짜 까닭은 관리 페이지에)
+  dev: '현재 개발중인 모드입니다',
   mode: `${BOT_NAME}은 캐치마인드 방에만 들어와요.`,
   state: '방에서 기다리는 동안에만 할 수 있어요.',
   full: '방이 가득 찼어요.',

@@ -107,6 +107,8 @@ export interface DrawRound {
   turn: number;
   botNoticed?: number;
   botSolvedMs?: number;
+  /** ★ R180 — 도담 차례에 첫 획까지 */
+  botFirstMs?: number;
   botSaved?: boolean;
 }
 
@@ -346,6 +348,8 @@ export interface DrawView {
   botNoticed?: boolean;
   botSolved?: boolean;
   folds?: number;
+  /** ★ R180 — 도담이 아직 첫 획을 안 그었다(시계는 첫 획부터 — 화면은 처음 초에 멈춰 둔다) */
+  botHold?: boolean;
 }
 
 const isGuestIn = (room: Room, accountId: string): boolean => room.players.get(accountId)?.isGuest === true;
@@ -398,7 +402,7 @@ export function drawView(room: Room, viewer: string): DrawView | null {
           canVote: !k.done && k.voters.includes(viewer),
         }
       : null,
-    ...(run.bot ? { botNoticed: r.botNoticed !== undefined, botSolved: r.botSolvedMs !== undefined, folds: run.folds } : {}),
+    ...(run.bot ? { botNoticed: r.botNoticed !== undefined, botSolved: r.botSolvedMs !== undefined, folds: run.folds, botHold: r.phase === 'draw' && r.drawer === BOT_ID && r.botFirstMs === undefined } : {}),
   };
 }
 
@@ -501,6 +505,15 @@ export function botFold(room: Room, r: DrawRound): void {
   startRound(room, Date.now());
 }
 
+/** ★ R180 — 도담의 첫 획: 걸린 시간을 적고 · 사람이 맞힐 120초는 이제부터 센다(진짜 AI 의 첫 획이 가운데값 5초를 넘어서 — ai-out/R180.txt) */
+export function botFirstStroke(room: Room, r: DrawRound): void {
+  const now = Date.now();
+  if (room.game?.draw?.cur !== r || r.phase !== 'draw') return;
+  r.botFirstMs = now - r.phaseStartedAt;
+  r.phaseEndsAt = now + ROUND_MS;
+  broadcast(room);
+}
+
 /** ★ R179 — 도담 말고 맞힐 수 있는 사람이 지금 하나도 없나 */
 export function botCanAloneSolve(room: Room, r: DrawRound): boolean {
   return !r.participants.some((a) => a !== r.drawer && room.players.get(a)?.connected);
@@ -574,7 +587,7 @@ export function drawStroke(room: Room, accountId: string, p: { id: string; color
   s.pts.push(...p.pts);
   if (tail) {
     const g = run.gallery.find((x) => x.no === r.no);
-    if (g) g.ops = drawThumb(r.strokes, DRAW.KING_GRID, !!run.bot);
+    if (g) g.ops = drawThumb(r.strokes, DRAW.KING_GRID);
   }
   emitRoom(room, 'draw.stroke', { round: r.no, id: s.id, color: s.color, width: s.width, pts: p.pts });
   return 'ok';
@@ -810,7 +823,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   r.phaseStartedAt = now;
   r.phaseEndsAt = now + REVEAL_MS;
   run.done += 1;
-  run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes, DRAW.KING_GRID, !!run.bot) });
+  run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes, DRAW.KING_GRID) });
   r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, seats(room, run.bot), false) : null;
   for (const a of r.participants) markSeen(run, a, r.itemId);
   // ★ R101 — 선착순이라 맞힌 사람은 0 · 1명(포기는 'none' — 기록 칸을 늘리지 않음 · 서버 로그에 포기 표시)
@@ -953,6 +966,18 @@ export function drawTestStep(room: Room): void {
   if (!run?.cur || room.state !== 'DRAW') return;
   if (run.king) run.king.endsAt = Date.now();
   else run.cur.phaseEndsAt = Date.now();
+}
+/** ★ R180 — 지금 그림의 제시어를 이 낱말로(시험 봇이 미리 가진 그림을 그린다) */
+export function drawTestWord(room: Room, label: string): boolean {
+  const run = room.game?.draw;
+  const r = run?.cur;
+  if (!run || !r || r.phase !== 'draw') return false;
+  for (const set of drawTopics(run.store)) for (const item of set.items) if (item.draw && item.label === label) {
+    setWord(r, { set, item });
+    broadcast(room);
+    return true;
+  }
+  return false;
 }
 /** 지금 그림의 제시어를 가장 긴 것으로(긴 힌트 · 머리 줄 넘침 검사) */
 export function drawTestLongWord(room: Room): void {

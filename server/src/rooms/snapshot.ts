@@ -288,6 +288,13 @@ export function toChatView(
   return out;
 }
 
+/** ★ R180 — 도담 값 정산은 낸 사람에게만 */
+function resultFor(r: GameResultData | null, viewer: string): GameResultData | null {
+  if (!r?.botPoints || r.botPoints.accountId === viewer) return r;
+  const { botPoints: _, ...rest } = r;
+  return rest;
+}
+
 export function buildSnapshot(
   room: Room,
   viewerAccountId: string,
@@ -350,7 +357,7 @@ export function buildSnapshot(
     question: buildQuestionView(room, viewerAccountId, now),
     resolution: buildResolutionView(room),
     skip: buildSkipView(room, viewerAccountId),
-    result: room.state === 'GAME_RESULT' ? room.result : null,
+    result: room.state === 'GAME_RESULT' ? resultFor(room.result, viewerAccountId) : null,
     paused: buildPausedView(room, viewerAccountId),
     // ★★ R050 — 미니게임 (상태 MINIGAME 에서만 — 재접속 · 중간 입장도 같은 화면)
     minigame: minigameView(room, viewerAccountId),

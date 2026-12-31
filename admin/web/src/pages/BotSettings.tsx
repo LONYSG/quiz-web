@@ -10,14 +10,77 @@ interface Got {
   ownerLogin: string;
 }
 /** 숫자 칸은 글자로 들고 있다가 저장할 때 숫자로(빈칸 = 거절 — 0 으로 바꾸지 않는다) */
-interface Draft extends Omit<Settings, 'price' | 'orderPrice' | 'monthlyUsd'> {
+interface Draft extends Omit<Settings, 'price' | 'orderPrice' | 'monthlyUsd' | 'cycleDay'> {
   price: string;
   orderPrice: string;
   monthlyUsd: string;
+  cycleDay: string;
   ownerLogin: string;
 }
-const draftOf = (g: Got): Draft => ({ ...g.settings, price: String(g.settings.price), orderPrice: String(g.settings.orderPrice), monthlyUsd: String(g.settings.monthlyUsd), ownerLogin: g.ownerLogin });
+const draftOf = (g: Got): Draft => ({ ...g.settings, price: String(g.settings.price), orderPrice: String(g.settings.orderPrice), monthlyUsd: String(g.settings.monthlyUsd), cycleDay: String(g.settings.cycleDay), ownerLogin: g.ownerLogin });
 const num = (s: string): number | null => (s.trim() === '' ? null : Number(s));
+
+interface Money {
+  from: number;
+  cap: number;
+  usd: number;
+  games: number;
+  played: number;
+  perQuestion: number | null;
+  points: number;
+  kinds: { kind: string; n: number; usd: number; cached: number }[];
+  shut: string | null;
+}
+const usd = (n: number, d = 2): string => `$${n.toFixed(d)}`;
+const day = (t: number): string => {
+  const k = new Date(t + 9 * 3600_000);
+  return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일`;
+};
+/** ★★★ R180 — 이번 달 쓴 돈 / 한도 · 게임 · 문제당 · 갈래별 */
+function BotMoney() {
+  const d = usePoll(() => get<Money>('/api/bot/money'), 60_000);
+  const m = d.data;
+  if (!m) return null;
+  const full = Math.min(100, m.cap > 0 ? (m.usd / m.cap) * 100 : 100);
+  return (
+    <Sec title={`이번 달(${day(m.from)}부터)`} box={false}>
+      <div className="qa-box pad qa-bot-money" data-qa-bot-money>
+        {m.shut && <Result msg={{ ok: false, text: `지금 도담을 부를 수 없어요. ${m.shut}` }} />}
+        <p className="qa-bot-big">
+          <b className="mono">{usd(m.usd)}</b> <span className="dim">/ {usd(m.cap, m.cap % 1 ? 2 : 0)}</span>
+        </p>
+        <div className="qa-bot-bar" role="img" aria-label={`한도의 ${Math.round(full)}%`}>
+          <span style={{ width: `${full}%` }} />
+        </div>
+        <table className="qa-bot-table">
+          <tbody>
+            <tr><th scope="row">게임</th><td className="mono">{m.games}번</td></tr>
+            <tr><th scope="row">문제</th><td className="mono">{m.played}개</td></tr>
+            <tr><th scope="row">문제당 평균</th><td className="mono">{m.perQuestion === null ? '아직 없음' : usd(m.perQuestion, 3)}</td></tr>
+            <tr><th scope="row">받은 포인트</th><td className="mono">{m.points.toLocaleString()}P</td></tr>
+          </tbody>
+        </table>
+        {m.kinds.length > 0 && (
+          <table className="qa-bot-table kinds">
+            <thead>
+              <tr><th scope="col">갈래</th><th scope="col">부른 횟수</th><th scope="col">캐시 읽음</th><th scope="col">돈</th></tr>
+            </thead>
+            <tbody>
+              {m.kinds.map((k) => (
+                <tr key={k.kind}>
+                  <th scope="row">{k.kind}</th>
+                  <td className="mono">{k.n.toLocaleString()}</td>
+                  <td className="mono">{Math.round(k.cached * 100)}%</td>
+                  <td className="mono">{usd(k.usd)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </Sec>
+  );
+}
 
 export function BotSettings() {
   const d = usePoll(() => get<Got>('/api/bot'), 60_000);
@@ -33,7 +96,7 @@ export function BotSettings() {
   const save = async () => {
     setBusy(true);
     try {
-      const r = await post<{ message?: string }>('/api/bot', { ...v, price: num(v.price), orderPrice: num(v.orderPrice), monthlyUsd: num(v.monthlyUsd) });
+      const r = await post<{ message?: string }>('/api/bot', { ...v, price: num(v.price), orderPrice: num(v.orderPrice), monthlyUsd: num(v.monthlyUsd), cycleDay: num(v.cycleDay) });
       setMsg({ ok: true, text: r.message ?? '저장했어요' });
       d.reload();
     } catch (e) {
@@ -51,6 +114,7 @@ export function BotSettings() {
   return (
     <div className="qa-detail qa-bot" data-qa-bot-page>
       {d.data?.broken && <Result msg={{ ok: false, text: '저장된 설정이 깨져 꺼짐으로 돌고 있어요. 다시 저장해 주세요' }} />}
+      <BotMoney />
       <Sec title="여는 범위" box={false}>
         <div className="qa-box pad">
           <Seg label="여는 범위">
@@ -75,6 +139,17 @@ export function BotSettings() {
           {field('부르기(P)', v.price, (s) => set({ price: s }), 'price', true)}
           {field('특별 주문 추가(P)', v.orderPrice, (s) => set({ orderPrice: s }), 'order', true)}
           {field('월 한도(달러)', v.monthlyUsd, (s) => set({ monthlyUsd: s }), 'monthly', true)}
+          {field('한 달이 시작하는 날(1~28) — 크레딧이 새로 들어오는 날', v.cycleDay, (s) => set({ cycleDay: s }), 'cycle', true)}
+          <div className="qa-field">
+            <span>특별 주문 칸</span>
+            <Seg label="특별 주문 칸">
+              {[true, false].map((k) => (
+                <button key={String(k)} type="button" className={v.orders === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={v.orders === k} onClick={() => set({ orders: k })} data-qa-bot-orders={k}>
+                  {k ? '켜기' : '끄기'}
+                </button>
+              ))}
+            </Seg>
+          </div>
         </div>
       </Sec>
       <Sec title="모델 이름" box={false}>

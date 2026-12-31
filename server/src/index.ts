@@ -16,6 +16,9 @@ import { CLIENT_DIST, ROOT, TWEMOJI_DIR, config } from './config.js';
 import { readFileSync } from 'node:fs';
 import { startAuthEventPrune } from './db/authEvents.js';
 import { useFakeBrainIfTest } from './bot/fake.js';
+import { useClaudeBrain } from './bot/key.js';
+import { loadMoney } from './bot/money.js';
+import { settleLeft } from './bot/pay.js';
 import { reloadBotSettings } from './bot/settings.js';
 import { drainChatLog } from './chatlog/log.js';
 import { startChatDaily } from './chatlog/daily.js';
@@ -122,8 +125,12 @@ async function main(): Promise<void> {
   // ★★ R131 C-1 — 로그인 기록 180일 지난 줄 지우기(켤 때 한 번 + 하루 한 번)
   startAuthEventPrune();
   // ★★★ R178 — 봇 설정(없거나 못 읽으면 꺼짐) · 채팅 기록 하루 일(통계 · 90일 지우기)
-  useFakeBrainIfTest(); // ★ R179 — 검사 서버(BOT_BRAIN=fake)에서만
-  void reloadBotSettings();
+  // ★★★ R180 — 진짜 머리(열쇠가 있을 때 · 개발/검사 서버는 BOT_BRAIN=claude 를 적었을 때만) · 못 정산한 도담 값(방이 아직 없을 때) · 이번 달 쓴 돈
+  if (!useFakeBrainIfTest()) useClaudeBrain();
+  await settleLeft()
+    .then((n) => n && logLine('bot', '지난번에 못 한 값 정산', { games: n }))
+    .catch((err) => logErr('[bot] ★ 남은 정산을 못 봄:', err));
+  void reloadBotSettings().then(loadMoney);
   startChatDaily();
 
   const app = express();

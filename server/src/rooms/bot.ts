@@ -9,8 +9,9 @@
 //   ★ 이 파일은 전부 동기다. DB(설정 · 지인 표시)를 읽는 것은 부르는 쪽(socket)이 먼저 한다.
 // =============================================================================
 
-import { BOT_CALL, BOT_NAME, botHostOk, botModeOk, type BotRefuse, type BotRoomView } from '@quiz/shared';
+import { BOT_CALL, BOT_NAME, botHostOk, botModeOk, cleanBotOrder, type BotOrder, type BotRefuse, type BotRoomView } from '@quiz/shared';
 import { botBrain } from '../bot/brain.js';
+import { botShut } from '../bot/money.js';
 import { botSettings, onBotSettingsChanged } from '../bot/settings.js';
 import { emitToPlayer } from './emit.js';
 import { allRooms, pickColorIndex, roomFull } from './registry.js';
@@ -35,8 +36,28 @@ export function botAddBlock(room: Room, accountId: string): BotRefuse | null {
   if (room.state !== 'LOBBY' || room.startingGame) return 'state';
   if (room.bot) return 'already';
   if (roomFull(room)) return 'full';
+  // ★ R180 — 한도 · 크레딧 · 열쇠: 단추는 그대로 두고 누르면 정한 글만(진짜 까닭은 관리 페이지)
+  if (botShut(room.settings.minigameRounds, room)) return 'dev';
   return null;
 }
+
+/** ★ R180 — 지금 게임을 시작하면 쓸 주문(켜져 있고 · 비지 않았고 · 쓴 사람이 지금 방장이고 · 관리 설정이 열어 둔 때) */
+export function botOrderOf(room: Room): string | null {
+  const o = room.botOrder;
+  return o && o.on && o.text && o.by === room.hostAccountId && botSettings().orders ? o.text : null;
+}
+/** 방장이 주문을 고친다(로비에서만 · 도담이 앉아 있을 때) */
+export function setBotOrder(room: Room, accountId: string, order: BotOrder): BotRefuse | null {
+  if (room.hostAccountId !== accountId) return 'not_host';
+  if (!hostOk(room, accountId) || !botSettings().orders) return 'closed';
+  if (room.state !== 'LOBBY' || room.startingGame || !room.bot) return 'state';
+  room.botOrder = { text: cleanBotOrder(order.text), on: order.on, by: accountId };
+  const p = room.players.get(accountId);
+  if (p) emitToPlayer(p, 'room.bot', botViewFor(room, accountId));
+  return null;
+}
+/** ★ R180 — 돈이 모자라 시작하지 못했다(로비) */
+export const dropBotQuietly = (room: Room): void => void (room.bot && dropBot(room, '돈'));
 
 export function addBot(room: Room, accountId: string): BotRefuse | null {
   const block = botAddBlock(room, accountId);
@@ -73,7 +94,11 @@ export function settleBot(room: Room): void {
 export function botViewFor(room: Room, accountId: string): BotRoomView | null {
   const canAdd = hostOk(room, accountId);
   if (!room.bot && !canAdd) return null;
-  return { seat: room.bot ? { ...room.bot } : null, canAdd };
+  const seat = room.bot ? { ...room.bot } : null;
+  if (!canAdd) return { seat, canAdd };
+  const { price, priceUnit, orderPrice, orders } = botSettings();
+  const mine = room.botOrder?.by === accountId ? room.botOrder : undefined;
+  return { seat, canAdd, price: { price, priceUnit, orderPrice }, order: orders ? { text: mine?.text ?? '', on: mine?.on ?? false } : null };
 }
 
 /** 봇 칸을 방 사람마다 다시 보낸다(방장에게만 단추) */

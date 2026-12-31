@@ -34,4 +34,8 @@ GRANT USAGE ON SEQUENCE admin_push_subs_id_seq TO quiz_admin;
 GRANT SELECT, INSERT, UPDATE ON admin_settings TO quiz_admin;
 -- R178(0055) — 도담 설정 · 채팅 원문은 읽지 못한다(위의 "전부 읽기"에서 뺀다)
 GRANT SELECT, INSERT, UPDATE ON game_settings TO quiz_admin;
+-- R180(0057) 도담 장부 · 게임 정산(주문 글은 뺀다)
+GRANT SELECT ON bot_usage TO quiz_admin;
+REVOKE ALL ON bot_games FROM quiz_admin;
+GRANT SELECT (game_id, at, account_id, questions, price, price_unit, order_price, ordered, paid, played, charged, settled_at) ON bot_games TO quiz_admin;
 REVOKE ALL ON chat_logs FROM quiz_admin;

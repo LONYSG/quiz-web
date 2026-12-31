@@ -9,7 +9,7 @@ import { R178_SECRET } from './bot-r178.mjs';
 export function makeR179({ makeBots, withDb, sleep, expectTrue, checkSummary, log, BASE }) {
   const rowsOf = (sql, p = []) => withDb(async (c) => (await c.query(sql, p)).rows);
   const setBot = async (open) => {
-    await withDb((c) => c.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, open })]));
+    await withDb((c) => c.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, price: 0, open })]));
     await fetch(`${BASE}/internal/admin/bot-settings`, { method: 'POST', headers: { 'x-admin-internal': R178_SECRET, 'content-type': 'application/json' }, body: '{}' });
     await sleep(150);
   };

@@ -39,6 +39,7 @@ import {
   isDrawHintKind,
   type DrawHintKind,
   BOT_REFUSE_TEXT,
+  type BotOrder,
   type BotRefuse,
   TEAM_SOLO_END, teamActive, GUEST_REROLL_TEXT, DRAW_REROLL_USED_TEXT } from '@quiz/shared';
 import { closeRoom, findRoom, insertRoom, openRoomsHostedBy, updateRoomHost } from '../db/rooms.js';
@@ -95,7 +96,7 @@ import {
   setDevice,
 } from '../rooms/registry.js';
 import { transferHost } from '../rooms/host.js';
-import { addBot, broadcastBot, removeBot, settleBot } from '../rooms/bot.js';
+import { addBot, broadcastBot, removeBot, setBotOrder, settleBot } from '../rooms/bot.js';
 import { botSettings, refreshBotSettingsIfStale, reloadBotSettings } from '../bot/settings.js';
 import { postChat } from '../rooms/post.js';
 import { setFakeMode, fakeSeen, type FakeMode } from '../bot/fake.js';
@@ -120,7 +121,7 @@ import { currentSeq, nextSeq } from '../seq.js';
 import { liarWitness, liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { joinSongRun, noteSongFail, recordSongWitness } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
-import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawJoin, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, drawWitness, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
+import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawJoin, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawTestWord, drawRedo, drawReroll, drawStroke, drawUndo, drawWitness, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
 import { setSpendAmount, spendPoints } from '../db/points.js';
 import {
   on,
@@ -965,6 +966,13 @@ function registerRoomHandlers(socket: Socket): void {
     }
     botReply(s, addBot(room, player.accountId));
   });
+  // ★★★ R180 — 특별 주문(방장 · 로비): 쓴 사람에게만 다시 보낸다
+  onRoom<BotOrder>(
+    socket,
+    'room.botOrder',
+    { requireHost: true, parse: (raw) => { const o = parseObject(raw); return o && typeof o.text === 'string' && o.text.length <= 2_000 && typeof o.on === 'boolean' ? { text: o.text, on: o.on } : null; } },
+    ({ socket: s, room, player, payload }) => botReply(s, setBotOrder(room, player.accountId, payload)),
+  );
   onRoom(socket, 'room.botRemove', { requireHost: true }, ({ socket: s, room, player }) => botReply(s, removeBot(room, player.accountId)));
 
   // ── 게임 시작 (T01)
@@ -984,6 +992,7 @@ function registerRoomHandlers(socket: Socket): void {
           );
           return;
         case 'settings':
+        case 'points':
           sayError(s, 'BAD_REQUEST', result.message);
           return;
         case 'no_active':
@@ -1346,6 +1355,7 @@ function registerRoomHandlers(socket: Socket): void {
     // ★★★ R179 — 가짜 머리의 고장 · 시킬 행동(가짜 머리가 아니면 아무 일도 없다) · 머리가 받은 것
     onRoom<FakeMode>(socket, 'draw.testBot', { requireHost: true, parse: (raw) => parseObject(raw) as FakeMode | null }, ({ room, payload }) => setFakeMode(room.id, payload));
     onRoom(socket, 'draw.testBotSeen', { requireHost: true }, ({ socket: s, room }) => void s.emit('draw.testBotSeen', { seen: fakeSeen(room.id) }));
+    onRoom<{ word: string }>(socket, 'draw.testWord', { requireHost: true, allowedStates: ['DRAW'], parse: (raw) => { const w = parseString(parseObject(raw)?.word, 1, 40); return w === null ? null : { word: w }; } }, ({ socket: s, room, payload }) => void s.emit('draw.testWord', { ok: drawTestWord(room, payload.word) }));
     onRoom(socket, 'draw.testLongWord', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestLongWord(room));
     onRoom<{ target: string }>(socket, 'draw.testNextDrawer', { requireHost: true, allowedStates: ['DRAW'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => drawTestNextDrawer(room, payload.target));
     onRoom<{ target: string }>(socket, 'liar.testNextLiar', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestNextLiar(room, payload.target));
@@ -1415,11 +1425,13 @@ function registerRoomHandlers(socket: Socket): void {
     socket,
     'game.again',
     { requireHost: true, allowedStates: ['GAME_RESULT'] },
-    async ({ room }) => {
+    async ({ socket: s, room }) => {
       returnToLobby(room);
       const r = await requestStart(room);
       if (r.ok) return;
-      if (r.reason === 'not_enough') {
+      if (r.reason === 'points') {
+        sayError(s, 'BAD_REQUEST', r.message);
+      } else if (r.reason === 'not_enough') {
         emitRoom(room, 'error', {
           code: 'NOT_ENOUGH_QUESTIONS',
           message: `다시 하기를 시작하지 못했습니다. ${notEnoughMessage(r.available, r.wanted)}`,

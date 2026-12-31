@@ -24,7 +24,7 @@ const slot = await claimParallel({ ROOT: path.resolve('.'), candidates: [3101, 3
 const BASE = `http://localhost:${slot.port}`;
 const db = new pg.Client({ connectionString: slot.dbUrl });
 await db.connect();
-await db.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, open: 'friends' })]);
+await db.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, price: 0, open: 'friends' })]);
 const srv = spawn(process.execPath, ['server/dist/index.js'], { env: { ...process.env, DATABASE_URL: slot.dbUrl, QUIZ_TEST_SERVER: '1', PORT: String(slot.port), GONGBANG: '1', BELT: '1', SESSION_SECRET: 'r179-shots-session-0123456789abcdef', BOT_BRAIN: 'fake', MINIGAME_TEST_STEP: '1', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '6000', DRAW_KING_MS: '40000' } });
 let log = '';
 for (const s of [srv.stdout, srv.stderr]) s.on('data', (d) => (log += d));
@@ -144,7 +144,8 @@ try {
     ok('도담 칸 — 마우스가 없으면 점선 테두리 없음', (await pc2.locator('.seat-card[data-bot-seat]').evaluate((e) => getComputedStyle(e).outlineStyle)) === 'none');
     await pc2.setViewportSize({ width: 1280, height: 720 });
     await pc2.locator('.seat-card[data-bot-seat]').click();
-    await pc2.getByRole('button', { name: '내보내기' }).click();
+    await pc2.locator('[data-bot-out]').click(); // ★ R180 — 도담 창 → 묻는 창
+    await pc2.locator('[data-kind=bot-out] .primary').click();
     await pc2.waitForSelector('.bot-call-seat');
     ok('부르기 단추 말', (await pc2.locator('.bot-call-seat').innerText()).trim() === '도담 부르기');
   } else {

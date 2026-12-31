@@ -77,6 +77,7 @@ import { makeR128 } from './bot-r128.mjs';
 import { makeR129 } from './bot-r129.mjs';
 import { makeR168 } from './bot-r168.mjs';
 import { makeR179 } from './bot-r179.mjs';
+import { makeR180, R180_API_PORT } from './bot-r180.mjs';
 import { makeR178, R178_SECRET } from './bot-r178.mjs';
 import { makeR137 } from './bot-r137.mjs';
 import { makeR138 } from './bot-r138.mjs';
@@ -198,6 +199,8 @@ const SCENARIO_ENV = {
   // ★★★ R178 — 도담의 자리 · 채팅 기록(공방 켬 · 그리는 순서 = 입장순 · 안쪽 API 비밀값)
   // ★ R179 — 도담(가짜 머리)으로 한 게임
   r179: { GONGBANG: '1', BOT_BRAIN: 'fake', MINIGAME_TEST_STEP: '1', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '900', DRAW_KING_MS: '6000', BOT_GAP_MS: '300', BOT_LOOK_MS: '1500', BOT_FIRST_MS: '6000', BOT_RETRY_MS: '300', ADMIN_INTERNAL_SECRET: R178_SECRET },
+  // ★★★ R180 — 진짜 머리 길 + 가짜 API 서버(돈 0)
+  r180: { GONGBANG: '1', BOT_BRAIN: 'claude', BOT_API_URL: `http://127.0.0.1:${R180_API_PORT}`, MINIGAME_TEST_STEP: '1', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '700', DRAW_KING_MS: '3000', BOT_FIRST_MS: '6000', BOT_RETRY_MS: '300', BOT_LOOK_MS: '1500', ADMIN_INTERNAL_SECRET: R178_SECRET },
   r178chat: { GONGBANG: '1', BOT_BRAIN: 'fake', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
   r178: { GONGBANG: '1', BOT_BRAIN: 'fake', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '600', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
   r138e: { SONG_MODE_PLAY_MS: '4000', RESOLVED_WAIT_MS: '600', MINIGAME_PHASE_SCALE: '0.05' },
@@ -11507,6 +11510,7 @@ const SCENARIOS = {
   // ★★★ R138 — 찬종 12-03 피드백 (scripts/bot-r138.mjs)
   // ★★★ R168 — 서버 다시 켜기(신호 · 갑자기 죽음) · 너그러운 판정 (scripts/bot-r168.mjs)
   r168: () => makeR168({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer, startGame, BASE }).r168(),
+  r180: () => makeR180({ makeBots, withDb, sleep, expectTrue, checkSummary, log, BASE }).run(),
   r179: () => makeR179({ makeBots, withDb, sleep, expectTrue, checkSummary, log, BASE }).run(),
   // ★★★ R178 — 도담의 자리 · 채팅 기록 (scripts/bot-r178.mjs)
   r178: () => makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, answersForText, log, restartServer, BASE, DATABASE_URL }).seatPart(),

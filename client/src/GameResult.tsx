@@ -104,7 +104,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       window.removeEventListener('qw:theme', run);
       window.removeEventListener('resize', run);
     };
-  }, [result.gameId, result.ranking.length, !!result.drawKing, !!notice]);
+  }, [result.gameId, result.ranking.length, !!result.drawKing, !!notice, !!result.botPoints]);
 
   // ★★ R035 — 결과 화면은 **순위 카드 하나**. 마지막 문제 정답 · 응답 속도 · 문제별 기록을 지웠다 (건우: "순위만 잘 보이게")
   return (
@@ -186,6 +186,14 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
         </p>
       )}
       {notice && <p className="info">{notice}</p>}
+      {/* ★★★ R180 — 도담 값: 낸 방장에게만 한 줄(무료면 없음) */}
+      {result.botPoints && result.botPoints.charged + result.botPoints.refunded > 0 && (
+        <p className="dim bot-points" data-bot-points>
+          {result.botPoints.charged > 0 && `${result.botPoints.charged}P 썼어요`}
+          {result.botPoints.charged > 0 && result.botPoints.refunded > 0 && ' · '}
+          {result.botPoints.refunded > 0 && `${result.botPoints.refunded}P 돌려받았어요`}
+        </p>
+      )}
 
       {/* ★★★ R056 — 이번 판 문제 평가(접이식 · 기본 펼침) — 정답 공개 때 못 누른 사람 · 기타 의견 */}
       {/* ★ R082 — 라이어 판은 문제가 없다 */}

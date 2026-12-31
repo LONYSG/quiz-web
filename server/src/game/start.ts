@@ -38,15 +38,19 @@ import { drawTopics, liarTopics, loadTopicStore, restrictTopics } from '../db/to
 const TOPIC_PICK_EMPTY = '제시어 주제를 하나 이상 골라 주세요.';
 import { startDrawGame } from '../draw/engine.js';
 import { botBrain } from '../bot/brain.js';
+import { botShut } from '../bot/money.js';
+import { charge, settleLater, shortOf, type BotDue } from '../bot/pay.js';
+import { botSettings } from '../bot/settings.js';
+import { botOrderOf, dropBotQuietly } from '../rooms/bot.js';
 import { startLiarGame } from '../liar/engine.js';
-import { DRAW, DRAW_START_BLOCK, LIAR, LIAR_START_BLOCK } from '@quiz/shared';
+import { BOT_REFUSE_TEXT, DRAW, DRAW_START_BLOCK, LIAR, LIAR_START_BLOCK } from '@quiz/shared';
 import { TOPIC_KEYS } from '../minigame/topicGames.js';
 import { isQuizMinigameKey } from '../minigame/defs.js';
-import { insertGame, insertGamePlayers, setGameSite } from '../db/games.js';
+import { endGame, insertGame, insertGamePlayers, setGameSite } from '../db/games.js';
 import { hiddenFor, quizDataFor } from '../site.js';
 import { setGamePlayerDevices } from '../db/minigames.js';
 import { deviceOf } from '../rooms/registry.js';
-import { emitRoom } from '../rooms/emit.js';
+import { emitRoom, emitToPlayer } from '../rooms/emit.js';
 import { activeCount } from '../rooms/registry.js';
 import { participantIds } from '../lobby/info.js';
 import { beginQuestion, finishGame } from './question.js';
@@ -60,6 +64,8 @@ export type StartFailure =
   | { reason: 'busy' }
   | { reason: 'invalid_state' }
   | { reason: 'settings'; message: string }
+  /** ★ R180 — 도담 값이 모자람: 누른 방장에게만 알린다(잔액이 들어 있다) */
+  | { reason: 'points'; message: string }
   | { reason: 'no_active' }
   /** ★★ R040 — 한도(R041 10칸)를 넘는 옛 닉네임이 있다. 바꾸기 전까지 시작에 참여할 수 없다 (건우 확정) */
   | { reason: 'nickname'; nicknames: string[] }
@@ -105,6 +111,7 @@ export function minigameOnlyBlock(room: Room): string | null {
  * ★ 항상 5초 카운트다운을 건다 (Q-11 개정). 실제 시작은 tick 의 startFromCountdown(T04) 이다.
  */
 export async function requestStart(room: Room): Promise<StartResult> {
+  let due: BotDue | null = null;
   // ── 동기 게이트. await 앞에서 세운다.
   if (room.startingGame) return { ok: false, reason: 'busy' };
   if (room.state !== 'LOBBY' || room.settingsLocked || room.game !== null) {
@@ -152,6 +159,13 @@ export async function requestStart(room: Room): Promise<StartResult> {
       const store = await loadTopicStore();
       if (drawTopics(store).length === 0) return { ok: false, reason: 'settings', message: '제시어가 없어요(주제 세트 적재 전) — 다른 방식으로 해 주세요.' };
       if (drawTopics(restrictTopics(store, 'draw', room.settings.drawTopics)).length === 0) return { ok: false, reason: 'settings', message: TOPIC_PICK_EMPTY };
+      // ★★★ R180 — 도담 값: 시작을 누른 방장이 낼 수 있나(얼마가 모자란지)
+      if (room.bot && botBrain()) {
+        const { price, priceUnit, orderPrice } = botSettings();
+        due = { payer: room.hostAccountId, questions: room.settings.minigameRounds, price: { price, priceUnit, orderPrice }, order: botOrderOf(room) };
+        const short = await shortOf(due);
+        if (short) return { ok: false, reason: 'points', message: short };
+      }
     }
     // ── ★★★ R096 — 노래 맞히기: 고른 범위 안 곡 수 ≥ 곡 수(시작 전 안내)
     const songMode = room.settings.mode === 'song';
@@ -180,6 +194,15 @@ export async function requestStart(room: Room): Promise<StartResult> {
       });
       return { ok: false, reason: 'not_enough', available, wanted };
     }
+
+    // ★★★ R180 — 돈이 이 게임을 끝까지 치를 만큼 남았나(두 방이 같이 눌러도 — 여기부터 전이까지 기다림이 없다). 아니면 도담을 내보내고 까닭 대신 정한 글만
+    if (due && (due.payer !== room.hostAccountId || !room.bot)) return { ok: false, reason: 'invalid_state' };
+    if (due && botShut(due.questions, room)) {
+      dropBotQuietly(room);
+      return { ok: false, reason: 'settings', message: BOT_REFUSE_TEXT.dev };
+    }
+    room.botDue = due;
+    if (due) botBrain()?.warm?.(due.order);
 
     // ── 3. 전이 (T01). 여기는 동기 블록이다.
     room.state = 'COUNTDOWN';
@@ -368,6 +391,22 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
     return false;
   }
 
+  // ── ★★★ R180 — 도담 값을 받는다(마지막 기다림). 못 받으면 로비로 · 받은 뒤 못 시작하면 전부 돌려준다
+  const due = drawMode && room.bot && botBrain() ? (room.botDue ?? null) : null;
+  room.botDue = null;
+  if (due) {
+    const paid = await charge(gameId, due, () => room.game === null && room.state === 'COUNTDOWN');
+    if (!paid.ok) {
+      void endGame(gameId, 'no_questions', 0).catch((err) => logErr('[game] 게임 줄 닫기 실패:', err));
+      const p = room.players.get(due.payer);
+      if (cancelCountdown(room) && p) emitToPlayer(p, 'error', { code: 'BAD_REQUEST', message: paid.message, detail: paid.message });
+      return false;
+    }
+    if (room.game !== null || room.state !== 'COUNTDOWN' || activeCount(room) < 1) settleLater(gameId, 0);
+    const p = room.players.get(due.payer);
+    if (p && paid.balance !== null) emitToPlayer(p, 'points.changed', { balance: paid.balance });
+  }
+
   // ── 2. ★ await 뒤 재확인. 조회 중에 방장이 취소했거나 사람이 다 나갔을 수 있다
   if (room.game !== null) {
     console.error(`[game] ★ ${room.id} 준비 중 다른 경로로 게임이 시작되었다. 중단한다.`);
@@ -430,6 +469,15 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
     worthFallbackCount: 0,
     questionLog: [],
   };
+  if (due) {
+    room.game.botOrder = due.order;
+    room.game.botEnd = (played) =>
+      settleLater(gameId, played, (r) => {
+        const p = room.players.get(due.payer);
+        if (room.result?.gameId === gameId) room.result.botPoints = { accountId: due.payer, charged: r.charged, refunded: r.refunded };
+        if (p) emitToPlayer(p, 'game.botPoints', { gameId, points: { charged: r.charged, refunded: r.refunded } });
+      });
+  }
   console.log(
     mgOnly
       ? `[game] ${room.id} 게임 시작 — ★ 미니게임만 ${settings.minigameRounds}개 / 참가자 ${roster.length}명 / games.id=${gameId}`
@@ -456,7 +504,15 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
 
   // ── ★★★ R083 — 캐치마인드: 첫 그림
   // ★ R090 — 방장이 고른 주제만(restrictTopics)
-  if (drawMode) return liarData ? startDrawGame(room, restrictTopics(liarData.store, 'draw', settings.drawTopics), liarData.exp) : false;
+  if (drawMode) {
+    const ok = liarData ? startDrawGame(room, restrictTopics(liarData.store, 'draw', settings.drawTopics), liarData.exp) : false;
+    // ★ R180 — 도담이 판에 못 꼈으면(머리를 못 엶) 전액
+    if (!room.game?.draw?.bot && room.game?.botEnd) {
+      room.game.botEnd(0);
+      room.game.botEnd = undefined;
+    }
+    return ok;
+  }
 
   // ── ★★★ R082 — 라이어: 첫 라운드(못 하면 startLiarGame 이 판을 끝낸다)
   if (liarMode) return liarData ? startLiarGame(room, restrictTopics(liarData.store, 'liar', settings.liarTopics), liarData.exp) : false;

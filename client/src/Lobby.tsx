@@ -26,7 +26,7 @@ import { fitHalfRows } from './chatFade.js';
 import { floatEmojiIdOf, seatEmojiIdOf } from './seatEmoji.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
 import PeoplePanel from './PeoplePanel.js';
-import { BotBadge, botAsPlayer, BotCallSeat, BotOutConfirm, BotSeat } from './BotSeat.js';
+import { BotBadge, botAsPlayer, BotCallSeat, BotOutConfirm, BotPanel, botPriceText, BotSeat } from './BotSeat.js';
 import { openPopup, usePopup, useCurrentPopup } from './popup.js';
 import MobileMenu from './MobileMenu.js';
 import TourHost from './Tour.js';
@@ -163,10 +163,12 @@ export default function Lobby({
   const [kickOpen, setKickOpen] = usePopup('kick');
   // ★★★ R178 — 봇 자리(도담): 찬 자리 수 = 사람 + 봇(정원과 견주는 수) · 단추는 넣을 수 있는 방장에게만 · 로비에서만
   const [botOutOpen, setBotOutOpen] = usePopup('bot-out');
+  const [botPanelOpen, setBotPanelOpen] = usePopup('bot-panel');
   const bot = snapshot.bot?.seat ?? null;
   const taken = snapshot.players.length + (bot ? 1 : 0);
   const botEditable = Boolean(snapshot.bot?.canAdd) && snapshot.room.state === 'LOBBY';
-  const pickBot = botEditable && bot ? () => setBotOutOpen(true) : undefined;
+  const pickBot = botEditable && bot ? () => setBotPanelOpen(true) : undefined;
+  const botPrice = snapshot.room.state === 'LOBBY' ? botPriceText(snapshot.bot, snapshot.room.settings.minigameRounds) : null;
   const callBot = botEditable && !bot && taken < snapshot.room.maxPlayers && botModeOk(snapshot.room.settings.mode) ? () => socket.emit('room.botAdd', {}) : undefined;
   // ★★★ R117 — 공방: 사람 신고 창
   const gb = snapshot.room.gongbang ?? null;
@@ -1208,8 +1210,8 @@ export default function Lobby({
   // ★★★ R178 — 봇은 앉은 차례대로 사람 사이에(뒤에 온 사람이 봇을 밀지 않는다) · 부르기 단추 = 첫 빈 칸
   const botIndex = bot ? snapshot.players.filter((p) => p.joinOrder < bot.joinOrder).length : -1;
   const seatOf = (index: number) => {
-    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} note={inLobby} />;
-    if (callBot && index === taken) return <BotCallSeat key="bot-call" onCall={callBot} />;
+    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} note={inLobby ? (botPrice ? `${botPrice}${snapshot.bot?.order?.on && snapshot.bot.order.text ? ' · 특별 주문' : ''}` : '같이 그리고 맞혀요') : null} />;
+    if (callBot && index === taken) return <BotCallSeat key="bot-call" onCall={callBot} price={botPrice} />;
     return seatFor(snapshot.players[bot && index > botIndex ? index - 1 : index] ?? null, `empty-${index}`);
   };
   const seatFor = (p: (typeof snapshot.players)[number] | null, emptyKey: string) => {
@@ -1427,6 +1429,7 @@ export default function Lobby({
           botIndex={botIndex}
           onPickBot={pickBot}
           onCallBot={callBot}
+          botPrice={botPrice}
           canPick={canPick}
           onClose={() => setPeopleOpen(false)}
           maxPlayers={gb ? snapshot.room.maxPlayers : undefined}
@@ -1467,6 +1470,7 @@ export default function Lobby({
       {gbNote && (
         <ConfirmModal kind="gb-note" title={gbNote} actions={[{ label: '확인', onClick: () => setGbNote(null) }]} onCancel={() => setGbNote(null)} />
       )}
+      {botPanelOpen && bot && botEditable && snapshot.bot && <BotPanel socket={socket} view={snapshot.bot} price={botPrice} onOut={() => setBotOutOpen(true)} onClose={() => setBotPanelOpen(false)} />}
       {botOutOpen && bot && botEditable && <BotOutConfirm socket={socket} onClose={() => setBotOutOpen(false)} />}
       {kickOpen && kickTarget && snapshot.players.some((p) => p.accountId === kickTarget.accountId) && (
         <KickFlow

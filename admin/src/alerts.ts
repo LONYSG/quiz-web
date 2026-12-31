@@ -9,7 +9,7 @@ import type { Db } from './db.js';
 import { sendPush, type PushSub } from './push.js';
 import { END_RE, feedOf, type DeskStatus, type Work, windowsOf, WIN_LABEL } from './work.js';
 
-export type AlertKind = 'end' | 'gone' | 'limit' | 'unlimit' | 'silent' | 'server' | 'serverup' | 'test';
+export type AlertKind = 'end' | 'gone' | 'limit' | 'unlimit' | 'silent' | 'server' | 'serverup' | 'bot' | 'test';
 export interface NewAlert {
   kind: AlertKind;
   key: string;
@@ -39,7 +39,22 @@ export interface Inputs {
   now: Date;
   desk: { at: string; data: DeskStatus; work: Work | null } | null;
   healthy: boolean;
+  /** ★ R180 — 도담이 막힌 까닭(게임 서버가 적은 game_settings 'bot_state') — 같은 막힘은 key 가 같아 한 번만 간다 */
+  bot?: BotState | null;
 }
+export interface BotState {
+  why: string | null;
+  since: number;
+}
+/** 진짜 까닭(관리 페이지와 알림에만) */
+export const BOT_SHUT_TEXT: Record<string, string> = {
+  cap: '이번 달 한도에 닿았어요',
+  credit: 'API 크레딧이 떨어졌어요',
+  key: 'API 열쇠가 막혔어요',
+  model: '없는 모델 이름이에요',
+};
+export const botAlert = (b: BotState | null | undefined): NewAlert[] =>
+  b?.why && BOT_SHUT_TEXT[b.why] ? [{ kind: 'bot', key: `bot:${b.why}:${b.since}`, text: `도담 — ${BOT_SHUT_TEXT[b.why]}`, url: '/ops/bot' }] : [];
 
 /** 판단 — 지난 상태와 지금을 견줘 새 알림 · 다음 상태(처음이면 알림 없이 지금으로 맞춤) */
 export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]; next: AlertState } {
@@ -61,7 +76,7 @@ export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]
   const alerts: NewAlert[] = [];
   if (!prev) {
     if (!x.healthy) next.serverFails = 1;
-    return { alerts, next };
+    return { alerts: botAlert(x.bot), next };
   }
   // 데스크탑 소식이 끊긴 동안은 창 · 한도 판단을 하지 않는다(옛 상태로 "꺼짐"을 보내지 않게)
   if (deskOn && st) {
@@ -141,6 +156,7 @@ export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]
       text: `데스크탑 소식이 ${Math.floor(age / 60)}분째 없어요`,
       url: '/',
     });
+  alerts.push(...botAlert(x.bot));
   // ⑤ 게임 서버 — 두 번 잇따라 응답 없으면 내려감 · 다시 응답하면 살아남
   if (!x.healthy && next.serverFails >= 2 && !prev.serverDown) {
     next.serverDown = kst(x.now);
@@ -167,7 +183,7 @@ export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]
 }
 
 // ── 설정(종류별 켜고 끄기 · 조용한 시간)
-export const KIND_GROUPS = ['end', 'gone', 'limit', 'silent', 'server'] as const;
+export const KIND_GROUPS = ['end', 'gone', 'limit', 'silent', 'server', 'bot'] as const;
 export type KindGroup = (typeof KIND_GROUPS)[number];
 export const KIND_LABEL: Record<KindGroup, string> = {
   end: '판 끝',
@@ -175,6 +191,7 @@ export const KIND_LABEL: Record<KindGroup, string> = {
   limit: '사용량 한도',
   silent: '데스크탑 소식 없음',
   server: '게임 서버',
+  bot: '도담',
 };
 export const groupOf = (k: AlertKind): KindGroup | 'test' => (k === 'unlimit' ? 'limit' : k === 'serverup' ? 'server' : k);
 export interface PushSettings {
@@ -182,7 +199,7 @@ export interface PushSettings {
   quiet: { on: boolean; from: string; to: string };
 }
 export const DEFAULT_SETTINGS: PushSettings = {
-  kinds: { end: true, gone: true, limit: true, silent: true, server: true },
+  kinds: { end: true, gone: true, limit: true, silent: true, server: true, bot: true },
   quiet: { on: false, from: '00:00', to: '07:00' },
 };
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;

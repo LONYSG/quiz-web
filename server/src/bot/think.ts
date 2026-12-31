@@ -3,10 +3,11 @@
 //   기다리지 않는다 · 던지지 않는다. valid() 가 거짓이 되면(판 · 그림 · 제시어 · 차례가 달라짐 · 방이 닫힘) 0.2초 안에 거두고, 그 전에 온 답도 버린다.
 // =============================================================================
 
-import type { BotAct, BotLook, BotMind } from './brain.js';
+import { BotStop, type BotAct, type BotLook, type BotMind } from './brain.js';
 import { logError } from '../log.js';
 
-export type ThinkEnd = 'ok' | 'error' | 'timeout' | 'stale';
+/** stop = 더 부르면 안 된다(한도 · 크레딧 · 열쇠) */
+export type ThinkEnd = 'ok' | 'error' | 'timeout' | 'stale' | 'stop';
 export interface ThinkJob {
   /** 끝났나 */
   readonly over: boolean;
@@ -54,6 +55,7 @@ export function think(
     .then(
       () => end(o.valid() ? 'ok' : 'stale'),
       (err) => {
+        if (err instanceof BotStop) return end('stop');
         if (!over) logError('bot', '머리 오류', err, { kind: look.kind });
         end('error');
       },

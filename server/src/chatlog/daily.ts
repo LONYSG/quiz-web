@@ -28,6 +28,9 @@ const PRUNE_SQL = `
 /** ★ R179 — 도담 판의 그림도 같은 날수 뒤에 비운다(진행했나 · 답한 횟수는 남긴다) */
 const PRUNE_PIC_SQL = `UPDATE bot_draw_rounds SET ops = NULL WHERE ops IS NOT NULL AND at < now() - make_interval(days => $1)`;
 
+/** ★ R180 — 특별 주문 글도(값 · 정산은 남긴다) */
+const PRUNE_ORDER_SQL = `UPDATE bot_games SET order_text = NULL WHERE order_text IS NOT NULL AND at < now() - make_interval(days => $1)`;
+
 export async function runChatDaily(keepDays = CHAT_KEEP_DAYS): Promise<{ rows: number; pruned: number }> {
   const c = await getPool().connect();
   try {
@@ -35,6 +38,7 @@ export async function runChatDaily(keepDays = CHAT_KEEP_DAYS): Promise<{ rows: n
     const d = await c.query(DAILY_SQL);
     const p = await c.query(PRUNE_SQL, [keepDays]);
     await c.query(PRUNE_PIC_SQL, [keepDays]);
+    await c.query(PRUNE_ORDER_SQL, [keepDays]);
     await c.query('COMMIT');
     return { rows: d.rowCount ?? 0, pruned: p.rowCount ?? 0 };
   } catch (err) {

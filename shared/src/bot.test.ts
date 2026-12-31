@@ -46,3 +46,20 @@ describe('R178 방 목록 — 봇 자리는 정원에만', () => {
     expect(rankQuickJoin([it0({ code: 'a', players: 3, ai: 1 }), it0({ code: 'b', players: 3 })], DEFAULT_QUICK_JOIN_OPTS)[0]!.item.code).toBe('b');
   });
 });
+
+describe('R180 — 달 · 새 칸', () => {
+  it('한 달은 정한 날 0시(한국)부터', async () => {
+    const { botCycleStart } = await import('./bot.js');
+    const kst = (s: string) => Date.parse(`${s}+09:00`);
+    expect(botCycleStart(1, kst('2026-12-31T23:59:00'))).toBe(kst('2026-12-01T00:00:00'));
+    expect(botCycleStart(1, kst('2027-01-01T00:00:00'))).toBe(kst('2027-01-01T00:00:00'));
+    expect(botCycleStart(28, kst('2027-01-27T23:59:59'))).toBe(kst('2026-12-28T00:00:00'));
+    expect(botCycleStart(28, kst('2027-01-28T00:00:00'))).toBe(kst('2027-01-28T00:00:00'));
+  });
+  it('전에 저장한 줄(새 칸 없음)은 기본값 · 틀린 값은 거절', async () => {
+    const { checkBotSettings, DEFAULT_BOT_SETTINGS } = await import('./bot.js');
+    const { cycleDay: _c, orders: _o, ...old } = DEFAULT_BOT_SETTINGS;
+    expect(checkBotSettings(old)).toMatchObject({ ok: true, value: { cycleDay: 1, orders: true } });
+    for (const bad of [{ cycleDay: 0 }, { cycleDay: 29 }, { cycleDay: 1.5 }, { cycleDay: '3' }, { orders: 'yes' }]) expect(checkBotSettings({ ...DEFAULT_BOT_SETTINGS, ...bad }).ok).toBe(false);
+  });
+});

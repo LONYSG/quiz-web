@@ -16,6 +16,7 @@ import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from './rooms/registry
 import { emitToSocket, leaveIoRoom } from './rooms/emit.js';
 import { destroyRoom } from './rooms/lifecycle.js';
 import { soloActiveCount } from './solo/engine.js';
+import { retryMoney } from './bot/money.js';
 import { reloadBotSettings } from './bot/settings.js';
 import { query } from './db/pool.js';
 import { logLine } from './log.js';
@@ -197,6 +198,7 @@ export function adminInternalRouter(): express.Router {
   // ★★★ R178 — 관리 페이지가 도담 설정을 바꿨다 → 다시 읽는다(값은 싣지 않는다 — DB 가 정본)
   r.post('/bot-settings', async (_req, res) => {
     const s = await reloadBotSettings();
+    retryMoney(); // ★ R180 — 열쇠 · 크레딧을 고친 뒤 저장하면 바로 다시 해 본다 · 시작하는 날이 바뀌었으면 다시 센다
     res.json({ ok: true, open: s.open });
   });
   r.post('/notice', async (_req, res) => {

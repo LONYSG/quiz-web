@@ -4,11 +4,19 @@
 //   알림이 못 가도 저장은 된다 — 게임 서버는 봇을 넣을 때마다 DB 를 새로 읽는다.
 // =============================================================================
 import type express from 'express';
-import { BOT_OPEN_LABEL, BOT_PRICE_UNIT_LABEL, BOT_SETTINGS_KEY, DEFAULT_BOT_SETTINGS, checkBotSettings, type BotSettings } from '@quiz/shared';
+import { BOT_OPEN_LABEL, BOT_PRICE_UNIT_LABEL, BOT_SETTINGS_KEY, DEFAULT_BOT_SETTINGS, botCycleStart, checkBotSettings, type BotSettings } from '@quiz/shared';
+import { BOT_SHUT_TEXT, type BotState } from '../alerts.js';
 import { type Act, type Deps, UserError } from '../app.js';
+import type { Db } from '../db.js';
 
 const summaryOf = (s: BotSettings): string =>
-  `${BOT_OPEN_LABEL[s.open]} · ${BOT_PRICE_UNIT_LABEL[s.priceUnit]} ${s.price}P · 주문 +${s.orderPrice}P · 월 ${s.monthlyUsd}달러 · ${s.models.talk} / ${s.models.sketch} / ${s.models.listen}`;
+  `${BOT_OPEN_LABEL[s.open]} · ${BOT_PRICE_UNIT_LABEL[s.priceUnit]} ${s.price}P · 주문 +${s.orderPrice}P · 월 ${s.monthlyUsd}달러(${s.cycleDay}일부터) · 주문 칸 ${s.orders ? '켬' : '끔'} · ${s.models.talk} / ${s.models.sketch} / ${s.models.listen}`;
+
+/** ★ R180 — 게임 서버가 적어 둔 막힘 상태 */
+export async function readBotState(db: Db): Promise<BotState | null> {
+  const v = (await db.query<{ value: BotState }>(`SELECT value FROM game_settings WHERE key = 'bot_state'`)).rows[0]?.value;
+  return v && typeof v === 'object' ? { why: typeof v.why === 'string' ? v.why : null, since: Number(v.since) || 0 } : null;
+}
 
 export function botRoutes(app: express.Express, d: Deps, act: Act): void {
   const { db, game } = d;
@@ -23,6 +31,37 @@ export function botRoutes(app: express.Express, d: Deps, act: Act): void {
     const r = await read();
     const owner = r.settings.ownerId ? (await db.query<{ login_id: string; nickname: string }>(`SELECT login_id, nickname FROM accounts WHERE id = $1`, [r.settings.ownerId])).rows[0] : undefined;
     res.json({ ...r, ownerLogin: owner?.login_id ?? '', ownerNickname: owner?.nickname ?? null });
+  });
+
+  // ★★★ R180 — 이번 달(크레딧이 새로 들어오는 날부터) 쓴 돈 · 게임 · 문제당 · 갈래별
+  app.get('/api/bot/money', async (_req, res) => {
+    const { settings } = await read();
+    const from = botCycleStart(settings.cycleDay);
+    const [kinds, games, state] = await Promise.all([
+      db.query<{ kind: string; n: number; usd: number; prompt: string; cached: string }>(
+        `SELECT kind, count(*)::int AS n, sum(usd)::float AS usd, sum(input + cache_write + cache_read)::text AS prompt, sum(cache_read)::text AS cached FROM bot_usage WHERE at >= to_timestamp($1 / 1000.0) GROUP BY kind ORDER BY sum(usd) DESC`,
+        [from],
+      ),
+      db.query<{ games: number; played: number; usd: number; points: number }>(
+        `SELECT count(*)::int AS games, coalesce(sum(g.played), 0)::int AS played, coalesce(sum(u.usd), 0)::float AS usd, coalesce(sum(g.charged), 0)::int AS points
+           FROM bot_games g LEFT JOIN (SELECT game_id, sum(usd) AS usd FROM bot_usage WHERE game_id IS NOT NULL GROUP BY 1) u ON u.game_id = g.game_id
+          WHERE g.at >= to_timestamp($1 / 1000.0)`,
+        [from],
+      ),
+      readBotState(db),
+    ]);
+    const g = games.rows[0]!;
+    res.json({
+      from,
+      cap: settings.monthlyUsd,
+      usd: kinds.rows.reduce((n, k) => n + k.usd, 0),
+      games: g.games,
+      played: g.played,
+      perQuestion: g.played > 0 ? g.usd / g.played : null,
+      points: g.points,
+      kinds: kinds.rows.map((k) => ({ kind: k.kind, n: k.n, usd: k.usd, cached: Number(k.prompt) > 0 ? Number(k.cached) / Number(k.prompt) : 0 })),
+      shut: state?.why ? (BOT_SHUT_TEXT[state.why] ?? state.why) : null,
+    });
   });
 
   app.post('/api/bot', async (req, res) => {

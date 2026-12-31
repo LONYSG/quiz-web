@@ -34,11 +34,11 @@ export async function insertDrawRound(r: {
 }
 
 /** ★★★ R179 (0056) — 도담이 있는 판의 차례 하나: 실제로 했나 · 마지막 그림 */
-export async function insertBotRound(r: { gameId: string; turn: number; round: number; drew: boolean; played: boolean; why: string | null; keyword: string; noticedMs: number | null; solvedMs: number | null; answers: number; ops: string | null }): Promise<void> {
+export async function insertBotRound(r: { gameId: string; turn: number; round: number; drew: boolean; played: boolean; why: string | null; keyword: string; noticedMs: number | null; solvedMs: number | null; answers: number; ops: string | null; firstMs: number | null }): Promise<void> {
   await query(
-    `INSERT INTO bot_draw_rounds (game_id, turn, round, drew, played, why, keyword, noticed_ms, solved_ms, answers, ops)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb) ON CONFLICT DO NOTHING`,
-    [r.gameId, r.turn, r.round, r.drew, r.played, r.why, r.keyword, r.noticedMs, r.solvedMs, r.answers, r.ops],
+    `INSERT INTO bot_draw_rounds (game_id, turn, round, drew, played, why, keyword, noticed_ms, solved_ms, answers, ops, first_ms)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, $12) ON CONFLICT DO NOTHING`,
+    [r.gameId, r.turn, r.round, r.drew, r.played, r.why, r.keyword, r.noticedMs, r.solvedMs, r.answers, r.ops, r.firstMs],
   );
 }
 
