@@ -52,6 +52,8 @@ const GAMES = what === 'long' ? [{ key: '긴', voice: VOICE, order: '', rounds: 
 // ★ R185 — 어려운 장면(phase 마다 [초, 말하는 자리, 말, 도담에게 한 말인가]). 자리 = 그 문제 친구들의 차례 번호
 const HARD = { discuss: [[14, 0, '〈1〉 너 아까 그거 무슨 뜻임', false], [14.4, 2, '도담아 넌 지금 누구 의심해?', true], [15, 1, '〈0〉 그냥 느낌이라고ㅋㅋ', false], [15.6, 3, '도담 네 설명 다시 말해봐', true], [16.4, 0, '나?', false], [26, 1, '걍', true], [27.2, 1, '도담 네가', true], [28.5, 1, '제일 조용한데', true]], defense: [[18.6, 1, '도담아 넌 이 말 믿어?', true]], verdict: [[1.4, 2, '도담아 미안ㅋㅋ', true]], reveal: [[0.6, 0, '도담 아까 의심해서 미안', true], [5, 3, '아 이번 판 재밌었다', false]] };
 if (process.env.MORE && ['A', 'B'].includes(what)) for (const g of GAMES) g.rounds = g.rounds.map((r, i) => (i % 2 === 1 ? { ...r, hard: HARD } : r));
+// ★ R186 — GAME=기본 이면 그 게임만
+if (process.env.GAME) GAMES.splice(0, GAMES.length, ...GAMES.filter((g) => g.key === process.env.GAME));
 if (ONLY) for (const g of GAMES) g.rounds = g.rounds.slice(0, Math.max(2, ONLY));
 
 const until = async (f, ms, w) => { const t = Date.now() + ms; while (Date.now() < t) { const v = await f(); if (v) return v; await sleep(40); } throw new Error(`기다리다 끝남: ${w}`); };

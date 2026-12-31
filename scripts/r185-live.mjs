@@ -20,7 +20,7 @@ import { claimParallel } from './ui-check-parallel.mjs';
 
 const [, , WHAT, ARG] = process.argv, DRY = process.env.DRY === '1', LONG = process.env.LONG === '1', CAP = Number(process.env.CAP ?? 0.6);
 const OLD = WHAT === 'draw' && ARG ? path.resolve(ARG) : null, MODE = WHAT === 'lobby' ? (ARG ?? 'draw') : 'draw';
-const NAME = `${WHAT}-${WHAT === 'lobby' ? MODE : OLD ? 'old' : 'new'}${LONG ? '-long' : ''}${DRY ? '-dry' : ''}`, ROOT = path.resolve('.'), OUT = path.join(ROOT, 'tmp/r185');
+const NAME = `${WHAT}-${WHAT === 'lobby' ? MODE : OLD ? 'old' : 'new'}${LONG ? '-long' : ''}${DRY ? '-dry' : ''}`, ROOT = path.resolve('.'), OUT = path.resolve(process.env.OUTDIR ?? 'tmp/r185');
 mkdirSync(OUT, { recursive: true });
 const TRACE = path.join(OUT, `live-${NAME}.trace.jsonl`), SERVER = path.join(OUT, `server-${NAME}/index.mjs`), SRC = OLD ?? ROOT;
 rmSync(TRACE, { force: true });
@@ -70,6 +70,8 @@ try {
   invited = Date.now();
   H.s.emit('room.botAdd', {});
   await until(() => H.bot?.seat, 5_000, '도담');
+  // ★ R186 — HI=1: 인사가 뜨기 전에 친구가 먼저 반긴다(인사와 첫 답이 겹치나)
+  if (WHAT === 'lobby' && process.env.HI) { await sleep(900); say(1, '오 도담 왔네ㅋㅋ', true); }
   if (WHAT === 'lobby') await lobby();
   else await draw(H);
 } catch (e) { bad = e.stack; console.log('★ 멈춤', e.message); }
