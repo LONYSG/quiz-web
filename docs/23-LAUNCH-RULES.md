@@ -34,6 +34,7 @@
 | 프로필 사진(올리면) | `account_avatars`(200KB 이하) | 계정이 지워질 때 / 이용자가 지울 때(`avatarRoutes.ts:98`) |
 | 채팅 글 | ★ R178(2026-12-31)부터 `chat_logs` 에 남긴다(계정 번호 · 방 · 원문) — 처리방침을 쓸 때 넣어야 한다 | 90일 뒤 자동으로 지움 · 계정을 지우면 같이 |
 | 그림 그리기의 획 | ★ R179 — **도담(AI)이 있는 판만** 마지막 그림을 `bot_draw_rounds.ops` 에(90일 뒤 비움 · 계정 칸 없음 — `draw_rounds` 로 누가 그렸는지 이어진다). 그 밖의 방은 저장하지 않는다(`draw_rounds` 는 획 **개수** · 주제 · 결과 · 점수만) | — |
+| 솔로 그림왕의 그림 | ★ R181 — 그림마다 `drawsolo_pics.ops` 에(90일 뒤 비움 · 낱말 · AI 답 · 점수는 남음 · 계정과 이어짐). 판정하려고 그림이 Anthropic 으로 나간다(닉네임 · 계정은 안 감) — 개인정보 처리방침에 도담과 함께 한 줄이 필요 |
 | 판 기록: 방 · 게임 · 참가자 · 문항별 결과 | `rooms` · `games` · `game_players` · `game_questions` · `question_experiences` | 안 지움(`bootCleanup` 주석: "question_experiences 는 절대 삭제하지 않는다") |
 | 정답 시도(맞았나 · 응답 시간 · 순서) | `answer_events` · `play_events`(`account_id` 가 붙는다 · 시도한 **글자**는 안 담는다) | 안 지움 |
 | 틀린 답 중 가까운 것(글자) | `near_misses`(`normalized` 최대 40자) | **90일**(`NEAR_MISS_KEEP_DAYS` · 서버 시작 때 지움) |

@@ -1103,7 +1103,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const center =
     view.keyword && (view.amDrawer || view.phase === 'reveal') ? (
       <span className="draw-kw-center">
-        {rerollGhost}
+        {!solo && rerollGhost}
         {/* ★★★ R147 F — 제시어는 머리 줄 한 줄: 들어가는 만큼 보이고 넘치면 … · 잘렸을 때만 누르면 전체(아래 창) */}
         <strong
           ref={kwRef}
@@ -1117,7 +1117,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         >
           {view.keyword}
         </strong>
-        {view.phase === 'draw' && view.amDrawer ? rerollBtn || <span className="draw-reroll-slot ghost" aria-hidden="true" /> : <span className="draw-reroll-slot ghost" aria-hidden="true" />}
+        {solo ? null : view.phase === 'draw' && view.amDrawer ? rerollBtn || <span className="draw-reroll-slot ghost" aria-hidden="true" /> : <span className="draw-reroll-slot ghost" aria-hidden="true" />}
       </span>
     ) : (
       <span className="draw-who" data-draw-who>
@@ -1294,8 +1294,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
               <Icon icon={Flag} /> 포기
             </button>
           )}
-          {solo?.tag}
-          {(!solo || solo.clock !== null) && <PlayClock sec={solo?.clock ?? left} urgent={left <= 5 && left > 0 && view.phase === 'draw'} game={solo ? 'drawsolo' : 'draw'} data-draw-left={left} />}
+          {solo && <span className="dsolo-clock">{solo.tag}{solo.clock !== null && <PlayClock sec={solo.clock} urgent={left <= 5 && left > 0 && view.phase === 'draw'} game="drawsolo" data-draw-left={left} />}</span>}
+          {!solo && <PlayClock sec={left} urgent={left <= 5 && left > 0 && view.phase === 'draw'} game="draw" data-draw-left={left} />}
         </span>
       </header>
       {/* ★★★ R142 E4 (찬종 12-06 "타이머가 위에도 있고 아래에도 있다 → 하나만") — 머리 줄의 남은 초만 남기고 그 아래 줄어드는 막대는 뺐다 */}

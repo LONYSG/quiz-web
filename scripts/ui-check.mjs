@@ -51,6 +51,12 @@ import { TEST_DATABASE_URL, assertTestServer, useTestDb } from './test-db.mjs';
 import { guardExit, rmDirRetry, sweepTemp } from './proc-lib.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+// ★★★ R181 — 솔로 그림왕 장면(시작 · 그리기 · 판정 · 글자 · 제보 · 끝 4장/41장 · 멈춤 × 크기 11) — 자기 서버 · 자기 DB 사본으로 도는 r181-shots.mjs: `--r181` · `--r181=webkit`
+const R181 = process.argv.find((a) => a === '--r181' || a.startsWith('--r181='));
+if (R181) {
+  const { spawnSync } = await import('node:child_process');
+  process.exit(spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'r181-shots.mjs'), R181.slice(7)], { cwd: ROOT, stdio: 'inherit' }).status ?? 1);
+}
 // ★★★ R145 — `--parallel`(또는 UICHECK_PARALLEL=1): 실행마다 자기 포트 · 자기 검사 DB 사본(scripts/ui-check-parallel.mjs) · Playwright 길만
 const PARALLEL = process.argv.includes('--parallel') || process.env.UICHECK_PARALLEL === '1';
 let PAR = null;

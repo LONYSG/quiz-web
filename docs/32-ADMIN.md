@@ -107,6 +107,7 @@
 | GET/POST `/api/notice` · POST `/api/notice/off` | 쓰기 | site_notice · 안쪽 API notice | 글 · 분 |
 | GET `/api/rooms` · POST `/api/rooms/:code/close` | 쓰기 | 안쪽 API close-room(games.end_reason admin_closed) | 방 · 사람 수 |
 | GET `/api/bot/money` | 읽기 | R180 도담이 이번 달 쓴 돈 / 한도 · 게임 · 문제당 · 갈래별 · 막힌 까닭(알림 종류 '도담' — 막힐 때 한 번) | — |
+| GET/POST `/api/drawsolo` | 쓰기 | R181 솔로 그림왕 설정 — game_settings 'drawsolo'(검사 = shared checkDrawSolo) · 최근 7일 판 · 그림 · 통과 · 한 장 값 · 안쪽 API drawsolo-settings | 앞 값 → 뒤 값 |
 | GET/POST `/api/bot` | 쓰기 | R178 도담 설정 — game_settings 'bot'(검사 = shared checkBotSettings) · 안쪽 API bot-settings | 앞 값 → 뒤 값 |
 | GET `/api/server` `health` · POST `/api/server/restart` `restart/cancel` | 쓰기 | sudo status · restartGame · site_notice · 자료 폴더 restart-plan | 그때 접속 · 방 · 혼자 |
 | GET `/api/backups` · POST `/api/backups/now` | 쓰기 | sudo backups · backupNow · backupState | 시작 |

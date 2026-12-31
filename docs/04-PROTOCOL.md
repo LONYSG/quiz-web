@@ -1197,3 +1197,10 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 - `game.botPoints { gameId, points: { charged, refunded } }`(값을 낸 사람에게만) · 다시 붙으면 `result.botPoints`(역시 그 사람에게만). `points.changed { balance }` = 시작할 때 뺀 뒤.
 - `draw.state` 의 `botHold` = 도담이 아직 첫 획 전(시계를 멈춰 보인다 — 첫 획에 새 `phaseEndsAt` 이 온다).
 - 검사 서버만: `draw.testBot { delayMs, silent, fail, deaf, junk, quiet, say, only }` · `draw.testBotSeen`(가짜 머리가 받은 것).
+
+## ★★★ R181 — 솔로 그림왕 (`server/src/drawsolo/index.ts`)
+
+- 화면 → 서버: `drawsolo.start` · `.sync` · `.stroke { id, color, width, pts, round, rr }` · `.fill` · `.undo` · `.redo` · `.clear` · `.item { n, kind: 'change' | 'time' }` · `.submit { n, auto }` · `.next { n }` · `.resume` · `.quit` · `.close` · `.report { n, text, device }`. n · round = 몇 번째 그림(지난 그림의 것은 버림) · rr = 제시어를 바꾼 횟수.
+- 서버 → 화면: `drawsolo.state`(판의 모습 전부 — shared `DrawSoloView` · phase draw · judge · result · held · end) · `drawsolo.none` · `drawsolo.itemDone { ok }` · `drawsolo.reported { n, error }` · `points.changed`. 그림판은 같이 하기와 같은 `draw.fill` · `draw.undo` · `draw.redo` · `draw.ops` · `draw.clear` · `draw.hist`(round = n).
+- 붙으면(새 탭 · 다시 붙음 · 서버 다시 켬) 도는 판의 `drawsolo.state` 가 저절로 온다. 거절은 `error`(INVALID_STATE — 닫힘 · 한도면 "현재 개발중인 모드입니다").
+- HTTP `GET /api/drawsolo/me` → open · best · runs · words · running · rules. `/healthz` 의 `solo` 와 안쪽 API `live.soloActive` 에 이 판도 든다. 안쪽 API `POST drawsolo-settings`.

@@ -14377,13 +14377,15 @@ body:has(.people-modal) .toast-layer { z-index: 90; }
 .solo-start .solo-rules p > span:last-child { min-width: 0; line-height: 1.4; word-break: keep-all; }
 
 /* 그리는 화면: 폭 = 높이로 정해지는 그림판에 맞춘다(넓은 화면에서 그림판 양옆이 비지 않게) */
-:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.dsolo-play) { max-width: max(35rem, calc(100dvh - var(--ub, 0px) - 13rem)); }
+.wrap.narrow.home-wide.gb-main:has(.dsolo-play) { max-width: max(36.5rem, calc(100dvh - var(--ub, 0px) - 13rem)); }
 .solo-screen.dsolo-play { gap: 8px; }
 .dsolo-play > .draw-card { flex: 1 1 0; }
 .dsolo-bar { flex: none; min-width: 0; }
 .dsolo-stage { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-left: 6px; }
 .dsolo-stage .vote-dots { flex-wrap: nowrap; gap: 3px; }
-.dsolo-plus { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2em; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 900; }
+/* 시계 모서리에 붙는 딱지 — 머리 줄 폭을 쓰지 않아 좁은 휴대폰에서도 제시어가 다 보인다 */
+.dsolo-clock { position: relative; display: inline-flex; }
+.dsolo-plus { position: absolute; z-index: 1; top: -9px; left: -14px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.75rem; font-weight: 900; line-height: 1.3; }
 .dsolo-plus.gone { visibility: hidden; }
 
 .dsolo-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -14399,6 +14401,7 @@ body:has(.people-modal) .toast-layer { z-index: 90; }
 /* 판정 자리 — 보는 중 · 결과 · 멈춤이 같은 높이 */
 .dsolo-foot { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; min-height: 9.6rem; text-align: center; }
 .dsolo-foot p { margin: 0; }
+.dsolo-foot.ok, .dsolo-foot.bad { color: var(--text); }
 .dsolo-verdict { font-size: 1.2rem; font-weight: 900; line-height: 1.25; }
 .dsolo-foot.ok .dsolo-verdict { color: var(--ok); }
 .dsolo-foot.bad .dsolo-verdict { color: var(--bad); }
@@ -14424,30 +14427,51 @@ body:has(.people-modal) .toast-layer { z-index: 90; }
 @media (prefers-reduced-motion: reduce) { .dsolo-answers.slow > li, .dsolo-looking > i { animation: none; } }
 
 /* 끝 — 그린 그림 카드가 남는 높이를 갖고 그 안에서 그림이 줄어든다(화면은 안 길어진다) */
-:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.dsolo-end) { max-width: 47.5rem; }
+.wrap.narrow.home-wide.gb-main:has(.dsolo-end) { max-width: 35rem; }
+:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.dsolo-end) { max-width: 54rem; }
 .dsolo-closed { margin: 0; text-align: center; font-weight: 800; }
 .dsolo-gallery { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap-block); max-height: 40rem; }
 .dsolo-look { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .dsolo-pic { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; }
+.dsolo-turn { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; align-items: center; gap: 8px; }
+.dsolo-turn > .dsolo-pic { align-self: stretch; }
 .dsolo-info { flex: none; display: flex; flex-direction: column; gap: 6px; text-align: center; }
 .dsolo-nav { display: flex; align-items: center; gap: 8px; }
-.dsolo-word { flex: 1; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; font-size: 1.1rem; }
+.dsolo-nav > p.dsolo-word { flex: 1; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 1.1rem; text-align: left; }
+.dsolo-info > p.dsolo-line { margin: 0; }
 .dsolo-mark { display: inline-flex; align-items: center; gap: 3px; font-size: 0.9rem; font-weight: 800; }
 .dsolo-mark.ok { color: var(--ok); }
 .dsolo-mark.bad { color: var(--bad); }
-button.dsolo-report { margin: 0 auto; min-height: 40px; min-width: 9em; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
+button.dsolo-report { flex: none; margin: 0; min-height: 40px; padding: 0 14px; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
 .dsolo-gallery .king-strip { contain: inline-size; }
 .king-mini-check.dsolo-x { background: var(--bad); }
 :where(.ui-pc) .dsolo-look { flex-direction: row; gap: 16px; }
-:where(.ui-pc) .dsolo-info { flex: 0 0 17rem; justify-content: center; gap: var(--gap-block); }
+:where(.ui-pc) .dsolo-info { flex: 0 0 18.5rem; justify-content: center; gap: var(--gap-block); }
 
 .dsolo-report-pop { width: min(400px, calc(100vw - 24px)); box-sizing: border-box; }
 .dsolo-report-pop .sheet-body { display: flex; flex-direction: column; gap: 10px; }
 .dsolo-report-pop :is(input, button.primary) { margin: 0; width: 100%; box-sizing: border-box; }
+.dsolo-report-pop input { padding: 9px 12px; min-height: 44px; border: var(--bw) solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; }
+.dsolo-report-pop input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .dsolo-report-pop button.primary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
 
+/* 넓으면 두 줄로(답 셋 / 판정 글 + 단추) — 아이템 띠와 도구 줄이 비운 높이에 들어가 그림판이 줄지 않는다 */
+@media (min-width: 600px) {
+  .dsolo-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; align-items: center; gap: 8px 12px; min-height: 6.1rem; }
+  .dsolo-foot > .dsolo-answers { grid-column: 1 / -1; }
+  .dsolo-foot > .dsolo-say { text-align: left; }
+  .dsolo-foot[data-drawsolo-foot='judge'] { display: flex; }
+}
 @media (max-height: 640px) {
   :where(.ui-mobile) .solo-screen.dsolo-play { gap: 6px; }
   :where(.ui-mobile) .dsolo-foot { min-height: 8.6rem; gap: 4px; }
   :where(.ui-mobile) .dsolo-answers > li { min-height: 32px; }
+}
+@media (max-height: 640px) and (min-width: 600px) {
+  :where(.ui-mobile) .dsolo-foot { min-height: 5.6rem; }
+}
+@media (max-height: 640px) {
+  :where(.ui-mobile) .solo-screen.dsolo-end { gap: 6px; }
+  :where(.ui-mobile) .dsolo-end > .card { margin: 0; padding-top: 8px; padding-bottom: 8px; }
+  :where(.ui-mobile) .dsolo-end .solo-stat > b { font-size: 1.5rem; }
 }

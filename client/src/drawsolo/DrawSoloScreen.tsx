@@ -287,7 +287,7 @@ function Answers({ r, slow = false }: { r: DrawSoloResult; slow?: boolean }) {
       {r.guesses.map((a, i) => (
         <li key={i} className={a.ok ? 'ok' : undefined}>
           {a.ok && <Icon icon={Check} />}
-          <FitText text={a.text} minPx={11} />
+          <FitText text={a.text} minPx={10} />
         </li>
       ))}
     </ol>
@@ -311,8 +311,10 @@ function Foot({ v, g, mobile, onReport }: { v: SoloView; g: Game; mobile: boolea
   if (v.phase === 'held')
     return (
       <div className="dsolo-foot" data-drawsolo-foot="held">
-        <p className="dsolo-verdict">서버 점검으로 잠시 멈췄어요</p>
-        <p className="dim dsolo-line">누르면 남은 시간부터 이어 그려요</p>
+        <div className="dsolo-say">
+          <p className="dsolo-verdict">서버 점검으로 잠시 멈췄어요</p>
+          <p className="dim dsolo-line">누르면 남은 시간부터 이어 그려요</p>
+        </div>
         <div className="dsolo-actions">
           <button type="button" className="primary" data-drawsolo-resume onClick={g.resume}>
             <Icon icon={Play} /> 이어 하기
@@ -330,6 +332,7 @@ function Foot({ v, g, mobile, onReport }: { v: SoloView; g: Game; mobile: boolea
   return (
     <div className={`dsolo-foot ${r.pass ? 'ok' : r.why === 'void' ? '' : 'bad'}`} data-drawsolo-foot={r.pass ? 'pass' : (r.why ?? '')} aria-live="polite">
       {r.guesses.length > 0 && <Answers r={r} slow />}
+      <div className="dsolo-say">
       <p className="dsolo-verdict">
         {r.pass ? '통과!' : r.why === 'void' ? '다시 그려 주세요' : '탈락'}
         {r.pass && <span className="dsolo-pts">+{r.points}점</span>}
@@ -341,6 +344,7 @@ function Foot({ v, g, mobile, onReport }: { v: SoloView; g: Game; mobile: boolea
           (r.why === 'letters' && readLine(r)) || <span>{WHY[r.why!]}</span>
         )}
       </p>
+      </div>
       <div className="dsolo-actions">
         {!r.pass && r.why !== 'void' && (
           <button type="button" className="ghost" data-drawsolo-report disabled={r.reported !== null} onClick={onReport}>
@@ -437,6 +441,8 @@ function Gallery({ pics, onReport }: { pics: DrawSoloPic[]; onReport: (n: number
   return (
     <section className="card dsolo-gallery" data-drawsolo-gallery={pics.length}>
       <div className="dsolo-look">
+        <div className="dsolo-turn">
+        {pics.length > 1 && arrow(-1)}
         <div
           className="dsolo-pic"
           ref={area}
@@ -454,22 +460,22 @@ function Gallery({ pics, onReport }: { pics: DrawSoloPic[]; onReport: (n: number
             </span>
           )}
         </div>
+        {pics.length > 1 && arrow(1)}
+        </div>
         <div className="dsolo-info" data-drawsolo-pic={p.n}>
           <div className="dsolo-nav">
-            {pics.length > 1 && arrow(-1)}
             <p className="dsolo-word">
               <b>{p.word}</b>
               <span className={p.pass ? 'dsolo-mark ok' : 'dsolo-mark bad'}>
                 <Icon icon={p.pass ? Check : X} /> {p.pass ? `통과 +${p.points}점` : '탈락'}
               </span>
             </p>
-            {pics.length > 1 && arrow(1)}
+            <button type="button" className="ghost dsolo-report" style={{ visibility: p.pass ? 'hidden' : undefined }} data-drawsolo-report disabled={p.reported !== null} onClick={() => onReport(p.n)}>
+              <Icon icon={p.reported !== null ? Check : Flag} /> {p.reported !== null ? '제보했어요' : '제보'}
+            </button>
           </div>
           {p.guesses.length > 0 ? <Answers r={p} /> : <p className="dim dsolo-line">{WHY.blank}</p>}
           <p className="dsolo-line">{readLine(p)}</p>
-          <button type="button" className="ghost dsolo-report" style={{ visibility: p.pass ? 'hidden' : undefined }} data-drawsolo-report disabled={p.reported !== null} onClick={() => onReport(p.n)}>
-            <Icon icon={p.reported !== null ? Check : Flag} /> {p.reported !== null ? '제보했어요' : '제보'}
-          </button>
         </div>
       </div>
       {pics.length > 1 && (
@@ -505,7 +511,7 @@ function ReportSheet({ word, result, onSend, onClose }: { word: string; result: 
     <div className="modal-back popup-back" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <Sheet id="drawsolo-report" className="modal dsolo-report-pop" title="판정 제보" onClose={onClose}>
         <p className="dsolo-line dsolo-report-note">"{word}" 그림과 AI의 답을 함께 보내요. 목숨은 돌아오지 않아요</p>
-        <input value={t} maxLength={DRAW_SOLO_MEMO_MAX} placeholder="왜 억울한지 한 줄 (안 적어도 돼요)" aria-label="제보 글" autoComplete="off" autoFocus data-drawsolo-memo onChange={(e) => setT(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && send()} />
+        <input type="text" value={t} maxLength={DRAW_SOLO_MEMO_MAX} placeholder="왜 억울한지 한 줄 (안 적어도 돼요)" aria-label="제보 글" autoComplete="off" autoFocus data-drawsolo-memo onChange={(e) => setT(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && send()} />
         {result?.error && <p className="error" role="alert">{result.error}</p>}
         <button type="button" className="primary" data-drawsolo-send disabled={busy} onClick={send}>
           <Icon icon={Send} /> 보내기
