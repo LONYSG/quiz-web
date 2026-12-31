@@ -34,6 +34,9 @@ const PRUNE_SOLO_PIC_SQL = `UPDATE drawsolo_pics SET ops = NULL WHERE ops IS NOT
 /** ★ R180 — 특별 주문 글도(값 · 정산은 남긴다) */
 const PRUNE_ORDER_SQL = `UPDATE bot_games SET order_text = NULL WHERE order_text IS NOT NULL AND at < now() - make_interval(days => $1)`;
 
+/** ★ R183 — 라이어 도담의 기억 재료도(그 문제에 보인 설명 · 채팅 원문) */
+const PRUNE_LIAR_SQL = `UPDATE bot_liar_rounds SET memory = NULL WHERE memory IS NOT NULL AND at < now() - make_interval(days => $1)`;
+
 export async function runChatDaily(keepDays = CHAT_KEEP_DAYS): Promise<{ rows: number; pruned: number }> {
   const c = await getPool().connect();
   try {
@@ -42,6 +45,7 @@ export async function runChatDaily(keepDays = CHAT_KEEP_DAYS): Promise<{ rows: n
     const p = await c.query(PRUNE_SQL, [keepDays]);
     await c.query(PRUNE_PIC_SQL, [keepDays]);
     await c.query(PRUNE_ORDER_SQL, [keepDays]);
+    await c.query(PRUNE_LIAR_SQL, [keepDays]);
     await c.query(PRUNE_SOLO_PIC_SQL, [keepDays]);
     await c.query('COMMIT');
     return { rows: d.rowCount ?? 0, pruned: p.rowCount ?? 0 };

@@ -9,10 +9,10 @@
 //   ★ 이 파일은 전부 동기다. DB(설정 · 지인 표시)를 읽는 것은 부르는 쪽(socket)이 먼저 한다.
 // =============================================================================
 
-import { BOT_CALL, BOT_NAME, botHostOk, botModeOk, cleanBotOrder, type BotOrder, type BotRefuse, type BotRoomView } from '@quiz/shared';
+import { BOT_CALL, BOT_MODES, BOT_NAME, BOT_REFUSE_TEXT, botHostOk, botModeOk, botModeText, cleanBotOrder, type BotOrder, type BotRefuse, type BotRoomView } from '@quiz/shared';
 import { botBrain } from '../bot/brain.js';
 import { botShut } from '../bot/money.js';
-import { botSettings, onBotSettingsChanged } from '../bot/settings.js';
+import { botSettings, botSettingsOf, onBotSettingsChanged } from '../bot/settings.js';
 import { emitToPlayer } from './emit.js';
 import { allRooms, pickColorIndex, roomFull } from './registry.js';
 import { broadcastSystem } from './systemChat.js';
@@ -20,19 +20,25 @@ import type { Room } from './types.js';
 import { logLine } from '../log.js';
 
 /** 이 계정이 이 방의 방장으로서 봇을 부를 수 있나(설정 · 지인 · 손님) */
-function hostOk(room: Room, accountId: string): boolean {
-  // ★ R179 — 머리가 없으면(지금의 실 서버) 관리 페이지에서 켜도 부를 수 없다
-  if (!botBrain()) return false;
+function hostOk(room: Room, accountId: string, mode = room.settings.mode): boolean {
+  // ★ R179 — 머리가 없으면 관리 페이지에서 켜도 부를 수 없다 · ★ R183 머리도 여는 범위도 방식마다 따로
+  if (!botBrain(mode)) return false;
   const p = room.players.get(accountId);
   if (!p || room.hostAccountId !== accountId) return false;
-  return botHostOk(botSettings(), { accountId, isFriend: p.isFriend === true, isGuest: p.isGuest === true });
+  return botHostOk(botSettingsOf(mode), { accountId, isFriend: p.isFriend === true, isGuest: p.isGuest === true });
 }
+
+/** 이 방장이 도담을 부를 수 있는 방식들 */
+const openModes = (room: Room, accountId: string) => BOT_MODES.filter((m) => hostOk(room, accountId, m));
+/** ★ R183 — 거절 글(다른 방식에서만 되면 그 방식을 말한다) */
+export const botRefuseText = (room: Room, accountId: string, why: BotRefuse): string => (why === 'mode' ? botModeText(openModes(room, accountId)) : BOT_REFUSE_TEXT[why]);
+/** 어느 방식이든 열려 있나 */
+export const botOpenAny = (): boolean => BOT_MODES.some((m) => botSettingsOf(m).open !== 'off');
 
 /** 넣을 수 없는 까닭(넣을 수 있으면 null) */
 export function botAddBlock(room: Room, accountId: string): BotRefuse | null {
   if (room.hostAccountId !== accountId) return 'not_host';
-  if (!hostOk(room, accountId)) return 'closed';
-  if (!botModeOk(room.settings.mode)) return 'mode';
+  if (!hostOk(room, accountId)) return openModes(room, accountId).length ? 'mode' : 'closed';
   if (room.state !== 'LOBBY' || room.startingGame) return 'state';
   if (room.bot) return 'already';
   if (roomFull(room)) return 'full';
@@ -86,6 +92,10 @@ function dropBot(room: Room, why: string): void {
 /** 로비에 있는 방의 봇이 지금도 있을 수 있나 — 아니면 조용히 나간다. 게임 중이면 아무것도 안 한다 */
 export function settleBot(room: Room): void {
   if (!room.bot || room.state !== 'LOBBY') return;
+  if (room.bot.score !== undefined) {
+    delete room.bot.score; // ★ R183 — 점수는 그 게임(결과까지)에서만
+    broadcastBot(room);
+  }
   if (!botModeOk(room.settings.mode)) dropBot(room, '방식 바뀜');
   else if (!hostOk(room, room.hostAccountId)) dropBot(room, '방장 · 설정');
 }
@@ -96,7 +106,7 @@ export function botViewFor(room: Room, accountId: string): BotRoomView | null {
   if (!room.bot && !canAdd) return null;
   const seat = room.bot ? { ...room.bot } : null;
   if (!canAdd) return { seat, canAdd };
-  const { price, priceUnit, orderPrice, orders } = botSettings();
+  const { price, priceUnit, orderPrice } = botSettingsOf(room.settings.mode), { orders } = botSettings();
   const mine = room.botOrder?.by === accountId ? room.botOrder : undefined;
   return { seat, canAdd, price: { price, priceUnit, orderPrice }, order: orders ? { text: mine?.text ?? '', on: mine?.on ?? false } : null };
 }
@@ -109,7 +119,13 @@ export function broadcastBot(room: Room): void {
 /** 방장이 바뀐 뒤 — 자리를 다시 보고, 단추가 새 방장에게 옮겨 가게 */
 export function botHostChanged(room: Room): void {
   settleBot(room);
-  if (room.bot || botSettings().open !== 'off') broadcastBot(room);
+  if (room.bot || botOpenAny()) broadcastBot(room);
+}
+
+/** ★ R183 — 방식이 바뀐 뒤: 그 방식에 못 앉으면 나가고, 앉을 수 있으면 자리 · 주문은 그대로 두고 값만 새 방식 것으로 다시 보인다 */
+export function botModeChanged(room: Room): void {
+  settleBot(room);
+  if (room.bot || botOpenAny()) broadcastBot(room);
 }
 
 // 관리 페이지에서 여는 범위를 바꾸면 — 로비의 방은 자리를 다시 보고, 모든 방의 단추를 새로

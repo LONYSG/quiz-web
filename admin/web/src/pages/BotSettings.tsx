@@ -10,14 +10,16 @@ interface Got {
   ownerLogin: string;
 }
 /** 숫자 칸은 글자로 들고 있다가 저장할 때 숫자로(빈칸 = 거절 — 0 으로 바꾸지 않는다) */
-interface Draft extends Omit<Settings, 'price' | 'orderPrice' | 'monthlyUsd' | 'cycleDay'> {
+interface Draft extends Omit<Settings, 'price' | 'orderPrice' | 'monthlyUsd' | 'cycleDay' | 'liar'> {
+  /** ★ R183 — 라이어 게임의 여는 범위 · 값 */
+  liar: Omit<Settings['liar'], 'price' | 'orderPrice'> & { price: string; orderPrice: string };
   price: string;
   orderPrice: string;
   monthlyUsd: string;
   cycleDay: string;
   ownerLogin: string;
 }
-const draftOf = (g: Got): Draft => ({ ...g.settings, price: String(g.settings.price), orderPrice: String(g.settings.orderPrice), monthlyUsd: String(g.settings.monthlyUsd), cycleDay: String(g.settings.cycleDay), ownerLogin: g.ownerLogin });
+const draftOf = (g: Got): Draft => ({ ...g.settings, liar: { ...g.settings.liar, price: String(g.settings.liar.price), orderPrice: String(g.settings.liar.orderPrice) }, price: String(g.settings.price), orderPrice: String(g.settings.orderPrice), monthlyUsd: String(g.settings.monthlyUsd), cycleDay: String(g.settings.cycleDay), ownerLogin: g.ownerLogin });
 const num = (s: string): number | null => (s.trim() === '' ? null : Number(s));
 
 interface Money {
@@ -96,7 +98,7 @@ export function BotSettings() {
   const save = async () => {
     setBusy(true);
     try {
-      const r = await post<{ message?: string }>('/api/bot', { ...v, price: num(v.price), orderPrice: num(v.orderPrice), monthlyUsd: num(v.monthlyUsd), cycleDay: num(v.cycleDay) });
+      const r = await post<{ message?: string }>('/api/bot', { ...v, liar: { ...v.liar, price: num(v.liar.price), orderPrice: num(v.liar.orderPrice) }, price: num(v.price), orderPrice: num(v.orderPrice), monthlyUsd: num(v.monthlyUsd), cycleDay: num(v.cycleDay) });
       setMsg({ ok: true, text: r.message ?? '저장했어요' });
       d.reload();
     } catch (e) {
@@ -110,6 +112,27 @@ export function BotSettings() {
       <input value={value} inputMode={numeric ? 'decimal' : undefined} autoCapitalize="none" autoComplete="off" spellCheck={false} onChange={(e) => on(e.target.value)} data-qa-bot={qa} />
     </label>
   );
+  const openSeg = (label: string, now: Settings['open'], on: (k: Settings['open']) => void, qa: string) => (
+    <div className="qa-field">
+      <span>{label}</span>
+      <Seg label={`${label} 여는 범위`}>
+        {BOT_OPEN.map((k) => (
+          <button key={k} type="button" className={now === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={now === k} onClick={() => on(k)} {...{ [qa]: k }}>
+            {BOT_OPEN_LABEL[k]}
+          </button>
+        ))}
+      </Seg>
+    </div>
+  );
+  const unitSeg = (now: Settings['priceUnit'], on: (k: Settings['priceUnit']) => void, qa: string) => (
+    <Seg label="값의 단위">
+      {BOT_PRICE_UNITS.map((k) => (
+        <button key={k} type="button" className={now === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={now === k} onClick={() => on(k)} {...{ [qa]: k }}>
+          {BOT_PRICE_UNIT_LABEL[k]}
+        </button>
+      ))}
+    </Seg>
+  );
   const model = (k: keyof Settings['models'], label: string) => field(label, v.models[k], (s) => set({ models: { ...v.models, [k]: s } }), k);
   return (
     <div className="qa-detail qa-bot" data-qa-bot-page>
@@ -117,27 +140,27 @@ export function BotSettings() {
       <BotMoney />
       <Sec title="여는 범위" box={false}>
         <div className="qa-box pad">
-          <Seg label="여는 범위">
-            {BOT_OPEN.map((k) => (
-              <button key={k} type="button" className={v.open === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={v.open === k} onClick={() => set({ open: k })} data-qa-bot-open={k}>
-                {BOT_OPEN_LABEL[k]}
-              </button>
-            ))}
-          </Seg>
+          {openSeg('캐치마인드', v.open, (k) => set({ open: k }), 'data-qa-bot-open')}
+          {openSeg('라이어 게임', v.liar.open, (k) => set({ liar: { ...v.liar, open: k } }), 'data-qa-bot-liar-open')}
           {field('"나만"일 때 부를 수 있는 계정 아이디', v.ownerLogin, (s) => set({ ownerLogin: s }), 'owner')}
         </div>
       </Sec>
-      <Sec title="값" box={false}>
+      <Sec title="캐치마인드 값" box={false}>
         <div className="qa-box pad">
-          <Seg label="값의 단위">
-            {BOT_PRICE_UNITS.map((k) => (
-              <button key={k} type="button" className={v.priceUnit === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={v.priceUnit === k} onClick={() => set({ priceUnit: k })} data-qa-bot-unit={k}>
-                {BOT_PRICE_UNIT_LABEL[k]}
-              </button>
-            ))}
-          </Seg>
+          {unitSeg(v.priceUnit, (k) => set({ priceUnit: k }), 'data-qa-bot-unit')}
           {field('부르기(P)', v.price, (s) => set({ price: s }), 'price', true)}
           {field('특별 주문 추가(P)', v.orderPrice, (s) => set({ orderPrice: s }), 'order', true)}
+        </div>
+      </Sec>
+      <Sec title="라이어 게임 값" box={false}>
+        <div className="qa-box pad">
+          {unitSeg(v.liar.priceUnit, (k) => set({ liar: { ...v.liar, priceUnit: k } }), 'data-qa-bot-liar-unit')}
+          {field('부르기(P)', v.liar.price, (s) => set({ liar: { ...v.liar, price: s } }), 'liar-price', true)}
+          {field('특별 주문 추가(P)', v.liar.orderPrice, (s) => set({ liar: { ...v.liar, orderPrice: s } }), 'liar-order', true)}
+        </div>
+      </Sec>
+      <Sec title="같이 쓰는 것" box={false}>
+        <div className="qa-box pad">
           {field('월 한도(달러)', v.monthlyUsd, (s) => set({ monthlyUsd: s }), 'monthly', true)}
           {field('한 달이 시작하는 날(1~28) — 크레딧이 새로 들어오는 날', v.cycleDay, (s) => set({ cycleDay: s }), 'cycle', true)}
           <div className="qa-field">

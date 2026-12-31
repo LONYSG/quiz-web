@@ -183,6 +183,9 @@ export interface DrawView {
 
 /** ★★★ R082 — 라이어 판 보기(서버 liar/engine.ts LiarView 와 같은 꼴 · 사람마다 다름) */
 export interface LiarView {
+  /** ★ R183 — 이 게임의 몇 번째 시도(무효면 문제 번호는 그대로 · 이것만 는다) · 앞 시도가 무효라 다시 하는 문제인가 */
+  attempt?: number;
+  redo?: boolean;
   round: number;
   rounds: number;
   /** ★ R101 — discuss 더함 · tally 뺌 · ★★★ R139 spotlight(설명 낸 사람 창 2초) · tie(동점 창 2초) */

@@ -5,7 +5,7 @@
 //   ★ 막힌 까닭은 game_settings 'bot_state' 에 적는다 → 관리 페이지가 보이고 알린다(admin/src/alerts.ts). 방에는 "현재 개발중인 모드입니다"뿐.
 // =============================================================================
 
-import { botCycleStart } from '@quiz/shared';
+import { BOT_MODES, botCycleStart, botModeOk, type BotMode, type RoomMode } from '@quiz/shared';
 import { query } from '../db/pool.js';
 import { trackPersist, withDbRetry } from '../db/retry.js';
 import { allRooms } from '../rooms/registry.js';
@@ -50,7 +50,9 @@ export type ShutWhy = 'cap' | 'credit' | 'key' | 'model';
 
 let cycle = 0;
 let spent: number | null = null;
-let perQuestion = GUESS.FIRST;
+/** ★ R183 — 방식마다(라이어 한 문제와 그림 한 장은 쓰는 돈이 다르다) */
+const perQuestion: Record<BotMode, number> = { draw: GUESS.FIRST, liar: GUESS.FIRST };
+const guessOf = (mode: RoomMode | undefined): number => perQuestion[botModeOk(mode) ? mode : 'draw'];
 let shut: { why: ShutWhy; at: number } | null = null;
 let loading: Promise<void> | null = null;
 
@@ -72,14 +74,16 @@ export function loadMoney(): Promise<void> {
 }
 /** 최근 게임들의 문제당 실제 값 */
 export async function learnPrice(): Promise<void> {
-  const r = await query<{ usd: string | null; n: string | null }>(
-    `SELECT sum(u.usd)::text AS usd, sum(g.played)::text AS n FROM (SELECT game_id, played FROM bot_games WHERE played > 0 ORDER BY at DESC LIMIT $1) g
-       JOIN (SELECT game_id, sum(usd) AS usd FROM bot_usage WHERE game_id IS NOT NULL GROUP BY 1) u ON u.game_id = g.game_id`,
-    [GUESS.GAMES],
-  );
-  const usd = Number(r.rows[0]?.usd ?? 0), n = Number(r.rows[0]?.n ?? 0);
-  // 적은 표본은 처음 값과 섞는다(문제 열 개만큼의 무게)
-  if (usd > 0) perQuestion = Math.max(GUESS.FLOOR, (usd + GUESS.FIRST * 10) / (n + 10));
+  for (const mode of BOT_MODES) {
+    const r = await query<{ usd: string | null; n: string | null }>(
+      `SELECT sum(u.usd)::text AS usd, sum(g.played)::text AS n FROM (SELECT game_id, played FROM bot_games WHERE played > 0 AND mode = $2 ORDER BY at DESC LIMIT $1) g
+         JOIN (SELECT game_id, sum(usd) AS usd FROM bot_usage WHERE game_id IS NOT NULL GROUP BY 1) u ON u.game_id = g.game_id`,
+      [GUESS.GAMES, mode],
+    );
+    const usd = Number(r.rows[0]?.usd ?? 0), n = Number(r.rows[0]?.n ?? 0);
+    // 적은 표본은 처음 값과 섞는다(문제 열 개만큼의 무게)
+    if (usd > 0) perQuestion[mode] = Math.max(GUESS.FLOOR, (usd + GUESS.FIRST * 10) / (n + 10));
+  }
 }
 
 const freshCycle = (now = Date.now()): boolean => spent !== null && cycle === botCycleStart(botSettings().cycleDay, now);
@@ -94,16 +98,16 @@ function promised(except?: Room): number {
   let sum = elsewhere();
   for (const r of allRooms()) {
     if (r === except || !r.bot || r.state === 'LOBBY' || r.state === 'GAME_RESULT') continue;
-    const run = r.game?.draw;
+    const run = r.game?.draw ?? r.game?.liar;
     if (r.game && !run?.bot?.alive) continue;
-    sum += perQuestion * Math.max(0, (run?.roundsTotal ?? r.settings.minigameRounds) - (run?.done ?? 0));
+    sum += guessOf(r.settings.mode) * Math.max(0, (run?.roundsTotal ?? r.settings.minigameRounds) - (run?.done ?? 0));
   }
   return sum;
 }
 
 /** 새 게임을 막는 까닭(null = 열 수 있다) — questions = 그 게임의 문제 수 */
 export function botShut(questions: number, except?: Room, now = Date.now()): ShutWhy | 'wait' | null {
-  return shutFor(perQuestion * questions, except, now);
+  return shutFor(guessOf(except?.settings.mode) * questions, except, now);
 }
 /** ★ R181 — 이만큼(달러) 더 쓸 새 일을 막는 까닭 */
 export function shutFor(usd: number, except?: Room, now = Date.now()): ShutWhy | 'wait' | null {
@@ -227,7 +231,7 @@ async function write(): Promise<void> {
 export function setMoneyForTest(o: { spent?: number | null; perQuestion?: number; shut?: ShutWhy | null }): void {
   cycle = botCycleStart(botSettings().cycleDay);
   if (o.spent !== undefined) spent = o.spent;
-  if (o.perQuestion !== undefined) perQuestion = o.perQuestion;
+  if (o.perQuestion !== undefined) for (const m of BOT_MODES) perQuestion[m] = o.perQuestion;
   if (o.shut !== undefined) shut = o.shut ? { why: o.shut, at: Date.now() } : null;
 }
-export const moneyNow = (): { spent: number | null; perQuestion: number; shut: ShutWhy | null } => ({ spent, perQuestion, shut: shut?.why ?? null });
+export const moneyNow = (): { spent: number | null; perQuestion: number; shut: ShutWhy | null } => ({ spent, perQuestion: perQuestion.draw, shut: shut?.why ?? null });

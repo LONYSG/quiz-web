@@ -37,5 +37,8 @@ GRANT SELECT, INSERT, UPDATE ON game_settings TO quiz_admin;
 -- R180(0057) 도담 장부 · 게임 정산(주문 글은 뺀다)
 GRANT SELECT ON bot_usage TO quiz_admin;
 REVOKE ALL ON bot_games FROM quiz_admin;
-GRANT SELECT (game_id, at, account_id, questions, price, price_unit, order_price, ordered, paid, played, charged, settled_at) ON bot_games TO quiz_admin;
+GRANT SELECT (game_id, at, account_id, questions, price, price_unit, order_price, ordered, paid, played, charged, settled_at, mode) ON bot_games TO quiz_admin;
+-- ★ R183 — 라이어 도담의 문제 줄(기억 글은 뺀다)
+REVOKE ALL ON bot_liar_rounds FROM quiz_admin;
+GRANT SELECT (game_id, attempt, round, at, mode, liar, played, why, answers) ON bot_liar_rounds TO quiz_admin;
 REVOKE ALL ON chat_logs FROM quiz_admin;

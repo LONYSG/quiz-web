@@ -8,6 +8,8 @@
 //   ★ 진짜 머리(R180)는 이 파일의 BotBrain 을 만들어 setBotBrain 으로 끼운다. 머리가 없으면 도담을 부를 수 없다(rooms/bot.ts).
 // =============================================================================
 
+import { botModeOk, type BotMode, type RoomMode } from '@quiz/shared';
+
 /** 봇이 볼 것 — kind 로 가른다. 함수(그림 사진)는 부를 때만 만든다 */
 export interface BotLook {
   kind: string;
@@ -67,8 +69,9 @@ export interface BotBrain {
   warm?(order: string | null): void;
 }
 
-let brain: BotBrain | null = null;
-export const botBrain = (): BotBrain | null => brain;
-export function setBotBrain(b: BotBrain | null): void {
-  brain = b;
+/** ★ R183 — 머리는 방식마다 따로 끼운다. 그 방식의 머리가 없으면 설정을 켜도 부를 수 없다(라이어의 진짜 머리는 R184 — setBotBrain(…, 'liar')) */
+const brains: Record<BotMode, BotBrain | null> = { draw: null, liar: null };
+export const botBrain = (mode: RoomMode | undefined = 'draw'): BotBrain | null => (botModeOk(mode) ? brains[mode] : null);
+export function setBotBrain(b: BotBrain | null, mode: BotMode = 'draw'): void {
+  brains[mode] = b;
 }

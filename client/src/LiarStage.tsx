@@ -804,6 +804,8 @@ export function phaseCue(view: LiarView, me: string | null, nameOf: (id: string 
     // ★★★ R161 3-3(찬종 12-20 "단계마다 현재 단계 안내창을 많이 · 다들 무슨 단계인지 헷갈려한다") — 빠진 전환마다 알림을 더했다:
     //   배정 · 설명 두 바퀴째 · 지목 결과 · 결과(verdict) · 몇 번째 투표(다시 토론). 글은 정체를 드러내지 않는다(배정은 모두 같은 글)
     case 'assign':
+      // ★ R183 — 도담이 멎어 무효가 된 문제를 다시 하는 중(까닭은 채팅의 시스템 줄에)
+      if (view.redo) return { text: '무효! 새 제시어로 다시 해요', sound: 'hint' };
       return view.spectating ? null : { text: '제시어를 확인하세요', sound: null };
     case 'describe': {
       const lap2 = (view.laps ?? 1) > 1 && (view.lap ?? 1) > 1 && view.order[0] === view.turn ? '두 바퀴째! ' : '';

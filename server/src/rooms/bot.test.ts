@@ -264,3 +264,44 @@ describe('막힘 · 주문 · 값', () => {
     expect(bot.botViewFor(r, '1')!.order).toBeNull();
   });
 });
+
+// ★★★ R183 — 라이어 방: 여는 범위 · 값 · 머리가 방식마다 따로
+describe('라이어', () => {
+  const liarRoom = () => { const r = room(3); r.settings.mode = 'liar'; return r; };
+  const open = (draw: any, liar: any) => set.setBotSettingsForTest({ open: draw, ownerId: '1', liar: { open: liar, price: 9, priceUnit: 'question', orderPrice: 2 } });
+  it.each([
+    ['friends', 'off', null, 'mode'],
+    ['off', 'friends', 'mode', null],
+    ['friends', 'friends', null, null],
+    ['off', 'off', 'closed', 'closed'],
+    ['off', 'owner', 'mode', null],
+  ])('캐치마인드 %s · 라이어 %s', (d, l, draw, liar) => {
+    setBotBrain({ ...fakeBrain }, 'liar');
+    open(d, l);
+    expect([bot.botAddBlock(room(), '1'), bot.botAddBlock(liarRoom(), '1')]).toEqual([draw, liar]);
+    setBotBrain(null, 'liar');
+  });
+  it('머리가 없으면 켜도 못 부른다(지금의 실 서버) · 단추도 없다 · 거절 글은 되는 방식만 말한다', () => {
+    open('friends', 'friends');
+    const r = liarRoom();
+    expect(bot.addBot(r, '1')).toBe('mode');
+    expect(bot.botRefuseText(r, '1', 'mode')).toBe('도담은 캐치마인드 방에만 들어와요.');
+    expect(bot.botViewFor(r, '1')).toBeNull();
+  });
+  it('둘 다 열렸을 때 방식을 바꾸면 자리 · 주문은 그대로 · 값은 새 방식 것 / 닫힌 방식이면 나간다', () => {
+    setBotBrain({ ...fakeBrain }, 'liar');
+    open('friends', 'friends');
+    const r = room(3);
+    bot.addBot(r, '1');
+    bot.setBotOrder(r, '1', { text: '할머니', on: true });
+    const seat = r.bot;
+    r.settings.mode = 'liar';
+    sent.length = 0;
+    bot.botModeChanged(r);
+    expect(r.bot).toBe(seat);
+    expect(sent.find((s) => s.to === '1')!.payload).toMatchObject({ price: { price: 9, orderPrice: 2 }, order: { text: '할머니', on: true } });
+    set.setBotSettingsForTest({ open: 'friends' });
+    expect(r.bot).toBeNull();
+    setBotBrain(null, 'liar');
+  });
+});

@@ -63,3 +63,14 @@ describe('R180 — 달 · 새 칸', () => {
     for (const bad of [{ cycleDay: 0 }, { cycleDay: 29 }, { cycleDay: 1.5 }, { cycleDay: '3' }, { orders: 'yes' }]) expect(checkBotSettings({ ...DEFAULT_BOT_SETTINGS, ...bad }).ok).toBe(false);
   });
 });
+
+describe('R183 라이어 설정', () => {
+  it('옛 줄(라이어 묶음 없음)은 꺼짐으로 읽는다 · 틀린 값은 거절 · 나만은 계정이 있어야', async () => {
+    const { botSettingsFor } = await import('./bot.js');
+    const { liar: _l, ...old } = D;
+    expect(checkBotSettings(old)).toMatchObject({ ok: true, value: { liar: { open: 'off' } } });
+    for (const bad of [null, [], { ...D.liar, open: 'all' }, { ...D.liar, price: -1 }, { ...D.liar, priceUnit: 'x' }, { ...D.liar, orderPrice: 1.5 }, { ...D.liar, open: 'owner' }]) expect(checkBotSettings({ ...D, liar: bad }).ok).toBe(false);
+    const s = { ...D, open: 'friends' as const, liar: { ...D.liar, price: 9 } };
+    expect([botSettingsFor(s, 'draw').open, botSettingsFor(s, 'liar').open, botSettingsFor(s, 'liar').price, botSettingsFor(s, 'quiz').open]).toEqual(['friends', 'off', 9, 'off']);
+  });
+});

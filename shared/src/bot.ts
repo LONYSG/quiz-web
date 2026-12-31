@@ -17,9 +17,11 @@ export const BOT_CALL = `${BOT_TAG} ${BOT_NAME}`;
 /** ★ R179 — 화면 · 채팅 · 그림 보기에서 봇을 가리키는 자리 이름(계정 번호는 숫자뿐이라 겹치지 않는다 · DB 의 계정 칸에는 넣지 않는다 = NULL) */
 export const BOT_ID = 'bot';
 
-/** 봇이 앉을 수 있는 방 방식 */
-export const BOT_MODES: readonly RoomMode[] = ['draw'];
-export const botModeOk = (mode: RoomMode | undefined): boolean => mode !== undefined && BOT_MODES.includes(mode);
+/** 봇이 앉을 수 있는 방 방식 — ★ R183 라이어(여는 범위 · 값은 방식마다 따로 — botSettingsFor) */
+export type BotMode = 'draw' | 'liar';
+export const BOT_MODES: readonly BotMode[] = ['draw', 'liar'];
+export const BOT_MODE_LABEL: Record<BotMode, string> = { draw: '캐치마인드', liar: '라이어 게임' };
+export const botModeOk = (mode: RoomMode | undefined): mode is BotMode => mode !== undefined && (BOT_MODES as readonly RoomMode[]).includes(mode);
 
 /** 화면에 보내는 봇 자리 */
 export interface BotSeatView {
@@ -27,6 +29,8 @@ export interface BotSeatView {
   colorIndex: number;
   /** 사람 사이에서의 앉은 차례(사람의 joinOrder 와 같은 자) */
   joinOrder: number;
+  /** ★ R183 — 이 게임에서 얻은 점수(라이어 — 점수판에 보이기만 · 순위 · 기록에는 없음). 점수가 없는 게임 · 로비에서는 칸이 없다 */
+  score?: number;
 }
 /** 부르는 값의 셈 자(botCost 에 그대로 넣는다) */
 export type BotPrice = Pick<BotSettings, 'price' | 'priceUnit' | 'orderPrice'>;
@@ -89,7 +93,10 @@ export interface BotSettings {
   orders: boolean;
   /** 모델 이름 — 말 · 밑그림 · 듣기 */
   models: { talk: string; sketch: string; listen: string };
+  /** ★ R183 — 라이어 게임은 여는 범위 · 값이 따로(계정 · 월 한도 · 시작일 · 주문 칸 · 모델은 위의 것을 같이 쓴다) */
+  liar: BotModeSettings;
 }
+export type BotModeSettings = Pick<BotSettings, 'open' | 'price' | 'priceUnit' | 'orderPrice'>;
 
 export const BOT_SETTINGS_KEY = 'bot';
 export const DEFAULT_BOT_SETTINGS: BotSettings = {
@@ -102,22 +109,34 @@ export const DEFAULT_BOT_SETTINGS: BotSettings = {
   cycleDay: 1,
   orders: true,
   models: { talk: 'claude-opus-5-6', sketch: 'claude-sonnet-5-6', listen: 'claude-haiku-5-5' },
+  liar: { open: 'off', price: 5, priceUnit: 'question', orderPrice: 0 },
 };
+/** ★ R183 — 이 방식의 여는 범위 · 값(방식이 아니면 꺼짐) */
+export function botSettingsFor(s: BotSettings, mode: RoomMode | undefined): BotModeSettings & Pick<BotSettings, 'ownerId'> {
+  const own = mode === 'liar' ? s.liar : s;
+  return { open: botModeOk(mode) ? own.open : 'off', ownerId: s.ownerId, price: own.price, priceUnit: own.priceUnit, orderPrice: own.orderPrice };
+}
 export const BOT_PRICE_MAX = 1000;
 export const BOT_MONTHLY_MAX = 1000;
 
 const MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,79}$/;
 const isPoint = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= BOT_PRICE_MAX;
 
-/** 설정 검사 — 빠진 칸 · 이상한 값은 고치지 않고 거절한다(저장할 때도 · 읽을 때도 같은 함수) · R180 에 생긴 두 칸만 없으면 기본값(전에 저장한 줄) */
+/** 설정 검사 — 빠진 칸 · 이상한 값은 고치지 않고 거절한다(저장할 때도 · 읽을 때도 같은 함수) · R180 의 두 칸 · R183 의 라이어 묶음만 없으면 기본값(전에 저장한 줄) */
 export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings } | { ok: false; message: string } {
   const bad = (message: string) => ({ ok: false as const, message });
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return bad('설정 꼴이 아니에요');
   const o = raw as Record<string, unknown>;
   if (!BOT_OPEN.includes(o.open as BotOpen)) return bad('여는 범위를 골라 주세요');
+  const l = o.liar === undefined ? DEFAULT_BOT_SETTINGS.liar : (o.liar as Record<string, unknown> | null);
+  if (!l || typeof l !== 'object' || Array.isArray(l)) return bad('라이어 설정 꼴이 아니에요');
+  if (!BOT_OPEN.includes(l.open as BotOpen)) return bad('라이어 게임의 여는 범위를 골라 주세요');
+  if (!isPoint(l.price)) return bad(`라이어 게임의 부르기 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
+  if (!BOT_PRICE_UNITS.includes(l.priceUnit as BotPriceUnit)) return bad('라이어 게임의 값의 단위를 골라 주세요');
+  if (!isPoint(l.orderPrice)) return bad(`라이어 게임의 특별 주문 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
   const ownerId = o.ownerId ?? null;
   if (ownerId !== null && !(typeof ownerId === 'string' && /^\d{1,19}$/.test(ownerId))) return bad('계정이 올바르지 않아요');
-  if (o.open === 'owner' && ownerId === null) return bad('"나만"은 계정을 정해야 해요');
+  if ((o.open === 'owner' || l.open === 'owner') && ownerId === null) return bad('"나만"은 계정을 정해야 해요');
   if (!isPoint(o.price)) return bad(`부르기 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
   if (!BOT_PRICE_UNITS.includes(o.priceUnit as BotPriceUnit)) return bad('값의 단위를 골라 주세요');
   if (!isPoint(o.orderPrice)) return bad(`특별 주문 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
@@ -145,6 +164,7 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
       cycleDay,
       orders,
       models,
+      liar: { open: l.open as BotOpen, price: l.price, priceUnit: l.priceUnit as BotPriceUnit, orderPrice: l.orderPrice },
     },
   };
 }
@@ -188,3 +208,5 @@ export const BOT_REFUSE_TEXT: Record<BotRefuse, string> = {
   full: '방이 가득 찼어요.',
   already: `${BOT_NAME}이 이미 있어요.`,
 };
+/** ★ R183 — 이 방식에는 못 들어온다: 지금 열려 있는 방식만 말한다(open 이 비면 closed 를 쓴다) */
+export const botModeText = (open: readonly BotMode[]): string => `${BOT_NAME}은 ${open.map((m) => BOT_MODE_LABEL[m]).join('와 ')} 방에만 들어와요.`;

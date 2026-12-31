@@ -19,14 +19,14 @@ import type { PlayerView } from './useRoom.js';
 const CALL_LABEL = `${BOT_NAME} 부르기`;
 
 /** ★ R180 — 지금 설정으로 한 게임을 시작하면 드는 값(방장에게만 온다 · 무료면 null) */
-export function botPriceText(view: BotRoomView | null | undefined, rounds: number | undefined): string | null {
+export function botPriceText(view: BotRoomView | null | undefined, rounds: number | undefined, unit = '문제'): string | null {
   if (!view?.price || !rounds) return null;
   const p = botCost(view.price, { questions: rounds, order: Boolean(view.order?.on && view.order.text) });
-  return p > 0 ? `${rounds}문제 ${p}P` : null;
+  return p > 0 ? `${rounds}${unit} ${p}P` : null;
 }
 
 /** ★ R179 — 그림 · 정답 알림 · 투표가 사람과 같은 길로 이름 · 색을 찾게(누를 수 있는 사람 명단에는 넣지 않는다) */
-export const botAsPlayer = (bot: BotSeatView): PlayerView => ({ accountId: BOT_ID, nickname: bot.name, colorIndex: bot.colorIndex, joinOrder: bot.joinOrder, avatarV: null, connected: true, score: 0, isHost: false }) as unknown as PlayerView;
+export const botAsPlayer = (bot: BotSeatView): PlayerView => ({ accountId: BOT_ID, nickname: bot.name, colorIndex: bot.colorIndex, joinOrder: bot.joinOrder, avatarV: null, connected: true, score: bot.score ?? 0, isHost: false }) as unknown as PlayerView;
 
 export function BotBadge({ className = '' }: { className?: string }) {
   return (
@@ -56,12 +56,19 @@ export function BotSeat({ bot, onPick, note = null }: { bot: BotSeatView; onPick
           }
         : {})}
     >
+      {/* ★ R183 — 점수가 있는 게임(라이어)에서만 · 사람 칸과 같은 자리(순위는 사람끼리라 없다) */}
+      {bot.score !== undefined && (
+        <span key={bot.score} className="seat-score score mono" data-bot-score={bot.score}>
+          {bot.score}
+        </span>
+      )}
       <div className="seat-top">
         <Avatar nickname={bot.name} colorIndex={bot.colorIndex} />
         <FitText text={bot.name} className="nick seat-nick" style={{ color: `var(--p${bot.colorIndex})` }} minPx={14} />
         <BotBadge />
       </div>
       {note && <span className="seat-rate dim" data-bot-note>{note}</span>}
+
     </div>
   );
 }
@@ -89,7 +96,7 @@ export function BotRow({ bot, onPick, price }: { bot: BotSeatView; onPick?: () =
           <BotBadge />
         </span>
       </span>
-      <span className="people-rate dim mono">{price ?? ''}</span>
+      {bot.score !== undefined ? <span className="people-score mono" data-bot-score={bot.score}>{bot.score}점</span> : <span className="people-rate dim mono">{price ?? ''}</span>}
     </>
   );
   return (
@@ -119,7 +126,7 @@ export function BotCallRow({ onCall, price }: { onCall: () => void; price: strin
  * ★★★ R180 — 도담 창(방장 · 로비): 특별 주문(자유롭게 쓰는 칸 하나 · 켜고 끄기) + 값 + 내보내기.
  *   쓰는 대로 저장된다(저장 단추 없음). 끄면 글은 남고 기본 도담으로 돌아간다. 주문 칸을 관리 설정이 껐으면 그 묶음이 없다.
  */
-export function BotPanel({ socket, view, price, onOut, onClose }: { socket: Socket; view: BotRoomView; price: string | null; onOut: () => void; onClose: () => void }) {
+export function BotPanel({ socket, view, price, liar = false, onOut, onClose }: { socket: Socket; view: BotRoomView; price: string | null; /** ★ R183 — 라이어 방(그림 이야기를 뺀 보기 글) */ liar?: boolean; onOut: () => void; onClose: () => void }) {
   const [text, setText] = useState(view.order?.text ?? '');
   const [on, setOn] = useState(view.order?.on ?? false);
   const [examples] = useState(() => [...BOT_ORDER_EXAMPLES].sort(() => Math.random() - 0.5).slice(0, 2));
@@ -182,7 +189,7 @@ export function BotPanel({ socket, view, price, onOut, onClose }: { socket: Sock
               aria-label="특별 주문"
               maxLength={BOT_ORDER_MAX}
               value={text}
-              placeholder={`누구인지, 언제 발끈하는지, 그림 버릇까지 마음대로 써 보세요.\n예) ${examples[0]}\n예) ${examples[1]}`}
+              placeholder={liar ? '누구인지, 언제 발끈하는지, 말버릇까지 마음대로 써 보세요.' : `누구인지, 언제 발끈하는지, 그림 버릇까지 마음대로 써 보세요.\n예) ${examples[0]}\n예) ${examples[1]}`}
               onFocus={() => setOn(true)}
               onChange={(e) => setText(e.target.value)}
             />

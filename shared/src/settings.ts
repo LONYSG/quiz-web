@@ -12,7 +12,7 @@
 
 import { RULES } from './protocol.js';
 import { isMinigameKey, RETIRED_MINIGAMES, selectableMinigameKeys, type MinigameKey } from './minigame.js';
-import { LIAR, LIAR_START_BLOCK, isLiarMode, isRoomMode, type LiarMode, type RoomMode } from './liar.js';
+import { LIAR, LIAR_START_BLOCK, LIAR_START_BLOCK_BOT, isLiarMode, isRoomMode, type LiarMode, type RoomMode } from './liar.js';
 import { DRAW, DRAW_START_BLOCK } from './draw.js';
 import { TEAM_EVEN_BLOCK } from './team.js';
 import { validateSongSettings, type SongSettings } from './songMode.js';
@@ -440,7 +440,7 @@ export function formatExperienceRate(experienced: number, total: number): string
 export function startBlockOf(s: { mode?: RoomMode; teamMode?: boolean }, playerCount: number, withBot = false): string | null {
   // ★ R179 — 도담이 앉아 있으면 사람 한 명으로 시작한다(캐치마인드만)
   if (s.mode === 'draw' && playerCount + (withBot ? 1 : 0) < DRAW.MIN_PLAYERS) return DRAW_START_BLOCK;
-  if (s.mode === 'liar' && playerCount < LIAR.MIN_PLAYERS) return LIAR_START_BLOCK;
+  if (s.mode === 'liar' && playerCount < LIAR.MIN_PLAYERS) return withBot ? LIAR_START_BLOCK_BOT : LIAR_START_BLOCK;
   if (teamActive(s) && (playerCount < 2 || playerCount % 2 !== 0)) return TEAM_EVEN_BLOCK;
   return null;
 }

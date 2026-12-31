@@ -23,7 +23,7 @@
 // =============================================================================
 
 import { randomInt } from 'node:crypto';
-import { LIAR, appealPasses, canAppeal, discussNeed, finalPasses, liarGuessForms, liarRoundScores, liarVoteResult, flexCanon, matchTopic, normalizeAnswer, type LiarAppeal, type LiarMode, type LiarOutcome, type LiarPhase, type LiarVerdict } from '@quiz/shared';
+import { BOT_ID, BOT_NAME, LIAR, appealPasses, canAppeal, discussNeed, finalPasses, liarGuessForms, liarRoundScores, liarVoteResult, flexCanon, matchTopic, normalizeAnswer, type LiarAppeal, type LiarMode, type LiarOutcome, type LiarPhase, type LiarVerdict } from '@quiz/shared';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import { emitRoomPerPlayer } from '../rooms/emit.js';
 import type { Player, Room } from '../rooms/types.js';
@@ -33,6 +33,8 @@ import { insertLiarRound, recordLiarExperience } from '../db/liar.js';
 import { logErr } from '../log.js';
 import { config } from '../config.js';
 import { SHORT_HANDED_NOTE } from '@quiz/shared';
+import { broadcastBot } from '../rooms/bot.js';
+import { openLiarBot, type LiarBot } from './bot.js';
 
 export interface LiarVoteLog {
   /** ★★★ R157 — 'hostVote' = 방장이 [바로 투표]로 넘긴 자리(표 없음 · from = 넘긴 단계 · lap · turn = 그때 설명 바퀴 · 차례 0부터) */
@@ -49,6 +51,11 @@ export interface LiarVoteLog {
 
 export interface LiarRound {
   no: number;
+  /** ★★★ R183 — 이 게임의 몇 번째 시도(무효면 문제 번호는 그대로 · 시도만 는다) · 단계가 바뀔 때마다 하나씩 느는 번호(같은 이름의 단계도 가른다) · 도담이 참가했나 · 앞 시도가 무효였나 */
+  attempt: number;
+  serial: number;
+  bot: boolean;
+  redo: boolean;
   /** ★ R088 (D-345) — 기본형 · 바보형 · 바보형에서 라이어가 받은 단어 */
   mode: LiarMode;
   foolWord: string | null;
@@ -125,6 +132,11 @@ export interface LiarRun {
   testFirstSpeaker?: string | null;
   /** ★★★ R142 F5 — 설명 바퀴 수(판 시작 때 방 설정에서) */
   laps: number;
+  /** ★★★ R183 — 도담(없으면 null) · 그 누적 점수(점수판에만) · 지금까지의 시도 수 · 방금 무효였나 */
+  bot: LiarBot | null;
+  botScore: number;
+  attempts: number;
+  redo: boolean;
 }
 
 const T = LIAR;
@@ -138,6 +150,7 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 function setPhase(r: LiarRound, phase: LiarPhase, now: number, ms: number): void {
+  r.serial += 1;
   r.phase = phase;
   r.phaseStartedAt = now;
   r.phaseEndsAt = now + ms * config.tuning.liarScale; // ★★★ R139 — 검사 서버만 늘린다(LIAR_SCALE · 실 서버 1)
@@ -177,8 +190,17 @@ export function liarTestFirstSpeaker(room: Room, target: string): void {
   run.testFirstSpeaker = target;
 }
 
-/** 지금 이 방에 있고 접속 중인 사람 */
-const live = (room: Room, ids: readonly string[]) => ids.filter((a) => room.players.get(a)?.connected);
+// ─────────────────────────────────────────────────────────────────────────────
+// ★★★ R183 — 자격은 여기 한 곳에서 가른다(도담은 접속이 없지만 참가하는 자리 — room.players 밖)
+//   ⓐ 사람 최소 인원: 사람만 센다(startRound · checkLiar 의 MIN_PLAYERS)
+//   ⓑ 행동할 수 있나: here — 사람 = 접속 중 · 도담 = 움직일 수 있고 방에 접속한 사람이 하나라도 있음(아무도 없으면 혼자 하지 않는다)
+//   ⓒ 투표별 자격: live(토론 끝 · 지목) · finalVoters(지목된 사람 빼고) · appealVoters(라이어 빼고) — "다 냈나"는 이 명단으로만 센다
+// ─────────────────────────────────────────────────────────────────────────────
+const anyone = (room: Room): boolean => [...room.players.values()].some((p) => p.connected);
+const here = (room: Room, id: string): boolean => (id === BOT_ID ? room.game?.liar?.bot?.alive === true && anyone(room) : room.players.get(id)?.connected === true);
+const live = (room: Room, ids: readonly string[]) => ids.filter((a) => here(room, a));
+const finalVoters = (room: Room, r: LiarRound) => live(room, r.participants).filter((a) => a !== r.accused);
+const nameOf = (room: Room, id: string): string => (id === BOT_ID ? (room.bot?.name ?? BOT_NAME) : (room.players.get(id)?.nickname ?? '나간 사람'));
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 제시어 · 라이어 고르기
@@ -258,6 +280,9 @@ export function mentionsKeyword(text: string, r: Pick<LiarRound, 'set' | 'itemId
 // 화면용 보기
 // ─────────────────────────────────────────────────────────────────────────────
 export interface LiarView {
+  /** ★ R183 — 이 게임의 몇 번째 시도 · 앞 시도가 무효라 다시 하는 문제인가 */
+  attempt: number;
+  redo: boolean;
   round: number;
   rounds: number;
   phase: LiarPhase;
@@ -324,6 +349,8 @@ export function liarView(room: Room, viewer: string): LiarView | null {
   // ★ R088 — 바보형: 맞히기 · 공개 전까지 라이어도 자기가 라이어인 줄 모른다
   const amLiar = isLiar && (r.mode !== 'fool' || open);
   return {
+    attempt: r.attempt,
+    redo: r.redo,
     round: r.no,
     rounds: run.roundsTotal,
     phase: r.phase,
@@ -350,7 +377,7 @@ export function liarView(room: Room, viewer: string): LiarView | null {
     votedCount: r.phase === 'final' ? r.finalVotes.size : r.phase === 'appealVote' ? r.appealVotes.size : r.phase === 'discuss' ? r.discussDone.size : r.votes.size,
     voteEligible:
       r.phase === 'final'
-        ? live(room, r.participants).filter((a) => a !== r.accused).length
+        ? finalVoters(room, r).length
         : r.phase === 'appealVote'
           ? appealVoters(room, r).length
           : live(room, r.participants).length,
@@ -380,6 +407,7 @@ export function liarView(room: Room, viewer: string): LiarView | null {
 
 function broadcast(room: Room): void {
   emitRoomPerPlayer(room, 'liar.state', { state: room.state } as Record<string, unknown>, (p: Player) => ({ liar: liarView(room, p.accountId) }));
+  room.game?.liar?.bot?.sync();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -400,7 +428,15 @@ export function startLiarGame(room: Room, store: TopicStore, experienced: Map<st
     cur: null,
     done: 0,
     laps: Math.min(T.LAPS.MAX, Math.max(T.LAPS.MIN, room.settings.liarLaps ?? T.LAPS.DEFAULT)),
+    bot: openLiarBot(room),
+    botScore: 0,
+    attempts: 0,
+    redo: false,
   };
+  if (game.liar.bot && room.bot) {
+    room.bot.score = 0;
+    broadcastBot(room);
+  }
   room.state = 'LIAR';
   return startRound(room, Date.now());
 }
@@ -408,8 +444,12 @@ export function startLiarGame(room: Room, store: TopicStore, experienced: Map<st
 function startRound(room: Room, now: number): boolean {
   const run = room.game?.liar;
   if (!run) return false;
-  const participants = [...room.players.values()].filter((p) => p.connected).sort((a, b) => a.joinOrder - b.joinOrder).map((p) => p.accountId);
-  if (participants.length < T.MIN_PLAYERS) {
+  const people = [...room.players.values()].filter((p) => p.connected);
+  // ★ R183 — 도담은 사람과 똑같이 든다(라이어 뽑기 · 설명 순서 모두 같은 무작위)
+  const botIn = run.bot?.alive === true && room.bot !== null;
+  const seats: { accountId: string; joinOrder: number }[] = botIn ? [...people, { accountId: BOT_ID, joinOrder: room.bot!.joinOrder }] : people;
+  const participants = [...seats].sort((a, b) => a.joinOrder - b.joinOrder).map((p) => p.accountId);
+  if (people.length < T.MIN_PLAYERS) {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', `접속한 사람이 ${T.MIN_PLAYERS}명보다 적어 라이어 게임을 끝냈습니다.`);
     return false;
   }
@@ -424,8 +464,13 @@ function startRound(room: Room, now: number): boolean {
   run.lastTopic = word.set.topic;
   run.usedItems.add(word.item.id);
   const fools = run.mode === 'fool' ? (word.item.fool ?? []) : [];
+  run.attempts += 1;
   run.cur = {
     no: run.done + 1,
+    attempt: run.attempts,
+    serial: 0,
+    bot: botIn,
+    redo: run.redo,
     mode: fools.length ? 'fool' : 'basic',
     foolWord: fools.length ? fools[randomInt(fools.length)]! : null,
     topic: word.set.topic,
@@ -463,6 +508,7 @@ function startRound(room: Room, now: number): boolean {
     scores: null,
     discussDone: new Set(),
   };
+  run.redo = false;
   console.log(`[liar] ${room.id} 라운드 ${run.cur.no}/${run.roundsTotal} — 주제 ${word.set.nameKo} · ${participants.length}명`);
   broadcast(room);
   return true;
@@ -487,26 +533,44 @@ export function liarChatGate(room: Room, accountId: string, text: string): ChatG
   const t = text.trim();
   // ★ R091 — 이의제기 단계부터는 키워드가 공개라 채팅 자유
   const open = r.phase === 'reveal' || r.phase === 'appeal' || r.phase === 'appealVote';
-  if (r.phase === 'guess' && accountId === r.liar) {
-    if (!t) return { ok: false, reason: 'not_now', message: '답을 적어 주세요' };
-    guessIn(room, r, t);
-    return { ok: true, consumed: true };
-  }
-  if (!open && mentionsKeyword(t, r)) return { ok: false, reason: 'keyword', message: '키워드가 들어간 말은 보낼 수 없어요' };
-  const now = Date.now();
-  if (r.phase === 'describe' && r.order[r.turn] === accountId && r.participants.includes(accountId)) {
-    r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'say', bout: r.bout, lap: r.lap });
-    r.spot = accountId;
-    setPhase(r, 'spotlight', now, T.SPOTLIGHT_MS);
-    broadcast(room);
-    return { ok: true, consumed: true };
-  }
-  if (r.phase === 'defense' && r.accused === accountId) {
-    r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'defense', bout: r.bout });
-    broadcast(room);
-    return { ok: true };
-  }
+  if (r.phase === 'guess' && accountId === r.liar) return liarGuessIn(room, r, accountId, t);
+  if (!open && mentionsKeyword(t, r)) return NO_KEYWORD;
+  if (r.phase === 'describe' && r.order[r.turn] === accountId && r.participants.includes(accountId)) return liarSayIn(room, r, accountId, t);
+  if (r.phase === 'defense' && r.accused === accountId) return liarDefenseIn(room, r, accountId, t);
   return { ok: true };
+}
+const NO_KEYWORD: ChatGate = { ok: false, reason: 'keyword', message: '키워드가 들어간 말은 보낼 수 없어요' };
+const NOT_NOW: ChatGate = { ok: false, reason: 'not_now', message: '지금은 할 수 없어요' };
+/**
+ * ★★★ R183 — 위 넷을 종류마다 뗀 것: 사람은 "다음 첫 글"이라 위 함수가 가르고, 도담은 종류를 스스로 말하므로(설명 · 변론 · 답 · 그냥 채팅) 바로 부른다.
+ *   규칙(차례 · 키워드 거부 · 글자 수)은 여기 하나 — 도담도 사람과 같은 거절 안내만 받는다
+ */
+export function liarSayIn(room: Room, r: LiarRound, accountId: string, t: string): ChatGate {
+  if (r.phase !== 'describe' || r.order[r.turn] !== accountId || !t) return NOT_NOW;
+  if (mentionsKeyword(t, r)) return NO_KEYWORD;
+  r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'say', bout: r.bout, lap: r.lap });
+  r.spot = accountId;
+  setPhase(r, 'spotlight', Date.now(), T.SPOTLIGHT_MS);
+  broadcast(room);
+  return { ok: true, consumed: true };
+}
+export function liarDefenseIn(room: Room, r: LiarRound, accountId: string, t: string): ChatGate {
+  if (r.phase !== 'defense' || r.accused !== accountId || !t) return NOT_NOW;
+  if (mentionsKeyword(t, r)) return NO_KEYWORD;
+  r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'defense', bout: r.bout });
+  broadcast(room);
+  return { ok: true };
+}
+export function liarGuessIn(room: Room, r: LiarRound, accountId: string, t: string): ChatGate {
+  if (r.phase !== 'guess' || r.liar !== accountId) return NOT_NOW;
+  if (!t) return { ok: false, reason: 'not_now', message: '답을 적어 주세요' };
+  guessIn(room, r, t);
+  return { ok: true, consumed: true };
+}
+/** 그냥 채팅 한 줄을 내보내도 되나(키워드가 공개되기 전에는 누구도 키워드를 못 쓴다) */
+export function liarTalkGate(r: LiarRound, t: string): ChatGate {
+  const open = r.phase === 'reveal' || r.phase === 'appeal' || r.phase === 'appealVote';
+  return !open && mentionsKeyword(t, r) ? NO_KEYWORD : { ok: true };
 }
 
 /** ★★★ R142 F3 — 설명 · 변론 글자 수(사람 창에 창 스크롤이 안 생기는 수 · 화면 입력칸 maxLength 와 같은 값) */
@@ -561,6 +625,7 @@ export function liarHostVote(room: Room, accountId: string): LiarInputResult {
   r.spot = null;
   startVote(room, r, now, 'vote');
   broadcastSystem(room, HOST_VOTE_NOTE);
+  room.game?.liar?.bot?.news(HOST_VOTE_NOTE);
   broadcast(room);
   console.log(`[liar] ${room.id} 라운드 ${r.no} — 방장 바로 투표(${from === 'discuss' ? '토론' : `설명 ${r.lap}바퀴 ${r.turn + 1}번째 차례`} · 투표 ${r.bout}바퀴)`);
   return 'ok';
@@ -593,7 +658,7 @@ export function liarFinal(room: Room, accountId: string, yes: boolean): LiarInpu
   if (!r.participants.includes(accountId)) return 'spectator';
   if (accountId === r.accused) return 'bad';
   r.finalVotes.set(accountId, yes);
-  if (live(room, r.participants).filter((a) => a !== r.accused).every((a) => r.finalVotes.has(a))) endFinal(room, r, Date.now());
+  if (finalVoters(room, r).every((a) => r.finalVotes.has(a))) endFinal(room, r, Date.now());
   else broadcast(room);
   return 'ok';
 }
@@ -715,7 +780,7 @@ export function liarVerdictText(v: LiarVerdict, nameOf: (id: string) => string):
 function toVerdict(room: Room, r: LiarRound, now: number, v: LiarVerdict): void {
   r.verdict = v;
   setPhase(r, 'verdict', now, T.VERDICT_MS);
-  broadcastSystem(room, liarVerdictText(v, (id) => room.players.get(id)?.nickname ?? '나간 사람'));
+  broadcastSystem(room, liarVerdictText(v, (id) => nameOf(room, id)));
   broadcast(room);
 }
 function endVerdict(room: Room, r: LiarRound, now: number): void {
@@ -758,7 +823,7 @@ function startFinal(room: Room, r: LiarRound, now: number): void {
 }
 
 function endFinal(room: Room, r: LiarRound, now: number): void {
-  const eligible = live(room, r.participants).filter((a) => a !== r.accused).length;
+  const eligible = finalVoters(room, r).length;
   const yes = [...r.finalVotes.values()].filter(Boolean).length;
   const no = r.finalVotes.size - yes;
   const passed = finalPasses(yes, no);
@@ -811,6 +876,12 @@ function endRound(room: Room, r: LiarRound, now: number): void {
   r.scores = Object.fromEntries(scores);
   let any = false;
   for (const [a, n] of scores) {
+    if (a === BOT_ID && n > 0) {
+      // ★ R183 — 도담의 점수는 따로(점수판에만 · 사람의 순위 · 기록에 섞이지 않는다)
+      run.botScore += n;
+      if (room.bot) room.bot.score = run.botScore;
+      broadcastBot(room);
+    }
     const p = room.players.get(a);
     if (p && n > 0) {
       p.score += n;
@@ -822,7 +893,7 @@ function endRound(room: Room, r: LiarRound, now: number): void {
   run.done += 1;
   // 기록 — 라운드 한 행 · 경험(참가자 전원 — 키워드를 본 것이다 · 라이어도 공개 때 봤다)
   //   ★★★ R176 — 구경하던 도중 입장자도 공개 때 키워드를 본다 → 본 것으로 남긴다(liar_rounds 참가자는 그대로)
-  const witnesses = [...new Set([...r.participants, ...[...room.players.values()].filter((p) => p.connected).map((p) => p.accountId)])];
+  const witnesses = [...new Set([...r.participants.filter((a) => a !== BOT_ID), ...[...room.players.values()].filter((p) => p.connected).map((p) => p.accountId)])];
   for (const a of witnesses) markSeen(run, a, r.itemId);
   const gameId = room.game?.gameId ?? null;
   void insertLiarRound({
@@ -831,7 +902,9 @@ function endRound(room: Room, r: LiarRound, now: number): void {
     topic: r.topic,
     itemId: r.itemId,
     keyword: r.keyword,
-    liar: r.liar,
+    liar: r.liar === BOT_ID ? null : r.liar,
+    bot: r.bot,
+    botLiar: r.liar === BOT_ID,
     participants: r.participants,
     order: r.order,
     says: r.says,
@@ -850,6 +923,27 @@ function endRound(room: Room, r: LiarRound, now: number): void {
   broadcast(room);
 }
 
+/**
+ * ★★★ R183 — 도담이 더 움직일 수 없다(머리 고장 · 한도).
+ *   승패가 아직 안 정해졌으면(outcome 없음) 그 문제는 무효: 점수 · 경험 · 기록 없음 → 같은 문제 번호로 새 제시어 · 사람끼리 처음부터(정한 문제 수는 그대로 채운다)
+ *   승패가 정해진 뒤(결과 알림 · 맞히기 · 이의제기 · 공개)면 취소하지 않는다 — 고장이 이미 난 승패를 바꾸면 안 된다. 도담을 기다리던 자리만 넘긴다
+ */
+export function liarBotGone(room: Room, why: string): void {
+  const run = room.game?.liar;
+  const r = run?.cur;
+  if (!run || !r || room.state !== 'LIAR') return;
+  if (r.bot && r.outcome === null && r.phase !== 'reveal') {
+    run.bot?.voided(why);
+    console.log(`[liar] ${room.id} 라운드 ${r.no}(시도 ${r.attempt}) 무효 — ${why}`);
+    broadcastSystem(room, `${BOT_NAME}이 더 움직이지 못해 이번 판은 무효예요. 새 제시어로 다시 해요.`);
+    run.redo = true;
+    startRound(room, Date.now());
+    return;
+  }
+  if (run.roundsTotal - run.done - (r.phase === 'reveal' ? 0 : 1) > 0) broadcastSystem(room, `${BOT_NAME}이 더 움직이지 못해요. 다음 판부터 사람끼리 이어 가요.`);
+  broadcast(room);
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // tick
 // ─────────────────────────────────────────────────────────────────────────────
@@ -864,7 +958,10 @@ export function checkLiar(room: Room, now: number): void {
   }
   // 설명 · 항변 차례인 사람이 끊겼으면 기다리지 않는다
   const speaker = r.phase === 'describe' ? r.order[r.turn] : r.phase === 'defense' ? r.accused : null;
-  if (speaker && !room.players.get(speaker)?.connected) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
+  if (speaker && !here(room, speaker)) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
+  // ★ R183 — 멎은 도담이 라이어인 채 답할 차례면 기다리지 않는다
+  if (r.liar === BOT_ID && !run.bot?.alive && (r.phase === 'guess' || r.phase === 'appeal')) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
+  if (now < r.phaseEndsAt) run.bot?.tick(now);
   // ★ R101 — 토론 중 누가 끊겨 과반이 채워졌으면 바로 투표
   if (r.phase === 'discuss' && now < r.phaseEndsAt) {
     const alive = live(room, r.participants);
@@ -938,5 +1035,5 @@ export function liarSkipGone(room: Room): void {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR') return;
   const who = r.phase === 'describe' ? r.order[r.turn] : r.phase === 'defense' ? r.accused : null;
-  if (who && !room.players.get(who)?.connected) r.phaseEndsAt = Math.min(r.phaseEndsAt, Date.now());
+  if (who && !here(room, who)) r.phaseEndsAt = Math.min(r.phaseEndsAt, Date.now());
 }

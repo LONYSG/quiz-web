@@ -10,7 +10,7 @@ import { type Act, type Deps, UserError } from '../app.js';
 import type { Db } from '../db.js';
 
 const summaryOf = (s: BotSettings): string =>
-  `${BOT_OPEN_LABEL[s.open]} · ${BOT_PRICE_UNIT_LABEL[s.priceUnit]} ${s.price}P · 주문 +${s.orderPrice}P · 월 ${s.monthlyUsd}달러(${s.cycleDay}일부터) · 주문 칸 ${s.orders ? '켬' : '끔'} · ${s.models.talk} / ${s.models.sketch} / ${s.models.listen}`;
+  `캐치마인드 ${BOT_OPEN_LABEL[s.open]} · ${BOT_PRICE_UNIT_LABEL[s.priceUnit]} ${s.price}P · 주문 +${s.orderPrice}P · 라이어 ${BOT_OPEN_LABEL[s.liar.open]} · ${BOT_PRICE_UNIT_LABEL[s.liar.priceUnit]} ${s.liar.price}P · 주문 +${s.liar.orderPrice}P · 월 ${s.monthlyUsd}달러(${s.cycleDay}일부터) · 주문 칸 ${s.orders ? '켬' : '끔'} · ${s.models.talk} / ${s.models.sketch} / ${s.models.listen}`;
 
 /** ★ R180 — 게임 서버가 적어 둔 막힘 상태 */
 export async function readBotState(db: Db): Promise<BotState | null> {

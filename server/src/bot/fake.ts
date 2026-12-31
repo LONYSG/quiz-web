@@ -6,7 +6,8 @@
 
 import { isTestServer } from '../db/testGuard.js';
 import type { BotAct, BotBrain, BotLook } from './brain.js';
-import { setBotBrain } from './brain.js';
+import { BotStop, setBotBrain } from './brain.js';
+import type { LiarLook } from '../liar/botLook.js';
 import { logLine } from '../log.js';
 
 /** 전역 setTimeout 으로(시험의 가짜 시계가 먹게) */
@@ -30,7 +31,12 @@ export interface FakeMode {
   quiet?: boolean;
   /** 이 kind 에만 위 고장을 낸다 */
   only?: string;
+  /** ★ R183 — 더 부르면 안 된다(한도 · 크레딧) */
+  stop?: boolean;
+  /** ★ R183 — 라이어에서 낼 답(없으면 아래 fakeLiar 의 기본 답) · who 는 이름이나 자리 번호 */
+  liar?: { say?: string; vote?: string | number; defense?: string; kill?: boolean; guess?: string; appeal?: boolean; appealVote?: boolean; talk?: string | null; done?: boolean };
 }
+const STOP = '가짜 막힘';
 const modes = new Map<string, FakeMode>();
 /** 머리가 받은 것(누출 시험) — 방마다 마지막 400개 */
 const seen = new Map<string, string[]>();
@@ -62,6 +68,7 @@ export const fakeBrain: BotBrain = {
         const bad = !m.only || m.only === look.kind;
         const wait = (ms: number) => sleep(ms, bad && m.deaf ? null : signal);
         await wait((bad && m.delayMs) || 60);
+        if (bad && m.stop) throw new BotStop(STOP);
         if (bad && m.fail) throw new Error('가짜 오류');
         if (bad && m.silent) return;
         if (bad && m.junk) for (const j of JUNK) act(j);
@@ -92,10 +99,55 @@ export const fakeBrain: BotBrain = {
   },
 };
 
+/**
+ * ★★★ R183 — 라이어의 가짜 머리. 고르는 재료는 건네받은 look 뿐(방을 읽지 않는다)
+ *   진짜 머리(R184)가 낼 행동의 꼴이 전부 여기 있다: say · chat · done · vote{who} · defense · final{kill} · guess · appeal · appealVote{yes}
+ */
+const LIAR_JUNK = [...JUNK, { t: 'vote', who: 99 }, { t: 'vote', who: '도담' }, { t: 'vote' }, { t: 'final', kill: 'yes' }, { t: 'say', x: 7 }, { t: 'defense' }, { t: 'guess', x: '' }, { t: 'appealVote', yes: 1 }, { t: 'chat', x: ['가'] }] as unknown as BotAct[];
+export const fakeLiar: BotBrain = {
+  name: 'fake-liar',
+  open: ({ roomId }) => {
+    seen.set(roomId, []);
+    return {
+      async think(look: BotLook, act, signal) {
+        const L = seen.get(roomId)!;
+        L.push(JSON.stringify(look));
+        if (L.length > 400) L.shift();
+        const m = modes.get(roomId) ?? {}, bad = !m.only || m.only === look.kind, a = m.liar ?? {};
+        await sleep((bad && m.delayMs) || 60, bad && m.deaf ? null : signal);
+        if (bad && m.stop) throw new BotStop(STOP);
+        if (bad && m.fail) throw new Error('가짜 오류');
+        if (bad && m.silent) return;
+        if (bad && m.junk) {
+          for (const j of LIAR_JUNK) act(j);
+          return;
+        }
+        if (m.say?.length) for (const x of m.say.splice(0)) act(x);
+        const { now } = look as LiarLook;
+        const others = now.seats.filter((s) => !s.me);
+        const who = typeof a.vote === 'string' ? now.seats.find((s) => s.name === a.vote)?.no : (a.vote ?? others[0]!.no);
+        if (look.kind === 'liar.say') act({ t: 'say', x: a.say ?? '다들 한 번쯤 봤을걸요' });
+        else if (look.kind === 'liar.vote') act({ t: 'vote', who });
+        else if (look.kind === 'liar.defense') act({ t: 'defense', x: a.defense ?? '저 진짜 아니에요' });
+        else if (look.kind === 'liar.final') act({ t: 'final', kill: a.kill ?? true });
+        else if (look.kind === 'liar.guess') act({ t: 'guess', x: a.guess ?? '모르겠다' });
+        else if (look.kind === 'liar.appeal') a.appeal && act({ t: 'appeal' });
+        else if (look.kind === 'liar.appealVote') act({ t: 'appealVote', yes: a.appealVote ?? true });
+        else if (look.kind === 'liar.talk') {
+          if (!m.quiet && a.talk !== null) act({ t: 'chat', x: a.talk ?? '음 좀 수상한데요' });
+          if (now.phase === 'discuss' && a.done !== false) act({ t: 'done', on: true });
+        }
+      },
+      close: () => undefined,
+    };
+  },
+};
+
 /** 서버를 켤 때 한 번 — 켰으면 true */
 export function useFakeBrainIfTest(env: NodeJS.ProcessEnv = process.env): boolean {
   if (env.BOT_BRAIN !== 'fake' || !isTestServer(env) || env.NODE_ENV === 'production') return false;
   setBotBrain(fakeBrain);
+  setBotBrain(fakeLiar, 'liar');
   logLine('bot', '★ 가짜 머리(검사 서버)');
   return true;
 }

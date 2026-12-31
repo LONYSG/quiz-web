@@ -36,7 +36,9 @@ export function think(
     }
   };
   const watch = setInterval(() => !o.valid() && end('stale'), WATCH_MS);
-  const timer = setTimeout(() => end('timeout'), o.timeoutMs);
+  // ★ R183 — 실패도 "지금 것"일 때만 실패다(지난 차례의 늦은 오류 · 멈춤이 새 차례를 망치지 않게)
+  const fail = (why: ThinkEnd): void => end(o.valid() ? why : 'stale');
+  const timer = setTimeout(() => fail('timeout'), o.timeoutMs);
   watch.unref?.();
   timer.unref?.();
   const act = (a: BotAct): void => {
@@ -55,9 +57,9 @@ export function think(
     .then(
       () => end(o.valid() ? 'ok' : 'stale'),
       (err) => {
-        if (err instanceof BotStop) return end('stop');
+        if (err instanceof BotStop) return fail('stop');
         if (!over) logError('bot', '머리 오류', err, { kind: look.kind });
-        end('error');
+        fail('error');
       },
     );
   return {

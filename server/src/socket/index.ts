@@ -38,7 +38,6 @@ import {
   type Team,
   isDrawHintKind,
   type DrawHintKind,
-  BOT_REFUSE_TEXT,
   type BotOrder,
   type BotRefuse,
   TEAM_SOLO_END, teamActive, GUEST_REROLL_TEXT, DRAW_REROLL_USED_TEXT } from '@quiz/shared';
@@ -96,7 +95,8 @@ import {
   setDevice,
 } from '../rooms/registry.js';
 import { transferHost } from '../rooms/host.js';
-import { addBot, broadcastBot, removeBot, setBotOrder, settleBot } from '../rooms/bot.js';
+import { botInGame } from '../rooms/botInGame.js';
+import { addBot, botModeChanged, botOpenAny, botRefuseText, broadcastBot, removeBot, setBotOrder, settleBot } from '../rooms/bot.js';
 import { botSettings, refreshBotSettingsIfStale, reloadBotSettings } from '../bot/settings.js';
 import { postChat } from '../rooms/post.js';
 import { setFakeMode, fakeSeen, type FakeMode } from '../bot/fake.js';
@@ -702,7 +702,7 @@ function registerRoomHandlers(socket: Socket): void {
 
       // ★ R179 — 채팅 한 줄 올리기는 rooms/post.ts(봇의 말도 같은 길 · 본인에게는 원문)
       postChat(room, player, rawNfc, { seq, ts: now, masked });
-      room.game?.draw?.bot?.hear(player.nickname, rawNfc); // 도담에게도(넣기만 한다 · 막힌 글은 위에서 이미 돌아갔다)
+      botInGame(room.game)?.hear(player.nickname, rawNfc); // 도담에게도(넣기만 한다 · 막힌 글은 위에서 이미 돌아갔다)
       noteChat(at, player, rawNfc, outcome.accepted ? 'answer' : masked !== null ? 'masked' : outcome.matched ? 'late' : liarDefense ? 'defense' : 'chat');
 
       // ── 단계 4. 상태 전환과 DB
@@ -890,11 +890,10 @@ function registerRoomHandlers(socket: Socket): void {
       const diffChanged =
         valid.settings.level !== room.settings.level ||
         valid.settings.topics.join(',') !== room.settings.topics.join(',');
-      const kindBefore = roomKindOf(room.settings.mode);
+      const kindBefore = roomKindOf(room.settings.mode), modeBefore = room.settings.mode;
       room.settings = { ...valid.settings };
       // ★★★ R116 — 공방 방에서 종류가 바뀌었으면(모드 바꾸기) 채팅 한 줄 · 정원 아래 끝 · 인원 모자람 알림
       onModeChanged(room, kindBefore);
-      settleBot(room); // ★ R178 — 봇이 못 앉는 방식이면 나간다
 
       // ★ 출제 가능 수는 설정값과 무관하다(참가자 집합에만 의존한다).
       //   그래서 여기서 DB를 다시 조회하지 않고 캐시된 값을 함께 보낸다.
@@ -904,6 +903,7 @@ function registerRoomHandlers(socket: Socket): void {
         settingsLocked: room.settingsLocked,
         availableQuestionCount: room.availableQuestionCount,
       });
+      if (room.settings.mode !== modeBefore) botModeChanged(room); // ★ R178 — 못 앉는 방식이면 나간다 · ★ R183 단추 · 값은 새 방식 것으로
       // ★★ R025 / R034 — 난이도·분야는 출제 가능 수를 바꾼다. 바뀐 경우에만 다시 센다.
       //   ★ 결과는 refreshLobbyInfo 가 lobby.settingsUpdated 로 다시 보낸다
       if (diffChanged) void refreshLobbyInfo(room);
@@ -959,8 +959,8 @@ function registerRoomHandlers(socket: Socket): void {
   });
 
   // ── ★★★ R178 — 봇 자리(도담): 방장 · 로비. 판단은 전부 rooms/bot.ts — 여기서는 설정 · 지인 표시를 DB 에서 새로 읽고 부른다
-  const botReply = (s: Socket, r: BotRefuse | null) => {
-    if (r) sayError(s, r === 'not_host' ? 'NOT_HOST' : r === 'full' ? 'ROOM_FULL' : 'INVALID_STATE', BOT_REFUSE_TEXT[r]);
+  const botReply = (s: Socket, room: Room, accountId: string, r: BotRefuse | null) => {
+    if (r) sayError(s, r === 'not_host' ? 'NOT_HOST' : r === 'full' ? 'ROOM_FULL' : 'INVALID_STATE', botRefuseText(room, accountId, r));
   };
   onRoom(socket, 'room.botAdd', { requireHost: true }, async ({ socket: s, room, player }) => {
     const [, isFriend] = await Promise.all([reloadBotSettings(), readIsFriend(player.accountId)]);
@@ -968,18 +968,18 @@ function registerRoomHandlers(socket: Socket): void {
     if (getRoom(room.id) !== room || room.players.get(player.accountId) !== player) return;
     if (player.isFriend !== isFriend) {
       player.isFriend = isFriend;
-      if (botSettings().open !== 'off') broadcastBot(room);
+      if (botOpenAny()) broadcastBot(room);
     }
-    botReply(s, addBot(room, player.accountId));
+    botReply(s, room, player.accountId, addBot(room, player.accountId));
   });
   // ★★★ R180 — 특별 주문(방장 · 로비): 쓴 사람에게만 다시 보낸다
   onRoom<BotOrder>(
     socket,
     'room.botOrder',
     { requireHost: true, parse: (raw) => { const o = parseObject(raw); return o && typeof o.text === 'string' && o.text.length <= 2_000 && typeof o.on === 'boolean' ? { text: o.text, on: o.on } : null; } },
-    ({ socket: s, room, player, payload }) => botReply(s, setBotOrder(room, player.accountId, payload)),
+    ({ socket: s, room, player, payload }) => botReply(s, room, player.accountId, setBotOrder(room, player.accountId, payload)),
   );
-  onRoom(socket, 'room.botRemove', { requireHost: true }, ({ socket: s, room, player }) => botReply(s, removeBot(room, player.accountId)));
+  onRoom(socket, 'room.botRemove', { requireHost: true }, ({ socket: s, room, player }) => botReply(s, room, player.accountId, removeBot(room, player.accountId)));
 
   // ── 게임 시작 (T01)
   onRoom(

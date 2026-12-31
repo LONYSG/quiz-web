@@ -3,10 +3,10 @@
 //   ★ 값은 게임을 시작한 방장만 낸다(카운트다운을 누른 그 사람 — 게임 중에 방장이 바뀌어도).
 //   ★ 두 번 빼거나 두 번 돌려주지 않는다: 빼기 = point_spends 줄과 bot_games 줄을 한 트랜잭션에(game_id 가 열쇠) ·
 //     돌려주기 = 그 줄을 잠그고 settled_at 이 빈 것만 → point_spends 를 "쓴 만큼"으로 고친다(0 이면 줄을 지운다 — 혼자 하기 아이템과 같은 꼴).
-//   ★ 서버가 꺼졌다 켜지면 settleLeft 가 bot_draw_rounds 의 진행된 줄 수로 정산한다.
+//   ★ 서버가 꺼졌다 켜지면 settleLeft 가 bot_draw_rounds · bot_liar_rounds(★ R183) 의 진행된 줄 수로 정산한다.
 // =============================================================================
 
-import { botCost, type BotPointsView, type BotPrice } from '@quiz/shared';
+import { botCost, type BotMode, type BotPointsView, type BotPrice } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 import { getPoints, spendPoints } from '../db/points.js';
 import { trackPersist, withDbRetry } from '../db/retry.js';
@@ -18,6 +18,8 @@ export interface BotDue {
   questions: number;
   price: BotPrice;
   order: string | null;
+  /** ★ R183 */
+  mode: BotMode;
 }
 export const dueCost = (d: BotDue): number => botCost(d.price, { questions: d.questions, order: d.order !== null });
 
@@ -30,8 +32,8 @@ export async function shortOf(d: BotDue): Promise<string | null> {
 }
 const shortText = (cost: number, have: number): string => `포인트가 ${cost - have}P 모자라요 (필요 ${cost}P, 지금 ${have}P)`;
 
-const INSERT = `INSERT INTO bot_games (game_id, account_id, spend_id, questions, price, price_unit, order_price, ordered, order_text, paid) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`;
-const rowOf = (gameId: string, d: BotDue, spendId: string | null, paid: number): unknown[] => [gameId, d.payer, spendId, d.questions, d.price.price, d.price.priceUnit, d.price.orderPrice, d.order !== null, d.order, paid];
+const INSERT = `INSERT INTO bot_games (game_id, account_id, spend_id, questions, price, price_unit, order_price, ordered, order_text, paid, mode) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`;
+const rowOf = (gameId: string, d: BotDue, spendId: string | null, paid: number): unknown[] => [gameId, d.payer, spendId, d.questions, d.price.price, d.price.priceUnit, d.price.orderPrice, d.order !== null, d.order, paid, d.mode];
 
 /** 값을 받는다(게임 줄을 만든 뒤 · 게임이 시작되기 직전) — 실패하면 까닭 글 */
 export async function charge(gameId: string, d: BotDue, stillOk: () => boolean): Promise<{ ok: true; balance: number | null } | { ok: false; message: string }> {
@@ -45,7 +47,7 @@ export async function charge(gameId: string, d: BotDue, stillOk: () => boolean):
       return { ok: false, message: '지금은 시작할 수 없어요. 잠시 뒤에 다시 해 주세요.' };
     }
   }
-  const r = await spendPoints(d.payer, cost, 'draw-bot', `game:${gameId}`, stillOk, async (c, spendId) => void (await c.query(INSERT, rowOf(gameId, d, spendId, cost))));
+  const r = await spendPoints(d.payer, cost, d.mode === 'liar' ? 'liar-bot' : 'draw-bot', `game:${gameId}`, stillOk, async (c, spendId) => void (await c.query(INSERT, rowOf(gameId, d, spendId, cost))));
   if (r.ok) return { ok: true, balance: r.balance };
   return { ok: false, message: r.reason === 'insufficient' ? shortText(cost, r.balance) : '지금은 시작할 수 없어요. 잠시 뒤에 다시 해 주세요.' };
 }
@@ -67,7 +69,7 @@ export async function settle(gameId: string, played: number | null): Promise<(Bo
       await c.query('ROLLBACK');
       return null;
     }
-    const n = Math.min(g.questions, played ?? (await c.query<{ n: number }>(`SELECT count(*)::int AS n FROM bot_draw_rounds WHERE game_id = $1 AND played`, [gameId])).rows[0]!.n);
+    const n = Math.min(g.questions, played ?? (await c.query<{ n: number }>(`SELECT (SELECT count(*) FROM bot_draw_rounds WHERE game_id = $1 AND played)::int + (SELECT count(*) FROM bot_liar_rounds WHERE game_id = $1 AND played)::int AS n`, [gameId])).rows[0]!.n);
     const charged = Math.min(g.paid, botCost({ price: g.price, priceUnit: g.price_unit, orderPrice: g.order_price }, { questions: n, order: g.ordered }));
     if (g.spend_id && charged < g.paid) {
       if (charged === 0) await c.query(`DELETE FROM point_spends WHERE id = $1`, [g.spend_id]);

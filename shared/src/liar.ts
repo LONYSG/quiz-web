@@ -118,6 +118,8 @@ export function discussNeed(live: number): number {
 export type LiarOutcome = 'caught' | 'escaped' | 'notfound';
 
 export const LIAR_START_BLOCK = `라이어 게임은 ${LIAR.MIN_PLAYERS}명부터 할 수 있어요`;
+/** ★ R183 — 도담이 앉아 있어도 사람만 센다(자리 수와 달라 보이므로 "사람"이라고 말한다) */
+export const LIAR_START_BLOCK_BOT = `라이어 게임은 사람 ${LIAR.MIN_PLAYERS}명부터 할 수 있어요`;
 
 /** 투표 집계 — 득표 수 · 최다(동률이면 여럿) */
 export function tallyVotes(votes: ReadonlyMap<string, string>): { counts: Map<string, number>; top: string[]; max: number } {

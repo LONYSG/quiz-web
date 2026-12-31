@@ -168,7 +168,7 @@ export default function Lobby({
   const taken = snapshot.players.length + (bot ? 1 : 0);
   const botEditable = Boolean(snapshot.bot?.canAdd) && snapshot.room.state === 'LOBBY';
   const pickBot = botEditable && bot ? () => setBotPanelOpen(true) : undefined;
-  const botPrice = snapshot.room.state === 'LOBBY' ? botPriceText(snapshot.bot, snapshot.room.settings.minigameRounds) : null;
+  const botPrice = snapshot.room.state === 'LOBBY' ? botPriceText(snapshot.bot, snapshot.room.settings.minigameRounds, snapshot.room.settings.mode === 'liar' ? '판' : '문제') : null;
   const callBot = botEditable && !bot && taken < snapshot.room.maxPlayers && botModeOk(snapshot.room.settings.mode) ? () => socket.emit('room.botAdd', {}) : undefined;
   // ★★★ R117 — 공방: 사람 신고 창
   const gb = snapshot.room.gongbang ?? null;
@@ -1210,7 +1210,7 @@ export default function Lobby({
   // ★★★ R178 — 봇은 앉은 차례대로 사람 사이에(뒤에 온 사람이 봇을 밀지 않는다) · 부르기 단추 = 첫 빈 칸
   const botIndex = bot ? snapshot.players.filter((p) => p.joinOrder < bot.joinOrder).length : -1;
   const seatOf = (index: number) => {
-    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} note={inLobby ? (botPrice ? `${botPrice}${snapshot.bot?.order?.on && snapshot.bot.order.text ? ' · 특별 주문' : ''}` : '같이 그리고 맞혀요') : null} />;
+    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} note={inLobby ? (botPrice ? `${botPrice}${snapshot.bot?.order?.on && snapshot.bot.order.text ? ' · 특별 주문' : ''}` : snapshot.room.settings.mode === 'liar' ? '같이 속이고 찾아내요' : '같이 그리고 맞혀요') : null} />;
     if (callBot && index === taken) return <BotCallSeat key="bot-call" onCall={callBot} price={botPrice} />;
     return seatFor(snapshot.players[bot && index > botIndex ? index - 1 : index] ?? null, `empty-${index}`);
   };
@@ -1470,7 +1470,7 @@ export default function Lobby({
       {gbNote && (
         <ConfirmModal kind="gb-note" title={gbNote} actions={[{ label: '확인', onClick: () => setGbNote(null) }]} onCancel={() => setGbNote(null)} />
       )}
-      {botPanelOpen && bot && botEditable && snapshot.bot && <BotPanel socket={socket} view={snapshot.bot} price={botPrice} onOut={() => setBotOutOpen(true)} onClose={() => setBotPanelOpen(false)} />}
+      {botPanelOpen && bot && botEditable && snapshot.bot && <BotPanel socket={socket} view={snapshot.bot} price={botPrice} liar={snapshot.room.settings.mode === 'liar'} onOut={() => setBotOutOpen(true)} onClose={() => setBotPanelOpen(false)} />}
       {botOutOpen && bot && botEditable && <BotOutConfirm socket={socket} onClose={() => setBotOutOpen(false)} />}
       {kickOpen && kickTarget && snapshot.players.some((p) => p.accountId === kickTarget.accountId) && (
         <KickFlow
@@ -1585,7 +1585,7 @@ export default function Lobby({
 
             {/* ── ★★★ R082 — 라이어 게임 판 */}
             {state === 'LIAR' && snapshot.liar && !snapshot.result && (
-              <LiarStage socket={socket} view={snapshot.liar} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} mobile={liarMobile} isHost={snapshot.me.isHost} />
+              <LiarStage key={snapshot.liar.attempt ?? 0 /* ★ R183 — 무효로 다시 하는 문제는 번호가 그대로라 판을 새로 */} socket={socket} view={snapshot.liar} players={bot ? [...snapshot.players, botAsPlayer(bot)] : snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} mobile={liarMobile} isHost={snapshot.me.isHost} />
             )}
 
             {/* ── ★★ 문제 화면 (카드 하나) */}

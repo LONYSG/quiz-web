@@ -50,6 +50,7 @@ import {
 } from '../db/gameQuestions.js';
 import { emitRoom, emitRoomPerPlayer } from '../rooms/emit.js';
 import { activeCount, deviceOf } from '../rooms/registry.js';
+import { botInGame } from '../rooms/botInGame.js';
 import { lateAnswersView, toPlayerView } from '../rooms/snapshot.js';
 import { selectNextQuestion } from './select.js';
 import { poolQuestionById, type PoolQuestion } from '../db/questionPool.js';
@@ -784,7 +785,7 @@ export function closeGamesForRestart(rooms: Iterable<Room>): number {
     const gameId = game.gameId;
     const { ranked } = standingsOf(room);
     const solo = soloWithBot(room);
-    game.draw?.bot?.end('서버 다시 켜기');
+    botInGame(game)?.end('서버 다시 켜기');
     fireAndForget('final_score(다시 켜기)', () => finalizeScores(gameId, ranked.map((r) => ({ ...r, rank: solo ? null : r.rank }))));
     fireAndForget('games 종료(다시 켜기)', () => endGame(gameId, 'server_restart', game.endedQuestionCount));
     n += 1;
@@ -812,7 +813,7 @@ export function finishGame(
   const { rows, ranked } = standingsOf(room);
   const bot = game.draw?.bot ?? null;
   const solo = soloWithBot(room);
-  bot?.end();
+  botInGame(game)?.end();
 
   const current = room.currentQuestion;
   // ★ 마지막 문제의 정답을 결과 화면에 담는다 (Q-17).

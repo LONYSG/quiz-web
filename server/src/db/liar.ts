@@ -11,7 +11,8 @@ export async function insertLiarRound(r: {
   topic: string;
   itemId: string;
   keyword: string;
-  liar: string;
+  /** ★ R183 — null = 도담이 라이어였다(계정이 없다) */
+  liar: string | null;
   participants: string[];
   order: string[];
   says: unknown[];
@@ -26,6 +27,9 @@ export async function insertLiarRound(r: {
   foolWord?: string | null;
   /** ★ R091 (0036) — 이의제기 { guess, yes, no, passed } · 없으면 null */
   appeal?: { guess: string; yes: number; no: number; passed: boolean } | null;
+  /** ★ R183 (0060) — 도담이 참가했다 · 도담이 라이어였다 */
+  bot?: boolean;
+  botLiar?: boolean;
 }): Promise<void> {
   if (!r.gameId) return;
   await query(
@@ -53,7 +57,16 @@ export async function insertLiarRound(r: {
   // ★ R088 — 0034 칸은 따로(0034 전 DB 에서도 위 행은 남는다 — 실패는 부르는 쪽 로그)
   if (r.mode && (r.mode !== 'basic' || r.foolWord)) await query(`UPDATE liar_rounds SET mode = $3, fool_word = $4 WHERE game_id = $1 AND round = $2`, [r.gameId, r.round, r.mode, r.foolWord ?? null]);
   // ★ R091 — 0036 칸도 따로(0036 전 DB 에서도 위 행은 남는다)
+  if (r.bot) await query(`UPDATE liar_rounds SET bot = true, bot_liar = $3 WHERE game_id = $1 AND round = $2`, [r.gameId, r.round, r.botLiar === true]);
   if (r.appeal) await query(`UPDATE liar_rounds SET appeal = $3::jsonb WHERE game_id = $1 AND round = $2`, [r.gameId, r.round, JSON.stringify(r.appeal)]);
+}
+
+/** ★ R183 (0060) — 도담이 낀 문제의 시도 하나(무효도) — 값 정산 · 기억 재료 */
+export async function insertBotLiarRound(r: { gameId: string; attempt: number; round: number; mode: string; liar: boolean; played: boolean; why: string | null; answers: number; memory: unknown }): Promise<void> {
+  await query(
+    `INSERT INTO bot_liar_rounds (game_id, attempt, round, mode, liar, played, why, answers, memory) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb) ON CONFLICT DO NOTHING`,
+    [r.gameId, r.attempt, r.round, r.mode, r.liar, r.played, r.why, r.answers, JSON.stringify(r.memory).replace(/\\u0000/g, '')],
+  );
 }
 
 export async function recordLiarExperience(accountIds: readonly string[], itemId: string): Promise<void> {

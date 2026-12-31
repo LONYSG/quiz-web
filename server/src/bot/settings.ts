@@ -6,7 +6,7 @@
 //   · ★ 줄이 없거나 · 못 읽거나 · 꼴이 틀리면 꺼짐.
 // =============================================================================
 
-import { BOT_SETTINGS_KEY, DEFAULT_BOT_SETTINGS, checkBotSettings, type BotSettings } from '@quiz/shared';
+import { BOT_SETTINGS_KEY, DEFAULT_BOT_SETTINGS, botSettingsFor, checkBotSettings, type BotSettings, type RoomMode } from '@quiz/shared';
 import { query } from '../db/pool.js';
 import { logError, logLine } from '../log.js';
 
@@ -19,6 +19,8 @@ let changed: () => void = () => undefined;
 
 /** 지금 설정(동기 — 판정에 쓴다) */
 export const botSettings = (): BotSettings => current;
+/** ★ R183 — 이 방식의 여는 범위 · 값 */
+export const botSettingsOf = (mode: RoomMode | undefined): ReturnType<typeof botSettingsFor> => botSettingsFor(current, mode);
 
 /** 여는 범위가 바뀌었을 때 부를 곳(rooms/bot.ts — 순환 import 를 피한다) */
 export function onBotSettingsChanged(fn: () => void): void {
@@ -29,9 +31,9 @@ function apply(next: BotSettings): BotSettings {
   const before = current;
   current = next;
   readAt = Date.now();
-  if (before.open !== next.open || before.ownerId !== next.ownerId) logLine('bot', '여는 범위 바뀜', { from: before.open, to: next.open });
+  if (before.open !== next.open || before.liar.open !== next.liar.open || before.ownerId !== next.ownerId) logLine('bot', '여는 범위 바뀜', { from: `${before.open}/${before.liar.open}`, to: `${next.open}/${next.liar.open}` });
   // ★ R180 — 값 · 주문 칸이 바뀌어도 방장 화면을 새로
-  if ((['open', 'ownerId', 'price', 'priceUnit', 'orderPrice', 'orders'] as const).some((k) => before[k] !== next[k])) changed();
+  if ((['open', 'ownerId', 'price', 'priceUnit', 'orderPrice', 'orders'] as const).some((k) => before[k] !== next[k]) || JSON.stringify(before.liar) !== JSON.stringify(next.liar)) changed();
   return next;
 }
 
