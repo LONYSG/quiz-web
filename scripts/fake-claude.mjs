@@ -47,6 +47,12 @@ export async function fakeClaude(answer, port = 0) {
     ev('message_stop', {});
     res.end();
   });
-  await new Promise((r) => srv.listen(port, '127.0.0.1', r));
+  // ★ R183 — 이 PC 는 임시 포트를 1024 부터 준다. fetch 가 막는 포트(6666 · 10080 …)를 받으면 "AI connection" 으로 가끔 떨어졌다 → 다시 받는다
+  const BAD = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080]);
+  for (;;) {
+    await new Promise((r) => srv.listen(port, '127.0.0.1', r));
+    if (port || !BAD.has(srv.address().port)) break;
+    await new Promise((r) => srv.close(r));
+  }
   return { url: `http://127.0.0.1:${srv.address().port}`, calls, close: () => (srv.closeAllConnections(), new Promise((r) => srv.close(r))) };
 }
