@@ -57,9 +57,9 @@ describe('읽은 글자', () => {
 describe('AI 의 답 읽기', () => {
   it('정한 꼴만', () => {
     expect(parseLook('```json\n{"guess":["우산"," 양산 ","버섯","모자"],"read":"O \\"X\\"","kind":"기호"}\n```')).toEqual({ guess: ['우산', '양산', '버섯'], read: 'O X', kind: '기호' });
-    expect(parseLook('{"guess":[],"read":"야옹","kind":"글자"}')).toEqual({ guess: [], read: '야옹', kind: '글자' });
+    expect(parseLook('{"guess":[],"read":"야옹","kind":"글자"}')).toBeNull(); // ★ R182 — 답 셋이 다 있어야
     for (const bad of ['', '우산', '{"guess":"우산"}', '{"guess":[1,null]}', '[1]', '{"guess":["우산"']) expect(parseLook(bad)).toBeNull();
-    expect(parseLook(JSON.stringify({ guess: ['가'], read: '글'.repeat(99), kind: '글자' }))!.read.length).toBe(30);
+    expect(parseLook(JSON.stringify({ guess: ['가', '나', '다'], read: '글'.repeat(99), kind: '글자' }))!.read.length).toBe(30);
     expect(parseLetters('{"why":"소리","is":"꼼수"}')).toEqual({ is: '꼼수', why: '소리' });
     for (const bad of ['', '{"is":"통과"}', '꼼수']) expect(parseLetters(bad)).toBeNull();
   });

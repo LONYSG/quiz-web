@@ -17,6 +17,7 @@ const { fakeClaude } = await import('../../../scripts/fake-claude.mjs');
 const { Convo, ask, makeApi } = await import('./claude.js');
 const { BotStop } = await import('./brain.js');
 const { makeDodam } = await import('./dodam.js');
+const { makeJudge, noCost } = await import('../drawsolo/judge.js');
 const { useClaudeBrain } = await import('./key.js');
 const { botBrain, setBotBrain } = await import('./brain.js');
 const { PRICES, botShut, moneyNow, setMoneyForTest, spentOut, usdOf } = await import('./money.js');
@@ -161,6 +162,22 @@ describe('돈', () => {
     expect(spentOut()).toBe('cap');
     await expect(convo().ask('하나', null, () => undefined, never)).rejects.toBeInstanceOf(BotStop);
     expect(api.calls.length).toBe(0);
+  });
+  it('★ R182 ⑤ — 한도 직전에 도담과 그림왕이 같이 부르면 하나만 나간다 · 끝나면 놓는다', async () => {
+    const judge = makeJudge(makeApi('k', api.url));
+    reply = () => ({ lines: [{ guess: ['가', '나', '다'], read: '', kind: '' }], usage: { input_tokens: 10, output_tokens: 10 }, firstMs: 100 });
+    // 한 번 부를 만큼은 남았고 두 번은 안 된다(잡는 어림: 그림왕 약 1.8센트 · 도담 약 1센트)
+    setMoneyForTest({ spent: 80 - 0.022, shut: null });
+    const both = await Promise.allSettled([convo().ask('하나', null, () => undefined, never), judge.look(Buffer.from('x'), 'claude-sonnet-5-6', noCost())]);
+    expect(both.map((x) => x.status).sort()).toEqual(['fulfilled', 'rejected']);
+    expect((both.find((x) => x.status === 'rejected') as any).reason).toBeInstanceOf(BotStop);
+    expect(api.calls.length).toBe(1);
+    expect(moneyNow().spent!).toBeLessThan(80);
+    setMoneyForTest({ shut: null });
+    await judge.look(Buffer.from('x'), 'claude-sonnet-5-6', noCost()); // 놓였으니 다시 된다
+    expect(api.calls.length).toBe(2);
+    await settled();
+    expect(rows.filter((r) => r.kind === '그림왕').every((r) => r.gameId === null)).toBe(true); // 도담의 문제당 값 배우기(learnPrice)는 game_id 있는 줄만
   });
   it('아직 못 셌으면 열지 않는다', () => {
     setMoneyForTest({ spent: null });

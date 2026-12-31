@@ -151,6 +151,8 @@ export interface DrawSoloEnd {
 export type DrawSoloPhase = 'draw' | 'judge' | 'result' | 'held' | 'end';
 export interface DrawSoloView<Op = unknown> {
   phase: DrawSoloPhase;
+  /** ★ R182 — 판 번호. 화면이 보내는 요청에 판(run) · 장(n) · 변경 횟수(rr = rerolls)를 붙인다 */
+  run: string;
   n: number;
   word: string;
   /** 제시어를 바꾼 횟수(이 그림) — 바뀌면 새 그림 */

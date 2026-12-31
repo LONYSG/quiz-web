@@ -1,6 +1,6 @@
 // gpt 러너의 계정 둘(G193) — 가짜 폴더 · 가짜 codex 로만(진짜 gpt 를 부르지 않는다 · 진짜 tmp/gpt-run 을 안 건드린다)
-//   node scripts/gpt-run.test.mjs      (전부 차례로 40초쯤) · 뒤에 번호를 주면 그 조각만 — 여섯 조각은 서로 안 얽혀 동시에 돌려도 된다:
-//   for i in 1 2 3 4 5 6; do node scripts/gpt-run.test.mjs $i & done; wait      일꾼 창이 최소화로 떴다 사라진다
+//   node scripts/gpt-run-check.mjs      (전부 차례로 40초쯤) · 뒤에 번호를 주면 그 조각만 — 여섯 조각은 서로 안 얽혀 동시에 돌려도 된다:
+//   for i in 1 2 3 4 5 6; do node scripts/gpt-run-check.mjs $i & done; wait      일꾼 창이 최소화로 떴다 사라진다
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..'), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), sl = (p) => p.split(path.sep).join('/');

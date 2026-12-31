@@ -24,16 +24,19 @@ export interface ReportRow {
   /** 이 제보 하나에 준 지급의 금액(묶음 지급이면 null) */
   own_amount: number | null;
 }
-export type AdoptState = 'grant' | 'anon' | 'bot' | 'already';
+export type AdoptState = 'grant' | 'anon' | 'judge' | 'bot' | 'already';
 export const ADOPT_STATE_LABEL: Record<AdoptState, string> = {
   grant: `채택 +${FEEDBACK_ADOPT_POINTS}P`,
   anon: '처리만 — 로그인 없이 온 제보라 포인트 없음',
+  judge: '처리만 — 그림왕 판정 제보는 포인트 없음',
   bot: '거부 — 봇 딱지 계정',
   already: '거부 — 이미 채택',
 };
 
-export function adoptState(r: Pick<ReportRow, 'adopted_at' | 'account_id' | 'stat_exclude'>, allowBot = false): AdoptState {
+/** ★ R182 — 그림왕 판정 제보(draw_judge)는 채택해도 처리만 된다: 그 보상은 찬종이 정한 적이 없다(정하면 이 한 줄만 뺀다) */
+export function adoptState(r: Pick<ReportRow, 'kind' | 'adopted_at' | 'account_id' | 'stat_exclude'>, allowBot = false): AdoptState {
   if (r.adopted_at) return 'already';
+  if (r.kind === 'draw_judge') return 'judge';
   if (!r.account_id) return 'anon';
   if (isBotRow(r) && !allowBot) return 'bot';
   return 'grant';
@@ -84,7 +87,7 @@ export function planAdopt(rows: readonly ReportRow[], allowBot = false): AdoptPl
 export async function adoptReports(db: ReportDb, ids: readonly string[], note: string, allowBot = false): Promise<AdoptPlan> {
   const plan = planAdopt((await readReports(db, ids, true)).rows, allowBot);
   const of = (s: AdoptState) => plan.items.filter((x) => x.state === s).map((x) => x.row.id);
-  await handleReports(db, of('anon'), note);
+  await handleReports(db, [...of('anon'), ...of('judge')], note);
   await db.query(
     `WITH g AS (
        INSERT INTO point_grants (account_id, amount, reason, ref_type, ref_id, note)
@@ -148,6 +151,7 @@ export function adoptSummary(p: AdoptPlan): string {
     `채택 ${n('grant')}건 +${p.points}P`,
     p.byAccount.length ? p.byAccount.map((x) => `${x.who} ${x.n}건 ${x.points}P`).join(', ') : '',
     n('anon') ? `처리만 ${n('anon')}건(로그인 없음 — 포인트 없음)` : '',
+    n('judge') ? `처리만 ${n('judge')}건(그림왕 판정 — 포인트 없음)` : '',
     n('bot') ? `거부 ${n('bot')}건(봇 딱지)` : '',
     n('already') ? `거부 ${n('already')}건(이미 채택)` : '',
   ]

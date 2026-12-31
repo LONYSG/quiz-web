@@ -47,7 +47,8 @@ export function parseLook(t: string): Look | null {
   if (!j || !Array.isArray(j.guess)) return null;
   const guess = j.guess.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 40)).slice(0, 3);
   const read = (typeof j.read === 'string' ? j.read : '').normalize('NFC').replace(/[\s"]+/g, ' ').trim().slice(0, 30);
-  return guess.length || read ? { guess, read, kind: read ? (j.kind === '글자' ? '글자' : '기호') : '' } : null;
+  // ★ R182 — 셋이 다 있어야 답이다(덜 온 답으로 통과 · 탈락을 정하지 않는다)
+  return guess.length === 3 ? { guess, read, kind: read ? (j.kind === '글자' ? '글자' : '기호') : '' } : null;
 }
 export function parseLetters(t: string): Letters | null {
   const j = json(t);

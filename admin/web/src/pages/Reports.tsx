@@ -221,7 +221,7 @@ export function Reports() {
             <>
               <input placeholder="메모(필수 · 200자 · 예: R148 반영)" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-qa-handle-note />
               <label className="qa-adopt">
-                <input type="checkbox" checked={adopt} onChange={(e) => setAdopt(e.target.checked)} data-qa-handle-adopt /> 채택 — 낸 사람에게 제보마다 {FEEDBACK_ADOPT_POINTS}P
+                <input type="checkbox" checked={adopt} onChange={(e) => setAdopt(e.target.checked)} data-qa-handle-adopt /> 채택 — 낸 사람에게 제보마다 {FEEDBACK_ADOPT_POINTS}P{rows.some((r) => picked.has(r.id) && r.kind === 'draw_judge') ? ' (그림왕 판정은 처리만, 포인트 없음)' : ''}
               </label>
             </>
           }

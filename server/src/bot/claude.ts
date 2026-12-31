@@ -10,7 +10,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { logLine } from '../log.js';
 import { BotStop } from './brain.js';
-import { healed, note, spend, spentOut, type ShutWhy, type Tokens } from './money.js';
+import { healed, holdMoney, note, spend, usdOf, type ShutWhy, type Tokens } from './money.js';
 
 export interface Api {
   client: Anthropic;
@@ -45,6 +45,14 @@ const CUT_OFF: Answer = { end: 'abort', content: [], size: 0, tokens: { input: 0
 /** 끊긴 답의 냄 어림 — 한 글자 한 토큰 · 숨은 생각은 1초에 80토큰 가운데 큰 쪽 */
 const OUT_PER_SEC = 80;
 const RETRY_MS = 500;
+/** ★ R182 — 부르기 전에 잡아 두는 냄(토큰) — 재 본 답은 거의 이 안이다. 한도를 넘을 수 있는 것은 이보다 긴 답의 나머지뿐(몇 센트) */
+const HOLD_OUT = 1_500;
+/** 넣는 것의 어림 — 한 글자 한 토큰 · 그림 한 장 500 · 이어지는 대화의 앞은 캐시에서 읽는다 */
+function sizeOf(q: Ask): Tokens {
+  const n = (m: Anthropic.MessageParam) => (typeof m.content === 'string' ? m.content.length : m.content.reduce((k, b) => k + (b.type === 'text' ? b.text.length : 500), 0));
+  const all = q.system.length + q.messages.reduce((k, m) => k + n(m), 0), last = q.messages.length > 1 ? n(q.messages.at(-1)!) : all;
+  return { input: 0, output: Math.min(q.maxTokens, HOLD_OUT), write: last, read: all - last };
+}
 
 /** 까닭 가르기 — 막힘(사람이 고쳐야 함) · 다시 해 볼 것 · 그 밖 */
 export function classify(err: unknown): { shut?: ShutWhy; again: boolean; tag: string } {
@@ -62,8 +70,9 @@ export function classify(err: unknown): { shut?: ShutWhy; again: boolean; tag: s
 
 export async function ask(api: Api, q: Ask): Promise<Answer> {
   for (let turn = 1; ; turn += 1) {
-    const out = spentOut();
-    if (out) throw new BotStop(out);
+    // ★ R182 — 부를 때마다(다시 부를 때도) 그 값만큼 남았는지 보고 잡는다
+    const hold = holdMoney(usdOf(q.model, sizeOf(q)));
+    if ('why' in hold) throw new BotStop(hold.why);
     const t0 = Date.now();
     let began = 0, firstMs: number | null = null, text = '', buf = '', done = false;
     const use: Tokens = { input: 0, output: 0, write: 0, read: 0 };
@@ -139,6 +148,8 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
         return CUT_OFF;
       }
       throw new Error(`AI ${c.tag}`);
+    } finally {
+      hold.release();
     }
   }
 }

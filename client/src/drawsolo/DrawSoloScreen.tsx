@@ -146,7 +146,7 @@ function PlayView({ g, v, serverNow, accountId, onReport }: { g: Game; v: SoloVi
     if (sent === picKey) return;
     flush.current();
     setSent(picKey);
-    g.submit(v.n, auto);
+    g.submit(auto);
   };
   const submitRef = useRef(submit);
   submitRef.current = submit;
@@ -208,7 +208,7 @@ function PlayView({ g, v, serverNow, accountId, onReport }: { g: Game; v: SoloVi
       {itemBtn('change', '제시어 변경', RefreshCw, () => setChangeOpen(true))}
       {itemBtn('time', `시간 +${v.timeSec}초`, Clock, () => {
         flush.current();
-        g.item(v.n, 'time');
+        g.item('time');
       })}
       <button type="button" className="primary dsolo-submit" data-drawsolo-submit disabled={closed || sent === picKey || g.buying} onMouseDown={(e) => e.preventDefault()} onClick={() => submit(false)}>
         제출
@@ -263,7 +263,7 @@ function PlayView({ g, v, serverNow, accountId, onReport }: { g: Game; v: SoloVi
           kind="drawsolo-change"
           title={v.items.change.price > 0 ? `${v.items.change.price}P를 써서 제시어를 바꿀까요?` : '제시어를 바꿀까요?'}
           note="그리던 그림은 지워지고 시간은 처음부터 다시 가요"
-          actions={[{ label: '바꾸기', tone: 'danger', onClick: () => { setChangeOpen(false); flush.current(); g.item(v.n, 'change'); } }]}
+          actions={[{ label: '바꾸기', tone: 'danger', onClick: () => { setChangeOpen(false); flush.current(); g.item('change'); } }]}
           onCancel={() => setChangeOpen(false)}
         />
       )}

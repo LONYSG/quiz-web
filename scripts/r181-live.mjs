@@ -55,17 +55,17 @@ try {
     // 그림이 없는 낱말은 뜻 없는 선 하나 → 탈락해서 판이 끝난다
     (d?.ops ?? [{ color: '#111111', width: 4, pts: [300, 500, 700, 520] }]).forEach((o, i) => {
       const id = `${n}-${i}`, cl = (x, m = 1000) => Math.max(0, Math.min(m, Math.round(x)));
-      if (o.kind === 'fill') return c.emit('drawsolo.fill', { id, x: cl(o.x, 999), y: cl(o.y, 999), color: o.color });
+      if (o.kind === 'fill') return c.emit('drawsolo.fill', { run: v.run, n, rr: v.rerolls, id, x: cl(o.x, 999), y: cl(o.y, 999), color: o.color });
       const pts = o.pts.map((x) => cl(x));
-      for (let j = 0; j < pts.length; j += 400) c.emit('drawsolo.stroke', { id, color: o.color, width: Math.min(60, o.width), pts: pts.slice(j, j + 400), round: n, rr: v.rerolls });
+      for (let j = 0; j < pts.length; j += 400) c.emit('drawsolo.stroke', { id, color: o.color, width: Math.min(60, o.width), pts: pts.slice(j, j + 400), run: v.run, n, rr: v.rerolls });
     });
     const t = Date.now();
-    c.emit('drawsolo.submit', { n });
+    c.emit('drawsolo.submit', { run: v.run, n, rr: v.rerolls });
     await until(() => v.phase === 'result' || v.phase === 'end', 40_000, `${n}번 판정`);
     if (v.phase === 'end') break;
     rows.push({ stage, word: v.word, was: d?.was ?? '(그림 없음)', now: v.result.pass ? '통과' : v.result.why, guesses: v.result.guesses.map((g) => g.text).join(', '), read: v.result.read, ms: Date.now() - t });
     console.log(`${stage}단계 ${v.word} — 시험 화면 ${rows.at(-1).was} → ${rows.at(-1).now} · ${rows.at(-1).guesses}${v.result.read ? ` · 글자 "${v.result.read}"` : ''} · ${(rows.at(-1).ms / 1000).toFixed(1)}초`);
-    c.emit('drawsolo.next', { n });
+    c.emit('drawsolo.next', { run: v.run, n });
     await until(() => v.n > n || v.phase === 'end', 8000, '다음');
   }
   await sleep(800);

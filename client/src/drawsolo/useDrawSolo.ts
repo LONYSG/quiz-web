@@ -2,7 +2,7 @@
 // ★★★ R181 — 솔로 그림왕 화면 상태: 서버가 보내는 판의 모습(drawsolo.state) 하나가 정본이다. 화면은 그것만 그린다.
 //   그림판 부품(DrawStage)은 같이 하기의 이벤트 이름(draw.*)으로 말한다 → 보낼 때만 drawsolo.* 로 바꾼다(받는 것은 서버가 같은 이름으로 보낸다).
 // =============================================================================
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import type { DrawSoloItem, DrawSoloMe, DrawSoloView } from '@quiz/shared';
 import type { DrawStrokeView } from '../useRoom.js';
@@ -57,12 +57,18 @@ export function useDrawSolo(socket: Socket, resume: boolean) {
     };
   }, [socket, resume]);
 
+  /** ★ R182 — 보내는 것마다 지금 화면에 보이는 판 · 장 · 변경 횟수를 붙인다(서버는 다르면 버린다). 선은 긋기 시작한 때의 round · rr 을 스스로 들고 온다 */
+  const seen = useRef(view);
+  seen.current = view;
+  const send = useCallback((ev: string, p: object = {}) => {
+    const v = seen.current;
+    socket.emit(`drawsolo.${ev}`, { ...(v ? { run: v.run, n: v.n, rr: v.rerolls } : {}), ...p });
+  }, [socket]);
   /** 그림판이 쓰는 소켓 — draw.stroke 를 drawsolo.stroke 로 보낸다 */
   const board = useMemo(
-    () => ({ on: socket.on.bind(socket), off: socket.off.bind(socket), emit: (ev: string, p: unknown) => socket.emit(ev.replace(/^draw\./, 'drawsolo.'), p) }) as unknown as Socket,
-    [socket],
+    () => ({ on: socket.on.bind(socket), off: socket.off.bind(socket), emit: (ev: string, p: { round?: number }) => send(ev.replace(/^draw\./, ''), p.round === undefined ? p : { ...p, n: p.round }) }) as unknown as Socket,
+    [socket, send],
   );
-  const send = useCallback((ev: string, p: object = {}) => socket.emit(`drawsolo.${ev}`, p), [socket]);
   return {
     view,
     waiting,
@@ -73,11 +79,11 @@ export function useDrawSolo(socket: Socket, resume: boolean) {
       setWaiting(true);
       send('start');
     },
-    item: (n: number, kind: DrawSoloItem) => {
+    item: (kind: DrawSoloItem) => {
       setBuying(true);
-      send('item', { n, kind });
+      send('item', { kind, left: seen.current?.items[kind].left });
     },
-    submit: (n: number, auto = false) => send('submit', { n, auto }),
+    submit: (auto = false) => send('submit', { auto }),
     next: (n: number) => send('next', { n }),
     resume: () => send('resume'),
     quit: () => send('quit'),

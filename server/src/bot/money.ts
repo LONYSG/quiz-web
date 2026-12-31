@@ -119,11 +119,29 @@ export function shutFor(usd: number, except?: Room, now = Date.now()): ShutWhy |
   if (shut?.why === 'cap') retryMoney(); // 달이 바뀌었거나 한도를 올렸다
   return null;
 }
+/**
+ * ★ R182 — 지금 부르고 있는 것들의 어림값. 답이 와야 장부에 적히므로, 그 사이 다른 곳(도담 · 그림왕)이 같은 돈을 또 쓰지 않게 잡아 둔다.
+ *   잡을 수 있으면 놓는 함수를, 한도에 안 들어가면 까닭을 돌려준다(보고 잡는 사이에 틈이 없다).
+ */
+let held = 0;
+export function holdMoney(usd: number): { why: ShutWhy } | { release: () => void } {
+  const why = spentOut(Date.now(), usd);
+  if (why) return { why };
+  held += usd;
+  let done = false;
+  return {
+    release: () => {
+      if (done) return;
+      done = true;
+      held = Math.max(0, held - usd);
+    },
+  };
+}
 /** 도는 게임도 더 부르지 않는다 · ★ R181 next = 곧 쓸 값(그만큼도 안 남았으면 막는다) */
 export function spentOut(now = Date.now(), next = 0): ShutWhy | null {
   if (shut && shut.why !== 'cap' && now - shut.at < HEAL_MS) return shut.why;
   if (spent !== null && !freshCycle(now)) void loadMoney();
-  if (spent !== null && freshCycle(now) && (next > 0 ? spent + next > botSettings().monthlyUsd : spent >= botSettings().monthlyUsd)) {
+  if (spent !== null && freshCycle(now) && (next > 0 ? spent + held + next > botSettings().monthlyUsd : spent >= botSettings().monthlyUsd)) {
     note('cap', now);
     return 'cap';
   }

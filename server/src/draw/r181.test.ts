@@ -96,6 +96,24 @@ describe('사람이 제시어를 바꾼 뒤의 도담', () => {
     await run(r, 10_000);
     expect(said(r)).not.toContain('모자');
   });
+  it('★ R182 — 바꿔도 한 차례에 부르는 상한은 다시 차지 않는다(다음 차례에는 찬다)', async () => {
+    const r = start(3), bot = r.game.draw.bot as any;
+    line(r);
+    await run(r, 7_000);
+    const n = bot.calls;
+    expect(n).toBeGreaterThan(0);
+    bot.eyes.n = 2;
+    draw.drawReroll(r, '1');
+    expect([bot.calls, bot.eyes.n]).toEqual([n, 2]);
+    bot.calls = BOT_PLAY.CALLS;
+    looks = [];
+    line(r);
+    await run(r, 12_000);
+    expect(looks.length).toBe(0);
+    bot.begin(r.game.draw.cur, null);
+    expect(bot.eyes.n).toBe(0);
+    expect(bot.calls).toBeLessThan(2);
+  });
   it('④ 알아챈 뒤 바꾸고 맞힐 사람이 나가면 새 그림을 보지도 않고 끝내지 않는다', async () => {
     const r = start(2), g = r.game.draw;
     say = (l, act) => l.kind === 'draw.guess' && act({ t: 'guess', x: g.cur.keyword });

@@ -31,6 +31,15 @@ describe('채택 갈래', () => {
     expect(mixed.map((r) => adoptState(r))).toEqual(['grant', 'grant', 'anon', 'bot', 'already', 'grant']);
     expect(adoptState(mixed[3]!, true)).toBe('grant');
   });
+  it('★ R182 — 그림왕 판정 제보는 채택해도 처리만(포인트 0)', async () => {
+    const rows = [row('1'), row('7', { kind: 'draw_judge' })];
+    expect(adoptState(rows[1]!)).toBe('judge');
+    expect(planAdopt(rows).points).toBe(5);
+    expect(adoptSummary(planAdopt(rows))).toContain('처리만 1건(그림왕 판정 — 포인트 없음)');
+    const f = fake(rows);
+    await adoptReports(f.db, ['1', '7'], '메모');
+    expect(f.wrote().map((c) => c.params[0])).toEqual([['7'], ['1']]);
+  });
   it('계정별 건수 · 합계(섞인 목록)', () => {
     const p = planAdopt(mixed);
     expect(p.points).toBe(15);

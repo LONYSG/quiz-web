@@ -180,9 +180,8 @@ export class DrawBot {
     for (const [id, nick] of this.people) if (!now.has(id)) this.add({ who: '', x: `${nick} 님이 나갔다` });
     this.people = new Map([...now].map(([id, p]) => [id, p.nickname]));
   }
-  /** 그림 하나에 매인 기억을 비운다(새 차례 · 제시어 변경이 같이 쓴다) */
+  /** 그림 하나에 매인 기억을 비운다(새 차례 · 제시어 변경이 같이 쓴다) — ★ R182 부른 횟수(calls · eyes.n)는 차례의 것이라 여기서 안 지운다 */
   private blank(r: DrawRound, now: number): void {
-    this.calls = 0;
     this.nextAt = now;
     this.seen = '';
     this.seenAt = this.quietAt = now;
@@ -195,7 +194,7 @@ export class DrawBot {
     this.cheer = false;
     this.guessAt = null;
     this.held = null;
-    this.eyes = { n: 0, at: now, sig: '' };
+    this.eyes = { n: this.eyes.n, at: now, sig: '' };
     this.quietFor = some(r.drawer === BOT_ID ? BOT_PLAY.QUIET_MINE_MS : BOT_PLAY.QUIET_MS);
   }
   /** ★ R181 — 그리는 사람이 제시어를 바꿨다: 앞 제시어의 오답 · 기다리던 추측 · 알아챔은 새 그림과 상관없다 */
@@ -215,6 +214,8 @@ export class DrawBot {
     this.second = second;
     this.answered = 0;
     this.got = false;
+    this.calls = 0;
+    this.eyes.n = 0;
     this.blank(r, now);
     this.pen = null;
     this.word = null;
