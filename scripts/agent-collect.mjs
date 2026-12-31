@@ -253,7 +253,7 @@ function gpt() {
     .map((s) => ({ id: one(s.id, 80), label: one(s.label, 40), state: one(s.state, 12), startedAt: one(s.startedAt, 19), endedAt: one(s.endedAt, 19), min: one(s.min, 8), last: one(s.last, 200) }));
   const recent = all.filter((s) => s.endedAt && Date.now() - new Date(s.endedAt.replace(' ', 'T') + '+09:00').getTime() < 2 * 3600_000);
   // ★ R150 A-2 — gpt-run 은 한도를 state "limit" 로 적는다(failed 가 아님 — 예전 판단은 이것을 못 봤다) · 줄에 아직 남은 일만(지킴이가 다시 세우는 일)
-  const queued = new Set(ls(path.join(d, 'queue'), /\.json$/).map((f) => f.replace(/\.json$/, '')));
+  const queued = new Set(['queue', 'queue-2'].flatMap((q) => ls(path.join(d, q), /\.json$/)).map((f) => f.replace(/\.json$/, '')));
   const held = all.some((s) => s.state === 'limit' && queued.has(s.id));
   return { jobs: all, running: all.filter((s) => s.state === 'running').length, queued: all.filter((s) => s.state === 'queued').length, limited: held || recent.some((s) => s.state === 'failed' && LIMIT_RE.test(s.last)) };
 }
