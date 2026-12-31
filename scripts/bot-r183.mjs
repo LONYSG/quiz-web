@@ -301,19 +301,22 @@ async function crash() {
   ok('서버가 갑자기 죽음 — 켤 때 끝난 두 문제만 받는다', before === 20 && (await spent(h)) === 10, [before, await spent(h)]);
 }
 
-/** 진짜 머리 길로 켠 서버(지금의 실 서버와 같은 꼴) — 라이어는 켜도 못 부르고 AI 호출 0 */
+/** 진짜 머리 길로 켠 서버(실 서버와 같은 꼴 · 가짜 API) — 라이어를 꺼 두면 못 부르고 AI 호출 0 · ★ R184 부터는 켜면 앉는다 */
 async function real() {
   await die();
   await boot({ BOT_BRAIN: 'claude', BOT_API_URL: api.url });
-  await setBot('friends', 'friends');
+  await setBot('friends', 'off');
   const ps = [await person(), await person(), await person()], [h] = ps;
   await open(ps, { rounds: 2 });
   const why = await call(h);
+  ok('라이어를 꺼 둔 서버 — 못 부른다 · AI 호출 0', /캐치마인드 방에만/.test(why) && api.calls.length === 0, { why, calls: api.calls.length });
+  await setBot('friends', 'friends');
+  const now = await call(h);
   h.s.emit('room.botOrder', { text: '할머니', on: true });
   await start(h);
   await roundIs(h, 1, 'describe', 'spotlight');
   await sleep(500);
-  ok('★ 라이어 머리가 없는 서버 — 켜도 못 부른다 · 라이어의 AI 호출 0', /캐치마인드 방에만/.test(why) && !h.v.participants.includes(BOT_ID) && api.calls.length === 0, { why, calls: api.calls.length });
+  ok('★ 켜면 진짜 머리가 앉는다 — 주문은 시작할 때 푼다', now === null && h.v.participants.includes(BOT_ID) && api.calls.some((c) => /맡길 인물을 주문/.test(c.body.system[0].text)), { now, calls: api.calls.length });
 }
 
 const t0 = Date.now();

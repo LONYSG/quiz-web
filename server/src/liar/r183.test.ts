@@ -267,7 +267,7 @@ describe('멎음 · 무효', () => {
     expect(paid).toEqual([2]);
   });
   it('막힘(한도) — 바로 멎는다', async () => {
-    const r = begin({ fake: { stop: true } });
+    const r = begin({ first: BOT_ID, fake: { stop: true } }); // 도담이 맨 앞(뒤쪽이면 앞사람들의 30초씩을 다 기다린다)
     await until(r, () => cur(r).attempt === 2, 60_000);
     expect(sys).toContain('도담이 더 움직이지 못해 이번 판은 무효예요. 새 제시어로 다시 해요.');
     await people(r);

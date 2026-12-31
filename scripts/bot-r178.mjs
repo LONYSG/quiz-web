@@ -346,7 +346,7 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
     const maskedShown = b.since(m3, 'chat').find((x) => x.accountId === ids[0]);
     await restartServer({ graceful: true });
     const ml = await rowsOf(`SELECT kind, text FROM chat_logs WHERE room_id = $1 AND text = $2`, [Q, `답은 ${ans2}`]);
-    expectTrue('서버를 끌 때 남은 글을 쓴다 · 가려진 글은 원문으로(남에게는 가려짐)', ml.length === 1 && ml[0].kind === 'masked' && maskedShown?.masked === true && !maskedShown.text.includes(ans2), { ml, maskedShown });
+    expectTrue('서버를 끌 때 남은 글을 쓴다 · 가려진 글은 원문으로(남에게는 가려짐)', ml.length === 1 && ml[0].kind === 'masked' && maskedShown?.masked === true && !maskedShown.text.includes(ans2), JSON.stringify({ ans2, ml, maskedShown }));
     await withDb((x) => x.query(`DELETE FROM question_experiences WHERE account_id = $1`, [ids[0]]));
 
     // 라이어: 설명 · 거절(제시어)

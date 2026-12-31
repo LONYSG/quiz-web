@@ -202,6 +202,27 @@ describe('바보형 쌍둥이', () => {
     });
 });
 
+describe('숨은 라이어', () => {
+  for (const voice of ['A', 'B'] as const)
+    for (const mode of ['basic', 'fool'] as const)
+      it(`글 ${voice} · ${mode} — 라이어인 사람만 바꾼 두 판: 정체가 공개되기 전까지 API 로 보내는 것이 글자까지 같다(한 명 끊긴 채)`, async () => {
+        const run = async (liar: string) => {
+          vi.setSystemTime(1_700_000_000_000);
+          let seed = 11;
+          vi.mocked(Math.random).mockImplementation(() => ((seed = (seed * 16807) % 2147483647) / 2147483647));
+          sent = [];
+          const r = begin({ mode, voice, liar, people: ['사람0', '사람1', '사람2', '사람3'] });
+          await go(r, 500);
+          r.players.get('p1').connected = false;
+          await people(r, { vote: 'p0', talk: true, stop: () => cur(r).phase === 'verdict' });
+          return JSON.stringify(sent);
+        };
+        const a = await run('p1');
+        expect(a.length).toBeGreaterThan(5000);
+        expect(a).toBe(await run('p2'));
+      });
+});
+
 describe('받은 낱말 거르개', () => {
   it('바보형 라이어인 사람 — 받은 낱말과 그 변형이 설명 · 채팅 · 변론에서 막히고 · 안내가 시민과 글자까지 같다 · 남이 말하는 것은 안 막힌다', async () => {
     const r = begin({ mode: 'fool', liar: 'p0', test: { itemId: 'f0', foolWord: '라볶이' } });

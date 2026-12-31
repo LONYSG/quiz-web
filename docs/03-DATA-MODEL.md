@@ -527,9 +527,11 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 |---|---|---|
 | `bot_liar_rounds` | game_id(외래키 없음) · attempt(시도 번호 — 무효도 셈) · round(문제 번호) · at · mode · liar(도담이 라이어였나) · played(값을 받나) · why · answers · memory | 시도마다 한 줄. memory = 방에 보인 설명 · 변론 · 채팅 · 공개된 일 + 도담 자신의 행동(남의 표 · 거절된 글 없음) · 90일 뒤 비움 |
 | `liar_rounds` | + bot · bot_liar | 도담이 참가했나 · 라이어였나. 도담이 라이어면 `liar_account_id` = NULL. participants · turn_order · says · votes 의 도담은 `'bot'`. 무효는 줄이 없다 |
-| `bot_games` | + mode('draw' · 'liar') | 문제당 어림값을 방식마다 따로 센다 |
+| `bot_games` | + mode('draw' · 'liar') · ★ R184(0061) voice('A' · 'B' · 그림은 NULL) | 문제당 어림값을 방식마다 따로 센다 · 그 게임 내내 쓴 글 |
 
-- `point_spends.reason` 'liar-bot'. `game_settings` 'bot' 에 `liar { open, price, priceUnit, orderPrice }`(없으면 꺼짐).
+- `point_spends.reason` 'liar-bot'. `game_settings` 'bot' 에 `liar { open, price, priceUnit, orderPrice, voice }`(없으면 꺼짐 · voice 가 없으면 A).
+- ★ R184 `bot_usage.kind` 의 라이어 갈래: 라이어 채팅 · 듣기 · 설명 · 표 · 변론 · 추측 · 결과 · 주문 · 말수(그림 쪽 이름과 안 겹친다).
+- ★ R184 남는 자리: 받은 낱말 · 답은 **게임 기록**(`liar_rounds` · `bot_liar_rounds.memory` · 채팅 기록의 거절 줄 — 사람과 같음)에만. **AI 진단**(서버 로그 · 검사 서버의 trace · `bot_usage`)에는 갈래 · 숫자 · 오류 종류만.
 
 ## ★★★ 도담이 있는 캐치마인드 판 (R179 / 0056)
 

@@ -1204,6 +1204,8 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 - ★ `appealEligible` 은 이의제기 투표에서만 값이 있고 그 밖에는 0(접속자에서 라이어를 뺀 수라 공개 전 정체가 샜다).
 - `room.bot` 의 `seat.score` = 도담의 누적 점수(라이어 게임 중 · 결과까지). 방식을 바꾸면 `room.bot` 이 새 값으로 다시 온다.
 - 머리의 약속 = `server/src/liar/botLook.ts`(LiarLook) · 끼우는 곳 = `setBotBrain(머리, 'liar')`. 검사 서버의 `draw.testBot` 에 `stop` · `liar { say, vote, defense, kill, guess, appeal, appealVote, talk, done }`.
+- ★ R184 `game.result` · 다시 붙을 때의 결과: `bot?: { name, colorIndex, score }` — 라이어 판에 도담이 앉았던 때만(도중에 멎었어도). `ranking` 에는 없다.
+- ★ R184 검사 서버만: `liar.testRounds { rounds: [{ itemId, foolWord, liar, order }] }`(방장) — 이 방의 다음 문제들을 그대로 낸다.
 
 ## ★★★ R181 — 솔로 그림왕 (`server/src/drawsolo/index.ts`)
 
