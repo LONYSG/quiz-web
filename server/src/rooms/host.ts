@@ -11,6 +11,7 @@
 
 import { emitRoom, ioServer } from './emit.js';
 import { broadcastSystem } from './systemChat.js';
+import { botHostChanged } from './bot.js';
 import { broadcastPauseStatus } from '../game/pause.js';
 import type { Player, Room } from './types.js';
 import { updateRoomHost } from '../db/rooms.js';
@@ -28,6 +29,7 @@ export function transferHost(room: Room, to: Player, reason: HostChangeReason): 
   console.log(`[room] ${room.id} 방장 이전(${reason}): ${previous} → ${to.accountId}`);
   emitRoom(room, 'room.hostChanged', { hostAccountId: to.accountId, nickname: to.nickname, reason });
   broadcastSystem(room, `${to.nickname} 님이 방장이 되었습니다.`);
+  botHostChanged(room); // ★ R178 — 봇 자리 · 단추
   if (room.state === 'PAUSED') broadcastPauseStatus(room);
   // ★ R117 — 공방 잠긴 방: 새 방장 화면에 비밀번호를 보낸다(방장이 보고 친구에게 알려 준다 — docs/24 3-8 "새 방장에게 보인다")
   if (room.maxPlayers !== undefined && room.password && to.socketId) {

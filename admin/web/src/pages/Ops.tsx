@@ -3,10 +3,12 @@ import { Fragment, useState } from 'react';
 import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
 import { Ask, Page, Result, Row, Sec, Seg, Sheet, State, Table, go, useIsMobile, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
+import { BotSettings } from './BotSettings.js';
 
 const TABS: [string, string][] = [
   ['notice', '공지'],
   ['rooms', '방'],
+  ['bot', '도담'],
   ['server', '서버'],
   ['backups', '백업'],
   ['logs', '로그'],
@@ -20,6 +22,7 @@ export function Ops({ tab }: { tab: string }) {
     <Page title={title}>
       {t === 'notice' && <Notice />}
       {t === 'rooms' && <Rooms />}
+      {t === 'bot' && <BotSettings />}
       {t === 'server' && <Server />}
       {t === 'backups' && <Backups />}
       {t === 'logs' && <Logs />}
@@ -161,6 +164,7 @@ interface Room {
   state: string;
   questionIndex: number | null;
   players: number;
+  bot?: boolean;
   maxPlayers: number;
   host: string | null;
   createdAt: number;
@@ -198,7 +202,7 @@ function Rooms() {
           <span className="mono">{r.code}</span>,
           KIND[r.kind] ?? r.kind,
           `${STATE[r.state] ?? r.state}${r.questionIndex ? ` ${r.questionIndex}번째` : ''}`,
-          `${r.players} / ${r.maxPlayers}`,
+          `${r.players} / ${r.maxPlayers}${r.bot ? ' +AI' : ''}`,
           <span className="qa-ell">{r.host ?? '-'}</span>,
           ago(new Date(r.createdAt).toISOString()),
           r.locked ? '잠김' : '-',

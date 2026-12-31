@@ -27,6 +27,7 @@ import {
 } from './auth.js';
 import { dataRoutes } from './routes/data.js';
 import { opsRoutes } from './routes/ops.js';
+import { botRoutes } from './routes/bot.js';
 import { workRoutes } from './routes/work.js';
 
 export interface Deps {
@@ -256,6 +257,7 @@ export function makeApp(d: Deps): express.Express {
 
   dataRoutes(app, d, act);
   opsRoutes(app, d, act);
+  botRoutes(app, d, act);
   workRoutes(app, d, act);
 
   // 없는 API

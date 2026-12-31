@@ -237,7 +237,7 @@ export const GUEST_IDLE_DAYS = 30;
 
 /**
  * 표마다 할 일(보고의 "지우기 표"와 같은 차례).
- *   · 지움(본인 것만): 접속 · 포인트 내역(받음 · 씀) · 혼자 하기 기록 · 이모티콘 · 사진 · 업적 · 본 문제 · 알림 · 친구 · 개인 차단 · 미니게임 아이템 본 것
+ *   · 지움(본인 것만): 접속 · 포인트 내역(받음 · 씀) · 혼자 하기 기록 · 이모티콘 · 사진 · 업적 · 본 문제 · 알림 · 친구 · 개인 차단 · 미니게임 아이템 본 것 · 채팅 기록(R178 — 하루 통계는 이미 셈)
  *   · 남김(문항 · 판 통계 — 빈 줄이 가리킴): answer_events · game_players · game_questions(맞힌 사람) · minigame_players · minigame_results ·
  *     minigame_rewards · near_misses · question_feedback · play_events · rooms(방장) · liar/draw 판 · 신고 **당한** 기록
  *   · 이름 없앰: 내가 쓴 신고 · 제보(app_reports.account_id → NULL = 익명 · 운영자가 볼 글은 남김) · 로그인 기록(auth_events → NULL)
@@ -254,6 +254,7 @@ const OWN_TABLES = [
   'question_experiences',
   'notifications',
   'minigame_item_experiences',
+  'chat_logs',
 ] as const;
 
 /** 통계가 가리키는 줄이 있나(있으면 빈 줄로 남긴다) */

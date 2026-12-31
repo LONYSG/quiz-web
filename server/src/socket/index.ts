@@ -38,6 +38,8 @@ import {
   type Team,
   isDrawHintKind,
   type DrawHintKind,
+  BOT_REFUSE_TEXT,
+  type BotRefuse,
   TEAM_SOLO_END, teamActive, GUEST_REROLL_TEXT, DRAW_REROLL_USED_TEXT } from '@quiz/shared';
 import { closeRoom, findRoom, insertRoom, openRoomsHostedBy, updateRoomHost } from '../db/rooms.js';
 import { insertMidgamePlayer, recordExperiences } from '../db/gameQuestions.js';
@@ -93,6 +95,10 @@ import {
   setDevice,
 } from '../rooms/registry.js';
 import { transferHost } from '../rooms/host.js';
+import { addBot, broadcastBot, removeBot, settleBot } from '../rooms/bot.js';
+import { botSettings, refreshBotSettingsIfStale, reloadBotSettings } from '../bot/settings.js';
+import { chatContext, noteChat } from '../chatlog/log.js';
+import { readIsFriend } from '../db/accounts.js';
 import { registerSoloHandlers } from '../solo/index.js';
 import { attachSoloOrPaused, soloDisconnected, soloRunning } from '../solo/engine.js';
 import { setBelt } from '../solo/belts.js';
@@ -215,6 +221,7 @@ export function registerSocketHandlers(io: Server): void {
           isGuest: session.isGuest,
           guestColor: session.guestColor,
           ip: clientIp(socket.request).ip,
+          isFriend: session.isFriend,
         };
         // ★★★ R118 (docs/24 5-4) — 띠 칸을 세션과 같은 길로(닉네임 · 사진처럼 로그인 때 한 번 · 솔로가 끝나 오르면 엔진이 고친다)
         if (config.belt) {
@@ -592,11 +599,19 @@ function registerRoomHandlers(socket: Socket): void {
       }
 
       let rawNfc = payload.text.normalize('NFC');
+      // ★★★ R178 — 채팅 기록: 자리(방식 · 단계 · 몇 번째)는 판정이 방을 바꾸기 전에 찍는다 · 넣기만 하고 기다리지 않는다(chatlog/log.ts)
+      const at = chatContext(room, now);
 
       // ── ★★★ R082 — 라이어 판: 설명 · 항변은 차례인 사람만 · 키워드를 담은 글은 거부(본인에게만 알림) · 차례 말은 기록하고 다음 차례로
       // ★★★ R139 2-A — 라이어 채팅 칸 = 설명 · 변론 · 키워드 답도 받는다(서버가 단계 · 차례로 가른다 · 설명 · 답은 채팅 줄에 안 남김 = consumed)
+      let liarDefense = false;
       if (room.state === 'LIAR') {
+        const cur = room.game?.liar?.cur;
+        const [phase, accused] = [cur?.phase, cur?.accused === player.accountId];
         const gate = liarChatGate(room, player.accountId, rawNfc.trim());
+        if (!gate.ok) noteChat(at, player, rawNfc, 'reject', { reason: gate.reason });
+        else if (gate.consumed) noteChat(at, player, rawNfc, phase === 'guess' ? 'guess' : 'say');
+        else liarDefense = phase === 'defense' && accused;
         if (!gate.ok) {
           s.emit('liar.chatRejected', { reason: gate.reason, message: gate.message });
           return;
@@ -606,6 +621,8 @@ function registerRoomHandlers(socket: Socket): void {
       // ── ★★★ R083 — 캐치마인드: 맞힌 글은 채팅에 안 보이고 시스템 줄 · 출제자 키워드 · 글자 수 힌트 거부(본인에게만)
       if (room.state === 'DRAW') {
         const gate = drawChatGate(room, player.accountId, rawNfc.trim());
+        if (!gate.ok) noteChat(at, player, rawNfc, 'reject', { reason: gate.reason });
+        else if (gate.consumed) noteChat(at, player, rawNfc, 'answer');
         if (!gate.ok) {
           s.emit('draw.chatRejected', { reason: gate.reason, message: gate.message });
           return;
@@ -631,6 +648,7 @@ function registerRoomHandlers(socket: Socket): void {
         const special = onlyIds.some((id) => isSpecialEmoji(id));
         const e = { id: randomUUID(), seq, accountId: player.accountId, nickname: player.nickname, colorIndex: player.colorIndex, rawNfc: '', maskedText: null, ts: now, system: false, emojiId: onlyIds[0]!, special, emojiIds: onlyIds };
         pushChat(room, e);
+        noteChat(at, player, only!.map((t) => t.text).join(''), 'emoji', { emojiIds: onlyIds });
         emitRoom(room, 'chat.message', { id: e.id, seq: e.seq, accountId: e.accountId, nickname: e.nickname, colorIndex: e.colorIndex, text: '', masked: false, ts: e.ts, system: false, emojiId: e.emojiId, special, emojiIds: onlyIds });
         return;
       }
@@ -668,6 +686,7 @@ function registerRoomHandlers(socket: Socket): void {
       //   채팅에 그대로 나간다(경험자 가리기도 퀴즈와 같은 maskForBroadcast) · 옛 "○○ 님 정답!" 시스템 줄은 없앴다(위 정답자 띠가 말한다)
       const songQ = room.state === 'QUESTION_ACTIVE' && room.currentQuestion?.song && !room.currentQuestion.resolved ? room.currentQuestion.song : null;
       if (songQ && !outcome.matched && matchSong(songQ.matcher, stripEmojiTokens(rawNfc)) === 'artist') {
+        noteChat(at, player, rawNfc, 'reject', { reason: 'artist' });
         s.emit('song.artistHint', { epoch: room.currentQuestion!.epoch, message: '가수 말고 제목을 쳐 주세요!' });
         return;
       }
@@ -684,6 +703,7 @@ function registerRoomHandlers(socket: Socket): void {
         system: false,
       };
       pushChat(room, entry);
+      noteChat(at, player, rawNfc, outcome.accepted ? 'answer' : masked !== null ? 'masked' : outcome.matched ? 'late' : liarDefense ? 'defense' : 'chat');
 
       // ★★ 발신자 본인에게는 **원문**을 보낸다 (테스트 케이스 #16).
       //   ★ 근거: 자기가 무엇을 썼는지 모르면 대화가 불가능하다.
@@ -808,6 +828,7 @@ function registerRoomHandlers(socket: Socket): void {
         special,
       };
       pushChat(room, entry);
+      noteChat(chatContext(room, now), player, '', 'emoji', { emojiIds: [payload.emojiId] });
       emitRoom(room, 'chat.message', {
         id: entry.id,
         seq: entry.seq,
@@ -896,6 +917,7 @@ function registerRoomHandlers(socket: Socket): void {
       room.settings = { ...valid.settings };
       // ★★★ R116 — 공방 방에서 종류가 바뀌었으면(모드 바꾸기) 채팅 한 줄 · 정원 아래 끝 · 인원 모자람 알림
       onModeChanged(room, kindBefore);
+      settleBot(room); // ★ R178 — 봇이 못 앉는 방식이면 나간다
 
       // ★ 출제 가능 수는 설정값과 무관하다(참가자 집합에만 의존한다).
       //   그래서 여기서 DB를 다시 조회하지 않고 캐시된 값을 함께 보낸다.
@@ -958,6 +980,22 @@ function registerRoomHandlers(socket: Socket): void {
     applyAutoTeams(room);
     broadcastPlayers(room);
   });
+
+  // ── ★★★ R178 — 봇 자리(도담): 방장 · 로비. 판단은 전부 rooms/bot.ts — 여기서는 설정 · 지인 표시를 DB 에서 새로 읽고 부른다
+  const botReply = (s: Socket, r: BotRefuse | null) => {
+    if (r) sayError(s, r === 'not_host' ? 'NOT_HOST' : r === 'full' ? 'ROOM_FULL' : 'INVALID_STATE', BOT_REFUSE_TEXT[r]);
+  };
+  onRoom(socket, 'room.botAdd', { requireHost: true }, async ({ socket: s, room, player }) => {
+    const [, isFriend] = await Promise.all([reloadBotSettings(), readIsFriend(player.accountId)]);
+    // ★ 기다리는 사이 방이 사라졌거나 나갔을 수 있다(방장인지는 addBot 이 다시 본다)
+    if (getRoom(room.id) !== room || room.players.get(player.accountId) !== player) return;
+    if (player.isFriend !== isFriend) {
+      player.isFriend = isFriend;
+      if (botSettings().open !== 'off') broadcastBot(room);
+    }
+    botReply(s, addBot(room, player.accountId));
+  });
+  onRoom(socket, 'room.botRemove', { requireHost: true }, ({ socket: s, room, player }) => botReply(s, removeBot(room, player.accountId)));
 
   // ── 게임 시작 (T01)
   onRoom(
@@ -1534,6 +1572,8 @@ function returnToLobby(room: NonNullable<ReturnType<typeof getRoom>>): void {
   for (const p of room.players.values()) p.score = 0;
   // ★ 직전 설정 복원 (Q-31)
   if (room.lastGameSettings) room.settings = { ...room.lastGameSettings };
+  // ★ R178 — 게임 중에 방장 · 설정이 바뀌었으면 봇은 여기서 나간다(다시 하기도 이 길을 지난다)
+  settleBot(room);
 
   console.log(
     `[game] ${room.id} 로비로 복귀` +
@@ -1706,7 +1746,7 @@ function attachToRoom(
   // ★ R046 — "접속 끊김" 이 보이던 사람이 돌아왔나 (5초 표시 유예를 넘겼다) → 채팅에 "다시 들어왔습니다"
   const before = room.players.get(session.accountId);
   const wasShownAway = Boolean(before && !before.connected && before.disconnectedAt !== null && Date.now() - before.disconnectedAt >= RULES.DISCONNECT_DISPLAY_GRACE_MS);
-  const added = addPlayer(room, session.accountId, session.nickname, socket.id, session.avatarV, { isGuest: session.isGuest === true, guestColor: session.guestColor ?? null, ip: session.ip });
+  const added = addPlayer(room, session.accountId, session.nickname, socket.id, session.avatarV, { isGuest: session.isGuest === true, guestColor: session.guestColor ?? null, ip: session.ip }, session.isFriend === true);
   if (!added.ok) {
     // ★ R116 — 공방 방은 정원을 알린다(옛 글 "(최대 10명)" 은 공방 방에서 틀린 말이다)
     if (room.maxPlayers !== undefined) sendError(socket, 'ROOM_FULL', null, `방이 가득 찼어요. (정원 ${room.maxPlayers}명)`);
@@ -1781,6 +1821,7 @@ function attachToRoom(
   //     스냅샷에 캐시된 값이 실려 가지만, 그 방의 첫 입장이면 캐시 자체가 없다.
   //   ★ 주기 갱신이 아니라 이벤트 갱신이다. 타이머로 DB를 깨우지 않는다.
   void refreshLobbyInfo(room);
+  refreshBotSettingsIfStale(); // ★ R178
   return true;
 }
 

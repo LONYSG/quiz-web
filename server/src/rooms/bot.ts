@@ -1,0 +1,93 @@
+// =============================================================================
+// ★★★ R178 — 방의 봇 자리(도담) — room.bot
+//
+//   ★ room.players 에 넣지 않는다. 그 명단은 소켓 · 계정 id · DB 외래키가 있는 사람이라는 전제로 쓰인다 —
+//     빈 방 닫기 · 방장 넘기기 · 일시정지 · 순위 · 업적 · 전적 · 투표 분모가 전부 사람만 세는 것이 저절로 맞는다.
+//     봇을 같이 세는 곳은 둘뿐: 정원(registry seatsTaken) · 색(registry pickColorIndex).
+//   ★ 넣고 빼는 것은 방장이 로비에서만. 방장이 바뀌거나 · 방식을 바꾸거나 · 설정이 꺼지면 settleBot 이 "지금도 있을 수 있나"를 다시 본다.
+//     게임 중에는 보지 않는다(그 게임이 끝날 때까지 남는다) — 로비로 돌아온 순간 다시 본다.
+//   ★ 이 파일은 전부 동기다. DB(설정 · 지인 표시)를 읽는 것은 부르는 쪽(socket)이 먼저 한다.
+// =============================================================================
+
+import { BOT_CALL, BOT_NAME, botHostOk, botModeOk, type BotRefuse, type BotRoomView } from '@quiz/shared';
+import { botSettings, onBotSettingsChanged } from '../bot/settings.js';
+import { emitToPlayer } from './emit.js';
+import { allRooms, pickColorIndex, roomFull } from './registry.js';
+import { broadcastSystem } from './systemChat.js';
+import type { Room } from './types.js';
+import { logLine } from '../log.js';
+
+/** 이 계정이 이 방의 방장으로서 봇을 부를 수 있나(설정 · 지인 · 손님) */
+function hostOk(room: Room, accountId: string): boolean {
+  const p = room.players.get(accountId);
+  if (!p || room.hostAccountId !== accountId) return false;
+  return botHostOk(botSettings(), { accountId, isFriend: p.isFriend === true, isGuest: p.isGuest === true });
+}
+
+/** 넣을 수 없는 까닭(넣을 수 있으면 null) */
+export function botAddBlock(room: Room, accountId: string): BotRefuse | null {
+  if (room.hostAccountId !== accountId) return 'not_host';
+  if (!hostOk(room, accountId)) return 'closed';
+  if (!botModeOk(room.settings.mode)) return 'mode';
+  if (room.state !== 'LOBBY' || room.startingGame) return 'state';
+  if (room.bot) return 'already';
+  if (roomFull(room)) return 'full';
+  return null;
+}
+
+export function addBot(room: Room, accountId: string): BotRefuse | null {
+  const block = botAddBlock(room, accountId);
+  if (block) return block;
+  room.bot = { name: BOT_NAME, colorIndex: pickColorIndex(room), joinOrder: room.nextJoinOrder++ };
+  logLine('bot', '앉음', { room: room.id });
+  broadcastBot(room);
+  broadcastSystem(room, `${BOT_CALL} 님이 입장했습니다.`);
+  return null;
+}
+
+export function removeBot(room: Room, accountId: string): BotRefuse | null {
+  if (room.hostAccountId !== accountId) return 'not_host';
+  if (room.state !== 'LOBBY' || room.startingGame) return 'state';
+  if (room.bot) dropBot(room, '방장이 뺌');
+  return null;
+}
+
+function dropBot(room: Room, why: string): void {
+  room.bot = null;
+  logLine('bot', '나감', { room: room.id, why });
+  broadcastBot(room);
+  broadcastSystem(room, `${BOT_CALL} 님이 나갔습니다.`);
+}
+
+/** 로비에 있는 방의 봇이 지금도 있을 수 있나 — 아니면 조용히 나간다. 게임 중이면 아무것도 안 한다 */
+export function settleBot(room: Room): void {
+  if (!room.bot || room.state !== 'LOBBY') return;
+  if (!botModeOk(room.settings.mode)) dropBot(room, '방식 바뀜');
+  else if (!hostOk(room, room.hostAccountId)) dropBot(room, '방장 · 설정');
+}
+
+/** 이 사람에게 보일 봇 칸(보일 것이 없으면 null — 꺼진 서버의 방 상태는 전과 똑같다) */
+export function botViewFor(room: Room, accountId: string): BotRoomView | null {
+  const canAdd = hostOk(room, accountId);
+  if (!room.bot && !canAdd) return null;
+  return { seat: room.bot ? { ...room.bot } : null, canAdd };
+}
+
+/** 봇 칸을 방 사람마다 다시 보낸다(방장에게만 단추) */
+export function broadcastBot(room: Room): void {
+  for (const p of room.players.values()) emitToPlayer(p, 'room.bot', botViewFor(room, p.accountId));
+}
+
+/** 방장이 바뀐 뒤 — 자리를 다시 보고, 단추가 새 방장에게 옮겨 가게 */
+export function botHostChanged(room: Room): void {
+  settleBot(room);
+  if (room.bot || botSettings().open !== 'off') broadcastBot(room);
+}
+
+// 관리 페이지에서 여는 범위를 바꾸면 — 로비의 방은 자리를 다시 보고, 모든 방의 단추를 새로
+onBotSettingsChanged(() => {
+  for (const room of allRooms()) {
+    settleBot(room);
+    broadcastBot(room);
+  }
+});

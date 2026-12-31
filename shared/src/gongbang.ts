@@ -82,7 +82,10 @@ export interface RoomListItem {
   kind: RoomKind;
   /** 퀴즈 탭 안의 표시 — 미니게임만 · 노래 */
   tag: null | 'minigame' | 'song';
+  /** 찬 자리 수(봇 자리 포함 — 정원과 견주는 수) */
   players: number;
+  /** ★ R178 — 그중 봇 자리(없으면 칸도 없다) */
+  ai?: 1;
   max: number;
   locked: boolean;
   phase: 'waiting' | 'playing';
@@ -95,6 +98,9 @@ export interface RoomListItem {
   /** 퀴즈 방의 난이도(캐치 · 라이어 = null) */
   level: DifficultyLevel | null;
 }
+
+/** ★ R178 — 봇을 뺀 사람 수(목록 차례 · 빠른 입장의 "북적임"은 사람만 센다) */
+export const peopleIn = (item: RoomListItem): number => item.players - (item.ai ?? 0);
 
 export function canEnter(item: RoomListItem): boolean {
   return !item.locked && item.players < item.max;
@@ -115,7 +121,7 @@ export function sortRoomList<T extends RoomListItem>(items: readonly T[], create
     if (it.phase === 'playing' && remainRatio(it) <= GONGBANG.QUICK_PLAYING_REMAIN) return 2;
     return it.phase === 'waiting' ? 0 : 1;
   };
-  return [...items].sort((a, b) => band(a) - band(b) || b.players - a.players || createdAt(b) - createdAt(a));
+  return [...items].sort((a, b) => band(a) - band(b) || peopleIn(b) - peopleIn(a) || createdAt(b) - createdAt(a));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -159,8 +165,8 @@ export const QUICK_SMALL_MAX = 4;
 
 export function quickJoinMismatch(item: RoomListItem, o: QuickJoinOpts): QuickJoinField[] {
   const out: QuickJoinField[] = [];
-  if (o.size === 'small' && item.players > QUICK_SMALL_MAX) out.push('size');
-  if (o.size === 'big' && item.players <= QUICK_SMALL_MAX) out.push('size');
+  if (o.size === 'small' && peopleIn(item) > QUICK_SMALL_MAX) out.push('size');
+  if (o.size === 'big' && peopleIn(item) <= QUICK_SMALL_MAX) out.push('size');
   if (o.waitingOnly && item.phase !== 'waiting') out.push('waiting');
   if (item.kind === 'quiz') {
     if (o.minigame === 'with' && !item.minigames) out.push('minigame');
@@ -174,7 +180,7 @@ const weightOf = (fields: readonly QuickJoinField[]): number => fields.reduce((a
 
 /** 3-7 의 차례 — 0 대기 중 2명 이상 · 1 대기 중 1명 · 2 진행 중 퀴즈 · 캐치(남은 진행 30% 넘음) · 3 진행 중 라이어 · 4 거의 끝난 방 */
 export function quickJoinTier(item: RoomListItem): number {
-  if (item.phase === 'waiting') return item.players >= 2 ? 0 : 1;
+  if (item.phase === 'waiting') return peopleIn(item) >= 2 ? 0 : 1;
   if (item.kind === 'liar') return 3;
   return remainRatio(item) > GONGBANG.QUICK_PLAYING_REMAIN ? 2 : 4;
 }
@@ -182,7 +188,7 @@ export function quickJoinTier(item: RoomListItem): number {
 /** 같은 차례 안 — 정원의 80% 까지 찬 방을 사람 많은 순으로, 그 위로 찬 방은 뒤에 */
 function crowdKey(item: RoomListItem): number {
   const over = item.players > item.max * GONGBANG.QUICK_CROWD_RATIO;
-  return (over ? 100 : 0) - item.players;
+  return (over ? 100 : 0) - peopleIn(item);
 }
 
 export interface QuickJoinPick<T extends RoomListItem = RoomListItem> {

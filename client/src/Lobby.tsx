@@ -18,7 +18,7 @@ import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { countEmojiTokens, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
+import { botModeOk, countEmojiTokens, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import { returnFocusToChat } from './chatFocus.js';
@@ -26,6 +26,7 @@ import { fitHalfRows } from './chatFade.js';
 import { floatEmojiIdOf, seatEmojiIdOf } from './seatEmoji.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
 import PeoplePanel from './PeoplePanel.js';
+import { BotCallSeat, BotOutConfirm, BotSeat } from './BotSeat.js';
 import { openPopup, usePopup, useCurrentPopup } from './popup.js';
 import MobileMenu from './MobileMenu.js';
 import TourHost from './Tour.js';
@@ -160,6 +161,13 @@ export default function Lobby({
   // ★ R066 (D-288) — 포인트샵을 아직 안 열었으면 ☰ · 메뉴 줄에 빨간 점
   const shopDot = useShopDot();
   const [kickOpen, setKickOpen] = usePopup('kick');
+  // ★★★ R178 — 봇 자리(도담): 찬 자리 수 = 사람 + 봇(정원과 견주는 수) · 단추는 넣을 수 있는 방장에게만 · 로비에서만
+  const [botOutOpen, setBotOutOpen] = usePopup('bot-out');
+  const bot = snapshot.bot?.seat ?? null;
+  const taken = snapshot.players.length + (bot ? 1 : 0);
+  const botEditable = Boolean(snapshot.bot?.canAdd) && snapshot.room.state === 'LOBBY';
+  const pickBot = botEditable && bot ? () => setBotOutOpen(true) : undefined;
+  const callBot = botEditable && !bot && taken < snapshot.room.maxPlayers && botModeOk(snapshot.room.settings.mode) ? () => socket.emit('room.botAdd', {}) : undefined;
   // ★★★ R117 — 공방: 사람 신고 창
   const gb = snapshot.room.gongbang ?? null;
   const [reportOpen, setReportOpen] = usePopup('gb-report');
@@ -426,12 +434,12 @@ export default function Lobby({
     // 공방이 아닌 방(코드 방)의 방장도 "게임 종료" 줄은 있어야 한다(카드의 [종료]를 뺐다) — 정원 · 잠금 · 종류 줄은 공방 방만
     setManageCtx(
       gbHost
-        ? { socket, gongbang: true, kind: gbHost.kind, maxPlayers: snapshot.room.maxPlayers, locked: gbHost.locked, password: gbHost.password, playerCount: snapshot.players.length, inGame: inGameNow }
+        ? { socket, gongbang: true, kind: gbHost.kind, maxPlayers: snapshot.room.maxPlayers, locked: gbHost.locked, password: gbHost.password, playerCount: taken, inGame: inGameNow }
         : isHostNow && inGameNow
-          ? { socket, gongbang: false, kind: 'quiz', maxPlayers: snapshot.room.maxPlayers, locked: false, password: null, playerCount: snapshot.players.length, inGame: true }
+          ? { socket, gongbang: false, kind: 'quiz', maxPlayers: snapshot.room.maxPlayers, locked: false, password: null, playerCount: taken, inGame: true }
           : null,
     );
-  }, [socket, gbHost, gbHost?.kind, gbHost?.locked, gbHost?.password, isHostNow, snapshot.room.maxPlayers, snapshot.players.length, inGameNow]);
+  }, [socket, gbHost, gbHost?.kind, gbHost?.locked, gbHost?.password, isHostNow, snapshot.room.maxPlayers, taken, inGameNow]);
   useEffect(() => () => setManageCtx(null), []);
 
   /**
@@ -1195,7 +1203,13 @@ export default function Lobby({
     setPersonActions((id) => actRef.current(id));
     return () => setPersonActions(null);
   }, []);
-  const seatOf = (index: number) => seatFor(snapshot.players[index] ?? null, `empty-${index}`);
+  // ★★★ R178 — 봇은 앉은 차례대로 사람 사이에(뒤에 온 사람이 봇을 밀지 않는다) · 부르기 단추 = 첫 빈 칸
+  const botIndex = bot ? snapshot.players.filter((p) => p.joinOrder < bot.joinOrder).length : -1;
+  const seatOf = (index: number) => {
+    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} />;
+    if (callBot && index === taken) return <BotCallSeat key="bot-call" onCall={callBot} />;
+    return seatFor(snapshot.players[bot && index > botIndex ? index - 1 : index] ?? null, `empty-${index}`);
+  };
   const seatFor = (p: (typeof snapshot.players)[number] | null, emptyKey: string) => {
     const pickTeam = teamEditable && p && (snapshot.me.isHost || p.accountId === snapshot.me.accountId);
     return (
@@ -1266,7 +1280,7 @@ export default function Lobby({
             </span>
           )}
           <span className="dim room-count">
-            {snapshot.players.length} / {snapshot.room.maxPlayers}명 (접속 {snapshot.room.activeCount}명)
+            {taken} / {snapshot.room.maxPlayers}명 (접속 {snapshot.room.activeCount}명{bot ? ', AI 1' : ''})
           </span>
         </div>
         <div className="room-tools">
@@ -1307,7 +1321,7 @@ export default function Lobby({
             onClick={() => setPeopleOpen((v) => !v)}
           >
             <Icon icon={Users} />
-            <span className="people-count">{snapshot.players.length}</span>
+            <span className="people-count">{taken}</span>
           </button>
           {drawMobile && (
             <button type="button" id="draw-chat-btn" className="ghost tiny people-btn" aria-label="채팅 전체" aria-expanded={drawChatOpen} onClick={() => setDrawChatOpen((v) => !v)}>
@@ -1406,6 +1420,10 @@ export default function Lobby({
           rateOf={(id) => (inLobby ? rateText(id) : null)}
           experiencedIds={experiencedIds}
           onPick={pickPlayer}
+          bot={bot}
+          botIndex={botIndex}
+          onPickBot={pickBot}
+          onCallBot={callBot}
           canPick={canPick}
           onClose={() => setPeopleOpen(false)}
           maxPlayers={gb ? snapshot.room.maxPlayers : undefined}
@@ -1446,6 +1464,7 @@ export default function Lobby({
       {gbNote && (
         <ConfirmModal kind="gb-note" title={gbNote} actions={[{ label: '확인', onClick: () => setGbNote(null) }]} onCancel={() => setGbNote(null)} />
       )}
+      {botOutOpen && bot && botEditable && <BotOutConfirm socket={socket} onClose={() => setBotOutOpen(false)} />}
       {kickOpen && kickTarget && snapshot.players.some((p) => p.accountId === kickTarget.accountId) && (
         <KickFlow
           socket={socket}

@@ -50,6 +50,12 @@ export async function findAccountById(id: string): Promise<AccountRow | null> {
   return result.rows[0] ?? null;
 }
 
+/** ★★★ R178 — 지금 지인인가(관리 페이지가 바꿨을 수 있어 세션 값 대신 새로 읽는다 · 손님은 지인이 아니다) */
+export async function readIsFriend(id: string): Promise<boolean> {
+  const r = await query<{ f: boolean }>(`SELECT is_friend AND NOT is_guest AS f FROM accounts WHERE id = $1`, [id]);
+  return r.rows[0]?.f === true;
+}
+
 export type CreateAccountResult =
   | { ok: true; account: AccountRow }
   | { ok: false; conflict: 'login_id' | 'nickname' };

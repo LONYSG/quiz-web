@@ -14292,3 +14292,30 @@ body:has(.solo-play) .update-band > .ub-solo { display: inline; }
 /* 방 안 휴대폰 토스트는 위에서 뜬다 — 띠 아래로 */
 :where(.ui-mobile.has-ub) body:has(.room) .toast-layer { top: calc(8px + var(--ub)); }
 :where(.ui-mobile.has-ub) body:has(.room) .toast-layer.invite-layer { top: calc(52px + var(--ub)); }
+
+/* =============================================================================
+   ★★★ R178 — 봇 자리(도담): 칸 · 줄은 사람 것 그대로(.seat-card · .people-row) — 여기는 부르기 단추 둘뿐
+   ============================================================================= */
+.bot-call-seat {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 0;
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.bot-call-seat:hover,
+.bot-call-seat:focus-visible {
+  border-color: var(--accent);
+}
+.bot-call-row {
+  width: 100%;
+  min-height: 42px;
+  margin: 4px 0 0;
+}

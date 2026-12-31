@@ -158,6 +158,7 @@ export function createRoomObject(
     state: 'LOBBY',
     players: new Map(),
     nextJoinOrder: 0,
+    bot: null,
     settings: { ...DEFAULT_SETTINGS },
     settingsLocked: false,
     countdownEndsAt: null,
@@ -196,10 +197,20 @@ export function activeCount(room: Room): number {
   return n;
 }
 
+/** ★★★ R178 — 찬 자리 수 = 사람 + 봇 자리. 정원과 견주는 곳(입장 · 정원 바꾸기 · 목록 · 봇 넣기)은 전부 이것을 쓴다 */
+export function seatsTaken(room: Room): number {
+  return room.players.size + (room.bot ? 1 : 0);
+}
+/** ★★★ R116 — 공방 방은 방장이 정한 정원(없으면 오늘처럼 10) */
+export function roomFull(room: Room): boolean {
+  return seatsTaken(room) >= (room.maxPlayers ?? RULES.MAX_PLAYERS);
+}
+
 /** 색상 배정. 아직 쓰이지 않은 가장 작은 인덱스를 준다 · ★★★ R162 — 손님은 자기 프로필 색이 비어 있으면 그 색(같은 이름 손님끼리 다른 색) */
 export function pickColorIndex(room: Room, prefer: number | null = null): number {
   const used = new Set<number>();
   for (const player of room.players.values()) used.add(player.colorIndex);
+  if (room.bot) used.add(room.bot.colorIndex); // ★ R178
   if (prefer !== null && prefer >= 0 && prefer < RULES.MAX_PLAYERS && !used.has(prefer)) return prefer;
   for (let i = 0; i < RULES.MAX_PLAYERS; i += 1) if (!used.has(i)) return i;
   return 0;
@@ -223,6 +234,7 @@ export function addPlayer(
   socketId: string,
   avatarV: number | null = null,
   guest: { isGuest: boolean; guestColor: number | null; ip?: string } | null = null,
+  isFriend = false,
 ): AddPlayerResult {
   const existing = room.players.get(accountId);
   if (existing) {
@@ -232,6 +244,7 @@ export function addPlayer(
       existing.guestColor = guest.guestColor;
       existing.guestIp = guest.isGuest ? guest.ip : undefined;
     }
+    existing.isFriend = isFriend;
     existing.connected = true;
     existing.socketId = socketId;
     existing.disconnectedAt = null;
@@ -245,10 +258,7 @@ export function addPlayer(
     return { ok: true, player: existing, rejoined: true, profileChanged };
   }
 
-  // ★★★ R116 — 공방 방은 방장이 정한 정원(없으면 오늘처럼 10)
-  if (room.players.size >= (room.maxPlayers ?? RULES.MAX_PLAYERS)) {
-    return { ok: false, reason: 'room_full' };
-  }
+  if (roomFull(room)) return { ok: false, reason: 'room_full' };
 
   const player: Player = {
     accountId,
@@ -257,6 +267,7 @@ export function addPlayer(
     isGuest: guest?.isGuest === true,
     guestColor: guest?.isGuest ? guest.guestColor : null,
     guestIp: guest?.isGuest ? guest.ip : undefined,
+    isFriend,
     joinOrder: room.nextJoinOrder++,
     connected: true,
     socketId,

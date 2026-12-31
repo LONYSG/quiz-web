@@ -31,7 +31,7 @@ import {
   quizMinigamesOn,
 } from '@quiz/shared';
 import { config } from '../config.js';
-import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from '../rooms/registry.js';
+import { allRooms, findRoomByCodeOrId, getRoomOfAccount, seatsTaken } from '../rooms/registry.js';
 import { emitRoom, ioServer } from '../rooms/emit.js';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
@@ -144,7 +144,8 @@ export function listItemOf(room: Room): RoomListItem {
     title: room.title,
     kind,
     tag: room.settings.mode === 'minigame' ? 'minigame' : room.settings.mode === 'song' ? 'song' : null,
-    players: room.players.size,
+    players: seatsTaken(room),
+    ...(room.bot ? { ai: 1 as const } : {}),
     max: room.maxPlayers ?? GONGBANG.MAX_PLAYERS,
     locked: Boolean(room.password),
     phase: waiting ? 'waiting' : 'playing',
@@ -431,8 +432,9 @@ export function registerGongbangHandlers(socket: Socket, hooks: GongbangHooks): 
           return sayError(s, 'BAD_REQUEST', m);
         }
         // ★ 지금 인원보다 작게는 거절(사람을 내보내는 일은 강퇴로만) — 끊겨서 자리만 남은 사람도 센다
-        if (n < room.players.size) {
-          const m = `지금 ${room.players.size}명이에요 — ${room.players.size}명부터 고를 수 있어요.`;
+        const taken = seatsTaken(room);
+        if (n < taken) {
+          const m = `지금 ${taken}명이에요 — ${taken}명부터 고를 수 있어요.`;
           return sayError(s, 'BAD_REQUEST', m);
         }
         room.maxPlayers = n;

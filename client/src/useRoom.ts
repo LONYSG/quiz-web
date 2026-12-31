@@ -10,7 +10,7 @@
 // =============================================================================
 
 import { openGuestGate } from './guest.js';
-import type { DifficultyLevel, GameTopic, Team, TeamResult } from '@quiz/shared';
+import type { BotRoomView, DifficultyLevel, GameTopic, Team, TeamResult } from '@quiz/shared';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import type { MinigameKey, MinigamePhase } from '@quiz/shared';
@@ -432,6 +432,8 @@ export interface RoomSnapshot {
     gongbang?: { kind: 'quiz' | 'draw' | 'liar'; locked: boolean; password: string | null } | null;
   };
   players: PlayerView[];
+  /** ★★★ R178 — 봇 자리(도담)와 넣고 빼는 단추(방장) · 보일 것이 없으면 없다 */
+  bot?: BotRoomView | null;
   chat: ChatView[];
   /** 카운트다운 종료 시각 (서버 시각 기준 절대 시각). COUNTDOWN 에서만 값이 있다 */
   countdown: { endsAt: number } | null;
@@ -1054,6 +1056,8 @@ export function useRoom(socket: Socket | null): RoomHook {
       });
     };
     socket.on('room.accessUpdated', onAccess);
+    const onBot = (bot: BotRoomView | null) => setSnapshot((prev) => (prev ? { ...prev, bot } : prev));
+    socket.on('room.bot', onBot);
     socket.on('lobby.experienceRates', onExperienceRates);
     socket.on('game.countdownStarted', onCountdownStarted);
     socket.on('game.countdownCancelled', onCountdownCancelled);
@@ -1064,6 +1068,7 @@ export function useRoom(socket: Socket | null): RoomHook {
     return () => {
       socket.off('room.state', onState);
       socket.off('room.accessUpdated', onAccess);
+      socket.off('room.bot', onBot);
       socket.off('question.started', onQuestionStarted);
       socket.off('question.experiencedUpdated', onExperiencedUpdated);
       socket.off('question.hint', onHint);

@@ -22,6 +22,7 @@ import { beltBareOf, beltOf } from '../solo/belts.js';
 import { RULES, roomKindOf, skipThreshold, type RoomKind, teamActive } from '@quiz/shared';
 import type { QuestionResolution, RoomState } from '@quiz/shared';
 import { activeCount, deviceOf } from './registry.js';
+import { botViewFor } from './bot.js';
 import { minigameView } from '../minigame/engine.js';
 import { liarView } from '../liar/engine.js';
 import { drawView } from '../draw/engine.js';
@@ -85,6 +86,8 @@ export interface RoomSnapshot {
     siteHidden: import('@quiz/shared').SiteHidden;
   };
   players: PlayerView[];
+  /** ★★★ R178 — 봇 자리(도담)와 넣고 빼는 단추 · 보일 것이 없으면 칸 자체가 없다 */
+  bot?: import('@quiz/shared').BotRoomView;
   chat: ChatView[];
   /** 카운트다운 종료 시각 (Q-11). COUNTDOWN 상태에서만 값이 있다 */
   countdown: { endsAt: number } | null;
@@ -293,6 +296,7 @@ export function buildSnapshot(
 ): RoomSnapshot {
   const now = Date.now();
   const me = room.players.get(viewerAccountId);
+  const bot = botViewFor(room, viewerAccountId);
 
   return {
     reason,
@@ -327,6 +331,7 @@ export function buildSnapshot(
     players: [...room.players.values()]
       .sort((a, b) => a.joinOrder - b.joinOrder)
       .map((p) => toPlayerView(room, p, now)),
+    ...(bot ? { bot } : {}),
     chat: toChatView(room, viewerAccountId, now),
     // ★ COUNTDOWN 이 아니면 값을 담지 않는다. 낡은 종료 시각이 남으면
     //   재접속한 사람 화면에 이미 지나간 카운트다운이 그려진다.

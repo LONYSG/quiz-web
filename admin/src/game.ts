@@ -8,6 +8,8 @@ export interface LiveRoom {
   questionIndex: number | null;
   players: number;
   maxPlayers: number;
+  /** ★ R178 — 도담이 앉아 있다(players 는 사람만) */
+  bot?: boolean;
   host: string | null;
   createdAt: number;
   locked: boolean;
@@ -25,6 +27,8 @@ export interface GameBridge {
   closeRoom(code: string): Promise<{ ok: boolean; people: number }>;
   kick(accountId: string): Promise<{ ok: boolean; sockets: number }>;
   notice(): Promise<{ ok: boolean }>;
+  /** ★ R178 — 도담 설정을 다시 읽으라고 알린다 */
+  botSettings(): Promise<{ ok: boolean }>;
   health(): Promise<boolean>;
 }
 
@@ -56,6 +60,10 @@ export function makeGame(baseUrl: string, secret: string): GameBridge {
     },
     async notice() {
       const r = await call('/notice', {});
+      return { ok: !!r?.ok };
+    },
+    async botSettings() {
+      const r = await call('/bot-settings', {});
       return { ok: !!r?.ok };
     },
     async health() {

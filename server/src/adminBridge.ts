@@ -16,6 +16,7 @@ import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from './rooms/registry
 import { emitToSocket, leaveIoRoom } from './rooms/emit.js';
 import { destroyRoom } from './rooms/lifecycle.js';
 import { soloActiveCount } from './solo/engine.js';
+import { reloadBotSettings } from './bot/settings.js';
 import { query } from './db/pool.js';
 import { logLine } from './log.js';
 
@@ -130,6 +131,7 @@ export function adminInternalRouter(): express.Router {
       questionIndex: room.game?.questionIndex ?? null,
       players: room.players.size,
       maxPlayers: room.maxPlayers ?? 10,
+      bot: !!room.bot, // ★ R178
       host: room.players.get(room.hostAccountId)?.nickname ?? null,
       createdAt: room.createdAt,
       locked: !!room.password,
@@ -191,6 +193,11 @@ export function adminInternalRouter(): express.Router {
       logLine('admin', next ? '업데이트 공지 켬' : '업데이트 공지 내림', { at: next ? new Date(next).toISOString() : null });
     }
     res.json({ ok: true });
+  });
+  // ★★★ R178 — 관리 페이지가 도담 설정을 바꿨다 → 다시 읽는다(값은 싣지 않는다 — DB 가 정본)
+  r.post('/bot-settings', async (_req, res) => {
+    const s = await reloadBotSettings();
+    res.json({ ok: true, open: s.open });
   });
   r.post('/notice', async (_req, res) => {
     await pushNotice();

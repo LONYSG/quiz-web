@@ -102,3 +102,5 @@ export * from './solo.js';
 // ★★★ R123 — 콘텐츠 줄이기 스위치(한 곳)
 export { TRIM, NO_TRIM, type TrimFlags } from './trim.js';
 export * from './guestName.js';
+// ★★★ R178 — 봇 자리(도담)
+export * from './bot.js';

@@ -15,6 +15,9 @@ import { Server as SocketIOServer } from 'socket.io';
 import { CLIENT_DIST, ROOT, TWEMOJI_DIR, config } from './config.js';
 import { readFileSync } from 'node:fs';
 import { startAuthEventPrune } from './db/authEvents.js';
+import { reloadBotSettings } from './bot/settings.js';
+import { drainChatLog } from './chatlog/log.js';
+import { startChatDaily } from './chatlog/daily.js';
 import { runBootCleanup } from './db/bootCleanup.js';
 import { closePool, getDbActiveMs } from './db/pool.js';
 import { devServerRefusal, isDevServer, isTestServer, testServerRefusal } from './db/testGuard.js';
@@ -117,6 +120,9 @@ async function main(): Promise<void> {
   logLine('boot', '켬', { release: releaseId(), node_env: config.nodeEnv, db: dbWhere(), pid: process.pid, node: process.version });
   // ★★ R131 C-1 — 로그인 기록 180일 지난 줄 지우기(켤 때 한 번 + 하루 한 번)
   startAuthEventPrune();
+  // ★★★ R178 — 봇 설정(없거나 못 읽으면 꺼짐) · 채팅 기록 하루 일(통계 · 90일 지우기)
+  void reloadBotSettings();
+  startChatDaily();
 
   const app = express();
   // ★★ R107 (D-366) — 보안 헤더(모든 응답) · Express 이름 숨김
@@ -445,6 +451,9 @@ async function main(): Promise<void> {
     if (d) console.log(`[shutdown] 혼자 하기 ${d.held}판 멈춰 저장${d.left > 0 ? ` · ★ 못 끝낸 쓰기 ${d.left}` : ''}`);
     io.close();
     httpServer.close();
+    // ★★★ R178 — 소켓을 닫은 뒤(새 글이 안 오는 때) 남은 채팅 기록을 쓴다
+    const unsaved = await drainChatLog();
+    if (unsaved > 0) console.warn(`[shutdown] ★ 못 쓴 채팅 기록 ${unsaved}줄`);
     await closePool();
     process.exit(0);
   };

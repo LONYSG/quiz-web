@@ -35,6 +35,8 @@ export interface SocketSession {
   isGuest?: boolean;
   guestColor?: number | null;
   ip?: string;
+  /** ★★★ R178 — 지인(접속할 때 값 — 봇을 넣을 때는 DB 를 다시 읽는다) */
+  isFriend?: boolean;
 }
 
 /** socket.data 에 담기는 것 */

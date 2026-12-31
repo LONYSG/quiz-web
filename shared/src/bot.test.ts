@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_BOT_SETTINGS as D, botCost, botHostOk, checkBotSettings } from './bot.js';
+import { canEnter, rankQuickJoin, quickJoinTier, DEFAULT_QUICK_JOIN_OPTS, type RoomListItem } from './gongbang.js';
+
+describe('R178 봇 설정 검사', () => {
+  it('기본값 = 꺼짐 · 문제당 5P · 주문 0P · 80달러 · 그대로 통과', () => {
+    expect(D).toMatchObject({ open: 'off', price: 5, priceUnit: 'question', orderPrice: 0, monthlyUsd: 80 });
+    expect(checkBotSettings(JSON.parse(JSON.stringify(D)))).toEqual({ ok: true, value: D });
+  });
+  it.each([
+    ['음수 값', { price: -1 }], ['소수 값', { price: 1.5 }], ['글자 값', { price: '5' }], ['빈 값', { price: null }], ['너무 큼', { orderPrice: 1001 }],
+    ['음수 한도', { monthlyUsd: -1 }], ['한도 NaN', { monthlyUsd: NaN }], ['모르는 단위', { priceUnit: 'day' }], ['모르는 범위', { open: 'all' }],
+    ['빈 모델', { models: { ...D.models, talk: '' } }], ['모델 빠짐', { models: { talk: 'a-b' } }], ['모델에 빈칸', { models: { ...D.models, listen: 'a b' } }],
+    ['나만인데 계정 없음', { open: 'owner', ownerId: null }], ['계정 꼴', { ownerId: 'abc' }],
+  ])('거절 — %s', (_n, patch) => expect(checkBotSettings({ ...D, ...patch }).ok).toBe(false));
+  it.each([null, undefined, 'x', [], {}])('꼴이 아니면 거절 — %j', (v) => expect(checkBotSettings(v).ok).toBe(false));
+});
+
+describe('R178 누가 부를 수 있나 · 값', () => {
+  const host = { accountId: '7', isFriend: true, isGuest: false };
+  it('꺼짐 · 나만 · 지인', () => {
+    expect(botHostOk({ open: 'off', ownerId: '7' }, host)).toBe(false);
+    expect(botHostOk({ open: 'owner', ownerId: '7' }, host)).toBe(true);
+    expect(botHostOk({ open: 'owner', ownerId: '8' }, host)).toBe(false);
+    expect(botHostOk({ open: 'friends', ownerId: null }, host)).toBe(true);
+    for (const open of ['owner', 'friends'] as const) {
+      expect(botHostOk({ open, ownerId: '7' }, { ...host, isFriend: false })).toBe(false);
+      expect(botHostOk({ open, ownerId: '7' }, { ...host, isGuest: true })).toBe(false);
+    }
+  });
+  it('문제당 · 게임당 · 주문 · 0문제', () => {
+    expect(botCost(D, { questions: 10, order: true })).toBe(50);
+    expect(botCost({ ...D, orderPrice: 2 }, { questions: 10, order: true })).toBe(70);
+    expect(botCost({ ...D, orderPrice: 2 }, { questions: 10, order: false })).toBe(50);
+    expect(botCost({ price: 20, priceUnit: 'game', orderPrice: 5 }, { questions: 10, order: true })).toBe(25);
+    expect(botCost({ price: 20, priceUnit: 'game', orderPrice: 5 }, { questions: 0, order: true })).toBe(0);
+  });
+});
+
+describe('R178 방 목록 — 봇 자리는 정원에만', () => {
+  const it0 = (p: Partial<RoomListItem>): RoomListItem => ({ code: '1', title: 't', kind: 'draw', tag: null, players: 2, max: 8, locked: false, phase: 'waiting', paused: false, progress: null, minigames: false, level: null, ...p });
+  it('봇 때문에 찬 방은 못 들어간다 · 북적임은 사람만', () => {
+    expect(canEnter(it0({ players: 8, ai: 1 }))).toBe(false);
+    expect(quickJoinTier(it0({ players: 2, ai: 1 }))).toBe(1);
+    expect(quickJoinTier(it0({ players: 2 }))).toBe(0);
+    expect(rankQuickJoin([it0({ code: 'a', players: 3, ai: 1 }), it0({ code: 'b', players: 3 })], DEFAULT_QUICK_JOIN_OPTS)[0]!.item.code).toBe('b');
+  });
+});

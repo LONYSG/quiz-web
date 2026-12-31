@@ -11,6 +11,9 @@
 // =============================================================================
 
 import { GuestBadge } from './GuestBits.js';
+import { Fragment } from 'react';
+import type { BotSeatView } from '@quiz/shared';
+import { BotCallRow, BotRow } from './BotSeat.js';
 import { useEffect } from 'react';
 import { BeltOf } from './gongbang/Belt.js';
 import { createPortal } from 'react-dom';
@@ -40,9 +43,14 @@ interface Props {
   /** ★★★ R135 G-1 — 공방 방: 제목 옆 "참여자 1 / 8" + 잠겼으면 자물쇠(정원 · 잠금 바꾸기는 ☰ → 방 관리) */
   maxPlayers?: number;
   locked?: boolean;
+  /** ★★★ R178 — 봇 자리: 들어온 순서로 볼 때는 앉은 차례에 · 점수 순일 때는 맨 아래 */
+  bot: BotSeatView | null;
+  botIndex: number;
+  onPickBot?: () => void;
+  onCallBot?: () => void;
 }
 
-export default function PeoplePanel({ players, myAccountId, isHost, showScore, rankOf, rateOf, experiencedIds, onPick, canPick, onClose, maxPlayers, locked = false }: Props) {
+export default function PeoplePanel({ players, myAccountId, isHost, showScore, rankOf, rateOf, experiencedIds, onPick, canPick, onClose, maxPlayers, locked = false, bot, botIndex, onPickBot, onCallBot }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -58,6 +66,9 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
   // ★ R079 — 팀전이면 블루 먼저 · 레드 다음(안에서는 위 순서 그대로)
   const teamRank = (p: PlayerView) => (p.team === 'blue' ? 0 : p.team === 'red' ? 1 : 2);
   const list = players.some((p) => p.team) ? [...byScore].sort((a, b) => teamRank(a) - teamRank(b)) : byScore;
+  const taken = players.length + (bot ? 1 : 0);
+  const botAt = showScore ? list.length : botIndex;
+  const botRow = bot && <BotRow bot={bot} onPick={onPickBot} />;
   return createPortal(
     <div
       className="modal-back popup-back clear"
@@ -70,7 +81,7 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
           <p className="pop-title" data-people-title>
             {maxPlayers ? (
               <>
-                참여자 <span className="mono">{players.length} / {maxPlayers}</span>
+                참여자 <span className="mono">{taken} / {maxPlayers}</span>
                 {locked && (
                   <span className="people-lock" aria-label="잠긴 방" title="잠긴 방">
                     <Icon icon={Lock} />
@@ -78,13 +89,13 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
                 )}
               </>
             ) : (
-              <>참여자 {players.length}명</>
+              <>참여자 {taken}명</>
             )}
           </p>
           <PopupClose onClose={onClose} />
         </div>
         <ul className="people-list">
-          {list.map((p) => {
+          {list.map((p, i) => {
             const me = p.accountId === myAccountId;
             // ★ R079 — 팀전 로비에선 내 줄도 눌러 팀을 바꾼다(canPick 이 정한다)
             const pickable = canPick(p.accountId);
@@ -120,7 +131,9 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
               </>
             );
             return (
-              <li key={p.accountId} data-account={p.accountId} className={p.connected ? undefined : 'offline'}>
+              <Fragment key={p.accountId}>
+              {i === botAt && botRow}
+              <li data-account={p.accountId} className={p.connected ? undefined : 'offline'}>
                 {pickable ? (
                   <button type="button" className="people-row pickable" onClick={() => onPick(p)} aria-label={isHost ? `${p.nickname} — 친구 신청, 강퇴, 차단` : `${p.nickname} — 친구 신청`}>
                     {body}
@@ -129,9 +142,12 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
                   <div className="people-row">{body}</div>
                 )}
               </li>
+              </Fragment>
             );
           })}
+          {botAt >= list.length && botRow}
         </ul>
+        {onCallBot && <BotCallRow onCall={onCallBot} />}
         {players.some((p) => p.accountId !== myAccountId && canPick(p.accountId)) && <p className="people-tip dim">{isHost ? '사람을 누르면 친구 신청, 강퇴, 차단' : '사람을 누르면 친구 신청'}</p>}
       </div>
     </div>,

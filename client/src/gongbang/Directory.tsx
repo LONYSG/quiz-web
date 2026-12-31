@@ -90,7 +90,7 @@ function RoomRow({ item, onJoin }: { item: RoomListItem; onJoin: (it: RoomListIt
       className={open ? 'dir-row' : 'dir-row dim'}
       data-room-code={item.code}
       data-locked={item.locked ? '1' : undefined}
-      aria-label={`${item.title} — ${item.players}/${item.max}명${item.locked ? ', 잠김' : ''}${full ? ', 가득 참' : ''}`}
+      aria-label={`${item.title} — ${item.players}/${item.max}명${item.ai ? ', AI 도담 포함' : ''}${item.locked ? ', 잠김' : ''}${full ? ', 가득 참' : ''}`}
       onClick={() => onJoin(item)}
     >
       {/* ★★★ R135 L-1 (gpt 1 — 30자 제목 둘이 앞부분만 보여 구별이 안 됨) — 제목이 가장 넓은 칸: 상태(대기 · 진행)는 왼쪽 칸에서 둘째 줄 맨 앞으로 · 긴 제목은 두 줄까지 */}
@@ -125,6 +125,8 @@ function RoomRow({ item, onJoin }: { item: RoomListItem; onJoin: (it: RoomListIt
           ) : (
             item.level && <span className="badge diff">{LEVEL_LABEL[item.level]}</span>
           )}
+          {/* ★ R178 — 인원에 봇 자리가 하나 들어 있다 */}
+          {item.ai && <span className="badge guest-badge">AI 도담</span>}
           {item.minigames && (
             <span className="mg-on">
               <Icon icon={Gamepad2} />

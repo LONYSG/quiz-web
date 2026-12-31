@@ -52,6 +52,8 @@ export interface Player {
   /** ★★★ R162 — 손님(가입 전) · 손님 프로필 색(같은 이름 손님끼리 다름 — 방 색 고를 때 먼저) */
   isGuest?: boolean;
   guestColor?: number | null;
+  /** ★★★ R178 — 지인(accounts.is_friend — 들어올 때 · 봇을 넣을 때 읽은 값) */
+  isFriend?: boolean;
   /** 손님일 때 접속 IP(이 방에서 차단되면 bannedGuestIps 에 — 기록에는 안 남김) */
   guestIp?: string;
   team: import('@quiz/shared').Team | null;
@@ -422,6 +424,10 @@ export interface Room {
   /** 입장 순서를 보존하기 위해 Map 을 쓴다 (JS Map 은 삽입 순서를 보장한다) */
   players: Map<string, Player>;
   nextJoinOrder: number;
+  /**
+   * ★★★ R178 — 봇 자리(도담) 하나 · 없으면 null. 사람 명단(players)과 따로다 — 정원과 색만 같이 센다(rooms/bot.ts).
+   */
+  bot: import('@quiz/shared').BotSeatView | null;
 
   settings: RoomSettings;
   settingsLocked: boolean;
