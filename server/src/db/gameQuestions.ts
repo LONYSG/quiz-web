@@ -178,7 +178,7 @@ export async function recordExperiences(input: {
  */
 export async function finalizeScores(
   gameId: string,
-  scores: readonly { accountId: string; score: number; rank: number; connected: boolean }[],
+  scores: readonly { accountId: string; score: number; rank: number | null; connected: boolean }[],
 ): Promise<void> {
   if (scores.length === 0) return;
   await query(

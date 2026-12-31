@@ -1,0 +1,67 @@
+// =============================================================================
+// ★★★ R179 — 머리를 한 번 부르는 길(하나뿐)
+//   기다리지 않는다 · 던지지 않는다. valid() 가 거짓이 되면(판 · 그림 · 제시어 · 차례가 달라짐 · 방이 닫힘) 0.2초 안에 거두고, 그 전에 온 답도 버린다.
+// =============================================================================
+
+import type { BotAct, BotLook, BotMind } from './brain.js';
+import { logError } from '../log.js';
+
+export type ThinkEnd = 'ok' | 'error' | 'timeout' | 'stale';
+export interface ThinkJob {
+  /** 끝났나 */
+  readonly over: boolean;
+  cancel(): void;
+}
+
+const WATCH_MS = 200;
+
+export function think(
+  mind: BotMind,
+  look: BotLook,
+  o: { valid: () => boolean; onAct: (a: BotAct) => void; onEnd?: (why: ThinkEnd) => void; timeoutMs: number },
+): ThinkJob {
+  const ctl = new AbortController();
+  let over = false;
+  const end = (why: ThinkEnd): void => {
+    if (over) return;
+    over = true;
+    clearInterval(watch);
+    clearTimeout(timer);
+    if (why !== 'ok') ctl.abort();
+    try {
+      o.onEnd?.(why);
+    } catch (err) {
+      logError('bot', '생각 끝 처리 중 오류', err);
+    }
+  };
+  const watch = setInterval(() => !o.valid() && end('stale'), WATCH_MS);
+  const timer = setTimeout(() => end('timeout'), o.timeoutMs);
+  watch.unref?.();
+  timer.unref?.();
+  const act = (a: BotAct): void => {
+    if (over) return;
+    if (!o.valid()) return end('stale');
+    if (!a || typeof a !== 'object') return;
+    try {
+      o.onAct(a);
+    } catch (err) {
+      logError('bot', '행동 처리 중 오류', err);
+    }
+  };
+  // 머리가 그 자리에서 던져도 부른 쪽(판정 · tick)으로 새지 않게 다음 차례에 부른다
+  void Promise.resolve()
+    .then(() => (over ? undefined : mind.think(look, act, ctl.signal)))
+    .then(
+      () => end(o.valid() ? 'ok' : 'stale'),
+      (err) => {
+        if (!over) logError('bot', '머리 오류', err, { kind: look.kind });
+        end('error');
+      },
+    );
+  return {
+    get over() {
+      return over;
+    },
+    cancel: () => end('stale'),
+  };
+}

@@ -10,7 +10,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Check, ChevronLeft, ChevronRight, SkipForward } from 'lucide-react';
-import { DRAW, DRAW_ERASE_HEX, drawThumbDecode, floodFill, hexToRgb, type DrawThumbOp } from '@quiz/shared';
+import { BOT_ID, DRAW, DRAW_ERASE_HEX, drawThumbDecode, floodFill, hexToRgb, type DrawThumbOp } from '@quiz/shared';
 import type { DrawKingView, DrawView, PlayerView } from './useRoom.js';
 import Avatar from './Avatar.js';
 import Icon from './Icon.js';
@@ -287,7 +287,8 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
       {/* ★★★ R142 E4 — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 캐치 판과 같게) */}
       <div className="king-area" onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => (swipe.current = null)}>
         {shown.map((d) => {
-          const own = d.drawer === myAccountId;
+          const ai = d.drawer === BOT_ID; // ★ R179 — 도담 그림은 구경만
+          const own = d.drawer === myAccountId || ai;
           const on = mine === d.no;
           const p = pl(d.drawer);
           return (
@@ -300,7 +301,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
               data-king-own={own ? '1' : undefined}
               disabled={own || !king.canVote}
               aria-pressed={on}
-              aria-label={own ? `${d.no}번째 그림 — 내 그림` : `${d.no}번째 그림 — ${p?.nickname ?? '나간 사람'}`}
+              aria-label={ai ? `${d.no}번째 그림 — AI 그림(뽑을 수 없음)` : own ? `${d.no}번째 그림 — 내 그림` : `${d.no}번째 그림 — ${p?.nickname ?? '나간 사람'}`}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
                 if (Date.now() - swiped.current > 350) vote(d.no);
@@ -319,7 +320,8 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
         {pages > 1 && arrow(-1)}
         {skipInRow && skip}
         {shown.map((d) => {
-          const own = d.drawer === myAccountId;
+          const ai = d.drawer === BOT_ID;
+          const own = d.drawer === myAccountId || ai;
           const on = mine === d.no;
           return (
             <button
@@ -333,7 +335,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => vote(d.no)}
             >
-              {own ? '내 그림' : on ? <><Icon icon={Check} /> 뽑았어요</> : '이 그림 뽑기'}
+              {ai ? 'AI 그림은 구경만' : own ? '내 그림' : on ? <><Icon icon={Check} /> 뽑았어요</> : '이 그림 뽑기'}
             </button>
           );
         })}
@@ -343,7 +345,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
         <div className="king-strip" ref={strip} data-king-strip style={{ gap: MINI_GAP }}>
           {king.drawings.map((d, i) => {
             const cur = i >= first && i < first + per;
-            const own = d.drawer === myAccountId;
+            const own = d.drawer === myAccountId || d.drawer === BOT_ID;
             const on = mine === d.no;
             return (
               <button
@@ -353,7 +355,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
                 style={{ width: mini, height: mini }}
                 data-king-mini={d.no}
                 aria-current={cur}
-                aria-label={`${i + 1}번째 그림 보기${own ? ' — 내 그림' : on ? ' — 뽑은 그림' : ''}`}
+                aria-label={`${i + 1}번째 그림 보기${d.drawer === BOT_ID ? ' — AI 그림' : own ? ' — 내 그림' : on ? ' — 뽑은 그림' : ''}`}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   // 보고 있는 그림을 한 번 더 = 바로 뽑기(시간이 없을 때)

@@ -19,6 +19,9 @@
 
 import { randomInt } from 'node:crypto';
 import {
+  BOT_CALL,
+  BOT_ID,
+  BOT_NAME,
   DRAW,
   drawDiffPlan,
   drawKingPick,
@@ -50,6 +53,7 @@ import { freshSets, weightedPick } from '../liar/engine.js';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import { logErr } from '../log.js';
 import { config } from '../config.js';
+import { openDrawBot, type DrawBot } from './bot.js';
 
 /**
  * ★★ R089 (D-346) — 그림 = op 목록(순서 그대로 · 모든 화면이 공용 1000×1000 격자에 같은 순서로 그린다)
@@ -99,6 +103,11 @@ export interface DrawRound {
   scores: Record<string, number> | null;
   /** ★ R101 — 출제자가 [포기] 를 눌러 끝났나 */
   gaveUp: boolean;
+  /** ★★★ R179 — 판에서 몇 번째 차례(접은 차례도 셈) · 도담이 알아챈 때 · 도담이 맞혀 끝낸 때(ms — 사람의 solved · 점수와 따로) · 자취를 남겼나 */
+  turn: number;
+  botNoticed?: number;
+  botSolvedMs?: number;
+  botSaved?: boolean;
 }
 
 /** ★ R090 — 되돌리기 칸: op(보이는 목록 끝의 id) · clear(지우기 전 목록) */
@@ -179,7 +188,20 @@ export interface DrawRun {
   usedItems: Set<string>;
   cur: DrawRound | null;
   done: number;
+  /** ★★★ R179 — 지금까지의 차례 수 · 도담이 접은 수 · 도담의 손발(없는 판 null) */
+  turns: number;
+  folds: number;
+  bot: DrawBot | null;
 }
+
+/** ★ R179 — 차례를 도는 자리: 사람 + 움직일 수 있는 도담(없으면 사람만 — 전과 같다) */
+function seats(room: Room, bot: DrawBot | null | undefined): DrawMember[] {
+  const list: DrawMember[] = [...room.players.values()];
+  if (bot?.alive && room.bot) list.push({ accountId: BOT_ID, joinOrder: room.bot.joinOrder, connected: true });
+  return list;
+}
+/** 사람이 이만큼은 있어야 판이 간다 */
+const needPeople = (run: DrawRun): number => (run.bot?.alive ? 1 : DRAW.MIN_PLAYERS);
 
 /** ★ 검사(봇 draw)는 짧게 — 값만 다르고 경로는 같다 */
 const ROUND_MS = Number(process.env.DRAW_ROUND_MS ?? DRAW.ROUND_MS);
@@ -320,6 +342,10 @@ export interface DrawView {
   rerolls: number;
   /** ★★★ R139 2-C — 그림왕 투표(phase king 일 때만) — 작은 그림 · 내 표 · 낸 사람 수 */
   king: { startedAt: number; endsAt: number; drawings: { no: number; drawer: string; keyword: string; ops: DrawThumbOp[] }[]; voters: string[]; voted: number; myVote: number | null | undefined; canVote: boolean } | null;
+  /** ★★★ R179 — 도담이 있는 판만: 알아챘나 · 도담이 맞혀 끝났나 · 접은 차례 수(문제 번호가 그대로라 화면이 새 차례임을 안다) */
+  botNoticed?: boolean;
+  botSolved?: boolean;
+  folds?: number;
 }
 
 const isGuestIn = (room: Room, accountId: string): boolean => room.players.get(accountId)?.isGuest === true;
@@ -367,11 +393,12 @@ export function drawView(room: Room, viewer: string): DrawView | null {
           endsAt: k.endsAt,
           drawings: k.thumbs,
           voters: k.voters,
-          voted: k.votes.size,
+          voted: k.votes.size - (k.votes.has(BOT_ID) ? 1 : 0),
           myVote: k.votes.has(viewer) ? k.votes.get(viewer)! : undefined,
           canVote: !k.done && k.voters.includes(viewer),
         }
       : null,
+    ...(run.bot ? { botNoticed: r.botNoticed !== undefined, botSolved: r.botSolvedMs !== undefined, folds: run.folds } : {}),
   };
 }
 
@@ -385,7 +412,8 @@ function broadcast(room: Room): void {
 export function startDrawGame(room: Room, store: TopicStore, experienced: Map<string, Set<string>>): boolean {
   const game = room.game;
   if (!game) return false;
-  game.draw = { roundsTotal: room.settings.minigameRounds, order: drawFirstOrder(room.players.values()), lapDone: new Set(), lapMissed: new Set(), gallery: [], king: null, kingResult: null, diffPlan: drawDiffPlan(room.settings.minigameRounds), store, experienced, lastTopic: null, usedItems: new Set(), cur: null, done: 0 };
+  const bot = openDrawBot(room);
+  game.draw = { turns: 0, folds: 0, bot, roundsTotal: room.settings.minigameRounds, order: drawFirstOrder(seats(room, bot)), lapDone: new Set(), lapMissed: new Set(), gallery: [], king: null, kingResult: null, diffPlan: drawDiffPlan(room.settings.minigameRounds), store, experienced, lastTopic: null, usedItems: new Set(), cur: null, done: 0 };
   room.state = 'DRAW';
   return startRound(room, Date.now());
 }
@@ -403,8 +431,8 @@ function startRound(room: Room, now: number): boolean {
   const run = room.game?.draw;
   if (!run) return false;
   const participants = connectedParticipants(room);
-  if (participants.length < DRAW.MIN_PLAYERS) {
-    finishGame(room, run.done > 0 ? 'completed' : 'no_questions', `접속한 사람이 ${DRAW.MIN_PLAYERS}명보다 적어 캐치마인드를 끝냈습니다.`);
+  if (participants.length < needPeople(run)) {
+    finishGame(room, run.done > 0 ? 'completed' : 'no_questions', run.bot ? SHORT_HANDED_NOTE : `접속한 사람이 ${DRAW.MIN_PLAYERS}명보다 적어 캐치마인드를 끝냈습니다.`);
     return false;
   }
   const word = pickDrawWord(run.store, participants, run.experienced, run.lastTopic, run.usedItems, run.diffPlan[run.done] ?? null);
@@ -412,7 +440,8 @@ function startRound(room: Room, now: number): boolean {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', '제시어가 모자라 캐치마인드를 끝냈습니다.');
     return false;
   }
-  const drawer = drawTurn(run, room.players.values(), true)!;
+  const drawer = drawTurn(run, seats(room, run.bot), true)!;
+  run.turns += 1;
   run.lastTopic = word.set.topic;
   run.usedItems.add(word.item.id);
   const r: DrawRound = {
@@ -440,12 +469,63 @@ function startRound(room: Room, now: number): boolean {
     hints: {},
     scores: null,
     gaveUp: false,
+    turn: run.turns,
   };
   setWord(r, word);
   run.cur = r;
   console.log(`[draw] ${room.id} 라운드 ${r.no}/${run.roundsTotal} — 출제 ${room.players.get(drawer)?.nickname ?? drawer} · ${word.set.nameKo}`);
   broadcast(room);
+  // ★ R179 — 도담 차례면 바꿀 수 있는 제시어 하나를 같이 준다(사람의 무료 바꾸기 한 번과 같다 · 안 쓰면 다시 나올 수 있다)
+  if (run.bot?.alive) run.bot.begin(r, drawer === BOT_ID ? pickDrawWord(run.store, participants, run.experienced, r.topic, run.usedItems, run.diffPlan[run.done] ?? null) : null);
   return true;
+}
+
+/** ★ R179 — 도담이 두 번째 제시어를 골랐다(첫 모양 전에만 부른다) */
+export function botPickWord(room: Room, r: DrawRound, word: { set: TopicSet; item: TopicSet['items'][number] } | null): void {
+  const run = room.game?.draw;
+  if (!run || !word || run.cur !== r || r.phase !== 'draw' || r.strokes.length > 0) return;
+  run.usedItems.add(word.item.id);
+  run.lastTopic = word.set.topic;
+  setWord(r, word);
+  r.rerolled = true;
+}
+
+/** ★ R179 — 도담이 첫 획을 못 냈다: 그 차례를 접고 다음 사람으로 — 문제 수 · 기록 · 그림 목록에 세지 않는다 */
+export function botFold(room: Room, r: DrawRound): void {
+  const run = room.game?.draw;
+  if (!run || run.cur !== r || r.phase !== 'draw' || room.state !== 'DRAW') return;
+  r.phase = 'reveal';
+  run.folds += 1;
+  console.log(`[draw] ${room.id} 라운드 ${r.no} 접음 — 도담이 못 그림`);
+  if (run.bot?.alive || room.players.size >= DRAW.MIN_PLAYERS) broadcastSystem(room, `${BOT_NAME}이 그림을 못 떠올려 다음 차례로 넘어가요`);
+  startRound(room, Date.now());
+}
+
+/** ★ R179 — 도담 말고 맞힐 수 있는 사람이 지금 하나도 없나 */
+export function botCanAloneSolve(room: Room, r: DrawRound): boolean {
+  return !r.participants.some((a) => a !== r.drawer && room.players.get(a)?.connected);
+}
+
+/**
+ * ★★★ R179 (찬종 12-31) — 도담이 맞는 답을 떠올렸다. 답은 어디에도 싣지 않는다.
+ *   맞힐 사람이 있으면 알아챔 한 줄뿐(그림 하나에 한 번 · solved · 점수 · 첫 정답 시간에 안 들어감) · 아무도 없으면 도담 정답으로 끝.
+ */
+export function botNotice(room: Room, r: DrawRound): void {
+  const run = room.game?.draw;
+  if (!run || run.cur !== r || r.phase !== 'draw' || room.state !== 'DRAW' || r.drawer === BOT_ID) return;
+  const now = Date.now();
+  const alone = botCanAloneSolve(room, r);
+  if (r.botNoticed !== undefined && !alone) return;
+  r.botNoticed ??= now - r.phaseStartedAt;
+  if (!alone) {
+    broadcastSystem(room, `${BOT_NAME}이 정답을 알아챘다!`);
+    broadcast(room);
+    return;
+  }
+  r.botSolvedMs = now - r.phaseStartedAt;
+  if (run.bot) run.bot.solved += 1;
+  broadcastSystem(room, `${BOT_CALL} 님 정답!`);
+  endRound(room, r, now);
 }
 
 /**
@@ -731,7 +811,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   r.phaseEndsAt = now + REVEAL_MS;
   run.done += 1;
   run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes) });
-  r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, room.players.values(), false) : null;
+  r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, seats(room, run.bot), false) : null;
   for (const a of r.participants) markSeen(run, a, r.itemId);
   // ★ R101 — 선착순이라 맞힌 사람은 0 · 1명(포기는 'none' — 기록 칸을 늘리지 않음 · 서버 로그에 포기 표시)
   const guessers = r.participants.filter((a) => a !== r.drawer).length;
@@ -739,7 +819,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   void insertDrawRound({
     gameId: room.game?.gameId ?? null,
     round: r.no,
-    drawer: r.drawer,
+    drawer: r.drawer === BOT_ID ? null : r.drawer,
     topic: r.topic,
     itemId: r.itemId,
     keyword: r.keyword,
@@ -754,6 +834,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   void recordDrawExperience(r.participants, r.itemId).catch((err) => logErr('[draw] ★ 경험 기록 실패:', err));
   console.log(`[draw] ${room.id} 라운드 ${r.no} 끝 — ${r.gaveUp ? '출제자 포기' : `맞힘 ${r.solved.length}`}`);
   broadcast(room);
+  run.bot?.close(r);
 }
 
 export function checkDraw(room: Room, now: number): void {
@@ -761,12 +842,18 @@ export function checkDraw(room: Room, now: number): void {
   const r = run?.cur;
   if (!run || !r || room.state !== 'DRAW') return;
   // ★★★ R142 E6 — 게임 중 방을 나가 혼자가 되면 즉시 끝(그림왕 투표 건너뜀 · 지금까지 점수로 순위) — 끊긴 사람은 복귀 기다림이 끝나 방에서 빠질 때 센다
-  if (room.players.size < DRAW.MIN_PLAYERS) {
+  //   ★ R179 — 도담이 움직일 수 있으면 사람 한 명과 이어 간다
+  if (room.players.size < needPeople(run)) {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', SHORT_HANDED_NOTE);
     return;
   }
   // 출제자가 끊겼으면 그 그림은 끝(맞힌 사람 점수만)
-  if (r.phase === 'draw' && !room.players.get(r.drawer)?.connected) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
+  if (r.phase === 'draw' && r.drawer !== BOT_ID && !room.players.get(r.drawer)?.connected) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
+  if (run.bot) {
+    if (r.phase === 'draw' && now < r.phaseEndsAt) run.bot.tick(now);
+    else if (r.phase === 'reveal' && !run.king && run.done >= run.roundsTotal && now > r.phaseStartedAt + Math.min(DRAW.TAIL_MS, REVEAL_MS / 2)) run.bot.rate(run);
+    if (run.cur !== r || room.state !== 'DRAW') return; // 접음 · 끝남
+  }
   if (now < r.phaseEndsAt) return;
   if (r.phase === 'draw') {
     endRound(room, r, now);
@@ -796,8 +883,9 @@ function connectedParticipants(room: Room): string[] {
  */
 function startKing(room: Room, run: DrawRun, now: number): boolean {
   const drawn = run.gallery;
+  if (run.bot && room.players.size === 1) return false; // ★ R179 — 혼자 하기는 투표 대신 결과의 한마디
   if (!drawn.length) return false;
-  const voters = connectedParticipants(room).filter((a) => drawn.some((d) => d.drawer !== a));
+  const voters = connectedParticipants(room).filter((a) => drawn.some((d) => d.drawer !== a && d.drawer !== BOT_ID)); // ★ R179 — 도담 그림은 전시만
   if (!voters.length) return false;
   run.king = {
     startedAt: now,
@@ -820,7 +908,7 @@ export function drawKingVote(room: Room, accountId: string, no: number | null): 
   if (!k.voters.includes(accountId)) return 'bad';
   if (no !== null) {
     const d = run.gallery.find((x) => x.no === no);
-    if (!d || d.drawer === accountId) return 'bad';
+    if (!d || d.drawer === accountId || d.drawer === BOT_ID) return 'bad';
   }
   k.votes.set(accountId, no);
   // 작은 그림을 다시 보내지 않는다 — 모두에게 낸 사람 수만 · 낸 사람에게는 socket 이 draw.kingVoted(내 표)
@@ -834,6 +922,9 @@ function endKing(room: Room, run: DrawRun): void {
   const k = run.king;
   if (!k || k.done) return;
   k.done = true;
+  // ★★★ R179 — 도담의 한 표(그때까지 왔으면 · 아니면 기권 — 기다리지 않는다)
+  const botVote = run.bot?.voteNow() ?? null;
+  if (botVote !== null) k.votes.set(BOT_ID, botVote);
   const pick = drawKingPick(run.gallery, k.votes.values());
   const perRound: Record<number, number> = {};
   for (const v of k.votes.values()) if (v !== null) perRound[v] = (perRound[v] ?? 0) + 1;

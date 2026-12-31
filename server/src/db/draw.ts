@@ -1,6 +1,6 @@
 // =============================================================================
 // ★★★ 캐치마인드 기록 (R083 · 0033 · D-340) — draw_rounds 한 그림 한 행 · 경험(minigame_item_experiences 'draw')
-//   ★ 0033 없는 DB 에서는 실패를 로그로만(부르는 쪽 fire-and-forget) · 그림(선)은 저장하지 않는다
+//   ★ 0033 없는 DB 에서는 실패를 로그로만(부르는 쪽 fire-and-forget) · 그림(선)은 저장하지 않는다(★ R179 — 도담이 있는 판만 bot_draw_rounds.ops)
 // =============================================================================
 
 import { query } from './pool.js';
@@ -8,7 +8,8 @@ import { query } from './pool.js';
 export async function insertDrawRound(r: {
   gameId: string | null;
   round: number;
-  drawer: string;
+  /** null = 도담(★ R179 — bot_draw_rounds 에 따로) */
+  drawer: string | null;
   topic: string;
   itemId: string;
   keyword: string;
@@ -30,6 +31,15 @@ export async function insertDrawRound(r: {
   );  // ★ R088 (0034) — R087 출제자 힌트 기록(따로 — 0034 전 DB 에서도 위 행은 남는다)
   if (r.hints && Object.keys(r.hints).length) await query(`UPDATE draw_rounds SET hints = $3::jsonb WHERE game_id = $1 AND round = $2`, [r.gameId, r.round, JSON.stringify(r.hints)]);
 
+}
+
+/** ★★★ R179 (0056) — 도담이 있는 판의 차례 하나: 실제로 했나 · 마지막 그림 */
+export async function insertBotRound(r: { gameId: string; turn: number; round: number; drew: boolean; played: boolean; why: string | null; keyword: string; noticedMs: number | null; solvedMs: number | null; answers: number; ops: string | null }): Promise<void> {
+  await query(
+    `INSERT INTO bot_draw_rounds (game_id, turn, round, drew, played, why, keyword, noticed_ms, solved_ms, answers, ops)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb) ON CONFLICT DO NOTHING`,
+    [r.gameId, r.turn, r.round, r.drew, r.played, r.why, r.keyword, r.noticedMs, r.solvedMs, r.answers, r.ops],
+  );
 }
 
 export async function recordDrawExperience(accountIds: readonly string[], itemId: string): Promise<void> {

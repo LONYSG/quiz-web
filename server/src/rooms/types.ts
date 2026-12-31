@@ -537,6 +537,14 @@ export interface Room {
   specialLocks?: Map<string, number>;
 }
 
+/** ★★★ R179 — 혼자 하기 결과: 도담이 사람 그림 가운데 꼽은 하나와 한마디 */
+export interface BotPick {
+  no: number;
+  keyword: string;
+  ops: import('@quiz/shared').DrawThumbOp[];
+  text: string;
+}
+
 /** 게임 결과 (guide 38·39절). ★ Phase 4 가 화면을 만든다 */
 export interface GameResultData {
   gameId: string | null;
@@ -591,6 +599,8 @@ export interface GameResultData {
   teams: import('@quiz/shared').TeamResult | null;
   /** ★★★ R139 2-C — 캐치마인드 판의 그림왕(투표로 · 없으면 null) — 그린 사람 · 몇 번째 그림 · 제시어 · 표 수 · 작은 그림 */
   drawKing: import('../draw/engine.js').DrawKingResult | null;
+  /** ★★★ R179 — 도담과 둘이 한 판(순위 없음): 내가 · 도담이 맞힌 수 · 도담의 한마디('wait' = 고르는 중 → game.botPick). 아니면 칸이 없다 */
+  solo?: { mine: number; bot: number; done: number; pick: BotPick | 'wait' | null };
 }
 
 /** 참가자 한 명의 경험률 (guide 6절 표기: "1,234문제 중 153문제 (12.4%)") */

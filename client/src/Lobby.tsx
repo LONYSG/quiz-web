@@ -18,7 +18,7 @@ import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { botModeOk, countEmojiTokens, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
+import { BOT_ID, botModeOk, countEmojiTokens, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import { returnFocusToChat } from './chatFocus.js';
@@ -26,7 +26,7 @@ import { fitHalfRows } from './chatFade.js';
 import { floatEmojiIdOf, seatEmojiIdOf } from './seatEmoji.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
 import PeoplePanel from './PeoplePanel.js';
-import { BotCallSeat, BotOutConfirm, BotSeat } from './BotSeat.js';
+import { BotBadge, botAsPlayer, BotCallSeat, BotOutConfirm, BotSeat } from './BotSeat.js';
 import { openPopup, usePopup, useCurrentPopup } from './popup.js';
 import MobileMenu from './MobileMenu.js';
 import TourHost from './Tour.js';
@@ -408,7 +408,7 @@ export default function Lobby({
   }, []);
   const inLobby = state === 'LOBBY' || state === 'COUNTDOWN';
   // ★ R123 — 인원 때문에 시작할 수 없는 이유(시작 버튼을 끄고 아래 한 줄)
-  const startBlock = startBlockOf(snapshot.room.settings, snapshot.players.length);
+  const startBlock = startBlockOf(snapshot.room.settings, snapshot.players.length, bot !== null);
   // ★★ R056 — 로비 "지난 판 문제 평가" 링크: 로비에 들어올 때마다 내가 참가한 마지막 판을 다시 묻는다
   const [lastFeedbackGame, setLastFeedbackGame] = useState<string | null>(null);
   useEffect(() => {
@@ -610,7 +610,7 @@ export default function Lobby({
     ? chat
         .filter((m) => (m.local || (!m.system && m.accountId)) && !m.emojiId && Date.now() - bubbleAt(m.id) < 4400)
         .slice(-4)
-        .map((m) => ({ id: m.id, nickname: m.nickname, colorIndex: m.colorIndex, text: m.text, at: bubbleAt(m.id), local: m.local }))
+        .map((m) => ({ id: m.id, nickname: m.nickname, colorIndex: m.colorIndex, text: m.text, at: bubbleAt(m.id), local: m.local, ...(m.accountId === BOT_ID ? { ai: true } : {}) }))
     : [];
   // ★★★ R139 2-B — 라이어: 휴대폰도 맨 아래는 늘 채팅 입력 · 설명 · 변론 · 키워드 답은 채팅 칸이 그 모드가 된다(옛 R138 N 할 일 칸 · 설명 줄을 채팅 사이에 끼우던 것은 지움)
   const liarMobile = uiModeNow === 'mobile' && state === 'LIAR' && !!snapshot.liar && !snapshot.result;
@@ -1206,7 +1206,7 @@ export default function Lobby({
   // ★★★ R178 — 봇은 앉은 차례대로 사람 사이에(뒤에 온 사람이 봇을 밀지 않는다) · 부르기 단추 = 첫 빈 칸
   const botIndex = bot ? snapshot.players.filter((p) => p.joinOrder < bot.joinOrder).length : -1;
   const seatOf = (index: number) => {
-    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} />;
+    if (bot && index === botIndex) return <BotSeat key="bot" bot={bot} onPick={pickBot} note={inLobby} />;
     if (callBot && index === taken) return <BotCallSeat key="bot-call" onCall={callBot} />;
     return seatFor(snapshot.players[bot && index > botIndex ? index - 1 : index] ?? null, `empty-${index}`);
   };
@@ -1349,6 +1349,7 @@ export default function Lobby({
                         {m.nickname}
                       </span>
                       {guestIds.has(m.accountId) && <GuestBadge className="chat-guest" />}
+                      {m.accountId === BOT_ID && <BotBadge className="chat-guest" />}
                       {m.emojiId ? <Emoji id={m.emojiId} size={24} className="chat-emoji" /> : <ChatText text={m.text} mine={m.accountId === snapshot.me.accountId} masked={m.masked} />}
                     </p>
                   ),
@@ -1573,7 +1574,7 @@ export default function Lobby({
 
             {/* ── ★★★ R083 — 캐치마인드 판 */}
             {state === 'DRAW' && snapshot.draw && !snapshot.result && (
-              <DrawStage socket={socket} view={snapshot.draw} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} bubbles={drawBubbles} onBubbles={() => setDrawChatOpen(true)} />
+              <DrawStage key={snapshot.draw.folds ?? 0 /* ★ R179 — 도담이 접은 차례는 문제 번호가 그대로라 판을 새로 */} socket={socket} view={snapshot.draw} players={bot ? [...snapshot.players, botAsPlayer(bot)] : snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} bubbles={drawBubbles} onBubbles={() => setDrawChatOpen(true)} />
             )}
 
             {/* ── ★★★ R082 — 라이어 게임 판 */}
@@ -1626,7 +1627,7 @@ export default function Lobby({
               >
                 <GameResult
                   socket={socket}
-                  players={snapshot.players}
+                  players={bot && snapshot.result.solo ? [...snapshot.players, botAsPlayer(bot)] : snapshot.players}
                   result={snapshot.result}
                   isHost={snapshot.me.isHost}
                   myAccountId={snapshot.me.accountId}
@@ -1670,12 +1671,13 @@ export default function Lobby({
                         colorIndex={m.colorIndex}
                         accountId={m.accountId}
                         avatarV={avatarOf(m.accountId)}
-                        zoom
+                        zoom={m.accountId !== BOT_ID}
                       />
                       <span className="nick" style={{ color: `var(--p${m.colorIndex})` }}>
                         {m.nickname}
                       </span>
                       {guestIds.has(m.accountId) && <GuestBadge className="chat-guest" />}
+                      {m.accountId === BOT_ID && <BotBadge className="chat-guest" />}
                       {m.emojiId ? (
                         // ★ R049 — 특별 이모티콘: 기본(float)은 로그에 32px 한 줄(큰 반응은 입력창 위에 떠 있다) · 대안(inline)은 로그 안에 96px
                         // ★ R057 — 채팅으로 보낸 이모티콘만 1~3개면 나란히

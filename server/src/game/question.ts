@@ -768,6 +768,9 @@ function standingsOf(room: Room) {
   return { rows, ranked };
 }
 
+/** ★★★ R179 — 도담과 둘이 한 판(사람이 하나 남음) — 1등 · 승리 · 업적 · 순위에 넣지 않는다(final_rank = NULL) */
+const soloWithBot = (room: Room): boolean => !!room.game?.draw?.bot && room.players.size === 1;
+
 /**
  * ★★★ R169 — 서버가 꺼질 때 도는 판의 그때까지 점수 · 순위를 남기고 server_restart 로 닫는다(전에는 판 줄만 닫혀 점수가 비었다).
  *   쓰기는 index.ts shutdown 이 기다린다(trackPersist → settlePersists). 갑자기 죽으면 점수가 메모리에만 있어 못 남긴다.
@@ -780,7 +783,9 @@ export function closeGamesForRestart(rooms: Iterable<Room>): number {
     if (!game?.gameId || room.result) continue;
     const gameId = game.gameId;
     const { ranked } = standingsOf(room);
-    fireAndForget('final_score(다시 켜기)', () => finalizeScores(gameId, ranked));
+    const solo = soloWithBot(room);
+    game.draw?.bot?.end('서버 다시 켜기');
+    fireAndForget('final_score(다시 켜기)', () => finalizeScores(gameId, ranked.map((r) => ({ ...r, rank: solo ? null : r.rank }))));
     fireAndForget('games 종료(다시 켜기)', () => endGame(gameId, 'server_restart', game.endedQuestionCount));
     n += 1;
   }
@@ -805,6 +810,9 @@ export function finishGame(
 
   const series = game.mgSeries;
   const { rows, ranked } = standingsOf(room);
+  const bot = game.draw?.bot ?? null;
+  const solo = soloWithBot(room);
+  bot?.end();
 
   const current = room.currentQuestion;
   // ★ 마지막 문제의 정답을 결과 화면에 담는다 (Q-17).
@@ -865,6 +873,7 @@ export function finishGame(
     minigameSeries: series ? { done: series.done, total: series.total } : null,
     // ★★★ R079 (D-335) — 팀전 판: 팀 점수 = 팀원 score 합(방에 남은 사람 — 끊긴 사람 포함 · 나간 사람 빠짐) · 보너스는 끝까지 간 판만
     drawKing: game.draw?.kingResult ?? null,
+    ...(solo && bot ? { solo: { mine: rows[0]?.score ?? 0, bot: bot.solved, done: game.draw!.done, pick: endReason === 'completed' ? bot.pickNow() : null } } : {}),
     teams: teamActive(room.settings) ? buildTeamResult(rows.map((r) => ({ accountId: r.accountId, team: room.players.get(r.accountId)?.team ?? null, score: r.score })), endReason === 'completed') : null,
   };
 
@@ -880,7 +889,7 @@ export function finishGame(
 
   emitRoom(room, 'game.result', result);
   // ★★★ R139 3-A — 판이 끝나면 참가자 업적(게임 1위 · 라이어 · 그림왕 — 판 끝 기록이 들어간 뒤 판정)
-  if (endReason === 'completed') checkAchievements(room, result.ranking.map((r) => r.accountId), 2500);
+  if (endReason === 'completed' && !solo) checkAchievements(room, result.ranking.map((r) => r.accountId), 2500);
   // ★ R096 — 노래 판 기록 닫기(minigame_runs · players 최종 순위)
   if (game.song) closeSongRun(game.song, endReason === 'completed' || endReason === 'no_questions' ? 'completed' : 'force_ended', result.ranking.map((r) => ({ accountId: r.accountId, rank: r.rank, total: r.score })));
 
@@ -894,7 +903,7 @@ export function finishGame(
         result.ranking.map((r) => ({
           accountId: r.accountId,
           score: r.score,
-          rank: r.rank,
+          rank: solo ? null : r.rank,
           connected: r.connected,
         })),
       ),

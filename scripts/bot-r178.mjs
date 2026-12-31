@@ -266,14 +266,15 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
     f.leave();
     await sleep(200);
     await ask(d, 'room.botAdd');
-    expectTrue('혼자 + 도담 — 시작은 그대로 사람 2명부터', /2명부터/.test((await ask(d, 'game.start')) ?? ''), of(d).errors.at(-1));
+    const cd = d.mark();
+    expectTrue('혼자 + 도담 — 사람 한 명으로 시작한다(★ R179)', (await ask(d, 'game.start')) === null && d.since(cd, 'game.countdownStarted').length === 1, of(d).errors.at(-1));
     d.leave();
     await sleep(400);
     expectTrue('마지막 사람이 나가면 방이 닫힌다', (await fetch(`${BASE}/debug/room/${R2}`)).status === 404 && (await rowsOf(`SELECT closed_at FROM rooms WHERE id = $1`, [R2]))[0].closed_at !== null);
 
     await sleep(3200);
     const drawLogs = await rowsOf(`SELECT kind, reason, phase, item_no, speaker, mode, text FROM chat_logs WHERE game_id = $1 ORDER BY id`, [g1.gameId]);
-    expectTrue('캐치 — 정답 세 줄(채팅에 안 보인 글) · 거절 한 줄(제시어) · 몇 번째 그림', drawLogs.filter((x) => x.kind === 'answer').map((x) => x.item_no).join() === '1,2,3' && drawLogs.filter((x) => x.kind === 'reject' && x.reason === 'keyword' && x.item_no === 1).length === 1 && drawLogs.every((x) => x.mode === 'draw' && x.speaker === 'person' && x.phase === 'DRAW:draw'), drawLogs);
+    expectTrue('캐치 — 정답 세 줄(채팅에 안 보인 글) · 거절 한 줄(제시어) · 몇 번째 그림', drawLogs.filter((x) => x.kind === 'answer' && x.speaker === 'person').map((x) => x.item_no).join() === '1,2,3' && drawLogs.filter((x) => x.kind === 'reject' && x.reason === 'keyword' && x.item_no === 1).length === 1 && drawLogs.every((x) => x.mode === 'draw' && x.phase === 'DRAW:draw'), drawLogs);
 
     return finish(bots);
   }

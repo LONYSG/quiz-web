@@ -437,8 +437,9 @@ export function formatExperienceRate(experienced: number, total: number): string
  * ★★ R123 — 인원 때문에 시작할 수 없는 이유(없으면 null) · 화면이 미리 알고 시작 버튼을 끄고 버튼 아래 한 줄로 쓴다.
  *   서버도 같은 조건으로 막는다(game/start.ts — 팀 배치까지는 서버만 본다).
  */
-export function startBlockOf(s: { mode?: RoomMode; teamMode?: boolean }, playerCount: number): string | null {
-  if (s.mode === 'draw' && playerCount < DRAW.MIN_PLAYERS) return DRAW_START_BLOCK;
+export function startBlockOf(s: { mode?: RoomMode; teamMode?: boolean }, playerCount: number, withBot = false): string | null {
+  // ★ R179 — 도담이 앉아 있으면 사람 한 명으로 시작한다(캐치마인드만)
+  if (s.mode === 'draw' && playerCount + (withBot ? 1 : 0) < DRAW.MIN_PLAYERS) return DRAW_START_BLOCK;
   if (s.mode === 'liar' && playerCount < LIAR.MIN_PLAYERS) return LIAR_START_BLOCK;
   if (teamActive(s) && (playerCount < 2 || playerCount % 2 !== 0)) return TEAM_EVEN_BLOCK;
   return null;

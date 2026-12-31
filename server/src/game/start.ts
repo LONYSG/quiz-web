@@ -37,6 +37,7 @@ import { drawTopics, liarTopics, loadTopicStore, restrictTopics } from '../db/to
 /** ★ R090 — 제시어 주제를 하나도 안 골랐을 때 */
 const TOPIC_PICK_EMPTY = '제시어 주제를 하나 이상 골라 주세요.';
 import { startDrawGame } from '../draw/engine.js';
+import { botBrain } from '../bot/brain.js';
 import { startLiarGame } from '../liar/engine.js';
 import { DRAW, DRAW_START_BLOCK, LIAR, LIAR_START_BLOCK } from '@quiz/shared';
 import { TOPIC_KEYS } from '../minigame/topicGames.js';
@@ -146,7 +147,8 @@ export async function requestStart(room: Room): Promise<StartResult> {
     // ── ★★★ R083 — 캐치마인드: 2명부터 · 제시어(draw 항목)
     const drawMode = room.settings.mode === 'draw';
     if (drawMode) {
-      if (room.players.size < DRAW.MIN_PLAYERS) return { ok: false, reason: 'settings', message: DRAW_START_BLOCK };
+      // ★ R179 — 도담이 앉아 있으면 사람 한 명부터(부르기 때 머리가 있는지 본다)
+      if (room.players.size + (room.bot && botBrain() ? 1 : 0) < DRAW.MIN_PLAYERS) return { ok: false, reason: 'settings', message: DRAW_START_BLOCK };
       const store = await loadTopicStore();
       if (drawTopics(store).length === 0) return { ok: false, reason: 'settings', message: '제시어가 없어요(주제 세트 적재 전) — 다른 방식으로 해 주세요.' };
       if (drawTopics(restrictTopics(store, 'draw', room.settings.drawTopics)).length === 0) return { ok: false, reason: 'settings', message: TOPIC_PICK_EMPTY };

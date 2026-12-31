@@ -32,8 +32,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { normHex, pushRecent } from './drawRecent.js';
 import type { Socket } from 'socket.io-client';
 import { Check, ChevronRight, Ellipsis, Eraser, Flag, Lightbulb, Minimize2, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, TriangleAlert, Undo2, type LucideIcon } from 'lucide-react';
-import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_REROLL_STEPS, DRAW_REROLL_USED_TEXT, DRAW_WIDTH_STEPS, GUEST_REROLL_TEXT, drawRerollPrice, floodFill, gridHash, hexToRgb } from '@quiz/shared';
+import { BOT_ID, BOT_NAME, DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_REROLL_STEPS, DRAW_REROLL_USED_TEXT, DRAW_WIDTH_STEPS, GUEST_REROLL_TEXT, drawRerollPrice, floodFill, gridHash, hexToRgb } from '@quiz/shared';
 import Avatar from './Avatar.js';
+import { BotBadge } from './BotSeat.js';
 import Sheet from './Sheet.js';
 import { usePopup } from './popup.js';
 import { sfx } from './sound.js';
@@ -55,7 +56,7 @@ interface Props {
   myAccountId: string;
   serverNow: () => number;
   /** ★★★ R139 2-D — 휴대폰: 그림판 모서리에 겹쳐 뜨는 새 채팅(맞히는 사람 4줄 · 그리는 사람 3줄 · 4초 뒤 0.4초 옅어짐) */
-  bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean }[];
+  bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean; ai?: boolean }[];
   /** 말풍선을 누르면 지난 채팅 창(Lobby 💬 창) */
   onBubbles?: () => void;
 }
@@ -116,12 +117,12 @@ export default function DrawStage(props: Props) {
  *   옛 꼴은 그릴 때마다 animationDelay 를 "4초 − 지난 시간"으로 다시 넣었다 — 이미 돌고 있는 애니메이션은 시작 시각이 그대로라
  *   다시 그릴 때마다 옅어짐이 앞당겨져(지난 시간이 두 번 빠짐) 4초가 아니라 약 2초 만에 옅어졌다.
  */
-export function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean } }) {
+export function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean; ai?: boolean } }) {
   const [delay] = useState(() => Math.max(0, 4000 - (Date.now() - b.at)));
   // ★★★ R142 E3 — 보낸 사람에게만 보이는 안내(정답이 든 말 거부)는 시스템 글 꼴(이름 없음)
   return (
     <span className={b.local ? 'draw-bubble sys' : 'draw-bubble'} data-draw-bubble-local={b.local ? '1' : undefined} style={{ animationDelay: `${delay}ms` }}>
-      {!b.local && <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b>} {b.text}
+      {!b.local && <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b>}{b.ai && <BotBadge className="bubble-ai" />} {b.text}
     </span>
   );
 }
@@ -811,7 +812,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     soundKey.current = key;
     if (first && sinceStart > 2500) return; // 늦게 들어온 사람은 지난 소리 없이
     if (view.phase === 'draw' && view.amDrawer) sfx('go'); // 내 차례
-    else if (view.phase === 'reveal' && view.solved.length > 0) sfx('correct'); // 정답
+    else if (view.phase === 'reveal' && (view.solved.length > 0 || view.botSolved)) sfx('correct'); // 정답
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view.round, view.phase]);
   useEffect(() => {
@@ -1177,8 +1178,9 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   );
 
   // ── 정답 알림(그림판 전체가 바뀜)
-  const solver = view.solved[0]?.accountId ?? null;
+  const solver = view.botSolved ? BOT_ID : (view.solved[0]?.accountId ?? null);
   const last = view.round >= view.rounds && !view.nextDrawer;
+  const alone = players.filter((p) => p.accountId !== BOT_ID).length === 1;
   const revealPane = view.phase === 'reveal' && (
     <div className={solver ? 'draw-reveal-pane ok' : 'draw-reveal-pane'} data-draw-reveal={solver ? 'solved' : view.gaveUp ? 'gaveup' : 'timeout'}>
       {revealImg && <img className="draw-reveal-img" src={revealImg} alt="" />}
@@ -1202,7 +1204,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         </span>
       ) : last ? (
         <span className="draw-next" data-draw-next="king">
-          그림왕 투표로
+          {alone ? '결과로' : '그림왕 투표로'}
         </span>
       ) : null}
       <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - serverNow())} label={`${left}초 후 넘어가요`} />
@@ -1230,6 +1232,28 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         </span>
       </div>
     ));
+
+  // ★★★ R179 — 도담: 첫 획을 기다리는 동안 · 알아챈 순간(2.5초)
+  const [noticedAt, setNoticedAt] = useState(0);
+  const wasNoticed = useRef(view.botNoticed ?? false);
+  useEffect(() => {
+    if (view.botNoticed && !wasNoticed.current) setNoticedAt(Date.now());
+    wasNoticed.current = view.botNoticed ?? false;
+  }, [view.botNoticed, view.round]);
+  const botPane =
+    view.phase !== 'draw' || turnAlert ? null : view.botNoticed && Date.now() - noticedAt < 2500 ? (
+      <div className="draw-turn-pane other" data-draw-bot-noticed>
+        <span className="draw-turn-pill">
+          {av(BOT_ID, 'xs')} <b style={{ color: colorOf(BOT_ID) }}>{BOT_NAME}</b>이 정답을 알아챘다!
+        </span>
+      </div>
+    ) : view.drawer === BOT_ID && ops.current.length === 0 ? (
+      <div className="draw-turn-pane other" data-draw-bot-thinking>
+        <span className="draw-turn-pill">
+          {av(BOT_ID, 'xs')} <b style={{ color: colorOf(BOT_ID) }}>{BOT_NAME}</b>이 그림을 떠올리는 중
+        </span>
+      </div>
+    ) : null;
 
   const drawerSide = canDraw;
   const cardClass = ['card', 'draw-card', `draw-${view.phase}`, compact ? 'draw-compact' : '', drawerSide ? 'giver' : 'guesser'].filter(Boolean).join(' ');
@@ -1295,6 +1319,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           </div>
         )}
         {turnPane}
+        {botPane}
         {revealPane}
       </div>
       {drawerSide && (

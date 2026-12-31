@@ -53,6 +53,7 @@ export function destroyRoom(roomId: string, reason: GameEndReason, why: string):
   // ★ R050 — 미니게임 중이면 그 판도 닫는다 (보상 없음)
   const r = getRoom(roomId);
   if (r?.minigame) abandonMinigame(r);
+  r?.game?.draw?.bot?.end('방 닫힘'); // ★ R179 — 도담이 하던 생각 · 획을 거둔다
   closeOpenGame(roomId, reason);
   unregisterRoom(roomId);
   void closeRoom(roomId).catch((err) =>

@@ -4,26 +4,30 @@
 //   부르기 단추는 서버가 "넣을 수 있는 방장"이라고 알려 준 사람에게만 그린다(그 밖의 사람 · 꺼짐 = 아무것도 없음).
 // =============================================================================
 
-import { BOT_CALL, BOT_NAME, BOT_TAG, type BotSeatView } from '@quiz/shared';
-import { Bot, UserPlus } from 'lucide-react';
+import { BOT_CALL, BOT_ID, BOT_NAME, BOT_TAG, type BotSeatView } from '@quiz/shared';
+import { Bot } from 'lucide-react';
 import type { Socket } from 'socket.io-client';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import FitText from './FitText.js';
 import Icon from './Icon.js';
+import type { PlayerView } from './useRoom.js';
 
 const CALL_LABEL = `${BOT_NAME} 부르기`;
 
-export function BotBadge() {
+/** ★ R179 — 그림 · 정답 알림 · 투표가 사람과 같은 길로 이름 · 색을 찾게(누를 수 있는 사람 명단에는 넣지 않는다) */
+export const botAsPlayer = (bot: BotSeatView): PlayerView => ({ accountId: BOT_ID, nickname: bot.name, colorIndex: bot.colorIndex, joinOrder: bot.joinOrder, avatarV: null, connected: true, score: 0, isHost: false }) as unknown as PlayerView;
+
+export function BotBadge({ className = '' }: { className?: string }) {
   return (
-    <span className="badge guest-badge" data-bot-badge title="AI 친구">
+    <span className={`badge guest-badge ${className}`.trim()} data-bot-badge title="AI 친구">
       {BOT_TAG}
     </span>
   );
 }
 
 /** PC 참여자 칸 — onPick 이 있으면(방장 · 로비) 눌러 내보낸다 */
-export function BotSeat({ bot, onPick }: { bot: BotSeatView; onPick?: () => void }) {
+export function BotSeat({ bot, onPick, note = false }: { bot: BotSeatView; onPick?: () => void; /** 로비에서만 — 사람 칸의 둘째 줄 자리 */ note?: boolean }) {
   return (
     <div
       className={onPick ? 'seat-card pickable' : 'seat-card'}
@@ -47,6 +51,7 @@ export function BotSeat({ bot, onPick }: { bot: BotSeatView; onPick?: () => void
         <FitText text={bot.name} className="nick seat-nick" style={{ color: `var(--p${bot.colorIndex})` }} minPx={14} />
         <BotBadge />
       </div>
+      {note && <span className="seat-rate dim">같이 그리고 맞혀요</span>}
     </div>
   );
 }
@@ -91,7 +96,7 @@ export function BotRow({ bot, onPick }: { bot: BotSeatView; onPick?: () => void 
 export function BotCallRow({ onCall }: { onCall: () => void }) {
   return (
     <button type="button" className="ghost bot-call-row" data-bot-call onClick={onCall}>
-      <Icon icon={UserPlus} /> {BOT_TAG} {CALL_LABEL}
+      <Icon icon={Bot} /> {CALL_LABEL}
     </button>
   );
 }

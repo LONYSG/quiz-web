@@ -26,6 +26,7 @@ export interface CreditLine {
 export const CREDIT_LINES: readonly CreditLine[] = [
   { what: '이모티콘 그림', text: 'Twemoji © Twitter, Inc 및 기여자 (CC BY 4.0)' },
   { what: '이모티콘 한국어 이름', text: 'emojibase (MIT)' },
+  { what: 'AI 도담의 손놀림', text: 'The Quick, Draw! Dataset (Google) (CC BY 4.0)' },
   { what: '글꼴', text: 'Pretendard (SIL OFL 1.1)' },
   {
     what: '사진',

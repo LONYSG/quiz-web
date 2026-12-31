@@ -14,6 +14,9 @@ export const BOT_TAG = 'AI';
 /** 시스템 줄에서 부르는 말 */
 export const BOT_CALL = `${BOT_TAG} ${BOT_NAME}`;
 
+/** ★ R179 — 화면 · 채팅 · 그림 보기에서 봇을 가리키는 자리 이름(계정 번호는 숫자뿐이라 겹치지 않는다 · DB 의 계정 칸에는 넣지 않는다 = NULL) */
+export const BOT_ID = 'bot';
+
 /** 봇이 앉을 수 있는 방 방식 */
 export const BOT_MODES: readonly RoomMode[] = ['draw'];
 export const botModeOk = (mode: RoomMode | undefined): boolean => mode !== undefined && BOT_MODES.includes(mode);

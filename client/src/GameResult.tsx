@@ -17,6 +17,7 @@ import Icon from './Icon.js';
 import { ResultFeedback } from './QuestionFeedback.js';
 import { Crown, RotateCcw } from 'lucide-react';
 import { Thumb } from './DrawKing.js';
+import SoloDrawResult from './SoloDrawResult.js';
 import { sfx } from './sound.js';
 import { fitHalfRows, markFade } from './chatFade.js';
 import { TeamResultLine, TeamTag } from './Team.js';
@@ -52,7 +53,7 @@ function endReasonText(reason: string): string {
 export default function GameResult({ socket, players, result, isHost, myAccountId }: Props) {
   // ★★★ R057 — 미니게임만 판: 점수 = 미니게임 순위 점수 합 · 문제 평가 없음
   const mgOnly = result.mode === 'minigame';
-  const champs = result.ranking.filter((r) => r.rank === 1 && r.score > 0);
+  const champs = result.solo ? [] : result.ranking.filter((r) => r.rank === 1 && r.score > 0);
   // ★ 사람이 많으면 순위를 두 줄로 나눠 세로를 아낀다 (스크롤 없음 — R035)
   const twoCols = result.ranking.length > 5;
   // ★ 종료 사유는 "설정한 문제를 다 했다" 가 아닐 때만 진행 알림으로 남긴다 (설명은 ⓘ)
@@ -87,11 +88,11 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
   useLayoutEffect(() => {
     const card = cardRef.current;
     const ol = olRef.current;
-    if (!card || !ol) return undefined;
+    if (!card) return undefined;
     const run = (force?: unknown) => {
       fitHalfRows(force === true); // ★★★ R155 A — PC 순위표 · 목록 칸 높이를 반 줄 걸치게(chatFade.fitHalfRows — 흐림 표시보다 먼저)
       markFade(card, false);
-      markFade(ol, false);
+      if (ol) markFade(ol, false);
     };
     run(true); // 처음 · 순위 내용이 바뀐 때는 꼭 다시 맞춘다(그 밖은 바깥 조건이 바뀐 때만 — chatFade.fitSig)
     const ro = new ResizeObserver(() => run());
@@ -108,6 +109,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
   // ★★ R035 — 결과 화면은 **순위 카드 하나**. 마지막 문제 정답 · 응답 속도 · 문제별 기록을 지웠다 (건우: "순위만 잘 보이게")
   return (
     <section className="card result-card" ref={cardRef} data-fade-scroll="">
+      {result.solo && <SoloDrawResult solo={result.solo} players={players} myAccountId={myAccountId} />}
       {champs.length > 0 && (
         <div className="champion">
           <span className="champion-trophy" aria-hidden="true">
@@ -137,7 +139,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       )}
 
       {/* ★★★ R139 1-F — 8명 이상이면 휴대폰에서 촘촘한 줄(many) · 10명 360×600 에서도 순위표 · 화면 스크롤 0 */}
-      <ol ref={olRef} data-fade-scroll="" data-fit-half="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
+      {!result.solo && <ol ref={olRef} data-fade-scroll="" data-fit-half="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
         {result.ranking.map((r) => (
           <li
             key={r.accountId}
@@ -165,7 +167,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
             <span className="score mono">{r.score}점</span>
           </li>
         ))}
-      </ol>
+      </ol>}
 
       {/* ★★★ R139 2-D — 캐치마인드 그림왕 한 줄(왕관 · 이름 · 뽑힌 그림 · 표 수 — 없으면 줄 없음 · 점수 없음) */}
       {result.drawKing && (

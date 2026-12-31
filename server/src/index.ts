@@ -15,6 +15,7 @@ import { Server as SocketIOServer } from 'socket.io';
 import { CLIENT_DIST, ROOT, TWEMOJI_DIR, config } from './config.js';
 import { readFileSync } from 'node:fs';
 import { startAuthEventPrune } from './db/authEvents.js';
+import { useFakeBrainIfTest } from './bot/fake.js';
 import { reloadBotSettings } from './bot/settings.js';
 import { drainChatLog } from './chatlog/log.js';
 import { startChatDaily } from './chatlog/daily.js';
@@ -121,6 +122,7 @@ async function main(): Promise<void> {
   // ★★ R131 C-1 — 로그인 기록 180일 지난 줄 지우기(켤 때 한 번 + 하루 한 번)
   startAuthEventPrune();
   // ★★★ R178 — 봇 설정(없거나 못 읽으면 꺼짐) · 채팅 기록 하루 일(통계 · 90일 지우기)
+  useFakeBrainIfTest(); // ★ R179 — 검사 서버(BOT_BRAIN=fake)에서만
   void reloadBotSettings();
   startChatDaily();
 

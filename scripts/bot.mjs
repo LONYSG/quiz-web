@@ -76,6 +76,7 @@ import { makeR127 } from './bot-r127.mjs';
 import { makeR128 } from './bot-r128.mjs';
 import { makeR129 } from './bot-r129.mjs';
 import { makeR168 } from './bot-r168.mjs';
+import { makeR179 } from './bot-r179.mjs';
 import { makeR178, R178_SECRET } from './bot-r178.mjs';
 import { makeR137 } from './bot-r137.mjs';
 import { makeR138 } from './bot-r138.mjs';
@@ -195,8 +196,10 @@ const SCENARIO_ENV = {
   // ★★★ R168 — 서버를 껐다 켜도 혼자 하기 판이 이어지는지(문제 20초 — 켜는 동안 안 끝나게)
   r168: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '20000' },
   // ★★★ R178 — 도담의 자리 · 채팅 기록(공방 켬 · 그리는 순서 = 입장순 · 안쪽 API 비밀값)
-  r178chat: { GONGBANG: '1', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
-  r178: { GONGBANG: '1', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '600', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
+  // ★ R179 — 도담(가짜 머리)으로 한 게임
+  r179: { GONGBANG: '1', BOT_BRAIN: 'fake', MINIGAME_TEST_STEP: '1', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '900', DRAW_KING_MS: '6000', BOT_GAP_MS: '300', BOT_LOOK_MS: '1500', BOT_FIRST_MS: '6000', BOT_RETRY_MS: '300', ADMIN_INTERNAL_SECRET: R178_SECRET },
+  r178chat: { GONGBANG: '1', BOT_BRAIN: 'fake', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
+  r178: { GONGBANG: '1', BOT_BRAIN: 'fake', DRAW_TURN_ORDER: 'join', DRAW_REVEAL_MS: '600', RESOLVED_WAIT_MS: '2500', ADMIN_INTERNAL_SECRET: R178_SECRET },
   r138e: { SONG_MODE_PLAY_MS: '4000', RESOLVED_WAIT_MS: '600', MINIGAME_PHASE_SCALE: '0.05' },
   // ★★★ R139 1-A — 혼자 하기 포기(문제 6초 · 다음 문제 0.15초)
   r139a: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '6000', SOLO_TEST_NEXT_MS: '150' },
@@ -9054,10 +9057,11 @@ async function scenarioDraw() {
   late.join(roomId);
   await late.waitFor(() => late.snapshot?.room.id === roomId, 6000, '중간 입장');
   await sleep(300);
-  expectTrue('★★★ 중간 입장 — 스냅샷에 선 2개(이어 붙인 점 포함) · 구경 중', late.snapshot?.draw?.strokes?.length === 2 && late.snapshot.draw.strokes[0].pts.length === 8 && late.snapshot.draw.spectating === true, JSON.stringify(late.snapshot?.draw?.strokes?.map((s) => s.pts.length)));
-  late.chat(kw1);
+  expectTrue('★★★ 중간 입장 — 스냅샷에 선 2개(이어 붙인 점 포함) · R174 지금 그림부터 바로 맞히는 사람', late.snapshot?.draw?.strokes?.length === 2 && late.snapshot.draw.strokes[0].pts.length === 8 && late.snapshot.draw.spectating === false && late.snapshot.draw.participants.includes(idOf(late)), JSON.stringify(late.snapshot?.draw?.strokes?.map((s) => s.pts.length)));
+  // ★ R179 — 옛 기대(구경꾼의 정답은 거부)는 R174 에서 바뀌었다: 도중 입장자의 글도 보통 추측이다(정답을 치면 그림이 끝나므로 여기서는 틀린 말로)
+  late.chat('늦게온오답zz');
   await sleep(300);
-  expect('★★ 구경꾼이 정답을 치면 거부(스포)', rejected.get(late), ['keyword']);
+  expectTrue('★★ R174 도중 입장자의 오답 = 보통 채팅 · 거부 없음', rejected.get(late).length === 0 && chats.some((c) => c.text === '늦게온오답zz' && !c.system) && lastView(host).phase === 'draw', JSON.stringify(rejected.get(late)));
   // ── ★★ R089 (D-346) — 페인트통 · 되돌리기(op 목록)
   const fills = new Map(all.map((b) => [b, 0]));
   const undos = new Map(all.map((b) => [b, []]));
@@ -11503,6 +11507,7 @@ const SCENARIOS = {
   // ★★★ R138 — 찬종 12-03 피드백 (scripts/bot-r138.mjs)
   // ★★★ R168 — 서버 다시 켜기(신호 · 갑자기 죽음) · 너그러운 판정 (scripts/bot-r168.mjs)
   r168: () => makeR168({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer, startGame, BASE }).r168(),
+  r179: () => makeR179({ makeBots, withDb, sleep, expectTrue, checkSummary, log, BASE }).run(),
   // ★★★ R178 — 도담의 자리 · 채팅 기록 (scripts/bot-r178.mjs)
   r178: () => makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, answersForText, log, restartServer, BASE, DATABASE_URL }).seatPart(),
   r178chat: () => makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, answersForText, log, restartServer, BASE, DATABASE_URL }).chatPart(),

@@ -14325,3 +14325,18 @@ body:has(.solo-play) .update-band > .ub-solo { display: inline; }
   margin-block: -1px;
   line-height: 1.1;
 }
+
+/* =============================================================================
+   ★★★ R179 — 도담과 한 게임: 말풍선의 AI 딱지 · 혼자 하기 결과
+   ============================================================================= */
+.draw-bubble .bubble-ai { margin-left: 4px; padding: 0 5px; font-size: 0.62rem; vertical-align: 1px; }
+.solo-draw { display: flex; flex-direction: column; gap: var(--gap-block, 12px); min-width: 0; }
+.solo-draw-title { margin: 0; font-size: 1.25rem; font-weight: 900; text-align: center; }
+.solo-draw .ranking { margin: 0; }
+.solo-draw-pick { display: flex; align-items: center; gap: 12px; min-height: 118px; padding: 10px 12px; border: var(--bw) solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.solo-draw-pick .king-thumb { flex: none; border-radius: var(--radius-sm); }
+.solo-draw-wait { flex: 1; margin: 0; text-align: center; }
+.solo-draw-say { flex: 1; min-width: 0; }
+.solo-draw-say > p { margin: 0; overflow-wrap: anywhere; }
+.solo-draw-label { font-size: 0.85rem; color: var(--text-dim, inherit); }
+.solo-draw-text { margin-top: 4px !important; font-weight: 700; line-height: 1.4; }

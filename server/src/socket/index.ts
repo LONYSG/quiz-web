@@ -97,6 +97,8 @@ import {
 import { transferHost } from '../rooms/host.js';
 import { addBot, broadcastBot, removeBot, settleBot } from '../rooms/bot.js';
 import { botSettings, refreshBotSettingsIfStale, reloadBotSettings } from '../bot/settings.js';
+import { postChat } from '../rooms/post.js';
+import { setFakeMode, fakeSeen, type FakeMode } from '../bot/fake.js';
 import { chatContext, noteChat } from '../chatlog/log.js';
 import { readIsFriend } from '../db/accounts.js';
 import { registerSoloHandlers } from '../solo/index.js';
@@ -691,42 +693,10 @@ function registerRoomHandlers(socket: Socket): void {
         return;
       }
 
-      const entry = {
-        id: randomUUID(),
-        seq,
-        accountId: player.accountId,
-        nickname: player.nickname,
-        colorIndex: player.colorIndex,
-        rawNfc,
-        maskedText: masked,
-        ts: now,
-        system: false,
-      };
-      pushChat(room, entry);
+      // ★ R179 — 채팅 한 줄 올리기는 rooms/post.ts(봇의 말도 같은 길 · 본인에게는 원문)
+      postChat(room, player, rawNfc, { seq, ts: now, masked });
+      room.game?.draw?.bot?.hear(player.nickname, rawNfc); // 도담에게도(넣기만 한다 · 막힌 글은 위에서 이미 돌아갔다)
       noteChat(at, player, rawNfc, outcome.accepted ? 'answer' : masked !== null ? 'masked' : outcome.matched ? 'late' : liarDefense ? 'defense' : 'chat');
-
-      // ★★ 발신자 본인에게는 **원문**을 보낸다 (테스트 케이스 #16).
-      //   ★ 근거: 자기가 무엇을 썼는지 모르면 대화가 불가능하다.
-      //     ★ masked=true 는 그대로 실어 "남에게는 가려져서 나갔다" 를 알린다.
-      //   ★ 개인별 분기는 emitRoomPerPlayer 하나로 한다. Phase 1 에서 만든 장치다.
-      const chatBase = {
-        id: entry.id,
-        seq: entry.seq,
-        accountId: entry.accountId,
-        nickname: entry.nickname,
-        colorIndex: entry.colorIndex,
-        text: masked ?? rawNfc,
-        masked: masked !== null,
-        ts: entry.ts,
-        system: false,
-      };
-      if (masked === null) {
-        emitRoom(room, 'chat.message', chatBase);
-      } else {
-        emitRoomPerPlayer(room, 'chat.message', chatBase, (p) =>
-          p.accountId === player.accountId ? { text: rawNfc } : null,
-        );
-      }
 
       // ── 단계 4. 상태 전환과 DB
       //   ★ 정답 문자열과 일치한 메시지만 answer_events 에 남긴다 (Q-52).
@@ -1373,6 +1343,9 @@ function registerRoomHandlers(socket: Socket): void {
     onRoom(socket, 'liar.testStep', { requireHost: true, allowedStates: ['LIAR'] }, ({ room }) => liarTestStep(room));
     // ★★★ R139 2-D — 캐치 검사 길(차례 · 단계 넘기기 · 가장 긴 제시어)
     onRoom(socket, 'draw.testStep', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestStep(room));
+    // ★★★ R179 — 가짜 머리의 고장 · 시킬 행동(가짜 머리가 아니면 아무 일도 없다) · 머리가 받은 것
+    onRoom<FakeMode>(socket, 'draw.testBot', { requireHost: true, parse: (raw) => parseObject(raw) as FakeMode | null }, ({ room, payload }) => setFakeMode(room.id, payload));
+    onRoom(socket, 'draw.testBotSeen', { requireHost: true }, ({ socket: s, room }) => void s.emit('draw.testBotSeen', { seen: fakeSeen(room.id) }));
     onRoom(socket, 'draw.testLongWord', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestLongWord(room));
     onRoom<{ target: string }>(socket, 'draw.testNextDrawer', { requireHost: true, allowedStates: ['DRAW'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => drawTestNextDrawer(room, payload.target));
     onRoom<{ target: string }>(socket, 'liar.testNextLiar', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestNextLiar(room, payload.target));

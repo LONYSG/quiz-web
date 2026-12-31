@@ -1,0 +1,418 @@
+// =============================================================================
+// ★★★ R179 — 도담이 캐치마인드 한 판을 하는 동안의 손발 (판마다 하나 — run.bot)
+//   머리(bot/brain.ts)를 언제 부를지 · 머리가 낸 행동을 규칙에 맞게 옮기기. 규칙 자체(정답 · 막힌 글 · 단계)는 engine.ts 가 본다.
+//
+//   ★ 판정 · tick 은 여기서 기다리지 않는다: 머리는 think.ts(뒤에서) · 손은 pen.ts(뒤에서) · 둘 다 "그 차례가 아직 맞나"(same)를 걸음마다 본다.
+//   ★ 정답을 말하는 길은 막혀 있다: 제시어가 든 말은 알아챔이 될 뿐 어디에도 나가지 않는다(say · guess 둘 다).
+//   ★ 시간 · 횟수는 전부 BOT_PLAY 한 곳.
+// =============================================================================
+
+import { BOT_ID, BOT_NAME, DRAW, drawInitials, drawLengthHint, drawThumb, isDrawHintKind, normalizeAnswer } from '@quiz/shared';
+import type { BotAct, BotMind } from '../bot/brain.js';
+import { botBrain } from '../bot/brain.js';
+import { think, type ThinkEnd, type ThinkJob } from '../bot/think.js';
+import { chatContext, noteBotChat, type ChatKind } from '../chatlog/log.js';
+import { insertBotRound } from '../db/draw.js';
+import { emitRoom } from '../rooms/emit.js';
+import { postChat } from '../rooms/post.js';
+import { getRoom } from '../rooms/registry.js';
+import { broadcastSystem } from '../rooms/systemChat.js';
+import type { Room } from '../rooms/types.js';
+import { logErr, logLine } from '../log.js';
+import { guessLook, moreLook, rateLook, startLook, type BotLine } from './botLook.js';
+import { botCanAloneSolve, botFold, botNotice, botPickWord, drawChatGate, drawClear, drawFill, drawHint, drawMentions, drawStroke, drawUndo, type DrawRound, type DrawRun } from './engine.js';
+import { cleanShape, Pen } from './pen.js';
+import { paintSeeds } from './picture.js';
+
+/** 검사 서버에서만 줄여 쓴다(실 서버에는 두지 않는다) */
+const ms = (name: string, base: number): number => Number(process.env[name] ?? base);
+export const BOT_PLAY = {
+  /** 차례가 온 뒤 이 안에 첫 모양이 안 오면 그 차례를 접는다 */
+  FIRST_MS: ms('BOT_FIRST_MS', 25_000),
+  /** 한 번 부르는 시간의 끝 */
+  THINK_MS: ms('BOT_THINK_MS', 45_000),
+  /** 한 번 끝난 뒤 다음까지 · 실패한 뒤 다음까지 */
+  GAP_MS: ms('BOT_GAP_MS', 1_200),
+  RETRY_MS: ms('BOT_RETRY_MS', 3_000),
+  /** 새 말이 없어도 바뀐 그림을 다시 보는 간격 · 손이 비고 조용할 때 스스로 나서는 간격 */
+  LOOK_MS: ms('BOT_LOOK_MS', 5_000),
+  IDLE_MS: ms('BOT_IDLE_MS', 12_000),
+  /** 그림 하나에 부르는 횟수 · 한 번에 내는 말 수 · 말과 말 사이 */
+  CALLS: 40,
+  TALK: 4,
+  TALK_MS: 900,
+  TEXT_MAX: 120,
+  /** 연달아 실패 · 연달아 접기 — 넘으면 그 판에서는 더 부르지 않는다 */
+  FAILS: 3,
+  FOLDS: 2,
+  /** 아무도 없는 방에서 도담 혼자 그리는 시간 · 알아챈 뒤 맞힐 사람이 모두 사라진 채 기다리는 시간 */
+  EMPTY_MS: 10_000,
+  ALONE_MS: 5_000,
+  /** 혼자 하기 결과의 한마디를 기다리는 시간 */
+  PICK_MS: ms('BOT_PICK_MS', 15_000),
+  /** 저장하는 그림의 끝(JSON 글자 수) */
+  SAVE_MAX: 200_000,
+} as const;
+
+const tidy = (v: unknown): string => {
+  const x = (typeof v === 'string' ? v : '').normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (x.length <= BOT_PLAY.TEXT_MAX) return x;
+  const c = x.slice(0, BOT_PLAY.TEXT_MAX), i = Math.max(...['.', '!', '?', '~', '…'].map((p) => c.lastIndexOf(p)), c.lastIndexOf(' '));
+  return `${c.slice(0, i > 50 ? i + 1 : BOT_PLAY.TEXT_MAX - 1).trim()}…`;
+};
+const between = (v: unknown, a: number, b: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d);
+
+/** 판을 시작할 때 — 도담이 앉아 있고 머리가 있을 때만 */
+export function openDrawBot(room: Room): DrawBot | null {
+  const brain = botBrain();
+  if (!room.bot || !brain) return null;
+  try {
+    return new DrawBot(room, brain.open({ roomId: room.id, gameId: room.game?.gameId ?? null, mode: 'draw' }));
+  } catch (err) {
+    logErr('[bot] ★ 머리를 못 열었다:', err);
+    return null;
+  }
+}
+
+export class DrawBot {
+  /** 이 판에서 움직일 수 있나(거짓이면 차례 · 셈에서 빠진다) */
+  alive = true;
+  /** 도담이 맞혀 끝낸 그림 수(혼자 하기 결과) */
+  solved = 0;
+  private ended = false;
+  private turn = 0;
+  private lines: BotLine[] = [];
+  private job: ThinkJob | null = null;
+  private pen: Pen | null = null;
+  private r: DrawRound | null = null;
+  private second: Parameters<typeof botPickWord>[2] = null;
+  /** 이번 그림: 부른 횟수 · 답한 횟수 · 모양을 받았나 · 다음에 불러도 되는 때 · 마지막으로 본 그림 · 본 때 · 틀린 추측 */
+  private calls = 0;
+  private answered = 0;
+  private got = false;
+  private nextAt = 0;
+  private seen = '';
+  private seenAt = 0;
+  private quietAt = 0;
+  private misses: string[] = [];
+  private out: { a: BotAct; at: number }[] = [];
+  private outAt = 0;
+  private fails = 0;
+  private folds = 0;
+  private emptyAt: number | null = null;
+  private aloneAt: number | null = null;
+  private vote: { no: number | null } | null = null;
+
+  private gameId: string | null;
+
+  constructor(
+    private room: Room,
+    private mind: BotMind,
+  ) {
+    this.gameId = room.game?.gameId ?? null;
+  }
+
+  private get run(): DrawRun | null {
+    return this.room.game?.draw ?? null;
+  }
+  /** 그 차례가 아직 그대로인가 — 판 · 그림 · 제시어 · 단계 · 방 */
+  private same(turn: number, rerolls: number): boolean {
+    return this.alive && this.here(turn, rerolls);
+  }
+  /** 머리가 멎어도 손은 받아 둔 데까지 긋는다 */
+  private here(turn: number, rerolls: number): boolean {
+    return !this.ended && this.turn === turn && this.room.state === 'DRAW' && this.run?.bot === this && this.run.cur === this.r && this.r?.phase === 'draw' && this.r.rerolls === rerolls && getRoom(this.room.id) === this.room;
+  }
+
+  // ── 게임이 알려 주는 것 ────────────────────────────────────────────────────
+  /** 사람의 말(막힌 글은 오지 않는다) */
+  hear(who: string, x: string): void {
+    this.lines.push({ who, x });
+    if (this.lines.length > 60) this.lines.shift();
+    this.quietAt = Date.now();
+  }
+  /** 새 그림이 시작됐다(방에 알린 뒤) · second = 도담 차례일 때 바꿀 수 있는 다른 제시어 */
+  begin(r: DrawRound, second: Parameters<typeof botPickWord>[2]): void {
+    const now = Date.now();
+    this.job?.cancel();
+    this.turn += 1;
+    this.r = r;
+    this.second = second;
+    this.calls = this.answered = 0;
+    this.got = false;
+    this.nextAt = now;
+    this.seen = '';
+    this.seenAt = this.quietAt = now;
+    this.misses = [];
+    this.out = [];
+    this.outAt = 0;
+    this.emptyAt = this.aloneAt = null;
+    this.pen = null;
+    if (r.drawer !== BOT_ID) return;
+    const turn = this.turn, room = this.room;
+    this.pen = new Pen(`b${turn}`, () => this.here(turn, r.rerolls), {
+      stroke: (id, color, width, pts) => drawStroke(room, BOT_ID, { id, color, width, pts, round: r.no }) === 'ok',
+      undo: () => drawUndo(room, BOT_ID),
+      clear: () => drawClear(room, BOT_ID),
+      seeds: (outline) => paintSeeds(r.strokes, outline),
+      fill: (id, x, y, color) => drawFill(room, BOT_ID, { id, x, y, color }),
+    });
+    const words = [{ word: r.keyword, topic: r.nameKo }, ...(second ? [{ word: second.item.label, topic: second.set.nameKo }] : [])];
+    this.call(startLook(room, this.take(), words));
+  }
+  /** 그림이 끝났다(공개) */
+  close(r: DrawRound): void {
+    const solver = r.solved[0]?.accountId;
+    const who = r.botSolvedMs !== undefined ? BOT_NAME : solver ? (this.room.players.get(solver)?.nickname ?? '') : '';
+    this.hear('', `${who ? `${who} 정답` : r.gaveUp ? '포기' : '시간 끝'}. 답은 "${r.keyword}"`);
+    this.job?.cancel();
+    this.out = [];
+    // 끝나기 전에 긋던 선의 남은 점(DRAW.TAIL_MS)까지 받은 뒤에 남긴다
+    const answered = this.answered;
+    setTimeout(() => this.save(r, true, null, answered), DRAW.TAIL_MS + 200).unref?.();
+  }
+  /** 판이 끝났다 · 방이 닫혔다 — 하던 일을 거둔다(혼자 하기의 한마디는 결과가 떠 있는 동안 따로 간다) */
+  end(why = '판 끝'): void {
+    if (this.ended) return;
+    if (this.r?.phase === 'draw') this.save(this.r, false, why, this.answered);
+    this.ended = true;
+    this.alive = false;
+    this.job?.cancel();
+    if (!this.picking) this.shut();
+  }
+  private shut(): void {
+    try {
+      this.mind.close();
+    } catch (err) {
+      logErr('[bot] ★ 머리를 닫다 오류:', err);
+    }
+  }
+  /** 0.1초마다(engine checkDraw — 그리는 중) */
+  tick(now: number): void {
+    const r = this.r, room = this.room;
+    if (r && !this.alive && !this.got && r.drawer === BOT_ID && this.here(this.turn, r.rerolls)) return this.fold(r, '머리가 멎음');
+    if (!this.alive || !r || !this.same(this.turn, r.rerolls)) return;
+    while (this.out.length && this.out[0]!.at <= now) {
+      const { a } = this.out.shift()!;
+      this.speak(a, r);
+      if (r.phase !== 'draw') return;
+    }
+    const mine = r.drawer === BOT_ID;
+    if (mine) {
+      if (!this.got && (now >= r.phaseStartedAt + BOT_PLAY.FIRST_MS || this.job?.over)) return this.fold(r, this.job?.over ? '그림을 못 받음' : '첫 획이 늦음');
+      // 아무도 안 보는 방에서 계속 그리지 않는다(새로고침 몇 초는 기다린다)
+      const someone = [...room.players.values()].some((p) => p.connected);
+      this.emptyAt = someone ? null : (this.emptyAt ?? now);
+      if (this.emptyAt !== null && now - this.emptyAt >= BOT_PLAY.EMPTY_MS) {
+        r.phaseEndsAt = now;
+        return;
+      }
+    } else if (r.botNoticed) {
+      this.aloneAt = botCanAloneSolve(room, r) ? (this.aloneAt ?? now) : null;
+      if (this.aloneAt !== null && now - this.aloneAt >= BOT_PLAY.ALONE_MS) return void botNotice(room, r);
+    }
+    if ((this.job && !this.job.over) || now < this.nextAt || this.calls >= BOT_PLAY.CALLS) return;
+    if (mine) {
+      const idle = this.pen?.idleSince;
+      if (this.lines.length || (idle && now - Math.max(idle, this.quietAt) >= BOT_PLAY.IDLE_MS)) {
+        this.quietAt = now;
+        this.call(moreLook(room, this.take(), this.pen!));
+      }
+      return;
+    }
+    const sig = `${r.pointsIn}:${r.strokes.length}:${r.undone.size}:${Object.keys(r.hints).length}`;
+    if (this.lines.length || (!r.botNoticed && sig !== this.seen && r.strokes.length > 0 && now - this.seenAt >= BOT_PLAY.LOOK_MS)) {
+      this.seen = sig;
+      this.seenAt = now;
+      this.call(guessLook(room, this.take(), this.misses));
+    }
+  }
+
+  // ── 머리 부르기 ────────────────────────────────────────────────────────────
+  private take(): BotLine[] {
+    return this.lines.splice(0);
+  }
+  private call(look: Parameters<BotMind['think']>[0]): void {
+    const turn = this.turn, r = this.r!, rerolls = r.rerolls;
+    let talk = 0;
+    this.calls += 1;
+    this.job = think(this.mind, look, {
+      valid: () => this.same(turn, rerolls),
+      timeoutMs: BOT_PLAY.THINK_MS,
+      onAct: (a) => {
+        if (a.t === 'say' || a.t === 'guess') {
+          if ((talk += 1) > BOT_PLAY.TALK) return;
+          const now = Date.now(), at = Math.max(now, this.outAt);
+          this.outAt = at + BOT_PLAY.TALK_MS;
+          if (at > now) this.out.push({ a, at });
+          else this.speak(a, r);
+        } else if (r.drawer === BOT_ID) this.paint(a, r, look.kind === 'draw.start');
+      },
+      onEnd: (why) => this.after(why),
+    });
+  }
+  private after(why: ThinkEnd): void {
+    if (why === 'stale') return; // 지난 차례의 것 — 새 차례를 늦추지 않는다
+    this.nextAt = Date.now() + (why === 'ok' ? BOT_PLAY.GAP_MS : BOT_PLAY.RETRY_MS);
+    if (why === 'ok') {
+      this.fails = 0;
+      this.answered += 1;
+    } else {
+      logLine('bot', '머리가 답하지 못함', { room: this.room.id, why });
+      if ((this.fails += 1) >= BOT_PLAY.FAILS) this.die('연달아 실패');
+    }
+  }
+  private fold(r: DrawRound, why: string): void {
+    this.save(r, false, why, this.answered);
+    this.job?.cancel();
+    this.folds += 1;
+    if (this.folds >= BOT_PLAY.FOLDS) this.die(why);
+    botFold(this.room, r);
+  }
+  /** 이 판에서는 더 못 움직인다 */
+  private die(why: string): void {
+    if (!this.alive) return;
+    this.alive = false;
+    logLine('bot', '이 판에서 멈춤', { room: this.room.id, why });
+    this.job?.cancel();
+    if (this.room.players.size > 1) broadcastSystem(this.room, `${BOT_NAME}이 더 움직이지 못해요. 남은 그림은 사람끼리 이어 가요.`);
+  }
+
+  // ── 행동 옮기기 ────────────────────────────────────────────────────────────
+  private paint(a: BotAct, r: DrawRound, first: boolean): void {
+    const pen = this.pen;
+    if (!pen) return;
+    if (a.t === 'word') {
+      if (this.got) return;
+      if (a.use === 2 && this.second) {
+        botPickWord(this.room, r, this.second);
+        this.second = null;
+      }
+      pen.tune({ shake: between(a.shake, 0.3, 3, 1), speed: between(a.speed, 0.5, 1.6, 1), skill: between(a.skill, 0, 10, 5) });
+    } else if (a.t === 'draw') {
+      const s = cleanShape(a);
+      if (!s) return;
+      if (this.wipe) {
+        this.wipe = false;
+        pen.clear();
+      }
+      if (!first) s.live = 1;
+      this.got = true;
+      this.folds = 0;
+      pen.add(s);
+    } else if (a.t === 'next' || a.t === 'skip') pen.move(String(a.n ?? '').slice(0, 20), a.t);
+    else if (a.t === 'clear') this.wipe = this.got; // 새 모양이 하나라도 와야 지운다
+    else if (a.t === 'hint' && isDrawHintKind(a.kind)) drawHint(this.room, BOT_ID, a.kind);
+  }
+  private wipe = false;
+
+  private post(x: string, kind: ChatKind): void {
+    const b = this.room.bot;
+    noteBotChat(chatContext(this.room), x, kind);
+    if (b && kind === 'chat') postChat(this.room, { accountId: BOT_ID, nickname: b.name, colorIndex: b.colorIndex }, x);
+  }
+  private speak(a: BotAct, r: DrawRound): void {
+    const x = tidy(a.x);
+    if (!x) return;
+    // 초성을 그대로 읊는 것도 답이다(두 글자부터)
+    const cho = drawInitials(r.keyword).replace(/\s/g, '');
+    const spells = cho.length >= 2 && x.replace(/\s/g, '').includes(cho);
+    const block = () => {
+      this.post(x, 'reject');
+      this.lines.push({ who: '', x, blocked: true });
+    };
+    if (r.drawer === BOT_ID) {
+      if (a.t !== 'say') return;
+      if (spells || !drawChatGate(this.room, BOT_ID, x).ok) block();
+      else this.post(x, 'chat');
+      return;
+    }
+    if (r.botNoticed) {
+      if (a.t !== 'say') return;
+      if (spells || drawMentions(x, r) || drawLengthHint(x)) block();
+      else this.post(x, 'chat');
+      return;
+    }
+    if (drawMentions(x, r)) {
+      noteBotChat(chatContext(this.room), x, 'answer');
+      botNotice(this.room, r);
+      return;
+    }
+    if (a.t === 'guess') {
+      const n = normalizeAnswer(x);
+      if (!n || this.misses.some((m) => normalizeAnswer(m) === n)) return;
+      this.misses.push(x);
+    }
+    this.post(x, 'chat');
+  }
+
+  // ── 판 끝 ──────────────────────────────────────────────────────────────────
+  private rated = false;
+  private picking = false;
+  /** 마지막 그림이 공개된 동안(늦은 선까지 온 뒤) — 그림왕 한 표 / 혼자 하기의 한마디를 미리 묻는다. 사람의 투표를 늦추지 않는다 */
+  rate(run: DrawRun): void {
+    if (this.rated || !this.alive) return;
+    this.rated = true;
+    const solo = this.room.players.size === 1;
+    const look = rateLook(solo ? 'draw.pick' : 'draw.king', run.gallery);
+    if (!look.drawings.length) return;
+    const game = this.room.game, ok = (no: unknown): no is number => look.drawings.some((d) => d.no === no);
+    const inRoom = () => getRoom(this.room.id) === this.room && this.room.game === game;
+    if (!solo) {
+      think(this.mind, look, { valid: () => inRoom() && this.room.state === 'DRAW', timeoutMs: BOT_PLAY.THINK_MS, onAct: (a) => a.t === 'vote' && ok(a.no) && (this.vote = { no: a.no }) });
+      return;
+    }
+    this.picking = true;
+    let done = false;
+    const give = (p: { no: number; keyword: string; ops: DrawRun['gallery'][number]['ops']; text: string } | null) => {
+      if (done) return;
+      done = true;
+      this.pick = p;
+      const res = this.room.result;
+      if (res?.solo && res.gameId === game?.gameId) {
+        res.solo.pick = p;
+        emitRoom(this.room, 'game.botPick', { gameId: res.gameId, pick: p });
+      }
+    };
+    think(this.mind, look, {
+      valid: inRoom,
+      timeoutMs: BOT_PLAY.PICK_MS,
+      onAct: (a) => {
+        const text = tidy(a.x).slice(0, 80);
+        const g = a.t === 'pick' && text && ok(a.no) ? run.gallery.find((x) => x.no === a.no) : undefined;
+        if (g) give({ no: g.no, keyword: g.keyword, ops: g.ops, text });
+      },
+      onEnd: () => {
+        give(null);
+        this.picking = false;
+        if (this.ended) this.shut();
+      },
+    });
+  }
+  /** undefined = 아직 고르는 중 · null = 없음 */
+  pick: import('../rooms/types.js').BotPick | null | undefined = undefined;
+  /** 혼자 하기 결과에 담을 한마디 칸 — 'wait' 이면 뒤에 game.botPick 으로 온다 */
+  pickNow(): import('../rooms/types.js').BotPick | 'wait' | null {
+    return this.pick !== undefined ? this.pick : this.picking ? 'wait' : null;
+  }
+  /** 그림왕 도담의 표(아직이면 null = 기권) */
+  voteNow(): number | null {
+    return this.vote?.no ?? null;
+  }
+
+  /** 그림 하나의 자취 — 실제로 했나 · 마지막 그림(도담이 있는 판만 · 90일) */
+  private save(r: DrawRound, played: boolean, why: string | null, answers: number): void {
+    const gameId = this.gameId;
+    if (!gameId || r.botSaved) return;
+    r.botSaved = true;
+    let ops: string | null = null;
+    for (const grid of [DRAW.KING_GRID, DRAW.KING_GRID / 2]) {
+      const s = JSON.stringify({ grid, ops: drawThumb(r.strokes, grid) });
+      if (s.length <= BOT_PLAY.SAVE_MAX) {
+        ops = r.strokes.length ? s : null;
+        break;
+      }
+    }
+    void insertBotRound({ gameId, turn: r.turn, round: r.no, drew: r.drawer === BOT_ID, played, why, keyword: r.keyword, noticedMs: r.botNoticed ?? null, solvedMs: r.botSolvedMs ?? null, answers, ops }).catch((err) => logErr('[draw] ★ 도담 그림 기록 실패:', err));
+  }
+}

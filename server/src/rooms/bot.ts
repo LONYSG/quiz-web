@@ -10,6 +10,7 @@
 // =============================================================================
 
 import { BOT_CALL, BOT_NAME, botHostOk, botModeOk, type BotRefuse, type BotRoomView } from '@quiz/shared';
+import { botBrain } from '../bot/brain.js';
 import { botSettings, onBotSettingsChanged } from '../bot/settings.js';
 import { emitToPlayer } from './emit.js';
 import { allRooms, pickColorIndex, roomFull } from './registry.js';
@@ -19,6 +20,8 @@ import { logLine } from '../log.js';
 
 /** 이 계정이 이 방의 방장으로서 봇을 부를 수 있나(설정 · 지인 · 손님) */
 function hostOk(room: Room, accountId: string): boolean {
+  // ★ R179 — 머리가 없으면(지금의 실 서버) 관리 페이지에서 켜도 부를 수 없다
+  if (!botBrain()) return false;
   const p = room.players.get(accountId);
   if (!p || room.hostAccountId !== accountId) return false;
   return botHostOk(botSettings(), { accountId, isFriend: p.isFriend === true, isGuest: p.isGuest === true });

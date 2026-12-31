@@ -118,6 +118,13 @@ export interface DrawKingView {
   myVote?: number | null;
   canVote: boolean;
 }
+/** ★★★ R179 — 혼자 하기 결과에서 도담이 꼽은 내 그림과 한마디 */
+export interface BotPickView {
+  no: number;
+  keyword: string;
+  ops: import('@quiz/shared').DrawThumbOp[];
+  text: string;
+}
 export interface DrawKingResult {
   accountId: string;
   nickname: string;
@@ -167,6 +174,10 @@ export interface DrawView {
   rerolls?: number;
   /** ★★★ R139 2-C — 그림왕 투표(phase king 일 때만) */
   king?: DrawKingView | null;
+  /** ★★★ R179 — 도담이 있는 판만: 알아챘나 · 도담이 맞혀 끝났나 · 접은 차례 수 */
+  botNoticed?: boolean;
+  botSolved?: boolean;
+  folds?: number;
 }
 
 /** ★★★ R082 — 라이어 판 보기(서버 liar/engine.ts LiarView 와 같은 꼴 · 사람마다 다름) */
@@ -391,6 +402,8 @@ export interface GameResultView {
   /** ★★★ R057 — 미니게임만 판이면 'minigame'(점수 = 순위 점수 합) */
   /** ★★★ R139 2-C — 캐치마인드 그림왕(없으면 null) */
   drawKing?: DrawKingResult | null;
+  /** ★★★ R179 — 도담과 둘이 한 판(순위 없음) · pick 'wait' = 도담이 고르는 중(game.botPick 으로 온다) */
+  solo?: { mine: number; bot: number; done: number; pick: BotPickView | 'wait' | null };
   mode?: 'quiz' | 'minigame' | 'liar' | 'draw' | 'song';
   minigameSeries?: { done: number; total: number } | null;
   /** ★★★ R079 — 팀전 판의 팀 점수 · 승패 · 보너스(D-335) */
@@ -1058,6 +1071,10 @@ export function useRoom(socket: Socket | null): RoomHook {
     socket.on('room.accessUpdated', onAccess);
     const onBot = (bot: BotRoomView | null) => setSnapshot((prev) => (prev ? { ...prev, bot } : prev));
     socket.on('room.bot', onBot);
+    // ★★★ R179 — 혼자 하기 결과의 도담 한마디(결과보다 늦게 온다)
+    const onBotPick = (p: { gameId: string | null; pick: BotPickView | null }) =>
+      setSnapshot((prev) => (prev?.result?.solo && prev.result.gameId === p.gameId ? { ...prev, result: { ...prev.result, solo: { ...prev.result.solo, pick: p.pick } } } : prev));
+    socket.on('game.botPick', onBotPick);
     socket.on('lobby.experienceRates', onExperienceRates);
     socket.on('game.countdownStarted', onCountdownStarted);
     socket.on('game.countdownCancelled', onCountdownCancelled);
@@ -1069,6 +1086,7 @@ export function useRoom(socket: Socket | null): RoomHook {
       socket.off('room.state', onState);
       socket.off('room.accessUpdated', onAccess);
       socket.off('room.bot', onBot);
+      socket.off('game.botPick', onBotPick);
       socket.off('question.started', onQuestionStarted);
       socket.off('question.experiencedUpdated', onExperiencedUpdated);
       socket.off('question.hint', onHint);

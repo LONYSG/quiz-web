@@ -18,6 +18,8 @@ const reg = await import('./registry.js');
 const bot = await import('./bot.js');
 const set = await import('../bot/settings.js');
 const { transferHost } = await import('./host.js');
+const { setBotBrain } = await import('../bot/brain.js');
+const { fakeBrain } = await import('../bot/fake.js');
 const { buildSnapshot } = await import('./snapshot.js');
 const { listItemOf } = await import('../gongbang/index.js');
 
@@ -36,6 +38,7 @@ function room(n = 2, max?: number): any {
 beforeEach(() => {
   reg.resetRegistryForTest();
   set.setBotSettingsForTest({ open: 'friends' });
+  setBotBrain(fakeBrain); // ★ R179 — 머리가 있어야 부를 수 있다
   sent.length = 0;
   lines.length = 0;
   query.mockReset();
@@ -56,6 +59,7 @@ describe('넣기', () => {
     ['방장 아님', 'not_host', () => '2'],
     ['지인 아님', 'closed', (r) => { r.players.get('1').isFriend = false; }],
     ['손님', 'closed', (r) => { r.players.get('1').isGuest = true; }],
+    ['머리 없음(켜져 있어도)', 'closed', () => setBotBrain(null)],
     ['꺼짐', 'closed', () => set.setBotSettingsForTest({ open: 'off' })],
     ['나만인데 다른 계정', 'closed', () => set.setBotSettingsForTest({ open: 'owner', ownerId: '99' })],
     ['다른 방식', 'mode', (r) => { r.settings.mode = 'quiz'; }],
