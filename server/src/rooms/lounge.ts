@@ -25,7 +25,7 @@ import type { Room } from './types.js';
 
 export const LOUNGE = {
   /** 게임을 시작하지 않고 로비에서 쓸 수 있는 달러(방장 계정마다) · 이만큼 다시 차는 시간 */
-  USD: Number(process.env.BOT_LOUNGE_USD ?? 0.15),
+  USD: Number(process.env.BOT_LOUNGE_USD ?? 0.2),
   REFILL_MS: 60 * 60_000,
   WAKE: 0.2,
   THINK_MS: 15_000,

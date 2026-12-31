@@ -133,6 +133,34 @@ describe('언제 부르나', () => {
     expect(looks.at(-1)).toMatchObject({ kind: 'draw.table', word: g.cur.keyword, king: false });
     expect(said(r)).toEqual(['아깝다']);
   });
+  it('★ R185 — 공개 끝에 온 말의 답은 다음 그림이 열려도 나간다 · 다음이 도담 차례여도', async () => {
+    const first = say;
+    say = async (look, act) => { if (look.kind === 'draw.table') { await sleep(2_500); act({ t: 'say', to: '사람2', x: '난 몰랐어' }); } else if (look.kind === 'draw.start') { await sleep(6_000); return first(look, act); } };
+    hear = () => ({ me: [1] });
+    const r = game();
+    const g = start(r, '1');
+    draw.drawTestNextDrawer(r, BOT_ID);
+    await run(r, 500);
+    g.cur.phaseEndsAt = Date.now();
+    await run(r, 3_500);
+    expect(g.cur.phase).toBe('reveal');
+    g.bot.hear('사람2', '도담아 넌 뭔지 알았어?');
+    await run(r, 1_800);
+    expect([g.cur.phase, g.cur.drawer]).toEqual(['draw', BOT_ID]);
+    await run(r, 2_200);
+    expect(said(r)).toEqual(['난 몰랐어']);
+    expect(looks.filter((l) => l.kind === 'draw.table')).toHaveLength(1);
+  });
+  it('★ R185 — 방금 한 말에 든 답을 또 찍지 않는다', async () => {
+    say = (look, act) => { if (look.call?.mail.length) { act({ t: 'say', to: '사람2', x: '갈비! 침 고였어' }); act({ t: 'guess', x: '갈비' }); } };
+    hear = () => ({ me: [1] });
+    const r = game();
+    const g = start(r, '1');
+    draw.drawStroke(r, '1', line());
+    g.bot.hear('사람2', '도담아 뭐 같아');
+    await run(r, 3_000);
+    expect(said(r)).toEqual(['갈비! 침 고였어']);
+  });
   it('★ R185 — 그림을 보고 꺼내려던 혼잣말보다 온 말이 먼저다', async () => {
     let undone = 0;
     const open = brain.open;

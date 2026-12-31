@@ -137,7 +137,7 @@ export class DrawBot {
   private misses: string[] = [];
   private out: { a: BotAct; at: number; mail?: BotLine[] }[] = [];
   /** ★ R185 — 지금 부르고 있는 말: 왜 불렀나 · 답을 들은 사람 · 무엇이든 냈나 */
-  private now: { call: BotCall; told: Set<string>; did: boolean; t0: number } | null = null;
+  private now: { call: BotCall; told: Set<string>; did: boolean; t0: number; table: boolean } | null = null;
   private outAt = 0;
   private fails = 0;
   private folds = 0;
@@ -221,7 +221,8 @@ export class DrawBot {
   /** 새 그림이 시작됐다(방에 알린 뒤) · second = 도담 차례일 때 바꿀 수 있는 다른 제시어 */
   begin(r: DrawRound, second: Parameters<typeof botPickWord>[2]): void {
     const now = Date.now();
-    this.stopJobs();
+    // ★ R185 — 공개 중에 온 말의 답은 다음 그림이 열려도 산다(이미 모두가 아는 답 얘기다 · 거두면 처음부터 다시 기다린다)
+    this.stopJobs(this.now?.table === true && this.now.call.mail.length > 0);
     this.turn += 1;
     this.r = r;
     this.second = second;
@@ -289,8 +290,8 @@ export class DrawBot {
   private dropOut(): void {
     for (const o of this.out.splice(0)) if (o.mail) this.ear?.back(o.mail);
   }
-  private stopJobs(): void {
-    this.job?.cancel();
+  private stopJobs(keepTalk = false): void {
+    if (!keepTalk) this.job?.cancel();
     this.sketch?.cancel();
     this.eye?.cancel();
   }
@@ -445,7 +446,7 @@ export class DrawBot {
   }
   private talk(look: Parameters<BotMind['think']>[0], call: BotCall, r: DrawRound): void {
     const names = new Set(call.mail.map((l) => l.who)), max = Math.min(3, Math.max(1, names.size + call.room.length));
-    const work: NonNullable<DrawBot['now']> = { call, told: new Set<string>(), did: false, t0: Date.now() }, knew = r.botNoticed !== undefined;
+    const work: NonNullable<DrawBot['now']> = { call, told: new Set<string>(), did: false, t0: Date.now(), table: look.kind === 'draw.table' }, knew = r.botNoticed !== undefined;
     const mute = call.why === 'look' && call.spokeAgo !== null && call.spokeAgo < BOT_PLAY.MUTE_MS;
     let says = 0;
     this.now = work;
@@ -503,7 +504,7 @@ export class DrawBot {
   }
   private run1(look: Parameters<BotMind['think']>[0], onEnd: (why: ThinkEnd) => void, onAct?: (a: BotAct) => void): ThinkJob {
     const turn = this.turn, r = this.r!, rerolls = r.rerolls;
-    const table = look.kind === 'draw.table', valid = table ? () => this.alive && !this.ended && this.turn === turn && this.room.state === 'DRAW' && this.run?.cur === r && getRoom(this.room.id) === this.room : () => this.same(turn, rerolls);
+    const table = look.kind === 'draw.table', valid = table ? () => this.alive && !this.ended && this.room.state === 'DRAW' && this.run?.bot === this && getRoom(this.room.id) === this.room : () => this.same(turn, rerolls);
     return think(this.mind, look, {
       valid,
       timeoutMs: look.kind === 'draw.start' ? BOT_PLAY.THINK_MS : BOT_PLAY.TALK_THINK_MS,
@@ -588,6 +589,7 @@ export class DrawBot {
   private wipe = false;
   /** 지금 내보내는 말이 답하는 물음(재기용) */
   private replying: BotLine[] = [];
+  private lastSay = { x: '', at: 0 };
 
   private post(x: string, kind: ChatKind): void {
     const b = this.room.bot;
@@ -600,12 +602,15 @@ export class DrawBot {
     postChat(this.room, { accountId: BOT_ID, nickname: b.name, colorIndex: b.colorIndex }, x);
     if (!this.ear) return;
     this.ear.spokeAt = Date.now();
+    this.lastSay = { x, at: Date.now() };
     this.said += ` ${x}`;
     this.add({ who: BOT_NAME, x, own: true });
   }
   private speak(a: BotAct, r: DrawRound, mail: BotLine[] = []): void {
     const x = tidy(a.x);
     if (!x) return;
+    // 공개 중에 부른 답이 다음 그림에서 닿았다 → 지금 그림의 규칙으로 본다
+    if (r.phase !== 'draw' && this.r && this.r !== r) r = this.r;
     this.replying = mail;
     // 초성을 그대로 읊는 것도 답이다(두 글자부터)
     const cho = drawInitials(r.keyword).replace(/\s/g, '');
@@ -646,6 +651,8 @@ export class DrawBot {
       const n = normalizeAnswer(x);
       if (!n || this.misses.some((m) => normalizeAnswer(m) === n)) return;
       this.misses.push(x);
+      // ★ R185 — 방금 한 말에 이미 든 답이면 또 치지 않는다(맞았으면 그 말에서 알아챘다)
+      if (Date.now() - this.lastSay.at < 3_000 && normalizeAnswer(this.lastSay.x).includes(n)) return;
     }
     this.post(x, 'chat');
   }
