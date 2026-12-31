@@ -56,7 +56,7 @@ it('앉자마자 한 번 인사한다 — 앞서 나눈 말과 방에 보이는 
   await go(2_000);
   expect(chat).toEqual(['사람1: 오늘 뭐 하지', '도담: 나 왔다']);
   expect(notes[0]).toBe('사람1: 오늘 뭐 하지');
-  expect(looks[0].scene).toBe('로비 · 고른 게임 캐치마인드 5문제 · 방에 있는 사람 사람0, 사람1 · 방장 사람0');
+  expect(looks[0].scene).toBe('로비 · 고른 게임 캐치마인드 5문제 · 방 이름 "방" · 방에 있는 사람 사람0, 사람1 · 방장 사람0');
   await go(30_000);
   expect(looks).toHaveLength(1); // 조용한 로비는 부르지 않는다
 });

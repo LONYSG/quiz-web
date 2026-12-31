@@ -531,6 +531,7 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 
 - `point_spends.reason` 'liar-bot'. `game_settings` 'bot' 에 `liar { open, price, priceUnit, orderPrice, voice }`(없으면 꺼짐 · voice 가 없으면 A).
 - ★ R184 `bot_usage.kind` 의 라이어 갈래: 라이어 채팅 · 듣기 · 설명 · 표 · 변론 · 추측 · 결과 · 주문 · 말수(그림 쪽 이름과 안 겹친다).
+- ★ R185 로비 갈래: `로비 인사` · `로비 말` · `로비 듣기` · `로비 말수`(game_id 는 NULL — 문제당 어림값에 안 섞인다). 마이그레이션 없음. 로비 지갑은 메모리에만(서버를 다시 켜면 가득).
 - ★ R184 남는 자리: 받은 낱말 · 답은 **게임 기록**(`liar_rounds` · `bot_liar_rounds.memory` · 채팅 기록의 거절 줄 — 사람과 같음)에만. **AI 진단**(서버 로그 · 검사 서버의 trace · `bot_usage`)에는 갈래 · 숫자 · 오류 종류만.
 
 ## ★★★ 도담이 있는 캐치마인드 판 (R179 / 0056)

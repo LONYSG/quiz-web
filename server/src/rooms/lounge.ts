@@ -9,7 +9,7 @@
 // =============================================================================
 import { BOT_ID } from '@quiz/shared';
 import { botBrain, type BotAct, type BotLine, type BotMind } from '../bot/brain.js';
-import { safeName } from '../bot/card.js';
+import { safe, safeName } from '../bot/card.js';
 import { answeredBy, Ear } from '../bot/ear.js';
 import type { LoungeLook } from '../bot/loungeMind.js';
 import { botSettings } from '../bot/settings.js';
@@ -305,7 +305,7 @@ export class Lounge {
   /** 지금 화면에 보이는 것 */
   private scene(): string {
     const { room } = this, s = room.settings, name = (id: string) => safeName(this.people.get(id) ?? '나간 사람');
-    const game = s.mode === 'liar' ? `라이어 게임(${s.liarMode === 'fool' ? '바보형' : '기본형'})` : '캐치마인드', who = `방에 있는 사람 ${[...this.people.keys()].map(name).join(', ')} · 방장 ${name(room.hostAccountId)}`;
+    const game = s.mode === 'liar' ? `라이어 게임(${s.liarMode === 'fool' ? '바보형' : '기본형'})` : '캐치마인드', who = `방 이름 "${safe(room.title)}" · 방에 있는 사람 ${[...this.people.keys()].map(name).join(', ')} · 방장 ${name(room.hostAccountId)}`;
     if (room.state === 'GAME_RESULT' && room.result) {
       const r = room.result, solo = r.solo, king = r.drawKing;
       return `결과 화면 · 방금 ${game}이 끝났다 · 점수 ${r.ranking.map((x) => `${safeName(x.nickname)} ${x.score}`).join(', ')}${r.bot ? `, 도담 ${r.bot.score}` : ''}${solo ? `, 도담이 맞힌 그림 ${solo.bot}` : ''}${king ? ' · 그림왕도 뽑았다' : ''} · ${who}`;
