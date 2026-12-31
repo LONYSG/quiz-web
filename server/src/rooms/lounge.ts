@@ -10,7 +10,7 @@
 import { BOT_ID } from '@quiz/shared';
 import { botBrain, type BotAct, type BotLine, type BotMind } from '../bot/brain.js';
 import { safe, safeName } from '../bot/card.js';
-import { answeredBy, Ear } from '../bot/ear.js';
+import { answeredAll, Ear } from '../bot/ear.js';
 import type { LoungeLook } from '../bot/loungeMind.js';
 import { botSettings } from '../bot/settings.js';
 import { think, type ThinkEnd, type ThinkJob } from '../bot/think.js';
@@ -73,6 +73,8 @@ interface Work {
   none: boolean;
   told: Set<string>;
   did: string[];
+  /** ★ R186 — 얘기가 넘어가 한 번 거두고 다시 생각한 것 */
+  second: boolean;
 }
 
 export class Lounge {
@@ -92,6 +94,7 @@ export class Lounge {
   private dry = false;
   private games = 0;
   private closed = false;
+  private relook = false;
 
   constructor(
     private room: Room,
@@ -209,12 +212,13 @@ export class Lounge {
       if (f.ear) ear.note(f.l);
     }
     ear.mail.push(...this.left.splice(0));
-    ear.tick(now, { word: null, drawer: '', scene: `[${this.scene()}]` });
+    ear.tick(now, { word: null, drawer: '', scene: `[${this.scene()}]`, answering: this.work && !this.work.none ? this.unanswered(this.work) : [] });
     if (!this.step(now) || now < this.nextAt) return;
     if (!this.greeted) {
       this.greeted = true;
       return this.start('lounge.greet', { ...NO_CALL, mail: ear.takeMail() }, now);
     }
+    if (this.relook && !ear.mail.length && ear.unheard !== null && now - ear.unheard < LOUNGE.HOLD_MS) return;
     if (ear.wants(now)) {
       const { again: _again, ...call } = ear.take(now);
       this.start('lounge.talk', call, now);
@@ -235,6 +239,21 @@ export class Lounge {
       return true;
     }
     while (w.out.length && w.out[0]!.at <= now) {
+      // ★ R186 — 온 말의 답이 아닌 말은 지금도 할 말인지 다시 본다(라이어의 손발과 같은 길)
+      if (w.kind === 'lounge.talk' && !answeredAll(w.out[0]!.a.to, w.call.mail, safeName).length && ear.movedOn(w.t0)) {
+        if (own && !w.did.length) {
+          this.withdraw(w);
+          if (!w.second) {
+            ear.release(w.call.room);
+            if (w.call.heart !== null) ear.heart ??= w.call.heart;
+            this.relook = w.call.room.length > 0 || w.call.heart !== null;
+          }
+          return true;
+        }
+        this.mind?.note?.({ who: '', x: String(w.out.shift()!.a.x), dropped: true });
+        trace(this.room.id, 'skip', { why: w.kind });
+        continue;
+      }
       // 혼잣말은 방금 온 말을 듣고 나서
       if (own && w.kind === 'lounge.talk' && !w.did.length && ear.unheard !== null && now - ear.unheard < LOUNGE.HOLD_MS) return false;
       this.say(w, w.out.shift()!.a, now);
@@ -253,7 +272,8 @@ export class Lounge {
     trace(this.room.id, 'drop', { why: w.kind });
   }
   private start(kind: LoungeLook['kind'], call: LiarCall, now: number): void {
-    const w: Work = { kind, call, job: null, t0: now, out: [], typedAt: 0, ended: false, none: false, told: new Set(), did: [] };
+    const w: Work = { kind, call, job: null, t0: now, out: [], typedAt: 0, ended: false, none: false, told: new Set(), did: [], second: this.relook };
+    this.relook = false;
     this.work = w;
     const show = (l: BotLine[]) => l.map((x) => `${x.who}: ${x.x}`);
     trace(this.room.id, 'call', { why: kind, mail: show(call.mail), room: show(call.room), play: show(call.play), heart: call.heart !== null });
@@ -281,12 +301,15 @@ export class Lounge {
     if (this.ear) this.ear.spokeAt = now;
     w.did.push(`너는 방금 이렇게 말했다: ${x}`);
     trace(this.room.id, 'said', { why: w.kind, ms: now - w.t0, to: a.to });
-    const who = answeredBy(a.to, w.call.mail, safeName);
-    if (!who || w.told.has(who)) return;
-    w.told.add(who);
-    const mine = w.call.mail.filter((l) => safeName(l.who) === who);
-    this.ear?.answered(mine, w.t0);
-    trace(this.room.id, 'replied', { to: who, x: mine.map((l) => l.x), ms: now - (mine.at(-1)!.at ?? now) });
+    const all = answeredAll(a.to, w.call.mail, safeName);
+    if (!all.length && typeof a.to === 'string' && ![...w.call.room, ...w.call.play].some((l) => safeName(l.who) === safeName(a.to as string))) this.ear?.addressed(safeName(a.to), w.t0, safeName);
+    for (const who of all) {
+      if (w.told.has(who)) continue;
+      w.told.add(who);
+      const mine = w.call.mail.filter((l) => safeName(l.who) === who);
+      this.ear?.answered(mine, w.t0);
+      trace(this.room.id, 'replied', { to: who, x: mine.map((l) => l.x), ms: now - (mine.at(-1)!.at ?? now) });
+    }
   }
   private over(w: Work, why: ThinkEnd): void {
     if (this.work !== w) return;

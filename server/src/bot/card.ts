@@ -35,6 +35,13 @@ export const lines = (on: (j: BotAct) => void) => (line: string): void => {
 export const JOINED = ' / 로 이은 줄은 한 사람이 끊어 친 한 말이다. 앞에서 본 말이 뒤에 더 이어져 다시 오면 이어진 말 전체로 새로 가린다';
 /** ★ R185 — 이만큼 넘게 기다린 말은 얼마나 됐는지 붙인다(때를 놓친 답을 그대로 내지 않게) */
 export const agoOf = (l: { at?: number }, now = Date.now()): string => (l.at !== undefined && now - l.at >= 8_000 ? ` (${Math.round((now - l.at) / 1000)}초 전)` : '');
+/** ★ R186 — 방에 던진 말에 붙이는 것: 얼마나 됐고 그 뒤로 친구들 말이 몇 줄 지나갔나 */
+export const sinceOf = (l: { at?: number; passed?: number }, now = Date.now()): string => {
+  const s = [agoOf(l, now).slice(2, -1), l.passed ? `그 뒤로 친구들 말 ${l.passed}줄` : ''].filter(Boolean).join(' · ');
+  return s && ` (${s})`;
+};
+/** ★★ R186 — 듣기에 알린다: 도담이 지금 답하는 중인 말. 이것이 없으면 도담의 답이 뜨기 전에 이어 물은 말("아까 준한테 맞춘 거 아냐 그거")을 도담에게 한 말로 못 알아듣는다(같은 대화 32번에 4번 → 25번 · scripts/r186-ear.mjs) */
+export const answeringOf = (l: readonly { who: string; x: string }[] | undefined): string => (l?.length ? `\n<채팅>\n도담이 지금 답하고 있는 말 — ${l.map((x) => `${safeName(x.who)}: ${safe(x.x)}`).join(' / ')}\n</채팅>` : '');
 /** 속사정 목록에 붙이는 글자 */
 export const MARK = '가나다라마바';
 const CARD_MS = 9_000;

@@ -9,6 +9,9 @@
 //   ★ R185 — 화면이 바뀌어도 공개된 것(제시어 · 정체)이 그대로면 온 말에 하던 답은 산다. 공개가 갈리면 거두고 그 말은 새 화면에서 바로 다시 받는다.
 //     혼잣말(먼저 꺼낸 말 · 결과 한마디)은 아직 못 들은 말이 있으면 나가기 전에 잠깐 기다리고, 그것이 도담에게 온 말이면 그 답부터.
 //     한 번에 여러 사람 말을 받았으면 답을 못 들은 사람의 말만 다시 챙긴다.
+//   ★★★ R186 — 몰아 말하지 않게: 온 말의 답이 아닌 말(농담 · 방에 던진 말에 끼기 · 혼잣말)은 내보내기 직전에, 그 말을 쓰기 시작한 뒤로 친구가 말했는지 본다.
+//     말했으면 거두고 새 말까지 듣고 한 번만 다시 생각하게 한다(그 사이 할 말이 없어졌으면 머리가 none) · 두 번째에도 그러면 지나간 얘기다. 온 말의 답은 이 길을 안 탄다.
+//     부를 때 건네지 않은 사람에게 먼저 답했으면 그 사람의 앞선 물음도 답한 것이다(ear.addressed). 결과가 떴다고 따로 부르지 않는다 — 귀가 듣고 정한다(ear.stir).
 //     듣지 않는 머리(가짜 머리)는 R183 의 길 그대로다. 행동을 규칙에 대 보는 곳(act · put)은 둘이 같다.
 //   ★ 기록(trace)에 제시어 · 정체 · 표 · 답 · 막힌 글을 적지 않는다.
 //   ★ 방에 접속한 사람이 하나도 없으면 부르지 않는다. 시간 · 횟수는 LIAR_BOT 한 곳(돈이 새지 않게 막는 끝이지 행동을 정하는 규칙이 아니다).
@@ -16,7 +19,7 @@
 import { BOT_ID, BOT_NAME, LIAR, RULES } from '@quiz/shared';
 import { botBrain, type BotAct, type BotLine, type BotMind } from '../bot/brain.js';
 import { safeName } from '../bot/card.js';
-import { answeredBy, Ear } from '../bot/ear.js';
+import { answeredAll, Ear } from '../bot/ear.js';
 import { think, type ThinkEnd, type ThinkJob } from '../bot/think.js';
 import { trace } from '../bot/trace.js';
 import { chatContext, noteBotChat } from '../chatlog/log.js';
@@ -82,6 +85,8 @@ interface Work {
   did: string[];
   /** 단계의 행동을 받았다(한 번에 하나) */
   got: boolean;
+  /** ★ R186 — 얘기가 넘어가 한 번 거두고 다시 생각한 것 */
+  second: boolean;
 }
 /** 지금까지 공개된 것 — 이것이 달라지면 앞에서 쓴 말은 어색하다(0 아무것도 · 1 라이어가 누구인지 · 2 제시어까지) */
 const shown = (r: LiarRound): number => (['appeal', 'appealVote', 'reveal'].includes(r.phase) ? 2 : r.phase === 'guess' || (r.phase === 'verdict' && r.verdict?.kind !== 'alive') ? 1 : 0);
@@ -149,10 +154,11 @@ export class LiarBot implements PlayingBot {
   // 듣는 머리
   private ear: Ear | null = null;
   private work: Work | null = null;
-  /** 이 단계에서: 변론을 냈다 · 조용할 때 한 번 불렀다 · 결과 한마디를 불렀다 · 막힌 설명 수 */
+  /** 이 단계에서: 변론을 냈다 · 조용할 때 한 번 불렀다 · 막힌 설명 수 */
   private defended = false;
   private idled = false;
-  private cheered = false;
+  /** ★ R186 — 거둔 혼잣말을 다시 생각하게 할 차례 */
+  private relook = false;
   /** 이 단계에 들어서기 전의 공개 정도 */
   private open = 0;
   private blocked = 0;
@@ -470,14 +476,30 @@ export class LiarBot implements PlayingBot {
     if (w && !(w.kind === 'liar.talk' && w.r === r && open === this.open && !seat && !(this.mySay && v.phase === 'spotlight'))) this.withdraw(w);
     this.open = open;
     this.mySay = v.phase === 'describe' && v.turn === BOT_ID;
-    this.defended = this.idled = this.cheered = false;
+    this.defended = this.idled = this.relook = false;
     if (!(v.phase === 'describe' && v.turn === BOT_ID)) this.blocked = 0;
     const k = this.scene(v, Date.now()), l = newsOf(k);
     if (l) this.mind.note?.(l);
+    // 결과는 귀도 듣는다 — 낄지 말지는 평소처럼 귀가 정한다. 도담이 믿던 것이 뒤집혔으면 그 까닭을 바로 머리에(할 말이 없으면 none)
+    if (v.phase === 'reveal' && l) {
+      this.ear!.note(l);
+      const why = this.flipped(v);
+      if (why) this.ear!.heart = why;
+      else this.ear!.stir();
+    }
     if (v.phase === 'verdict' && v.verdict) this.add({ who: '', x: liarVerdictText(v.verdict, this.name), fact: true }, true);
     // 듣기에도 설명 원문을 준다(R185 — 글 A 도: 누구의 설명을 두고 하는 말인지 알아야 한다)
     const s = k.says.at(-1);
     if (v.phase === 'spotlight' && s) this.ear!.note({ who: '', x: `${k.seats[s.no - 1]?.name}의 설명: "${s.text}"` });
+  }
+  /** ★ R186 — 결과가 도담이 믿던 것(마지막으로 낸 표)을 뒤집었나 */
+  private flipped(v: LiarView): string | null {
+    if (!v.liar) return null;
+    if (v.liar === BOT_ID) return v.mode === 'fool' ? '너는 네가 라이어인 줄 몰랐는데, 라이어는 너였다' : null;
+    const m = this.mem?.mine.filter((x) => x.act === 'vote' || x.act === 'final').at(-1), liar = this.name(v.liar);
+    if (m?.act === 'vote') return m.name !== liar ? `네가 라이어로 보고 찍은 ${m.name}은(는) 라이어가 아니었다. 라이어는 ${liar}` : null;
+    if (m?.act !== 'final' || !v.accused || m.yes === (v.accused === v.liar)) return null;
+    return m.yes ? `네가 죽이자고 한 ${this.name(v.accused)}은(는) 라이어가 아니었다. 라이어는 ${liar}` : `네가 살리자고 한 ${this.name(v.accused)}이(가) 라이어였다`;
   }
   private mySay = false;
   private tickEar(ear: Ear, r: LiarRound, now: number): void {
@@ -494,8 +516,8 @@ export class LiarBot implements PlayingBot {
         if (v.phase !== 'discuss') return;
       }
     }
-    ear.tick(now, { word: null, drawer: '', scene: sceneFor(this.scene(v, now), this.mind.playful === true) });
     const w = this.work;
+    ear.tick(now, { word: null, drawer: '', scene: sceneFor(this.scene(v, now), this.mind.playful === true), answering: w && !w.none ? this.left(w) : [] });
     if (w) {
       // 변론을 여러 줄 내보내는 중에 질문이 왔다 — 남은 줄을 거두고 질문부터
       if (w.kind === 'liar.defense' && w.ended && w.said > 0 && w.out.length && ear.mail.length) {
@@ -515,14 +537,10 @@ export class LiarBot implements PlayingBot {
       this.asks += 1;
       return this.start(duty, v, r, now, { ...NO_CALL, mail: duty === 'liar.say' || duty === 'liar.guess' ? [] : ear.takeMail(), ...(this.blocked ? { blocked: true } : {}) });
     }
-    if (v.phase === 'reveal' && !this.cheered) {
-      // 기다리던 말이 있으면 결과 한마디와 따로 부르지 않는다(같은 얘기를 두 번 하지 않게) — 한 번에 건넨다
-      if (ear.unheard !== null && !ear.mail.length && now - v.phaseStartedAt < LIAR_BOT.HOLD_MS) return;
-      this.cheered = true;
-      return this.start('liar.reveal', v, r, now, { ...NO_CALL, mail: ear.takeMail() });
-    }
     // 내 설명 · 내 추측 자리에서는 채팅을 치지 않는다 · 2초짜리 알림(동점 · 결과)에서는 답이 늦으니 다음 단계에서
     if (duty === 'liar.say' || duty === 'liar.guess' || v.phase === 'assign' || v.phase === 'tie' || v.phase === 'verdict') return;
+    // 거둔 말은 그사이 온 말을 듣고 나서 다시 생각한다
+    if (this.relook && !ear.mail.length && ear.unheard !== null && now - ear.unheard < LIAR_BOT.HOLD_MS) return;
     if (ear.wants(now)) {
       const { mail, room, play, heart } = ear.take(now);
       return this.start('liar.talk', v, r, now, { mail, room, play, heart });
@@ -535,12 +553,13 @@ export class LiarBot implements PlayingBot {
   private start(kind: LiarAsk, v: LiarView, r: LiarRound, now: number, call: LiarCall): void {
     const end = v.phaseEndsAt - LIAR_BOT.EDGE_MS - now;
     const wait = kind === 'liar.say' ? between(LIAR_BOT.SAY_WAIT_MS) : kind === 'liar.vote' || kind === 'liar.final' || kind === 'liar.appealVote' ? between(LIAR_BOT.VOTE_WAIT_MS) : 0;
-    const w: Work = { kind, r, serial: r.serial, call, job: null, t0: now, wait: Math.max(0, Math.min(wait, end)), out: [], typedAt: 0, ended: false, none: false, said: 0, told: new Set(), did: [], got: false };
+    const w: Work = { kind, r, serial: r.serial, call, job: null, t0: now, wait: Math.max(0, Math.min(wait, end)), out: [], typedAt: 0, ended: false, none: false, said: 0, told: new Set(), did: [], got: false, second: this.relook };
+    this.relook = false;
     this.work = w;
     this.calls += 1;
     trace(this.room.id, 'call', { why: kind, phase: v.phase, round: r.no, mail: call.mail.map((l) => `${l.who}: ${l.x}`), toss: call.room.length, play: call.play.length, heart: call.heart !== null });
     // 채팅 줄은 머리가 note 로 받은 바로 그 줄이어야 "너에게 온 말"을 찾는다 → 화면만 복사해 얼린다
-    const look: LiarLook = { kind, now: freeze(structuredClone(this.scene(v, now))), lines: [], past: [], call };
+    const look: LiarLook = { kind, now: freeze(structuredClone(this.scene(v, now))), lines: [], past: [], call, talk: this.mem?.chat.slice() ?? [] };
     w.job = think(this.mind, look, {
       valid: () => this.work === w && this.same(r, this.serial),
       timeoutMs: LIAR_BOT.THINK_MS,
@@ -568,7 +587,9 @@ export class LiarBot implements PlayingBot {
     if (at <= now) this.deliver(w.r, now);
   }
   /** 누가 불러서가 아니라 스스로 꺼내는 말인가 */
-  private idle = (w: Work): boolean => !w.call.mail.length && (w.kind === 'liar.talk' || w.kind === 'liar.idle' || w.kind === 'liar.reveal');
+  private idle = (w: Work): boolean => !w.call.mail.length && (w.kind === 'liar.talk' || w.kind === 'liar.idle');
+  /** 온 말의 답이 아닌 채팅인가 — 하면 좋고 안 해도 되는 말 */
+  private optional = (w: Work, a: BotAct): boolean => a.t === 'chat' && (w.kind === 'liar.talk' || w.kind === 'liar.idle') && !answeredAll(a.to, w.call.mail, safeName).length;
   private deliver(r: LiarRound, now: number): void {
     for (let w = this.work; w && w === this.work && w.out.length && w.out[0]!.at <= now; ) {
       // 변론 중에 쓴 답이 변론이 끝난 뒤 닿으면 그냥 채팅으로(변론 자리로 내면 버려진다)
@@ -576,6 +597,21 @@ export class LiarBot implements PlayingBot {
       const chat = a.t === 'chat' || a.t === 'defense';
       // 혼잣말 — 방금 온 말을 아직 못 들었으면 듣고 나서(도담에게 온 말이면 tickEar 가 거두고 그 답부터)
       const ear = this.ear!;
+      // ★ R186 — 꼭 안 해도 되는 말은 지금도 할 말인지 다시 본다
+      if (this.optional(w, a) && ear.movedOn(w.t0)) {
+        if (this.idle(w) && !w.said) {
+          this.withdraw(w);
+          if (w.second) return;
+          ear.release(w.call.room);
+          if (w.call.heart !== null) ear.heart ??= w.call.heart;
+          this.relook = w.call.room.length > 0 || w.call.heart !== null;
+          return;
+        }
+        w.out.shift();
+        trace(this.room.id, 'skip', { why: w.kind, ms: now - w.t0 });
+        this.add({ who: '', x: typeof a.x === 'string' ? a.x : '', dropped: true }, false);
+        continue;
+      }
       if (chat && !w.said && this.idle(w) && (ear.mail.length || (ear.unheard !== null && now - ear.unheard < LIAR_BOT.HOLD_MS))) return;
       // 단계의 행동은 답이 다 온 뒤에(그 행동으로 단계가 넘어가면 받던 답이 끊겨 대화에 안 남는다)
       if (!chat && !w.ended) return;
@@ -607,12 +643,16 @@ export class LiarBot implements PlayingBot {
   }
   /** 이 말로 답을 들은 사람 */
   private replied(w: Work, to: unknown, now: number): void {
-    const who = answeredBy(to, w.call.mail, safeName);
-    if (!who || w.told.has(who)) return;
-    w.told.add(who);
-    const mine = w.call.mail.filter((l) => safeName(l.who) === who);
-    this.ear!.answered(mine, w.t0);
-    trace(this.room.id, 'replied', { to: who, x: mine.map((l) => l.x), ms: now - (this.ear!.at(mine.at(-1)!) ?? now) });
+    const all = answeredAll(to, w.call.mail, safeName);
+    // 건네지 않은 사람에게 먼저 답했다 — 화면에서 본 그 사람의 물음은 답을 들었다
+    if (!all.length && typeof to === 'string' && ![...w.call.room, ...w.call.play].some((l) => safeName(l.who) === safeName(to)) && this.ear!.addressed(safeName(to), w.t0, safeName)) trace(this.room.id, 'addressed', { to });
+    for (const who of all) {
+      if (w.told.has(who)) continue;
+      w.told.add(who);
+      const mine = w.call.mail.filter((l) => safeName(l.who) === who);
+      this.ear!.answered(mine, w.t0);
+      trace(this.room.id, 'replied', { to: who, x: mine.map((l) => l.x), ms: now - (this.ear!.at(mine.at(-1)!) ?? now) });
+    }
   }
   private left = (w: Work): BotLine[] => w.call.mail.filter((l) => !w.told.has(safeName(l.who)));
   /** 다 내보냈다 */

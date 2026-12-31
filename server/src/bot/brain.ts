@@ -29,6 +29,8 @@ export interface BotLine {
   own?: true;
   /** ★ R185 — 온 때(오래 기다린 말인지 머리가 안다) */
   at?: number;
+  /** ★ R186 — 방에 던진 말을 건넬 때: 그 뒤로 지나간 친구들 말의 수(얘기가 넘어갔는지 머리가 안다) */
+  passed?: number;
   /** ★ R184 — 새 대화를 열 때도 빠지지 않는 사실(설명 · 변론 원문 · 공개된 일) */
   fact?: true;
 }
@@ -39,6 +41,8 @@ export interface BotEar {
   drawer: string;
   /** ★ R184 — 라이어: 지금 장면 한 줄(위 둘 대신) */
   scene?: string;
+  /** ★ R186 — 도담이 지금 답하고 있는 말(그 답은 아직 방에 안 떴다) — 이어 묻는 말이 누구에게 하는 말인지 알 수 있게 */
+  answering?: BotLine[];
   lines: BotLine[];
 }
 export interface BotHeard {

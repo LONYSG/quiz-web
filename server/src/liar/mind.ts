@@ -12,7 +12,7 @@
 import { BOT_NAME, stripEmojiTokens, type BotVoice } from '@quiz/shared';
 import { logLine } from '../log.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotLook, type BotMind } from '../bot/brain.js';
-import { agoOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, type Card, type Once } from '../bot/card.js';
+import { agoOf, answeringOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from '../bot/card.js';
 import { Convo, type Api } from '../bot/claude.js';
 import { LIAR_PROMPT, type LiarPromptKey } from '../bot/liarPrompts.js';
 import { botSettings } from '../bot/settings.js';
@@ -35,7 +35,7 @@ export const LIAR_LIMIT = {
   EAR_MS: 5_000,
 };
 /** 장부의 갈래(그림 쪽 이름과 안 겹치게) */
-const KIND: Record<LiarAsk, string> = { 'liar.say': '라이어 설명', 'liar.talk': '라이어 채팅', 'liar.idle': '라이어 채팅', 'liar.vote': '라이어 표', 'liar.final': '라이어 표', 'liar.appealVote': '라이어 표', 'liar.defense': '라이어 변론', 'liar.guess': '라이어 추측', 'liar.appeal': '라이어 추측', 'liar.reveal': '라이어 결과' };
+const KIND: Record<LiarAsk, string> = { 'liar.say': '라이어 설명', 'liar.talk': '라이어 채팅', 'liar.idle': '라이어 채팅', 'liar.vote': '라이어 표', 'liar.final': '라이어 표', 'liar.appealVote': '라이어 표', 'liar.defense': '라이어 변론', 'liar.guess': '라이어 추측', 'liar.appeal': '라이어 추측' };
 
 export function makeLiarDodam(api: Api): BotBrain {
   const once = onceWith(api);
@@ -88,6 +88,8 @@ export class LiarDodam implements BotMind {
   private blank = false;
   private turn: Turn | null = null;
   private opened = new Set<string>();
+  /** ★ R186 — 도담이 마지막으로 내보낸 말(그 뒤에 부를 때, 그 말이 이미 답이 됐는지 스스로 보게) */
+  private last: { x: string; to?: string; at: number } | null = null;
 
   constructor(
     api: Api,
@@ -154,7 +156,7 @@ ${this.chatActs()}
 {"t":"none"}  ← 듣는다. 할 말이 없거나 친구가 이어 말할 차례다
 {"t":"react","to":"이름","x":"짧은 반응"}  ← 들은 순간 나온 소리나 짧은 대꾸. 까닭이나 농담을 덧붙이지 않는다
 {"t":"say","to":"이름","x":"하고 싶은 말"}  ← 대답, 장난, 의심, 변론처럼 전할 내용이 있다
-to 는 그 사람의 말에 답할 때만 붙인다. 같은 말에 react 와 say 를 이어 내지 않는다` : `{"t":"say","to":"이름","x":"채팅 한 마디"}  ← to 는 그 사람의 말에 답할 때만 붙인다
+to 는 그 사람의 말에 답할 때만 붙인다. 한 줄로 여럿에게 답하면 이름을 쉼표로 잇는다. 같은 말에 react 와 say 를 이어 내지 않는다` : `{"t":"say","to":"이름","x":"채팅 한 마디"}  ← to 는 그 사람의 말에 답할 때만 붙인다. 한 줄로 여럿에게 답하면 이름을 쉼표로 잇는다
 {"t":"none"}  ← 할 것이 없을 때`}`;
   }
   private earRules(card: Card | null): string {
@@ -174,12 +176,14 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
   // ── 방에 보인 것 ───────────────────────────────────────────────────────────
   protected line(l: BotLine): string {
     if (l.blocked) return `[네 말 "${safe(l.x)}"은(는) 키워드가 들어 있다고 보내지지 않았다. 아무도 못 봤으니 없던 말이다]`;
+    if (l.dropped) return `[네가 하려던 말 "${safe(l.x)}"은(는) 그사이 얘기가 넘어가 보내지 않았다. 아무도 못 봤으니 없던 말이다]`;
     if (!l.who) return `[${safe(l.x)}]`;
     return `${l.own ? BOT_NAME : safeName(l.who)}: ${safe(stripEmojiTokens(l.x)) || '(이모티콘)'}`;
   }
   note(l: BotLine): void {
     const row: Row = { s: this.line(l), l, fact: l.fact };
-    if (!l.blocked) this.full.push(row);
+    if (!l.blocked && !l.dropped) this.full.push(row);
+    if (l.own && l.who) this.last = { x: l.x, ...(l.to ? { to: l.to } : {}), at: Date.now() };
     if (!l.own) this.pend.push(row);
     // 넘치면 오래된 채팅부터(사실은 남긴다)
     if (this.full.length > LIAR_LIMIT.FULL) this.full = this.full.filter((r, i) => r.fact || i > LIAR_LIMIT.FULL / 4);
@@ -204,7 +208,7 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     if (talk.size > LIAR_LIMIT.EAR_MAX) talk.reset();
     let n = 0;
     // 도담이 누구에게 한 말인지도 — 그 사람의 다음 말이 대꾸인지 알 수 있게
-    const text = `${ear.scene ?? ''}\n<채팅>\n${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : l.own && l.to ? this.line(l).replace(':', `(${safeName(l.to)}에게):`) : this.line(l))).join('\n')}\n</채팅>`;
+    const text = `${ear.scene ?? ''}${answeringOf(ear.answering)}\n<채팅>\n${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : l.own && l.to ? this.line(l).replace(':', `(${safeName(l.to)}에게):`) : this.line(l))).join('\n')}\n</채팅>`;
     const nums = (v: unknown): number[] => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x) && x >= 1 && x <= n) : []);
     let mind: { heart: string; itch: number } | null = null, heard = false;
     const a = await talk.ask(text, null, lines((j) => {
@@ -284,16 +288,19 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     const chat = pend.length ? `\n<채팅>\n${pend.map((p) => (!v2 && p.l && mail.includes(p.l) ? `${p.s}  ← 너에게 온 말` : p.s)).join('\n')}\n</채팅>` : '';
     const late = mail.filter((l) => !pend.some((p) => p.l === l));
     const names = [...new Set(mail.map((l) => safeName(l.who)))], hit = names.filter((x) => this.order.includes(x));
-    const quote = (l: BotLine[], dash = '') => `<채팅>\n${l.map((x) => `${dash}${this.line(x)}${agoOf(x)}`).join('\n')}\n</채팅>`;
+    const quote = (l: BotLine[], dash = '') => `<채팅>\n${l.map((x) => `${dash}${this.line(x)}${room.includes(x) ? sinceOf(x) : agoOf(x)}`).join('\n')}\n</채팅>`;
     const due = !mail.length ? '' : v2
       ? `네 대답을 기다리는 말:\n${quote(mail)}\n지금도 기다리면 궁금해한 걸 바로 준다. 짧은 대꾸로 충분하면 거기서 끝낸다.${hit.length ? ` 주문에 ${hit.join(', ')} 이야기가 있다. 말투까지 그대로 지킨다.` : ''}`
       : `${late.length ? `아직 네 답을 못 들은 말:\n${quote(late, '- ')}\n` : ''}지금 답할 사람: ${names.join(', ')}${hit.length ? ` (주문에 ${hit.join(', ')} 이야기가 있다. 말투까지 그대로 지킨다)` : ''}`;
     const play = v2 && c?.play.length ? `너랑 놀자는 말:\n${quote(c.play)}\n같이 웃고 싶으면 react, 이 장난에 보탤 게 떠오르면 say, 이미 지나간 얘기면 none.` : '';
     const toss = !room.length ? '' : v2
       ? `방에 남은 말:\n${quote(room)}\n아직 누가 받아 주길 기다리면 받아도 좋다. 친구들이 이어 가고 있으면 none.`
-      : `방에 던져진 말. 그사이 친구나 네가 제대로 받아 줬으면 지나가고(none), 아니면 네가 받는다:\n${quote(room, '- ')}`;
+      : `방에 던져진 말. 그사이 친구나 네가 제대로 받아 줬거나 얘기가 넘어갔으면 지나가고(none), 아니면 네가 받는다:\n${quote(room, '- ')}`;
     const heart = c?.heart ? (v2 ? `듣다가 네게 든 생각: ${c.heart}\n꼭 전하고 싶은 게 아니면 그대로 듣는다(none).` : `끼고 싶은 까닭: ${c.heart}`) : '';
-    return { chat, tail: [toss, play, due || heart].filter(Boolean).join('\n') };
+    // ★ R186 — 이 말이 온 뒤에 이미 한 말이 있으면 알린다(사과 둘 · 앞 답에 든 답을 되풀이하지 않게)
+    const last = this.last, seen = last ? [...new Set(mail.filter((l) => l.at !== undefined && l.at <= last.at).map((l) => safeName(l.who)))] : [];
+    const met = last && seen.length ? `${seen.join(', ')}의 말이 온 뒤에 네가 ${last.to ? `${safeName(last.to)}에게 ` : ''}"${safe(last.x)}"라고 했다. 그 말이 답이 됐으면 되풀이하지 않는다(none).` : '';
+    return { chat, tail: [toss, play, due || heart, met].filter(Boolean).join('\n') };
   }
   /** 지금 화면 + 지난번 뒤의 말 + 지금 할 일(대본 시험의 thinkText) */
   protected ask(look: LiarLook, pend: Row[]): string {
@@ -302,6 +309,7 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     const mine = k.word ? `네 낱말 "${k.word}"` : k.amLiar ? '너는 라이어(제시어 모름)' : '';
     const head = `[${k.round}/${k.rounds}번째 문제 · ${k.mode === 'fool' ? '바보형' : '기본형'} · 주제 ${k.topic}${open ? '' : ` · ${mine}`} · ${PHASE[k.phase]}${k.phase === 'describe' && k.laps > 1 ? ` ${k.lap}/${k.laps}바퀴` : ''}${k.bout > 1 ? ` · ${k.bout}번째 투표 바퀴${k.bout === k.bouts ? '(마지막)' : ''}` : ''} · 남은 ${Math.round(k.leftMs / 1000)}초]`;
     const { chat, tail } = this.material(pend, c);
+    const apart = apartOf(look, (c?.mail ?? []));
     const others = k.order.filter((no) => !isMe(k, no)).map(n).join(' · '), says = saysOf(k);
     let todo = '';
     switch (look.kind) {
@@ -326,15 +334,12 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
       case 'liar.appealVote':
         todo = `제시어는 "${k.word}", 라이어 ${n(k.liar)}의 답은 "${safe(k.guess ?? '')}". ${n(k.liar)}이(가) 이의를 냈다. judge 로 인정할지 정한다.`;
         break;
-      case 'liar.reveal':
-        todo = v2 ? '결과가 나왔다. 이제야 다르게 들리는 말이나 터져 나온 반응이 있으면 남긴다. 없으면 none.' : '결과가 나왔다. 하고 싶은 말이 있으면 한마디, 없으면 none.';
-        break;
       case 'liar.idle':
         todo = `${says}\n${v2 ? '방이 잠깐 조용하다. 아직 마음에 걸리는 말이 있나? 없으면 그대로 듣는다(none).' : '방이 잠깐 조용하다. 네 눈에 걸린 걸 툭 꺼내도 좋고, 없으면 none.'}`;
         break;
       default:
     }
-    return `${head}${chat}\n${[todo, tail].filter(Boolean).join('\n')}`;
+    return `${head}${chat}\n${[todo, apart, tail].filter(Boolean).join('\n')}`;
   }
 }
 
@@ -345,6 +350,33 @@ function saysOf(k: LiarScene): string {
     return a.length + b.length ? `- ${seatName(k, no)}: ${[...a, ...b].join(' / ')}` : '';
   }).filter(Boolean);
   return `이번 문제에서 나온 설명(차례대로):\n${rows.length ? `<채팅>\n${rows.join('\n')}\n</채팅>` : '- 아직 없음'}`;
+}
+
+/** 글에 그 이름이 나오나(한 글자 이름이 다른 낱말 속에 든 것은 아니다) */
+const names = (x: string, name: string): boolean => {
+  for (let i = x.indexOf(name); i >= 0; i = x.indexOf(name, i + 1)) if (name.length > 1 || !/[가-힣]/.test(x[i - 1] ?? '')) return true;
+  return false;
+};
+/** 제 말과 견주는 물음("내 거랑 뭐가 달라") */
+const MINE = /(^|[^가-힣])(내|제)\s?(거|것|꺼|말|설명)|(^|[^가-힣])(나|저)(랑|하고|한테)/;
+/**
+ * ★★ R186 — 친구를 두고 말하게 되는 자리(견주는 물음 · 내 변론)에서: 그 친구가 실제로 한 말 · 내 설명 · 내가 그 친구를 두고 한 말을 갈라 다시 건넨다
+ *   도담이 토론에서 붙인 짐작("넌 서서 못 내리고")을 변론에서 있었던 일로 쓰던 것(R185 채점 1절 ①)
+ */
+export function apartOf(look: LiarLook, mail: readonly BotLine[]): string {
+  const k = look.now, talk = look.talk ?? [];
+  if (!['discuss', 'vote', 'revote', 'defense', 'final'].includes(k.phase) || (look.kind !== 'liar.talk' && look.kind !== 'liar.defense')) return '';
+  const about = (n: string) => talk.filter((l) => l.own && (names(l.x, n) || l.to?.split(',').map((x) => safeName(x.trim())).includes(n))).slice(-3);
+  const who = k.seats.filter((s) => !s.me && (mail.some((l) => names(l.x, s.name) || (safeName(l.who) === s.name && MINE.test(l.x))) || (look.kind === 'liar.defense' && about(s.name).length > 0)));
+  if (!who.length) return '';
+  const says = (no: number) => k.says.filter((s) => s.no === no && !s.missing).map((s) => `"${safe(s.text)}"`), quote = (l: { x: string }[]) => l.map((x) => `"${safe(x.x)}"`).join(' · ');
+  const me = k.seats.find((s) => s.me), rows = me && says(me.no).length ? [`- 네 설명: ${says(me.no).join(' · ')}`] : [];
+  for (const s of who) {
+    const said = [...says(s.no), ...k.defenses.filter((d) => d.no === s.no).map((d) => `"${safe(d.text)}"`)], chat = talk.filter((l) => !l.own && l.name === s.name).slice(-4), mine = about(s.name);
+    rows.push(`- ${s.name}의 말 전부: ${[`설명 ${said.join(' · ') || '없음'}`, chat.length ? `채팅 ${quote(chat)}` : ''].filter(Boolean).join(' / ')}`);
+    if (mine.length) rows.push(`- 네가 ${s.name}에게 한 말(${s.name}의 말이 아니라 네 짐작이 섞인 말): ${quote(mine)}`);
+  }
+  return `적힌 그대로:\n<채팅>\n${rows.join('\n')}\n</채팅>`;
 }
 
 /** 모델이 낸 줄 → 게임의 행동. 부른 목적에 안 맞으면 null(버림) · 이름은 이번 문제의 자리에서 정확히 같은 것만(못 찾으면 who 0 — 게임이 다시 묻는다) */

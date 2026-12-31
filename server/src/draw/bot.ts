@@ -350,6 +350,12 @@ export class DrawBot {
       const wait = this.ear?.unheard ?? null;
       if (this.out[0]!.a.hold && wait !== null && now - wait < BOT_PLAY.HOLD_MS) return;
       const { a, mail } = this.out.shift()!;
+      // ★ R186 — 뒤에 줄 섰던 혼잣말: 그사이 친구가 말했으면 이미 지나간 얘기다
+      if (a.behind && a.hold && this.ear?.movedOn(a.seen as number)) {
+        trace(this.room.id, 'skip');
+        this.lines.push({ who: '', x: tidy(a.x), dropped: true });
+        continue;
+      }
       this.speak(a, r, mail);
       if (r !== this.run?.cur) return;
     }
@@ -379,7 +385,7 @@ export class DrawBot {
     if (!this.alive || this.ended || !ear || !r || run?.cur !== r || r.phase !== 'reveal' || this.room.state !== 'DRAW' || ![...this.room.players.values()].some((p) => p.connected)) return;
     this.news();
     this.flush(r, now);
-    ear.tick(now, { word: null, drawer: r.drawer === BOT_ID ? BOT_NAME : (this.room.players.get(r.drawer)?.nickname ?? '') });
+    ear.tick(now, { word: null, drawer: r.drawer === BOT_ID ? BOT_NAME : (this.room.players.get(r.drawer)?.nickname ?? ''), answering: this.answering() });
     this.yield1(ear);
     if ((this.job && !this.job.over) || this.calls >= BOT_PLAY.CALLS) return;
     const heard = ear.wants(now), want = heard === 'play' ? null : heard;
@@ -389,6 +395,7 @@ export class DrawBot {
     trace(this.room.id, 'call', { why: want, table: true, mail: got.mail.map((l) => `${l.who}: ${l.x}`), room: got.room.map((l) => `${l.who}: ${l.x}`), heart: got.heart });
     this.talk(tableLook(this.room, this.take(), !!run.king, call), call, r);
   }
+  private answering = (): BotLine[] => (this.now && this.job && !this.job.over ? this.now.call.mail.filter((l) => !this.now!.told.has(l.who)) : []);
   /** ★ R180 — 듣는 머리: 귀가 시키거나 · 그림이 바뀌거나 · 조용할 때만 큰 머리를 부른다 */
   private tickEar(ear: Ear, r: DrawRound, now: number, mine: boolean): void {
     const room = this.room;
@@ -401,7 +408,7 @@ export class DrawBot {
     }
     // 그리는 낱말을 정하기 전에는 듣지도 말하지도 않는다(무엇을 숨길지 모른다)
     if (mine && this.word === null) return;
-    ear.tick(now, { word: mine ? this.word : null, drawer: mine ? BOT_NAME : (room.players.get(r.drawer)?.nickname ?? '') });
+    ear.tick(now, { word: mine ? this.word : null, drawer: mine ? BOT_NAME : (room.players.get(r.drawer)?.nickname ?? ''), answering: this.answering() });
     const sig = `${r.pointsIn}:${r.strokes.length}:${r.undone.size}:${Object.keys(r.hints).length}`;
     if (!mine && !r.botNoticed && this.misses.length >= BOT_PLAY.FRESH.MISS && r.strokes.length > 0 && sig !== this.eyes.sig && this.eyes.n < BOT_PLAY.FRESH.MAX && now - this.eyes.at >= BOT_PLAY.FRESH.GAP_MS && (!this.eye || this.eye.over)) {
       this.eyes = { n: this.eyes.n + 1, at: now, sig };
@@ -469,7 +476,7 @@ export class DrawBot {
           if (who) work.told.add(who);
           const mail = who ? call.mail.filter((l) => l.who === who) : [];
           this.ear?.answered(mail, work.t0);
-          this.queue(call.mail.length || (to && call.room.some((l) => l.who === to)) ? a : { ...a, hold: true }, r, mail);
+          this.queue(call.mail.length || (to && call.room.some((l) => l.who === to)) ? a : { ...a, hold: true, seen: work.t0 }, r, mail);
         } else if (a.t === 'guess') this.guess(a, r);
         else if (a.t === 'none') trace(this.room.id, 'none');
         else if (r.drawer === BOT_ID) {
@@ -483,7 +490,7 @@ export class DrawBot {
   private queue(a: BotAct, r: DrawRound, mail: BotLine[] = []): void {
     const now = Date.now(), at = Math.max(now, this.outAt);
     this.outAt = at + (this.ear ? BOT_PLAY.TALK_MS * (1 + Math.random()) : BOT_PLAY.TALK_MS);
-    if (at > now || (a.hold && this.ear && (this.ear.unheard !== null || this.ear.mail.length))) this.out.push({ a: { ...a, wait: true }, at, ...(mail.length ? { mail } : {}) });
+    if (at > now || (a.hold && this.ear && (this.ear.unheard !== null || this.ear.mail.length))) this.out.push({ a: { ...a, wait: true, behind: at > now }, at, ...(mail.length ? { mail } : {}) });
     else this.speak(a, r, mail);
   }
   /** 추측은 띄엄띄엄 — 기다리는 사이 새 추측이 오면 그것으로 */
@@ -589,6 +596,8 @@ export class DrawBot {
   private wipe = false;
   /** 지금 내보내는 말이 답하는 물음(재기용) */
   private replying: BotLine[] = [];
+  /** ★ R186 — 부르지 않은 사람에게 먼저 건네는 말(그 사람이 앞서 물은 것은 답을 들은 것) */
+  private toward: { to: string; seen: number } | null = null;
   private lastSay = { x: '', at: 0 };
 
   private post(x: string, kind: ChatKind): void {
@@ -602,6 +611,8 @@ export class DrawBot {
     postChat(this.room, { accountId: BOT_ID, nickname: b.name, colorIndex: b.colorIndex }, x);
     if (!this.ear) return;
     this.ear.spokeAt = Date.now();
+    if (this.toward) this.ear.addressed(this.toward.to, this.toward.seen);
+    this.toward = null;
     this.lastSay = { x, at: Date.now() };
     this.said += ` ${x}`;
     this.add({ who: BOT_NAME, x, own: true });
@@ -612,6 +623,7 @@ export class DrawBot {
     // 공개 중에 부른 답이 다음 그림에서 닿았다 → 지금 그림의 규칙으로 본다
     if (r.phase !== 'draw' && this.r && this.r !== r) r = this.r;
     this.replying = mail;
+    this.toward = a.hold && typeof a.to === 'string' ? { to: a.to, seen: a.seen as number } : null;
     // 초성을 그대로 읊는 것도 답이다(두 글자부터)
     const cho = drawInitials(r.keyword).replace(/\s/g, '');
     const spells = cho.length >= 2 && x.replace(/\s/g, '').includes(cho);

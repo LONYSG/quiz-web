@@ -10,7 +10,7 @@ import { BOT_NAME, DRAW, stripEmojiTokens } from '@quiz/shared';
 import { logLine } from '../log.js';
 import type { DrawLook, FreshLook, GuessLook, MoreLook, RateLook, StartLook, TableLook } from '../draw/botLook.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotMind } from './brain.js';
-import { agoOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, type Card, type Once } from './card.js';
+import { agoOf, answeringOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from './card.js';
 import { Convo, type Answer, type Api } from './claude.js';
 import { PEOPLE, type PeopleDrawing } from './people.js';
 import { PROMPT } from './prompts.js';
@@ -159,7 +159,7 @@ ${card?.call.length ? `친구들은 도담을 이렇게도 부른다: ${card.cal
     const { ear: talk, card } = await this.ready;
     if (talk.size > LIMIT.EAR_MAX) talk.reset();
     let n = 0;
-    const text = `${ear.word !== null ? `도담이 "${ear.word}"을(를) 그리는 중. 그림, 힌트, 답을 두고 한 부탁과 불평과 감상은 이름이 없어도 도담에게 온 말이다.` : `${safeName(ear.drawer)}이(가) 그리고 도담은 맞히는 중. 도담에게 건 말과 도담 말에 이어진 말은 이름이 없어도 도담에게 온 말이다.`}
+    const text = `${ear.word !== null ? `도담이 "${ear.word}"을(를) 그리는 중. 그림, 힌트, 답을 두고 한 부탁과 불평과 감상은 이름이 없어도 도담에게 온 말이다.` : `${safeName(ear.drawer)}이(가) 그리고 도담은 맞히는 중. 도담에게 건 말과 도담 말에 이어진 말은 이름이 없어도 도담에게 온 말이다.`}${answeringOf(ear.answering)}
 <채팅>
 ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.line(l))).join('\n')}
 </채팅>`;
@@ -254,7 +254,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
   private line(l: BotLine): string {
     const x = safe(l.x);
     if (l.blocked) return `[네 말 "${x}"은(는) 답이 비쳐서 보내지지 않았다. 아무도 못 봤으니 없던 말이다${l.to ? `. ${safeName(l.to)}은(는) 아직 네 답을 기다린다` : ''}]`;
-    if (l.dropped) return `[네 말 "${x}"은(는) 누가 너를 불러서 보내지 않았다]`;
+    if (l.dropped) return `[네 말 "${x}"은(는) 누가 너를 부르거나 얘기가 넘어가서 보내지 않았다]`;
     if (!l.who) return `[${x}]`;
     return `${l.own ? BOT_NAME : safeName(l.who)}: ${safe(stripEmojiTokens(l.x)) || '(이모티콘)'}`;
   }
@@ -300,7 +300,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
     const due = mail.length
       ? `${late.length ? `아직 네 답을 못 들은 말:\n<채팅>\n${late.map((l) => `- ${this.line(l)}${agoOf(l)}${call!.again.includes(l) ? '  ← 아직 답하지 않은 말이다. 너에게 한 말이 맞으면 지금 처음 답한다' : ''}`).join('\n')}\n</채팅>\n` : ''}지금 답할 사람: ${direct.join(', ')}${named(direct)}`
       : '';
-    const toss = room.length ? `방에 던져진 말. 그사이 친구나 네가 제대로 받아 줬으면 지나가고(none), 아니면 네가 받는다:\n<채팅>\n${room.map((l) => `- ${this.line(l)}`).join('\n')}\n</채팅>\n` : '';
+    const toss = room.length ? `방에 던져진 말. 그사이 친구나 네가 제대로 받아 줬거나 얘기가 넘어갔으면 지나가고(none), 아니면 네가 받는다:\n<채팅>\n${room.map((l) => `- ${this.line(l)}${sinceOf(l)}`).join('\n')}\n</채팅>\n` : '';
     const chat = pend.length ? `\n<채팅>\n${pend.join('\n')}\n</채팅>` : '';
     let text: string;
     if (look.kind === 'draw.more') {

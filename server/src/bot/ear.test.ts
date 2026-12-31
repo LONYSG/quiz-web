@@ -1,7 +1,7 @@
 // ★ R185 — 도담의 귀만 따로: 이어 친 말 · 4.5초 틈 · 못 들은 말 · 돌려놓기
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BotHeard, BotLine } from './brain.js';
-import { answeredBy, Ear } from './ear.js';
+import { answeredAll, answeredBy, Ear } from './ear.js';
 
 let given: string[][], hear: (x: string[]) => BotHeard | Error, ms: number, ear: Ear;
 const t0 = 1_800_000_000_000, now = () => Date.now() - t0;
@@ -83,6 +83,29 @@ describe('때', () => {
     expect(ear.unheard).toBeNull();
   });
 });
+describe('★ R186', () => {
+  it('방에 던진 말에는 그 뒤로 지나간 친구들 말의 수가 붙는다(이어 친 제 말 · 도담의 말은 안 센다)', async () => {
+    hear = (x) => ({ me: [], all: x[0]!.includes('사양') ? [1] : [] });
+    ear.note(line('성호', '난 사양'));
+    await go(1500);
+    ear.note(line('성호', 'ㅋㅋ'));
+    ear.note(line('도담', '응', { own: true }));
+    vi.advanceTimersByTime(5);
+    ear.note(line('은재', '나?'));
+    ear.note(line('보리', '그래'));
+    await go(6000);
+    expect(ear.take(Date.now()).room.map((l) => [l.x, l.passed])).toEqual([['난 사양', 2], ['ㅋㅋ', 2]]);
+  });
+  it('사람 말이 없어도 부르면 한 번 듣는다', async () => {
+    ear.note(line('', '결과가 나왔다'));
+    await go(1000);
+    expect(given).toHaveLength(0);
+    ear.stir();
+    await go(4000);
+    expect(given).toEqual([[]]);
+    expect(ear.unheard).toBeNull();
+  });
+});
 describe('잃지 않는다', () => {
   it('듣기가 안 되면 — 부른 말은 바로 · 나머지는 한 번만 다시 듣는다', async () => {
     hear = () => new Error('끊김');
@@ -133,6 +156,22 @@ describe('잃지 않는다', () => {
     ear.note(line('준호', '답 본거 아님?'));
     await go(3500);
     expect(ear.mail.map((l) => l.x)).toEqual(['답 본거 아님?']);
+  });
+  it('★ R186 — 화면을 보고 먼저 답한 사람의 말은 뒤늦게 가려져도 건네지 않는다 · 그 뒤에 한 말은 건넨다', async () => {
+    hear = (x) => ({ me: x.map((_, i) => i + 1), all: [] });
+    ear.note(line('준', '내 거랑 뭐가 달라'));
+    await go(1500);
+    const t = Date.now();
+    await go(300);
+    ear.note(line('보리', '도담아'));
+    ear.note(line('준', '왜 말이 없어'));
+    expect(ear.addressed('준', t)).toBe(true);
+    await go(1500);
+    expect(ear.mail.map((l) => l.x)).toEqual(['도담아', '왜 말이 없어']);
+  });
+  it('★ R186 — 한 줄로 여럿에게', () => {
+    const l = [line('가', '1'), line('나', '2'), line('다', '3')];
+    expect([answeredAll('가, 나', l), answeredAll('나', l), answeredAll(undefined, l), answeredAll('라', l), answeredAll(undefined, l.slice(2))]).toEqual([['가', '나'], ['나'], [], [], ['다']]);
   });
   it('누구의 말을 받은 답인가', () => {
     const two = [line('가', '1'), line('나', '2')];

@@ -6,9 +6,13 @@
 //     · 한 사람이 이어 친 줄(JOIN_MS 안 · 사이에 다른 말이 없음)은 한 말이다. 첫 줄은 기다리지 않고 바로 듣고, 줄이 이어지면 앞줄과 함께 다시 가린다(앞의 판단을 고친다).
 //     · 4.5초 틈은 말이 온 때부터 센다(듣기가 끝난 때부터가 아니다).
 //     · 못 들은 줄은 한 번 더 듣는다 · 때가 지나 거둔 말(back)은 답을 못 받은 것이 아니라 아직 안 건넨 것이다(횟수로 버리지 않는다).
+//   ★★★ R186 — 몰아 말하지 않게:
+//     · 도담이 화면에서 먼저 보고 답한 말은 뒤늦게 가려져도 건네지 않는다(addressed — 부를 때 건네지 않았어도).
+//     · 방에 던진 말은 그 뒤로 친구들 말이 몇 줄 지나갔는지 붙여 건넨다. 꺼내려던 말이 지금도 할 말인지는 손발이 내보내기 직전에 movedOn 으로 다시 본다.
+//     · stir — 사람 말이 없어도 한 번 듣는다(결과가 떴을 때 낄지 말지도 평소의 길로).
 // =============================================================================
 
-import type { BotHeard, BotLine, BotMind } from './brain.js';
+import type { BotEar, BotHeard, BotLine, BotMind } from './brain.js';
 import { bareError, BotStop } from './brain.js';
 import { trace } from './trace.js';
 import { logLine } from '../log.js';
@@ -54,6 +58,9 @@ export class Ear {
   /** 듣는 중인 줄 가운데 가장 먼저 온 사람 말 */
   private hearing: number | null = null;
   private friendAt = 0;
+  /** 요즘 온 말 덩어리(사람마다 · 차례대로) */
+  private groups: Said[] = [];
+  private nudge = false;
   private asked = new Set<BotLine>();
   mail: BotLine[] = [];
   heart: string | null = null;
@@ -79,7 +86,10 @@ export class Ear {
       if (this.open?.who === l.who && now - this.open.at <= EAR.JOIN_MS) {
         this.open.lines.push(l);
         this.open.at = now;
-      } else this.open = { who: l.who, lines: [l], at: now };
+      } else {
+        this.groups.push((this.open = { who: l.who, lines: [l], at: now }));
+        if (this.groups.length > 40) this.groups.shift();
+      }
       this.group.set(l, this.open);
     } else this.open = null;
     this.pending.push(l);
@@ -87,6 +97,14 @@ export class Ear {
   }
   close(): void {
     this.ctl.abort();
+  }
+  /** ★ R186 — 새 소식을 사람 말이 없어도 한 번 듣는다 */
+  stir(): void {
+    this.nudge = true;
+  }
+  /** ★ R186 — 그때 뒤로 친구가 말했나 */
+  movedOn(since: number): boolean {
+    return this.friendAt > since;
   }
   /** 그 말이 온 때 */
   at(l: BotLine): number | null {
@@ -97,8 +115,9 @@ export class Ear {
     const l = this.pending.find((x) => x.who && !x.own);
     return this.hearing ?? (l ? (this.saidAt.get(l) ?? null) : null);
   }
-  tick(now: number, scene: { word: string | null; drawer: string; scene?: string }): void {
-    if (this.busy || now < this.from || !this.pending.some((l) => l.who && !l.own)) return;
+  tick(now: number, scene: Omit<BotEar, 'lines'>): void {
+    if (this.busy || now < this.from || !(this.nudge || this.pending.some((l) => l.who && !l.own))) return;
+    this.nudge = false;
     const lines = this.pending.splice(0);
     // 이어 친 줄은 한 말로 묶는다 — 앞서 들은 줄이 있으면 같이(들은 자리의 마지막 줄에 놓는다)
     const said: BotLine[][] = [], heard: BotLine[] = [];
@@ -118,7 +137,7 @@ export class Ear {
     const shown = heard.map((l) => (l.who && !l.own ? { who: l.who, x: said[k++]!.map((x) => x.x).join(' / ') } : l));
     const fresh = lines.filter((l) => l.who && !l.own), stamp = this.stamp(), calls = this.mind.calls?.() ?? [], people = this.people();
     this.busy = true;
-    this.hearing = this.saidAt.get(fresh[0]!) ?? now;
+    this.hearing = fresh.length ? (this.saidAt.get(fresh[0]!) ?? now) : null;
     let direct = 0, told = false;
     const first = (h: BotHeard) => {
       told = true;
@@ -193,6 +212,7 @@ export class Ear {
     this.room = this.room.filter((r) => r.at > now);
     this.heart = null;
     for (const l of [...due, ...play]) this.given.add(l);
+    for (const l of due) l.passed = this.groups.reduce((n, g) => n + (g === this.group.get(l) ? 0 : g.lines.filter((x) => (this.saidAt.get(x) ?? 0) > (this.saidAt.get(l) ?? 0)).length), 0);
     return { mail, again: mail.filter((l) => this.asked.has(l)), room: due.filter((l) => !mail.includes(l)), play, heart };
   }
   /** ★ R184 — 온 말만 가져간다(할 일을 부를 때 같이 건넨다) */
@@ -223,8 +243,20 @@ export class Ear {
   answered(l: readonly BotLine[], seen: number): void {
     for (const x of l) {
       const g = this.group.get(x);
-      if (g) this.met.set(g, Math.max(seen, this.met.get(g) ?? 0));
+      if (g) this.settle(g, seen);
     }
+  }
+  /** ★★ R186 — 건네지 않았는데 화면을 보고 먼저 답한 사람: 그때까지 그 사람이 한 말은 답을 들은 것이다(또 건네면 같은 물음에 두 번 답한다) */
+  addressed(name: string, seen: number, nameOf: (x: string) => string = (x) => x): boolean {
+    const before = this.mail.length;
+    for (const g of this.groups) if (nameOf(g.who) === name) this.settle(g, seen);
+    return this.mail.length < before;
+  }
+  private settle(g: Said, seen: number): void {
+    this.met.set(g, Math.max(seen, this.met.get(g) ?? 0));
+    const done = (l: BotLine): boolean => this.group.get(l) === g && (this.saidAt.get(l) ?? Infinity) <= seen;
+    this.mail = this.mail.filter((l) => !done(l));
+    this.room = this.room.filter((r) => !done(r.l));
   }
   /** ★ R185 — 혼잣말을 거두고 온 말에 먼저 답한다: 그 혼잣말이 받으려던 방의 말도 같이 다시(놀자는 말은 지나간다) */
   release(room: BotLine[]): void {
@@ -239,4 +271,9 @@ export class Ear {
 export const answeredBy = (to: unknown, mail: readonly BotLine[], nameOf: (x: string) => string = (x) => x): string | null => {
   const who = new Set(mail.map((l) => nameOf(l.who)));
   return typeof to === 'string' && who.has(nameOf(to)) ? nameOf(to) : who.size === 1 && typeof to !== 'string' ? [...who][0]! : null;
+};
+/** ★ R186 — 한 줄로 여럿에게 답할 수 있다(to 에 이름을 쉼표로) */
+export const answeredAll = (to: unknown, mail: readonly BotLine[], nameOf: (x: string) => string = (x) => x): string[] => {
+  const one = answeredBy(to, mail, nameOf), named = typeof to === 'string' ? to.split(',').map((x) => nameOf(x.trim())) : [];
+  return one ? [one] : [...new Set(mail.map((l) => nameOf(l.who)))].filter((n) => named.includes(n));
 };

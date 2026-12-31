@@ -13,7 +13,7 @@ const { makeTopicSet } = await vi.importActual<typeof import('../db/topics.js')>
 const eng = await import('./engine.js');
 const reg = await import('../rooms/registry.js');
 const { setBotBrain, bareError, BotFault } = await import('../bot/brain.js');
-const { makeLiarDodam, toGame, LIAR_LIMIT } = await import('./mind.js');
+const { apartOf, makeLiarDodam, toGame, LIAR_LIMIT } = await import('./mind.js');
 const { fitSay } = await import('./bot.js');
 const { calledBy } = await import('../bot/ear.js');
 const { withCall } = await import('../bot/card.js');
@@ -26,7 +26,7 @@ type Body = { model: string; system: { text: string }[]; messages: { role: strin
 interface Ans { lines: unknown[]; ms?: number; size?: number; fail?: Error }
 let sent: Body[] = [], answer: (kind: string, last: string, b: Body) => Ans = () => ({ lines: [] });
 const lastOf = (b: Body): string => { const c = b.messages.at(-1)!.content; return typeof c === 'string' ? c : c.map((x: any) => x.text).join(''); };
-const kindOf = (b: Body): string => /속마음이다/.test(b.system[0]!.text) ? '듣기' : /맡길 인물을 주문/.test(b.system[0]!.text) ? '주문' : /묻는 것에/.test(b.system[0]!.text) ? '말수' : /네 설명 차례다/.test(lastOf(b)) ? '설명' : /vote 로 찍는다/.test(lastOf(b)) ? '표' : /kill 로/.test(lastOf(b)) ? '최종' : /네가 지목됐다/.test(lastOf(b)) ? '변론' : /answer 로/.test(lastOf(b)) ? '추측' : /appeal, 아니면/.test(lastOf(b)) ? '이의' : /judge 로/.test(lastOf(b)) ? '이의표' : /결과가 나왔다/.test(lastOf(b)) ? '결과' : /방이 잠깐 조용하다/.test(lastOf(b)) ? '조용' : '말';
+const kindOf = (b: Body): string => /속마음이다/.test(b.system[0]!.text) ? '듣기' : /맡길 인물을 주문/.test(b.system[0]!.text) ? '주문' : /묻는 것에/.test(b.system[0]!.text) ? '말수' : /네 설명 차례다/.test(lastOf(b)) ? '설명' : /vote 로 찍는다/.test(lastOf(b)) ? '표' : /kill 로/.test(lastOf(b)) ? '최종' : /네가 지목됐다/.test(lastOf(b)) ? '변론' : /answer 로/.test(lastOf(b)) ? '추측' : /appeal, 아니면/.test(lastOf(b)) ? '이의' : /judge 로/.test(lastOf(b)) ? '이의표' : /· 결과 공개 ·/.test(lastOf(b)) ? '결과' : /방이 잠깐 조용하다/.test(lastOf(b)) ? '조용' : '말';
 const api: any = {
   client: {
     messages: {
@@ -52,7 +52,7 @@ const api: any = {
 };
 /** 보통 답 */
 const usual = (o: Record<string, Ans> = {}) => (kind: string, last: string): Ans => o[kind] ?? ({
-  듣기: { lines: [{ me: [...last.matchAll(/(\d+)\) [^\n]*도담/g)].map((m) => +m[1]!), all: [] }, { heart: '', itch: 0 }], ms: 400 },
+  듣기: { lines: [{ me: [...last.matchAll(/(\d+)\) [^\n]*도담/g)].map((m) => +m[1]!), all: [] }, /\[결과: /.test(last) ? { heart: '이럴 줄 알았다', itch: 10 } : { heart: '', itch: 0 }], ms: 400 },
   설명: { lines: [{ t: 'desc', x: '가끔 생각나는 거' }] },
   표: { lines: [{ t: 'vote', who: '사람0' }] },
   최종: { lines: [{ t: 'kill', yes: true }] },
@@ -290,8 +290,8 @@ describe('★ R185 — 물음을 묵히지 않는다', () => {
     expect(mine()).toEqual(['살아 있다']);
     expect(talks().filter((b) => kindOf(b) === '말')).toHaveLength(1);
   });
-  it('공개되면 거두고 · 기다리던 말은 결과 한마디와 한 번에 부른다', async () => {
-    answer = usual({ 말: { lines: [{ t: 'say', x: '공개 전에 쓴 말' }], ms: 4000 } });
+  it('공개되면 거두고 · 기다리던 말은 결과에서 바로 받는다(결과 한마디를 따로 부르지 않는다)', async () => {
+    answer = usual({ 말: { lines: [{ t: 'say', x: '공개 전에 쓴 말' }], ms: 4000 }, 듣기: { lines: [{ me: [1], all: [] }, { heart: '', itch: 0 }], ms: 400 } });
     const r = begin();
     await people(r, { kill: true, stop: () => cur(r).phase === 'guess' });
     say(r, 'p2', '도담아 미안');
@@ -317,6 +317,110 @@ describe('★ R185 — 물음을 묵히지 않는다', () => {
     expect(n0).toBe(2);
     expect(mine()[0]).toBe('이제 왔다');
     expect(lastOf(talks().at(-1)!)).toMatch(/뭐해[^]*자냐/);
+  });
+});
+
+describe('★ R186 — 몰아 말하지 않는다', () => {
+  /** 듣기: '던짐'이 든 말은 방에 · '도담'은 나에게 */
+  const heard = (last: string): Ans => { const L = [...last.matchAll(/(\d+)\) ([^\n]*)/g)]; return { lines: [{ me: L.filter((m) => m[2]!.includes('도담')).map((m) => +m[1]!), all: L.filter((m) => m[2]!.includes('던짐')).map((m) => +m[1]!) }, { heart: '', itch: 0 }], ms: 400 }; };
+  const chats = () => talks().filter((b) => kindOf(b) === '말');
+  it('쓰는 사이 친구가 말했으면 거두고 새 말까지 보고 한 번만 다시 생각한다 · 두 번째도 그러면 지나간 얘기', async () => {
+    answer = (k, last) => (k === '듣기' ? heard(last) : k === '말' ? { lines: [{ t: 'say', to: '사람1', x: '그 말 좀 웃긴데' }], ms: 3000 } : usual()(k, last));
+    const r = begin();
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '던짐 하나');
+    await go(r, 5000);
+    expect(chats()).toHaveLength(1);
+    say(r, 'p2', '밥 먹었냐');
+    await go(r, 2200);
+    expect(chats()).toHaveLength(2);
+    expect(lastOf(chats()[1]!)).toMatch(/밥 먹었냐[^]*던짐 하나 \(그 뒤로 친구들 말 1줄\)/);
+    say(r, 'p2', '난 먹었음');
+    await go(r, 5000);
+    expect([chats().length, mine().includes('그 말 좀 웃긴데')]).toEqual([2, false]);
+  });
+  it('조용하면 던진 말을 그대로 받는다', async () => {
+    answer = (k, last) => (k === '듣기' ? heard(last) : k === '말' ? { lines: [{ t: 'say', to: '사람1', x: '그 말 좀 웃긴데' }] } : usual()(k, last));
+    const r = begin();
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '던짐 하나');
+    await go(r, 6500);
+    expect(mine()).toEqual(['그 말 좀 웃긴데']);
+  });
+  it('답 뒤에 붙인 다른 얘기는 거두되 온 말의 답은 나간다 · 안 나간 말은 "없던 말"로 안다', async () => {
+    answer = (k, last) => (k === '듣기' ? heard(last) : k === '말' ? { lines: [{ t: 'say', to: '사람1', x: '난 준비됐지' }, { t: 'say', to: '사람2', x: '근데 넌 왜 웃어' }], ms: 1000 } : usual()(k, last));
+    const r = begin();
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '도담아 준비됐어?');
+    await go(r, 1300);
+    say(r, 'p2', 'ㅋㅋ');
+    await go(r, 4000);
+    expect(mine()).toEqual(['난 준비됐지']);
+    say(r, 'p1', '도담아 그래서?');
+    await go(r, 1200);
+    expect(lastOf(chats().at(-1)!)).toContain('[네가 하려던 말 "근데 넌 왜 웃어"은(는) 그사이 얘기가 넘어가 보내지 않았다');
+  });
+  it('듣기가 끝나기 전에 화면을 보고 먼저 답한 물음은 또 건네지 않는다', async () => {
+    let n0 = 0;
+    answer = (k, last) => (k === '듣기' ? { ...heard(last), ms: last.includes('뭐가 달라') ? 3000 : 400 } : k === '말' ? { lines: (n0 += 1) === 1 ? [{ t: 'say', to: '사람1', x: '졸려서' }, { t: 'say', to: '사람2', x: '난 앉았잖아' }] : [{ t: 'say', to: '사람2', x: '두 번째 답' }] } : usual()(k, last));
+    const r = begin();
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '도담아 왜 조용해');
+    await go(r, 300);
+    say(r, 'p2', '도담 내 거랑 뭐가 달라');
+    await go(r, 9000);
+    expect(mine()).toEqual(['졸려서', '난 앉았잖아']);
+  });
+  it('한 줄로 여럿에게 답하면 모두 답을 들은 것 · 이미 한 말이 있으면 알려 준다', async () => {
+    answer = (k, last) => (k === '듣기' ? heard(last) : k === '말' ? { lines: [{ t: 'say', to: '사람1, 사람2', x: '둘 다 괜찮아' }], ms: 1600 } : usual()(k, last));
+    const r = begin({ people: ['사람0', '사람1', '사람2', '사람3'] });
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '도담아 미안');
+    say(r, 'p2', '도담 미안ㅋㅋ');
+    await go(r, 900);
+    say(r, 'p3', '도담 나도 미안');
+    await go(r, 1500);
+    expect(mine()).toEqual(['둘 다 괜찮아']);
+    expect(chats()).toHaveLength(2);
+    expect(lastOf(chats()[1]!)).toContain('사람3의 말이 온 뒤에 네가 사람1, 사람2에게 "둘 다 괜찮아"라고 했다');
+  });
+  it('결과가 떠도 끼고 싶은 것이 없으면 부르지 않는다 — 귀는 결과를 듣는다', async () => {
+    answer = (k, last) => (k === '듣기' ? { lines: [{ me: [], all: [] }, { heart: '', itch: 0 }], ms: 400 } : usual()(k, last));
+    const r = begin();
+    await people(r);
+    expect(r.finished).toBe('completed');
+    expect(sent.filter((b) => kindOf(b) === '듣기' && /\[결과: /.test(lastOf(b)))).toHaveLength(1);
+    expect(talks().filter((b) => kindOf(b) === '결과')).toHaveLength(0);
+  });
+  it('찍은 사람이 라이어가 아니었으면 그 까닭으로 부른다 — 머리가 none 이면 조용하다', async () => {
+    answer = (k, last) => (k === '듣기' ? { lines: [{ me: [], all: [] }, { heart: '', itch: 0 }], ms: 400 } : k === '최종' ? { lines: [{ t: 'kill', yes: true }] } : k === '결과' ? { lines: [{ t: 'none' }] } : usual()(k, last));
+    const r = begin({ liar: 'p0' });
+    await people(r, { vote: 'p1' });
+    const got = talks().filter((b) => kindOf(b) === '결과');
+    expect(got).toHaveLength(1);
+    expect(lastOf(got[0]!)).toContain('끼고 싶은 까닭: 네가 죽이자고 한 사람1은(는) 라이어가 아니었다. 라이어는 사람0');
+    expect(mine()).toEqual([]);
+  });
+  it('답하는 중이면 그 물음을 듣기에 알린다', async () => {
+    answer = (k, last) => (k === '듣기' ? heard(last) : k === '말' ? { lines: [{ t: 'say', x: '응' }], ms: 3000 } : usual()(k, last));
+    const r = begin();
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '도담아 첫 설명 맞아?');
+    await go(r, 900);
+    say(r, 'p2', '맞춘 거 아냐 그거');
+    await go(r, 400);
+    expect(lastOf(sent.filter((b) => kindOf(b) === '듣기').at(-1)!)).toContain('도담이 지금 답하고 있는 말 — 사람1: 도담아 첫 설명 맞아?');
+  });
+  it('견주는 물음 · 내 변론 — 친구가 한 말과 내가 그 친구를 두고 한 말을 갈라 건넨다 · 다른 물음에는 없다', () => {
+    const now: any = { phase: 'discuss', seats: [{ no: 1, name: '준' }, { no: 2, name: '도담', me: true }, { no: 3, name: '은재' }], says: [{ no: 1, lap: 1, text: '서 있었음' }, { no: 2, lap: 1, text: '꼭 졸아' }], defenses: [] };
+    const talk: any = [{ name: '준', x: '어제도 그럼', phase: 'discuss' }, { name: '도담', x: '넌 못 내렸잖아', own: true, to: '준', phase: 'discuss' }], ask = (x: string, who = '준', kind: any = 'liar.talk') => apartOf({ kind, now, lines: [], past: [], talk }, x ? [{ who, x }] : []);
+    for (const t of [ask('도담 내 거랑 뭐가 달라'), ask('아까 준한테 맞춘 거 아냐', '은재'), ask('', '준', 'liar.defense')]) {
+      expect(t).toContain('- 네 설명: "꼭 졸아"');
+      expect(t).toContain('- 준의 말 전부: 설명 "서 있었음" / 채팅 "어제도 그럼"');
+      expect(t).toMatch(/네가 준에게 한 말\([^)]*\): "넌 못 내렸잖아"/);
+      expect(t).not.toContain('은재이');
+    }
+    expect([ask('도담아 배고파?'), ask('기준이 뭐야', '은재')]).toEqual(['', '']);
   });
 });
 

@@ -12,9 +12,9 @@ import type { LiarView } from './engine.js';
 /**
  * 무엇 때문에 불렀나 — 이때 기대하는 행동(그 밖의 행동도 규칙에 맞으면 받는다)
  *   say 내 설명 차례 · talk 이야기(토론 · 누가 말함) · vote 지목(재투표 포함) · defense 내 변론 · final 죽인다/살린다 · guess 라이어인 내가 키워드를 맞힘 · appeal 이의제기할까 · appealVote 이의제기 표
- *   ★ R184 idle 조용한 토론에서 한마디할까 · reveal 결과가 나온 뒤의 한마디
+ *   ★ R184 idle 조용한 토론에서 한마디할까(결과가 나온 뒤의 한마디를 따로 부르던 reveal 은 R186 에서 없앴다 — 평소의 길로 낀다)
  */
-export type LiarAsk = 'liar.say' | 'liar.talk' | 'liar.vote' | 'liar.defense' | 'liar.final' | 'liar.guess' | 'liar.appeal' | 'liar.appealVote' | 'liar.idle' | 'liar.reveal';
+export type LiarAsk = 'liar.say' | 'liar.talk' | 'liar.vote' | 'liar.defense' | 'liar.final' | 'liar.guess' | 'liar.appeal' | 'liar.appealVote' | 'liar.idle';
 
 export interface LiarScene {
   round: number;
@@ -99,6 +99,8 @@ export interface LiarLook extends BotLook {
   past: readonly LiarMemory[];
   /** ★ R184 — 듣는 머리에게만. 이때 lines · past 는 비어 있다(머리가 note 로 이미 차례대로 받았다) */
   call?: LiarCall;
+  /** ★ R186 — 듣는 머리에게만. 이 문제에서 지금까지 방에 뜬 채팅(친구가 실제로 한 말과 도담이 친구를 두고 한 말을 갈라 건네려고) */
+  talk?: LiarMemory['chat'];
 }
 
 export function freeze<T>(v: T): T {
