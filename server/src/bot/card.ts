@@ -20,6 +20,10 @@ export const lines = (on: (j: BotAct) => void) => (line: string): void => {
   }
   if (j && typeof j === 'object' && !Array.isArray(j)) on(j as BotAct);
 };
+/** ★ R185 — 듣기에 알리는 줄의 꼴: 이어 친 줄은 한 말로 묶여 온다(bot/ear.ts) */
+export const JOINED = ' / 로 이은 줄은 한 사람이 끊어 친 한 말이다. 앞에서 본 말이 뒤에 더 이어져 다시 오면 이어진 말 전체로 새로 가린다';
+/** ★ R185 — 이만큼 넘게 기다린 말은 얼마나 됐는지 붙인다(때를 놓친 답을 그대로 내지 않게) */
+export const agoOf = (l: { at?: number }, now = Date.now()): string => (l.at !== undefined && now - l.at >= 8_000 ? ` (${Math.round((now - l.at) / 1000)}초 전)` : '');
 /** 속사정 목록에 붙이는 글자 */
 export const MARK = '가나다라마바';
 const CARD_MS = 9_000;

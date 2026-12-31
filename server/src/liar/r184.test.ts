@@ -290,11 +290,15 @@ describe('때가 지난 것', () => {
     say(r, 'p2', '도담아 하나만 묻자');
     await go(r, 1500);
     eng.liarHostVote(r, 'p0');
-    await go(r, 9000);
+    await go(r, 4000); // 옛 답이 다 왔을 때(3.5초)를 지나서
     expect(mine()).toEqual([]);
     const all = JSON.stringify(talks().at(-1)!.messages);
     expect(all).not.toContain('늦게 온 채팅');
     expect(all).toContain('도담아 하나만 묻자');
+    // ★ R185 — 표만 내고 답이 없었으면 그 물음은 투표 중에 새로 답한다(전에는 여기서 영영 사라졌다)
+    await go(r, 9000);
+    expect(cur(r).phase).toBe('vote');
+    expect(mine()).toEqual(['늦게 온 채팅']);
   });
   it('앞 단계의 늦은 오류 · 멈춤은 없던 일', async () => {
     const { BotStop } = await import('../bot/brain.js');

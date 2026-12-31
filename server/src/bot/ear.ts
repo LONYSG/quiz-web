@@ -2,6 +2,10 @@
 // ★★★ R180 — 도담의 귀: 새 말이 오면 싼 머리(listen)가 누구에게 한 말인지 먼저 가리고, 큰 머리를 부를 까닭이 있는지만 남긴다(게임 공통)
 //   온 말(mail) → 바로 · 방에 던진 말(room) → 4.5초 뒤에도 남아 있으면 줍기 · 그 밖 → 끼고 싶은 정도(itch)와 오늘의 문턱 · 말수 · 마지막으로 말한 때로 주사위
 //   수와 식은 시험판 그대로(server.mjs peek). 사람을 가리지 않는다 — 방장 · 그리는 사람을 따로 대접하지 않는다(찬종 12-29).
+//   ★★★ R185 — 묵지 않게:
+//     · 한 사람이 이어 친 줄(JOIN_MS 안 · 사이에 다른 말이 없음)은 한 말이다. 첫 줄은 기다리지 않고 바로 듣고, 줄이 이어지면 앞줄과 함께 다시 가린다(앞의 판단을 고친다).
+//     · 4.5초 틈은 말이 온 때부터 센다(듣기가 끝난 때부터가 아니다).
+//     · 못 들은 줄은 한 번 더 듣는다 · 때가 지나 거둔 말(back)은 답을 못 받은 것이 아니라 아직 안 건넨 것이다(횟수로 버리지 않는다).
 // =============================================================================
 
 import type { BotHeard, BotLine, BotMind } from './brain.js';
@@ -10,7 +14,7 @@ import { trace } from './trace.js';
 import { logLine } from '../log.js';
 
 /** PLAY = 놀자는 말(글 B): 이만큼 뒤에 · 문턱은 이만큼 낮게 */
-export const EAR = { WAIT_MS: 150, TOSS_MS: 4_500, FAIL_MS: 3_000, PLAY_MS: 1_200, PLAY_BAR: 1.5 };
+export const EAR = { WAIT_MS: 150, TOSS_MS: 4_500, FAIL_MS: 3_000, PLAY_MS: 1_200, PLAY_BAR: 1.5, JOIN_MS: 4_000 };
 /** 이름을 부른 말 — ★ R184 "도담 …"으로 시작하는 말도(대본 시험에서 듣기가 놓쳤다) */
 const CALLED = /^도담(?![가-힣])|도담(아|이야)(?![가-힣])/;
 /**
@@ -19,6 +23,13 @@ const CALLED = /^도담(?![가-힣])|도담(아|이야)(?![가-힣])/;
  */
 export const calledBy = (x: string, calls: readonly string[], people: readonly string[]): boolean =>
   calls.some((c) => c && x.startsWith(c) && !/^[가-힣A-Za-z0-9]/.test(x.slice(c.length)) && !people.some((p) => p && (p.includes(c) || c.includes(p))));
+
+/** 한 사람이 이어 친 말 한 덩어리 */
+interface Said {
+  who: string;
+  lines: BotLine[];
+  at: number;
+}
 
 export class Ear {
   private pending: BotLine[] = [];
@@ -30,6 +41,14 @@ export class Ear {
   /** 놀자는 말 — at 이 비면 끼고 싶은 정도를 아직 못 들었다 */
   private plays: { l: BotLine; at: number | null }[] = [];
   private saidAt = new WeakMap<BotLine, number>();
+  private group = new WeakMap<BotLine, Said>();
+  /** 지금 이어지고 있는 말(다른 말이 끼면 끊긴다) */
+  private open: Said | null = null;
+  /** 큰 머리에 건넸다(앞줄과 함께 다시 가려도 또 건네지 않는다) · 한 번 못 들어 다시 듣는 줄 */
+  private given = new WeakSet<BotLine>();
+  private missed = new WeakSet<BotLine>();
+  /** 듣는 중인 줄 가운데 가장 먼저 온 사람 말 */
+  private hearing: number | null = null;
   private friendAt = 0;
   private asked = new Set<BotLine>();
   mail: BotLine[] = [];
@@ -49,31 +68,77 @@ export class Ear {
 
   /** 사람 말 · 소식 · 도담이 한 말 모두(앞뒤를 알아야 가린다) */
   note(l: BotLine): void {
-    if (l.who && !l.own && !this.pending.some((x) => x.who && !x.own)) this.from = Math.max(this.from, Date.now() + EAR.WAIT_MS);
-    if (l.who && !l.own) this.saidAt.set(l, (this.friendAt = Date.now()));
+    const now = Date.now();
+    if (l.who && !l.own) {
+      if (!this.pending.some((x) => x.who && !x.own)) this.from = Math.max(this.from, now + EAR.WAIT_MS);
+      this.saidAt.set(l, (this.friendAt = now));
+      if (this.open?.who === l.who && now - this.open.at <= EAR.JOIN_MS) {
+        this.open.lines.push(l);
+        this.open.at = now;
+      } else this.open = { who: l.who, lines: [l], at: now };
+      this.group.set(l, this.open);
+    } else this.open = null;
     this.pending.push(l);
     if (this.pending.length > 60) this.pending.shift();
   }
   close(): void {
     this.ctl.abort();
   }
+  /** 그 말이 온 때 */
+  at(l: BotLine): number | null {
+    return this.saidAt.get(l) ?? null;
+  }
+  /** 아직 누구에게 한 말인지 모르는 사람 말 가운데 가장 먼저 온 때(없으면 null) */
+  get unheard(): number | null {
+    const l = this.pending.find((x) => x.who && !x.own);
+    return this.hearing ?? (l ? (this.saidAt.get(l) ?? null) : null);
+  }
   tick(now: number, scene: { word: string | null; drawer: string; scene?: string }): void {
     if (this.busy || now < this.from || !this.pending.some((l) => l.who && !l.own)) return;
-    const lines = this.pending.splice(0), said = lines.filter((l) => l.who && !l.own);
-    const stamp = this.stamp(), calls = this.mind.calls?.() ?? [], people = this.people();
+    const lines = this.pending.splice(0);
+    // 이어 친 줄은 한 말로 묶는다 — 앞서 들은 줄이 있으면 같이(들은 자리의 마지막 줄에 놓는다)
+    const said: BotLine[][] = [], heard: BotLine[] = [];
+    let last: Said | null = null;
+    for (const l of lines) {
+      const g = l.who && !l.own ? (this.group.get(l) ?? null) : null;
+      if (!g) {
+        heard.push(l);
+        last = null;
+      } else if (g !== last) {
+        last = g;
+        said.push(g.lines.slice(0, g.lines.indexOf(l) + 1));
+        heard.push(l);
+      } else said.at(-1)!.push(l);
+    }
+    let k = 0;
+    const shown = heard.map((l) => (l.who && !l.own ? { who: l.who, x: said[k++]!.map((x) => x.x).join(' / ') } : l));
+    const fresh = lines.filter((l) => l.who && !l.own), stamp = this.stamp(), calls = this.mind.calls?.() ?? [], people = this.people();
     this.busy = true;
-    let direct = 0;
+    this.hearing = this.saidAt.get(fresh[0]!) ?? now;
+    let direct = 0, told = false;
     const first = (h: BotHeard) => {
-      const got = said.filter((l, i) => h.me.includes(i + 1) || CALLED.test(l.x) || calledBy(l.x, calls, people));
+      told = true;
+      this.hearing = null;
+      const got: BotLine[] = [], play: BotLine[] = [], all: BotLine[] = [];
+      said.forEach((u, i) => {
+        // 앞줄에 내린 판단은 이번 것으로 바꾼다
+        const left = u.filter((l) => !this.given.has(l)), old = new Set(u);
+        this.mail = this.mail.filter((l) => !old.has(l));
+        this.room = this.room.filter((r) => !old.has(r.l));
+        this.plays = this.plays.filter((p) => !old.has(p.l));
+        if (h.me.includes(i + 1) || u.some((l) => CALLED.test(l.x) || calledBy(l.x, calls, people))) got.push(...left);
+        else if (h.play?.includes(i + 1) || (this.mind.playful && u.some((l) => l.x.includes('도담')))) play.push(...left);
+        else if (h.all.includes(i + 1)) all.push(...left);
+      });
       direct = got.length;
       this.mail.push(...got);
-      const play = said.filter((l, i) => (h.play?.includes(i + 1) || (this.mind.playful && l.x.includes('도담'))) && !got.includes(l));
       this.plays.push(...play.map((l) => ({ l, at: null })));
-      const all = said.filter((l, i) => h.all.includes(i + 1) && !got.includes(l) && !play.includes(l));
-      this.room.push(...all.map((l) => ({ l, at: Date.now() + EAR.TOSS_MS, said: this.saidAt.get(l) ?? 0 })));
-      trace(this.id, 'heard', { ms: Date.now() - now, me: got.map((l) => `${l.who}: ${l.x}`), all: all.map((l) => `${l.who}: ${l.x}`), ...(play.length ? { play: play.map((l) => `${l.who}: ${l.x}`) } : {}), saw: said.length });
+      const t = Date.now(), end = (l: BotLine) => this.saidAt.get(said.find((u) => u.includes(l))!.at(-1)!) ?? t;
+      this.room.push(...all.map((l) => ({ l, at: Math.max(t, end(l) + EAR.TOSS_MS), said: end(l) })));
+      const show = (x: BotLine[]) => x.map((l) => `${l.who}: ${l.x}`);
+      trace(this.id, 'heard', { ms: t - now, me: show(got), all: show(all), ...(play.length ? { play: show(play) } : {}), saw: fresh.length, ...(said.some((u) => u.length > 1) ? { joined: said.filter((u) => u.length > 1).map((u) => u.length) } : {}) });
     };
-    void this.mind.listen!({ ...scene, lines }, first, this.ctl.signal)
+    void this.mind.listen!({ ...scene, lines: shown }, first, this.ctl.signal)
       .then((m) => {
         if (!m || direct) return;
         const t = Date.now(), gab = this.mind.chatty?.() ?? 5;
@@ -88,13 +153,18 @@ export class Ear {
       .catch((err) => {
         if (this.ctl.signal.aborted) return;
         if (err instanceof BotStop) return this.stamp() === stamp ? this.onStop() : undefined;
-        // 못 들었으면 이름을 부른 말만 챙긴다
         logLine('bot', '듣기 실패', { why: bareError(err).message });
-        if (!direct) this.mail.push(...said.filter((l) => /도담/.test(l.x) && !this.mail.includes(l)));
+        if (told) return;
+        // 못 들었다 — 이름을 부른 말은 바로 챙기고 · 나머지는 한 번만 다시 듣는다
+        const named = fresh.filter((l) => /도담/.test(l.x)), again = fresh.filter((l) => !named.includes(l) && !this.missed.has(l));
+        this.mail.push(...named.filter((l) => !this.mail.includes(l)));
+        for (const l of again) this.missed.add(l);
+        this.pending.unshift(...again);
         this.from = Date.now() + EAR.FAIL_MS;
       })
       .finally(() => {
         this.busy = false;
+        this.hearing = null;
         this.plays = this.plays.filter((p) => p.at !== null);
       });
   }
@@ -106,22 +176,42 @@ export class Ear {
   }
   /** 가져간다(비운다) */
   take(now: number): { mail: BotLine[]; again: BotLine[]; room: BotLine[]; play: BotLine[]; heart: string | null } {
-    const mail = this.mail, due = this.room.filter((r) => r.at <= now).map((r) => r.l), heart = this.heart;
+    const due = this.room.filter((r) => r.at <= now).map((r) => r.l), heart = this.heart, mail = this.takeMail();
     const play = this.plays.filter((p) => p.at !== null && p.at <= now).map((p) => p.l);
     this.plays = this.plays.filter((p) => p.at === null || p.at > now);
     this.room = this.room.filter((r) => r.at > now);
-    this.mail = [];
     this.heart = null;
+    for (const l of [...due, ...play]) this.given.add(l);
     return { mail, again: mail.filter((l) => this.asked.has(l)), room: due.filter((l) => !mail.includes(l)), play, heart };
   }
   /** ★ R184 — 온 말만 가져간다(할 일을 부를 때 같이 건넨다) */
   takeMail(): BotLine[] {
-    return this.mail.splice(0);
+    const mail = this.mail.splice(0);
+    for (const l of mail) this.given.add(l);
+    return mail;
   }
   /** 불렀는데 답을 못 받은 말 — 한 번만 다시 */
   again(l: BotLine[]): void {
     const left = l.filter((x) => !this.asked.has(x));
     for (const x of left) this.asked.add(x);
-    this.mail.unshift(...left);
+    this.back(left);
+  }
+  /** ★ R185 — 거둔 부르기가 가져갔던 온 말을 돌려놓는다(건넨 적 없는 것으로) */
+  back(l: BotLine[]): void {
+    for (const x of l) this.given.delete(x);
+    this.mail.unshift(...l.filter((x) => !this.mail.includes(x)));
+  }
+  /** ★ R185 — 혼잣말을 거두고 온 말에 먼저 답한다: 그 혼잣말이 받으려던 방의 말도 같이 다시(놀자는 말은 지나간다) */
+  release(room: BotLine[]): void {
+    const now = Date.now();
+    for (const l of room) {
+      this.given.delete(l);
+      this.room.push({ l, at: now, said: this.saidAt.get(l) ?? now });
+    }
   }
 }
+/** ★ R185 — 한 답이 누구의 말을 받았나: to 로 부른 사람 · to 가 없으면 물은 사람이 하나일 때 그 사람 */
+export const answeredBy = (to: unknown, mail: readonly BotLine[], nameOf: (x: string) => string = (x) => x): string | null => {
+  const who = new Set(mail.map((l) => nameOf(l.who)));
+  return typeof to === 'string' && who.has(nameOf(to)) ? nameOf(to) : who.size === 1 && typeof to !== 'string' ? [...who][0]! : null;
+};

@@ -27,6 +27,8 @@ export interface BotLine {
   to?: string;
   /** 도담이 실제로 내보낸 말(기억 · 듣기에만 쓴다) */
   own?: true;
+  /** ★ R185 — 온 때(오래 기다린 말인지 머리가 안다) */
+  at?: number;
   /** ★ R184 — 새 대화를 열 때도 빠지지 않는 사실(설명 · 변론 원문 · 공개된 일) */
   fact?: true;
 }

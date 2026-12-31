@@ -3,6 +3,7 @@
 //   단계가 바뀔 때마다 한 번 → 머리가 차례대로 지녔다가 다음에 부를 때 건넨다. fact = 새 대화를 열 때도 빠지지 않는 사실
 // =============================================================================
 import type { BotLine } from '../bot/brain.js';
+import { safe } from '../bot/card.js';
 import type { LiarScene } from './botLook.js';
 
 export const seatName = (k: LiarScene, no: number | null): string => k.seats.find((s) => s.no === no)?.name ?? '나간 사람';
@@ -54,5 +55,7 @@ export function sceneFor(k: LiarScene, play: boolean): string {
     final: mine ? '도담을 죽일지 살릴지 투표 중' : `${a}을(를) 죽일지 살릴지 투표 중`,
     reveal: '결과가 나온 뒤',
   };
-  return `[라이어 게임 · ${what[k.phase] ?? '다음 단계로 넘어가는 중'}]`;
+  // ★ R185 — 이번 문제에서 누가 무슨 설명을 했는지 늘 곁에(남의 설명을 짚은 말을 도담 얘기로 듣지 않게)
+  const says = k.phase === 'describe' || k.phase === 'spotlight' ? '' : k.says.filter((s) => !s.missing).map((s) => `${seatName(k, s.no)} "${safe(s.text)}"`).join(' · ');
+  return `[라이어 게임 · ${what[k.phase] ?? '다음 단계로 넘어가는 중'}]${says ? `\n<채팅>\n이번 문제의 설명: ${says}\n</채팅>` : ''}`;
 }
