@@ -11,7 +11,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Vote, X } from 'lucide-react';
+import { BOT_ID } from '@quiz/shared';
 import Avatar from './Avatar.js';
+import { BotBadge } from './BotSeat.js';
 import Icon from './Icon.js';
 import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
 import { sfx } from './sound.js';
@@ -321,6 +323,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
                   (R156 B — 키보드 동안 "지금 차례" 한 줄로 접던 꼴은 없앴다 — 키보드가 떠 있어도 위 두 꼴 그대로) */}
               <span className="liar-cell-av">
                 <Avatar xs nickname={nameOf(a)} colorIndex={pl(a)?.colorIndex ?? 0} accountId={a} avatarV={pl(a)?.avatarV ?? null} />
+                {/* ★ R184 — 동그라미만 있는 표에서도 도담인 줄 알게 */}
+                {a === BOT_ID && <BotBadge className="liar-cell-ai" />}
               </span>
               <span className="liar-cell-no mono">{i + 1}</span>
               <span className="liar-cell-nick" style={{ color: colorOf(a) }}>

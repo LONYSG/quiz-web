@@ -11,6 +11,7 @@ import { GuestBadge, GuestResultLine } from './GuestBits.js';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Socket } from 'socket.io-client';
 import Avatar from './Avatar.js';
+import { BotBadge } from './BotSeat.js';
 import FitText from './FitText.js';
 import type { GameResultView, PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
@@ -104,7 +105,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       window.removeEventListener('qw:theme', run);
       window.removeEventListener('resize', run);
     };
-  }, [result.gameId, result.ranking.length, !!result.drawKing, !!notice, !!result.botPoints]);
+  }, [result.gameId, result.ranking.length, !!result.drawKing, !!notice, !!result.botPoints, !!result.bot]);
 
   // ★★ R035 — 결과 화면은 **순위 카드 하나**. 마지막 문제 정답 · 응답 속도 · 문제별 기록을 지웠다 (건우: "순위만 잘 보이게")
   return (
@@ -139,7 +140,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       )}
 
       {/* ★★★ R139 1-F — 8명 이상이면 휴대폰에서 촘촘한 줄(many) · 10명 360×600 에서도 순위표 · 화면 스크롤 0 */}
-      {!result.solo && <ol ref={olRef} data-fade-scroll="" data-fit-half="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
+      {!result.solo && <ol ref={olRef} data-fade-scroll="" data-fit-half="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) || (result.bot && result.ranking.length >= 5) ? 'many' : '', result.bot ? 'with-bot' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
         {result.ranking.map((r) => (
           <li
             key={r.accountId}
@@ -167,6 +168,16 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
             <span className="score mono">{r.score}점</span>
           </li>
         ))}
+        {/* ★★★ R184 — 라이어의 도담: 순위 없이 점수만 맨 아래(순위 칸은 빈 자리 — 세로선이 같다) · 우승 · 열 수 · 메달은 사람끼리 */}
+        {result.bot && (
+          <li data-result-bot>
+            <span className="rank mono" aria-hidden="true" />
+            <Avatar nickname={result.bot.name} colorIndex={result.bot.colorIndex} />
+            <FitText text={result.bot.name} className="nick" style={{ color: `var(--p${result.bot.colorIndex})` }} minPx={11} />
+            <BotBadge />
+            <span className="score mono">{result.bot.score}점</span>
+          </li>
+        )}
       </ol>}
 
       {/* ★★★ R139 2-D — 캐치마인드 그림왕 한 줄(왕관 · 이름 · 뽑힌 그림 · 표 수 — 없으면 줄 없음 · 점수 없음) */}

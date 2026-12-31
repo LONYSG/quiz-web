@@ -509,7 +509,7 @@ export class LiarBot implements PlayingBot {
     const w: Work = { kind, r, serial: r.serial, turns: kind === 'liar.talk' && (v.phase === 'describe' || v.phase === 'spotlight'), call, job: null, t0: now, wait: Math.max(0, Math.min(wait, end)), out: [], typedAt: 0, ended: false, none: false, said: 0, did: [], got: false };
     this.work = w;
     this.calls += 1;
-    trace(this.room.id, 'call', { why: kind, phase: v.phase, round: r.no, mail: call.mail.map((l) => `${l.who}: ${l.x}`), room: call.room.length, play: call.play.length, heart: call.heart !== null });
+    trace(this.room.id, 'call', { why: kind, phase: v.phase, round: r.no, mail: call.mail.map((l) => `${l.who}: ${l.x}`), toss: call.room.length, play: call.play.length, heart: call.heart !== null });
     // 채팅 줄은 머리가 note 로 받은 바로 그 줄이어야 "너에게 온 말"을 찾는다 → 화면만 복사해 얼린다
     const look: LiarLook = { kind, now: freeze(structuredClone(this.scene(v, now))), lines: [], past: [], call };
     w.job = think(this.mind, look, {

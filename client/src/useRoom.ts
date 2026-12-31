@@ -408,6 +408,8 @@ export interface GameResultView {
   drawKing?: DrawKingResult | null;
   /** ★★★ R179 — 도담과 둘이 한 판(순위 없음) · pick 'wait' = 도담이 고르는 중(game.botPick 으로 온다) */
   solo?: { mine: number; bot: number; done: number; pick: BotPickView | 'wait' | null };
+  /** ★★★ R184 — 라이어 판에 앉았던 도담(순위 없이 점수만) */
+  bot?: { name: string; colorIndex: number; score: number };
   /** ★★★ R180 — 도담 값(낸 사람에게만 온다) */
   botPoints?: BotPointsView;
   mode?: 'quiz' | 'minigame' | 'liar' | 'draw' | 'song';

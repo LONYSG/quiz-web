@@ -610,6 +610,8 @@ export interface GameResultData {
   drawKing: import('../draw/engine.js').DrawKingResult | null;
   /** ★★★ R179 — 도담과 둘이 한 판(순위 없음): 내가 · 도담이 맞힌 수 · 도담의 한마디('wait' = 고르는 중 → game.botPick). 아니면 칸이 없다 */
   solo?: { mine: number; bot: number; done: number; pick: BotPick | 'wait' | null };
+  /** ★★★ R184 — 라이어 판에 앉았던 도담의 점수(순위 · 우승 · 기록에는 없다 — 순위표 맨 아래 한 줄) */
+  bot?: { name: string; colorIndex: number; score: number };
   /** ★★★ R180 — 도담 값 정산(낸 사람에게만 보낸다 — snapshot.ts 가 가린다) */
   botPoints?: import('@quiz/shared').BotPointsView & { accountId: string };
 }
