@@ -1,0 +1,85 @@
+// =============================================================================
+// ★★★ R184 — 도담의 머리들이 같이 쓰는 것(그림 bot/dodam.ts · 라이어 liar/mind.ts): 남이 쓴 글 씻기 · 짧게 한 번 묻기 · 방장 주문 풀기(속사정 · 호칭)
+//   ★ 주문 풀이는 미리(카운트다운) 해 두고 게임을 열 때 다시 쓴다 — 열쇠 = 게임 방식 · 글 판본 · 모델 · 주문(글이 다르면 풀이도 다르다)
+// =============================================================================
+import { botSettings } from './settings.js';
+import type { BotAct } from './brain.js';
+import { ask, type Answer, type Api } from './claude.js';
+
+/** 남이 쓴 글 — 꺾쇠 · 줄바꿈 없음 */
+export const safe = (s: string): string => s.replace(/[<>\u0000-\u001f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim();
+export const safeName = (s: string): string => safe(s).replace(/[:()[\]{}"]/g, ' ').trim() || '이름없음';
+export const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+/** 줄 → JSON(못 읽는 줄은 버린다) */
+export const lines = (on: (j: BotAct) => void) => (line: string): void => {
+  let j: unknown;
+  try {
+    j = JSON.parse(line);
+  } catch {
+    return;
+  }
+  if (j && typeof j === 'object' && !Array.isArray(j)) on(j as BotAct);
+};
+/** 속사정 목록에 붙이는 글자 */
+export const MARK = '가나다라마바';
+const CARD_MS = 9_000;
+
+export interface Card {
+  order: string;
+  secret: string[];
+  /** 친구들이 그 인물을 부를 호칭(선장님 · 할머니) */
+  call: string[];
+}
+export type Once = (kind: string, model: string, system: string, text: string, onJson: (j: BotAct) => void, o: { gameId: string | null; signal: AbortSignal; maxTokens: number; imgs?: { label: string; png: Buffer }[] }) => Promise<Answer>;
+
+/** 짧게 한 번 묻고 JSON 줄을 받는다 */
+export const onceWith = (api: Api): Once => (kind, model, system, text, onJson, o) =>
+  ask(api, {
+    kind,
+    model,
+    system,
+    gameId: o.gameId,
+    maxTokens: o.maxTokens,
+    signal: o.signal,
+    onLine: lines(onJson),
+    messages: [
+      {
+        role: 'user',
+        content: [
+          ...(o.imgs ?? []).flatMap((i) => [
+            ...(i.label ? [{ type: 'text' as const, text: i.label }] : []),
+            { type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: i.png.toString('base64') } },
+          ]),
+          { type: 'text' as const, text },
+        ],
+      },
+    ],
+  });
+
+/** 호칭 칸이 없는 글(그림 · 라이어 A)에는 그 칸만 더한다 — 글 B 의 문장 그대로 */
+const CALL = 'call 에는 친구들이 그 인물을 부를 호칭을 두세 개 적는다. 사장님, 할머니처럼 직업이나 나이로 부르는 말만, 없으면 비운다.';
+export const withCall = (text: string): string => (text.includes('"call"') ? text : text.replace('"secret":[]}', '"secret":[],"call":[]}').replace('\nsecret 에는', `\n${CALL} secret 에는`));
+
+const CARDS = new Map<string, Promise<Card | null>>();
+/** 주문에서 묻기 전에는 티 낼 까닭이 없는 속사정만 떼어 둔다. 뗄 것이 없거나 실패하면 주문을 그대로 쓴다 */
+export function cardOf(once: Once, o: { /** 게임 방식 · 글 판본 */ kind: string; label: string; rules: string }, order: string | null | undefined): Promise<Card | null> {
+  if (!order) return Promise.resolve(null);
+  const model = botSettings().models.sketch, key = JSON.stringify([o.kind, model, order]);
+  let c = CARDS.get(key);
+  if (!c) {
+    let got: Card | null = null;
+    c = once(o.label, model, withCall(o.rules), `<방장의 주문>${safe(order)}</방장의 주문>`, (j) => {
+      if (!Array.isArray(j.secret)) return;
+      const secret = j.secret.slice(0, 6).map((l) => safe(String(l)).slice(0, 80)).filter(Boolean), rest = safe(String(j.order ?? '')).slice(0, 220);
+      // 두 글자부터 · 속사정에 있는 말은 호칭이 아니다(호칭은 듣기가 늘 알고 있다)
+      const call = [...new Set((Array.isArray(j.call) ? j.call : []).map((x) => safeName(String(x)).slice(0, 12)))].filter((x) => x.length > 1 && x !== '이름없음' && !secret.some((s) => s.includes(x))).slice(0, 4);
+      got = secret.length && rest ? { order: rest, secret, call } : { order: safe(order), secret: [], call };
+    }, { gameId: null, signal: AbortSignal.timeout(CARD_MS), maxTokens: 2_000 })
+      .then(() => got)
+      .catch(() => null);
+    CARDS.set(key, c);
+    void c.then((v) => !v && CARDS.delete(key));
+    if (CARDS.size > 100) CARDS.delete(CARDS.keys().next().value!);
+  }
+  return c;
+}

@@ -6,7 +6,7 @@
 //   ★ 서버가 꺼졌다 켜지면 settleLeft 가 bot_draw_rounds · bot_liar_rounds(★ R183) 의 진행된 줄 수로 정산한다.
 // =============================================================================
 
-import { botCost, type BotMode, type BotPointsView, type BotPrice } from '@quiz/shared';
+import { botCost, type BotMode, type BotPointsView, type BotPrice, type BotVoice } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 import { getPoints, spendPoints } from '../db/points.js';
 import { trackPersist, withDbRetry } from '../db/retry.js';
@@ -20,6 +20,8 @@ export interface BotDue {
   order: string | null;
   /** ★ R183 */
   mode: BotMode;
+  /** ★ R184 — 라이어: 이 게임 내내 쓸 글(카운트다운에서 정한다) */
+  voice: BotVoice | null;
 }
 export const dueCost = (d: BotDue): number => botCost(d.price, { questions: d.questions, order: d.order !== null });
 
@@ -32,8 +34,8 @@ export async function shortOf(d: BotDue): Promise<string | null> {
 }
 const shortText = (cost: number, have: number): string => `포인트가 ${cost - have}P 모자라요 (필요 ${cost}P, 지금 ${have}P)`;
 
-const INSERT = `INSERT INTO bot_games (game_id, account_id, spend_id, questions, price, price_unit, order_price, ordered, order_text, paid, mode) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`;
-const rowOf = (gameId: string, d: BotDue, spendId: string | null, paid: number): unknown[] => [gameId, d.payer, spendId, d.questions, d.price.price, d.price.priceUnit, d.price.orderPrice, d.order !== null, d.order, paid, d.mode];
+const INSERT = `INSERT INTO bot_games (game_id, account_id, spend_id, questions, price, price_unit, order_price, ordered, order_text, paid, mode, voice) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`;
+const rowOf = (gameId: string, d: BotDue, spendId: string | null, paid: number): unknown[] => [gameId, d.payer, spendId, d.questions, d.price.price, d.price.priceUnit, d.price.orderPrice, d.order !== null, d.order, paid, d.mode, d.voice];
 
 /** 값을 받는다(게임 줄을 만든 뒤 · 게임이 시작되기 직전) — 실패하면 까닭 글 */
 export async function charge(gameId: string, d: BotDue, stillOk: () => boolean): Promise<{ ok: true; balance: number | null } | { ok: false; message: string }> {

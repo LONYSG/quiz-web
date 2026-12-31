@@ -178,6 +178,8 @@ export interface ActiveGame {
   draw: import('../draw/engine.js').DrawRun | null;
   /** ★★★ R180 — 이 게임에 쓰는 특별 주문(시작할 때 정해진다 — 게임 중에는 안 바뀐다) · 도담이 끝났을 때 한 번 부를 정산(값을 받을 문제 수) */
   botOrder?: string | null;
+  /** ★ R184 — 라이어: 이 게임 내내 쓸 글 */
+  botVoice?: import('@quiz/shared').BotVoice | null;
   botEnd?: (played: number) => void;
   /** ★★★ R096 — 노래 맞히기 판(방식 song · D-353 — 퀴즈 흐름 그대로 · 문항 = 곡). 다른 방식이면 null(없음) */
   song?: import('../song/mode.js').SongRun | null;

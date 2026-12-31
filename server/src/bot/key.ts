@@ -10,6 +10,7 @@ import { logLine } from '../log.js';
 import { setBotBrain } from './brain.js';
 import { makeApi } from './claude.js';
 import { makeDodam } from './dodam.js';
+import { makeLiarDodam } from '../liar/mind.js';
 
 const NAME = 'QUIZ_ANTHROPIC_API_KEY';
 export function useClaudeBrain(env: NodeJS.ProcessEnv = process.env): boolean {
@@ -24,6 +25,7 @@ export function useClaudeBrain(env: NodeJS.ProcessEnv = process.env): boolean {
   }
   const api = makeApi(fake ? 'fake-key' : key, fake);
   setBotBrain(makeDodam(api));
+  setBotBrain(makeLiarDodam(api), 'liar'); // ★ R184
   setDrawJudge(makeJudge(api)); // ★ R181 — 솔로 그림왕의 판정기도 같은 열쇠 · 같은 장부
   logLine('bot', fake ? '★ 가짜 API 서버' : '진짜 머리 켬');
   return true;

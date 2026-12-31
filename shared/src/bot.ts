@@ -76,6 +76,10 @@ export const BOT_PRICE_UNITS = ['question', 'game'] as const;
 export type BotPriceUnit = (typeof BOT_PRICE_UNITS)[number];
 export const BOT_PRICE_UNIT_LABEL: Record<BotPriceUnit, string> = { question: '문제당', game: '게임당' };
 
+/** ★ R184 — 라이어의 도담에게 주는 글 두 벌(글은 server/src/bot/liarPrompts.ts) */
+export const BOT_VOICES = ['A', 'B'] as const;
+export type BotVoice = (typeof BOT_VOICES)[number];
+
 export interface BotSettings {
   open: BotOpen;
   /** 'owner' 일 때 넣을 수 있는 방장의 계정 id(지인 · 회원 조건은 그대로 같이 본다) */
@@ -94,7 +98,7 @@ export interface BotSettings {
   /** 모델 이름 — 말 · 밑그림 · 듣기 */
   models: { talk: string; sketch: string; listen: string };
   /** ★ R183 — 라이어 게임은 여는 범위 · 값이 따로(계정 · 월 한도 · 시작일 · 주문 칸 · 모델은 위의 것을 같이 쓴다) */
-  liar: BotModeSettings;
+  liar: BotModeSettings & { /** ★ R184 — 어느 글로 노나(게임을 시작할 때 읽고 그 게임 내내) */ voice: BotVoice };
 }
 export type BotModeSettings = Pick<BotSettings, 'open' | 'price' | 'priceUnit' | 'orderPrice'>;
 
@@ -109,7 +113,7 @@ export const DEFAULT_BOT_SETTINGS: BotSettings = {
   cycleDay: 1,
   orders: true,
   models: { talk: 'claude-opus-5-6', sketch: 'claude-sonnet-5-6', listen: 'claude-haiku-5-5' },
-  liar: { open: 'off', price: 5, priceUnit: 'question', orderPrice: 0 },
+  liar: { open: 'off', price: 5, priceUnit: 'question', orderPrice: 0, voice: 'A' },
 };
 /** ★ R183 — 이 방식의 여는 범위 · 값(방식이 아니면 꺼짐) */
 export function botSettingsFor(s: BotSettings, mode: RoomMode | undefined): BotModeSettings & Pick<BotSettings, 'ownerId'> {
@@ -134,6 +138,8 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
   if (!isPoint(l.price)) return bad(`라이어 게임의 부르기 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
   if (!BOT_PRICE_UNITS.includes(l.priceUnit as BotPriceUnit)) return bad('라이어 게임의 값의 단위를 골라 주세요');
   if (!isPoint(l.orderPrice)) return bad(`라이어 게임의 특별 주문 값은 0 ~ ${BOT_PRICE_MAX} 사이 정수예요`);
+  const voice = l.voice === undefined ? DEFAULT_BOT_SETTINGS.liar.voice : l.voice; // R184 전에 저장한 줄
+  if (!BOT_VOICES.includes(voice as BotVoice)) return bad('라이어 게임의 도담 글을 골라 주세요');
   const ownerId = o.ownerId ?? null;
   if (ownerId !== null && !(typeof ownerId === 'string' && /^\d{1,19}$/.test(ownerId))) return bad('계정이 올바르지 않아요');
   if ((o.open === 'owner' || l.open === 'owner') && ownerId === null) return bad('"나만"은 계정을 정해야 해요');
@@ -164,7 +170,7 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
       cycleDay,
       orders,
       models,
-      liar: { open: l.open as BotOpen, price: l.price, priceUnit: l.priceUnit as BotPriceUnit, orderPrice: l.orderPrice },
+      liar: { open: l.open as BotOpen, price: l.price, priceUnit: l.priceUnit as BotPriceUnit, orderPrice: l.orderPrice, voice: voice as BotVoice },
     },
   };
 }

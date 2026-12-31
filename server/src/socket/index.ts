@@ -120,7 +120,7 @@ import { emojiAllowedOn, emojiIdOfChar, isEmojiId, isSpecialEmoji, ownedEmojiIds
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
-import { liarWitness, liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
+import { liarWitness, liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestRounds, liarTestStep, liarVote, type LiarTestRound } from '../liar/engine.js';
 import { joinSongRun, noteSongFail, recordSongWitness } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
 import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawJoin, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawTestWord, drawRedo, drawReroll, drawStroke, drawUndo, drawWitness, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
@@ -1355,6 +1355,8 @@ function registerRoomHandlers(socket: Socket): void {
   // ── ★★ R134 B-0 — 검사용 단계 넘기기(MINIGAME_TEST_STEP=1 인 검사 서버에서만 · 방장) — 실 서버에서는 아무 일도 하지 않는다
   if (config.tuning.minigameTestStep) {
     // ★★★ R139 2-B — 라이어도(검사 서버 · 방장)
+    // ★ R184 — 다음 문제들을 대본대로(scripts/r184-live.mjs)
+    onRoom<{ rounds: LiarTestRound[] }>(socket, 'liar.testRounds', { requireHost: true, parse: (raw) => { const l = parseObject(raw)?.rounds; return Array.isArray(l) ? { rounds: l as LiarTestRound[] } : null; } }, ({ room, payload }) => liarTestRounds(room, payload.rounds));
     onRoom(socket, 'liar.testStep', { requireHost: true, allowedStates: ['LIAR'] }, ({ room }) => liarTestStep(room));
     // ★★★ R139 2-D — 캐치 검사 길(차례 · 단계 넘기기 · 가장 긴 제시어)
     onRoom(socket, 'draw.testStep', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestStep(room));

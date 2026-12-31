@@ -66,6 +66,8 @@ export interface LiarRound {
   /** 키워드 판정용(세트 판정 맵 + 이 항목의 열쇠들) */
   set: TopicSet;
   keys: string[];
+  /** ★★★ R184 — 바보형 라이어가 받은 낱말의 판정용(그 사람에게만 · 없으면 null) */
+  fool: Pick<LiarRound, 'set' | 'itemId' | 'keys'> | null;
   liar: string;
   participants: string[];
   order: string[];
@@ -168,6 +170,16 @@ export function liarTestStep(room: Room): void {
   if (r && room.state === 'LIAR') r.phaseEndsAt = Date.now();
 }
 
+/** ★★★ R184 — 검사용: 이 방의 다음 문제들을 대본대로(제시어 · 바보형 낱말 · 라이어 · 설명 순서) — MINIGAME_TEST_STEP=1 인 검사 서버 · 방장 */
+export interface LiarTestRound {
+  itemId: string;
+  foolWord: string | null;
+  liar: string;
+  order: string[];
+}
+const testRounds = new Map<string, LiarTestRound[]>();
+export const liarTestRounds = (room: Room, list: LiarTestRound[]): void => void testRounds.set(room.id, list);
+
 /** ★★★ R142 C — 검사 서버가 정한 사람을 설명 순서 맨 앞으로(한 판만) */
 function firstSpeaker(order: string[], run: LiarRun): string[] {
   const t = run.testFirstSpeaker;
@@ -265,7 +277,10 @@ export function pickLiar(participants: readonly string[]): string {
 
 /** 키워드 열쇠(이름 · 화면 이름 · 변형의 정규화 꼴 — 2자 이상) */
 function keysOf(item: TopicSet['items'][number]): string[] {
-  return [...new Set([item.name, item.label, ...item.variants].flatMap((x) => [normalizeAnswer(x), flexCanon(String(x ?? ''))]).filter((x) => x.length >= 2))];
+  return wordKeys([item.name, item.label, ...item.variants]);
+}
+function wordKeys(words: readonly string[]): string[] {
+  return [...new Set(words.flatMap((x) => [normalizeAnswer(x), flexCanon(String(x ?? ''))]).filter((x) => x.length >= 2))];
 }
 
 /** ★ 글에 키워드가 들어 있나(그대로 · 변형 · 문장 속) */
@@ -274,6 +289,17 @@ export function mentionsKeyword(text: string, r: Pick<LiarRound, 'set' | 'itemId
   const n = normalizeAnswer(text);
   const f = flexCanon(text);
   return r.keys.some((k) => n.includes(k) || f.includes(k));
+}
+
+/**
+ * ★★★ R184 — 이 사람의 글에 "자기가 받은 낱말"이 들어 있나. 진짜 키워드는 누구든 · 바보형 라이어는 받은 다른 낱말도(전에는 안 막혔다).
+ *   거절 글은 하나(NO_KEYWORD) — 시민이 자기 낱말을 쓴 때와 글자까지 같아, 막힌 것으로 "네 낱말은 가짜"를 알 수 없다
+ */
+const saysOwn = (text: string, r: LiarRound, accountId: string): boolean => mentionsKeyword(text, r) || (r.fool !== null && accountId === r.liar && mentionsKeyword(text, r.fool));
+/** 받은 다른 낱말 — 같은 주제에 그 낱말이 제시어로 있으면 그 변형까지 */
+function foolOf(set: TopicSet, word: string): NonNullable<LiarRound['fool']> {
+  const item = set.items.find((x) => x.name === word || x.label === word);
+  return { set, itemId: item?.id ?? '\u0000', keys: item ? [...new Set([...keysOf(item), ...wordKeys([word])])] : wordKeys([word]) };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -453,17 +479,19 @@ function startRound(room: Room, now: number): boolean {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', `접속한 사람이 ${T.MIN_PLAYERS}명보다 적어 라이어 게임을 끝냈습니다.`);
     return false;
   }
-  const word = pickLiarWord(run.store, participants, run.experienced, run.lastTopic, run.usedItems, run.mode);
+  const test = testRounds.get(room.id)?.shift(), testSet = test && run.store.sets.find((s) => s.items.some((x) => x.id === test.itemId));
+  const word = testSet ? { set: testSet, item: testSet.items.find((x) => x.id === test.itemId)! } : pickLiarWord(run.store, participants, run.experienced, run.lastTopic, run.usedItems, run.mode);
   if (!word) {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', '제시어가 모자라 라이어 게임을 끝냈습니다.');
     return false;
   }
-  const forced = run.testNextLiar && participants.includes(run.testNextLiar) ? run.testNextLiar : null;
+  const forced = test?.liar ?? (run.testNextLiar && participants.includes(run.testNextLiar) ? run.testNextLiar : null);
   run.testNextLiar = null;
   const liar = forced ?? pickLiar(participants);
   run.lastTopic = word.set.topic;
   run.usedItems.add(word.item.id);
   const fools = run.mode === 'fool' ? (word.item.fool ?? []) : [];
+  const foolWord = test ? test.foolWord : fools.length ? fools[randomInt(fools.length)]! : null;
   run.attempts += 1;
   run.cur = {
     no: run.done + 1,
@@ -471,17 +499,18 @@ function startRound(room: Room, now: number): boolean {
     serial: 0,
     bot: botIn,
     redo: run.redo,
-    mode: fools.length ? 'fool' : 'basic',
-    foolWord: fools.length ? fools[randomInt(fools.length)]! : null,
+    mode: foolWord !== null ? 'fool' : 'basic',
+    foolWord,
     topic: word.set.topic,
     nameKo: word.set.nameKo,
     itemId: word.item.id,
     keyword: word.item.label,
     set: word.set,
     keys: keysOf(word.item),
+    fool: foolWord === null ? null : foolOf(word.set, foolWord),
     liar,
     participants,
-    order: firstSpeaker(shuffle([...participants]), run),
+    order: test?.order ?? firstSpeaker(shuffle([...participants]), run),
     turn: 0,
     lap: 1,
     laps: run.laps,
@@ -534,7 +563,7 @@ export function liarChatGate(room: Room, accountId: string, text: string): ChatG
   // ★ R091 — 이의제기 단계부터는 키워드가 공개라 채팅 자유
   const open = r.phase === 'reveal' || r.phase === 'appeal' || r.phase === 'appealVote';
   if (r.phase === 'guess' && accountId === r.liar) return liarGuessIn(room, r, accountId, t);
-  if (!open && mentionsKeyword(t, r)) return NO_KEYWORD;
+  if (!open && saysOwn(t, r, accountId)) return NO_KEYWORD;
   if (r.phase === 'describe' && r.order[r.turn] === accountId && r.participants.includes(accountId)) return liarSayIn(room, r, accountId, t);
   if (r.phase === 'defense' && r.accused === accountId) return liarDefenseIn(room, r, accountId, t);
   return { ok: true };
@@ -547,7 +576,7 @@ const NOT_NOW: ChatGate = { ok: false, reason: 'not_now', message: '지금은 �
  */
 export function liarSayIn(room: Room, r: LiarRound, accountId: string, t: string): ChatGate {
   if (r.phase !== 'describe' || r.order[r.turn] !== accountId || !t) return NOT_NOW;
-  if (mentionsKeyword(t, r)) return NO_KEYWORD;
+  if (saysOwn(t, r, accountId)) return NO_KEYWORD;
   r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'say', bout: r.bout, lap: r.lap });
   r.spot = accountId;
   setPhase(r, 'spotlight', Date.now(), T.SPOTLIGHT_MS);
@@ -556,7 +585,7 @@ export function liarSayIn(room: Room, r: LiarRound, accountId: string, t: string
 }
 export function liarDefenseIn(room: Room, r: LiarRound, accountId: string, t: string): ChatGate {
   if (r.phase !== 'defense' || r.accused !== accountId || !t) return NOT_NOW;
-  if (mentionsKeyword(t, r)) return NO_KEYWORD;
+  if (saysOwn(t, r, accountId)) return NO_KEYWORD;
   r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'defense', bout: r.bout });
   broadcast(room);
   return { ok: true };
@@ -567,10 +596,10 @@ export function liarGuessIn(room: Room, r: LiarRound, accountId: string, t: stri
   guessIn(room, r, t);
   return { ok: true, consumed: true };
 }
-/** 그냥 채팅 한 줄을 내보내도 되나(키워드가 공개되기 전에는 누구도 키워드를 못 쓴다) */
-export function liarTalkGate(r: LiarRound, t: string): ChatGate {
+/** 그냥 채팅 한 줄을 내보내도 되나(키워드가 공개되기 전에는 누구도 자기가 받은 낱말과 키워드를 못 쓴다) */
+export function liarTalkGate(r: LiarRound, accountId: string, t: string): ChatGate {
   const open = r.phase === 'reveal' || r.phase === 'appeal' || r.phase === 'appealVote';
-  return !open && mentionsKeyword(t, r) ? NO_KEYWORD : { ok: true };
+  return !open && saysOwn(t, r, accountId) ? NO_KEYWORD : { ok: true };
 }
 
 /** ★★★ R142 F3 — 설명 · 변론 글자 수(사람 창에 창 스크롤이 안 생기는 수 · 화면 입력칸 maxLength 와 같은 값) */

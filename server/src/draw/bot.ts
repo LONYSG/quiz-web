@@ -145,7 +145,7 @@ export class DrawBot {
     private mind: BotMind,
   ) {
     this.gameId = room.game?.gameId ?? null;
-    if (mind.listen) this.ear = new Ear(room.id, mind, () => this.die('막힘'));
+    if (mind.listen) this.ear = new Ear(room.id, mind, () => this.die('막힘'), () => [...room.players.values()].map((p) => p.nickname));
     for (const p of room.players.values()) this.people.set(p.accountId, p.nickname);
   }
 
@@ -354,7 +354,7 @@ export class DrawBot {
       });
     }
     if ((this.job && !this.job.over) || this.calls >= BOT_PLAY.CALLS) return;
-    const want = ear.wants(now), quiet = now - Math.max(this.quietAt, ear.spokeAt ?? 0);
+    const heard = ear.wants(now), want = heard === 'play' ? null : heard, quiet = now - Math.max(this.quietAt, ear.spokeAt ?? 0);
     let why: BotCall['why'] | null = this.cheer ? 'cheer' : want;
     if (!why && now >= this.nextAt) {
       if (mine) {
@@ -366,7 +366,7 @@ export class DrawBot {
       }
     }
     if (!why || (want !== 'mail' && now < this.nextAt)) return;
-    const got = ear.take(now), cheer = this.cheer;
+    const { play: _play, ...got } = ear.take(now), cheer = this.cheer;
     this.cheer = false;
     if (why === 'idle') {
       this.quietAt = now;

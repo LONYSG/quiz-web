@@ -1,6 +1,6 @@
 // ★★★ R178 — 도담 설정(여는 범위 · 값 · 월 한도 · 모델) — 저장하면 게임 서버가 다시 켜지 않고 바로 안다
 import { useEffect, useState } from 'react';
-import { BOT_OPEN, BOT_OPEN_LABEL, BOT_PRICE_UNITS, BOT_PRICE_UNIT_LABEL, type BotSettings as Settings } from '@quiz/shared';
+import { BOT_OPEN, BOT_OPEN_LABEL, BOT_PRICE_UNITS, BOT_PRICE_UNIT_LABEL, BOT_VOICES, type BotSettings as Settings } from '@quiz/shared';
 import { type ApiError, get, post } from '../api.js';
 import { Result, Sec, Seg, usePoll } from '../ui.js';
 
@@ -157,6 +157,20 @@ export function BotSettings() {
           {unitSeg(v.liar.priceUnit, (k) => set({ liar: { ...v.liar, priceUnit: k } }), 'data-qa-bot-liar-unit')}
           {field('부르기(P)', v.liar.price, (s) => set({ liar: { ...v.liar, price: s } }), 'liar-price', true)}
           {field('특별 주문 추가(P)', v.liar.orderPrice, (s) => set({ liar: { ...v.liar, orderPrice: s } }), 'liar-order', true)}
+        </div>
+      </Sec>
+      <Sec title="라이어 게임 도담 글" box={false}>
+        <div className="qa-box pad">
+          <div className="qa-field">
+            <span>다음 게임부터 쓸 글</span>
+            <Seg label="도담 글">
+              {BOT_VOICES.map((k) => (
+                <button key={k} type="button" className={v.liar.voice === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={v.liar.voice === k} onClick={() => set({ liar: { ...v.liar, voice: k } })} data-qa-bot-liar-voice={k}>
+                  {k}
+                </button>
+              ))}
+            </Seg>
+          </div>
         </div>
       </Sec>
       <Sec title="같이 쓰는 것" box={false}>

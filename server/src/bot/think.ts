@@ -3,7 +3,7 @@
 //   기다리지 않는다 · 던지지 않는다. valid() 가 거짓이 되면(판 · 그림 · 제시어 · 차례가 달라짐 · 방이 닫힘) 0.2초 안에 거두고, 그 전에 온 답도 버린다.
 // =============================================================================
 
-import { BotStop, type BotAct, type BotLook, type BotMind } from './brain.js';
+import { bareError, BotStop, type BotAct, type BotLook, type BotMind } from './brain.js';
 import { logError } from '../log.js';
 
 /** stop = 더 부르면 안 된다(한도 · 크레딧 · 열쇠) */
@@ -48,7 +48,7 @@ export function think(
     try {
       o.onAct(a);
     } catch (err) {
-      logError('bot', '행동 처리 중 오류', err);
+      logError('bot', '행동 처리 중 오류', bareError(err));
     }
   };
   // 머리가 그 자리에서 던져도 부른 쪽(판정 · tick)으로 새지 않게 다음 차례에 부른다
@@ -58,7 +58,7 @@ export function think(
       () => end(o.valid() ? 'ok' : 'stale'),
       (err) => {
         if (err instanceof BotStop) return fail('stop');
-        if (!over) logError('bot', '머리 오류', err, { kind: look.kind });
+        if (!over) logError('bot', '머리 오류', bareError(err), { kind: look.kind });
         fail('error');
       },
     );

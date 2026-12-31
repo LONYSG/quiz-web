@@ -40,7 +40,7 @@ import { startDrawGame } from '../draw/engine.js';
 import { botBrain } from '../bot/brain.js';
 import { botShut } from '../bot/money.js';
 import { charge, settleLater, shortOf, type BotDue } from '../bot/pay.js';
-import { botSettingsOf } from '../bot/settings.js';
+import { botSettings, botSettingsOf } from '../bot/settings.js';
 import { botOrderOf, dropBotQuietly } from '../rooms/bot.js';
 import { botInGame } from '../rooms/botInGame.js';
 import { startLiarGame } from '../liar/engine.js';
@@ -165,7 +165,7 @@ export async function requestStart(room: Room): Promise<StartResult> {
     const botMode = room.settings.mode;
     if (room.bot && botModeOk(botMode) && botBrain(botMode)) {
       const { price, priceUnit, orderPrice } = botSettingsOf(botMode);
-      due = { payer: room.hostAccountId, questions: room.settings.minigameRounds, price: { price, priceUnit, orderPrice }, order: botOrderOf(room), mode: botMode };
+      due = { payer: room.hostAccountId, questions: room.settings.minigameRounds, price: { price, priceUnit, orderPrice }, order: botOrderOf(room), mode: botMode, voice: botMode === 'liar' ? botSettings().liar.voice : null };
       const short = await shortOf(due);
       if (short) return { ok: false, reason: 'points', message: short };
     }
@@ -204,7 +204,7 @@ export async function requestStart(room: Room): Promise<StartResult> {
       return { ok: false, reason: 'settings', message: BOT_REFUSE_TEXT.dev };
     }
     room.botDue = due;
-    if (due) botBrain(due.mode)?.warm?.(due.order); // ★ R183 — 그 방식의 머리만(라이어 머리가 없으면 아무 데도 안 부른다)
+    if (due) botBrain(due.mode)?.warm?.(due.order, due.voice); // ★ R183 — 그 방식의 머리만(라이어 머리가 없으면 아무 데도 안 부른다)
 
     // ── 3. 전이 (T01). 여기는 동기 블록이다.
     room.state = 'COUNTDOWN';
@@ -474,6 +474,7 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
   if (room.bot) delete room.bot.score;
   if (due) {
     room.game.botOrder = due.order;
+    room.game.botVoice = due.voice;
     room.game.botEnd = (played) =>
       settleLater(gameId, played, (r) => {
         const p = room.players.get(due.payer);

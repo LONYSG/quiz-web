@@ -5,10 +5,15 @@
 //   ★ 볼 것은 botLook.ts 하나 — 그 자리의 사람 화면과 같다.
 //   ★ 늦은 답은 버린다: 부른 때의 문제(시도)와 단계 번호(serial)를 들고 있다가 하나라도 다르면 행동 · 실패 모두 없던 일이다.
 //   ★ 제때 안 냄 · 틀린 꼴 = 사람이 안 낸 것과 같다(엔진의 시간 끝). 연달아 FAILS 번 실패하거나 BotStop 이면 멎는다 → engine liarBotGone(무효 · 사람끼리).
+//   ★ R184 — 듣는 머리(진짜 도담 · mind.listen)는 아래 "듣는 머리" 길로: 귀(bot/ear.ts)가 시킬 때만 큰 머리를 부르고 · 뜸을 들이고 · 때가 지난 것은 거둔다(대본 시험 sim.mjs 와 같은 때).
+//     듣지 않는 머리(가짜 머리)는 R183 의 길 그대로다. 행동을 규칙에 대 보는 곳(act · put)은 둘이 같다.
+//   ★ 기록(trace)에 제시어 · 정체 · 표 · 답 · 막힌 글을 적지 않는다.
 //   ★ 방에 접속한 사람이 하나도 없으면 부르지 않는다. 시간 · 횟수는 LIAR_BOT 한 곳(돈이 새지 않게 막는 끝이지 행동을 정하는 규칙이 아니다).
 // =============================================================================
-import { BOT_ID, BOT_NAME, RULES } from '@quiz/shared';
+import { BOT_ID, BOT_NAME, LIAR, RULES } from '@quiz/shared';
 import { botBrain, type BotAct, type BotLine, type BotMind } from '../bot/brain.js';
+import { safeName } from '../bot/card.js';
+import { Ear } from '../bot/ear.js';
 import { think, type ThinkEnd, type ThinkJob } from '../bot/think.js';
 import { trace } from '../bot/trace.js';
 import { chatContext, noteBotChat } from '../chatlog/log.js';
@@ -19,8 +24,9 @@ import { postChat } from '../rooms/post.js';
 import { getRoom } from '../rooms/registry.js';
 import type { Room } from '../rooms/types.js';
 import { logErr, logLine } from '../log.js';
-import { freeze, sceneOf, type LiarAsk, type LiarLook, type LiarMemory } from './botLook.js';
-import { liarAppeal, liarAppealVote, liarBotGone, liarDefenseIn, liarDiscussEnd, liarFinal, liarGuessIn, liarSayIn, liarTalkGate, liarView, liarVote, type ChatGate, type LiarRound, type LiarView } from './engine.js';
+import { freeze, sceneOf, type LiarAsk, type LiarCall, type LiarLook, type LiarMemory, type LiarScene } from './botLook.js';
+import { liarAppeal, liarAppealVote, liarBotGone, liarDefenseIn, liarDiscussEnd, liarFinal, liarGuessIn, liarSayIn, liarTalkGate, liarVerdictText, liarView, liarVote, type ChatGate, type LiarRound, type LiarView } from './engine.js';
+import { newsOf, sceneFor } from './news.js';
 
 /** 검사 서버에서만 줄여 쓴다(실 서버에는 두지 않는다) */
 const ms = (name: string, base: number): number => Number(process.env[name] ?? base);
@@ -39,7 +45,60 @@ export const LIAR_BOT = {
   /** 연달아 실패 */
   FAILS: 3,
   CHAT_KEEP: 200,
+  /** ★ R184 듣는 머리(대본 시험의 값) — 설명 · 표를 내기 전의 뜸 · 한 답의 채팅이 여러 줄이면 앞줄 뒤 기본 + 글자마다 · 조용한 토론(말이 없은 지 · 내가 말한 지) */
+  SAY_WAIT_MS: [3_500, 9_000],
+  VOTE_WAIT_MS: [2_500, 6_500],
+  TYPE_MS: 900,
+  TYPE_CHAR_MS: 70,
+  QUIET_MS: 6_500,
+  SPOKE_MS: 9_000,
+  /** 뜸이 단계를 넘기지 않게 끝에서 이만큼 앞 */
+  EDGE_MS: 1_500,
 } as const;
+
+/** 듣는 머리에게 부른 일 하나 — 답이 다 오고(ended) 나온 것을 다 내보내면(out 이 빔) 끝난다 */
+interface Work {
+  kind: LiarAsk;
+  r: LiarRound;
+  serial: number;
+  /** 남의 설명이 도는 동안의 채팅 — 남의 차례와 2초 강조 화면 사이에서는 단계가 바뀌어도 산다 */
+  turns: boolean;
+  call: LiarCall;
+  job: ThinkJob | null;
+  t0: number;
+  wait: number;
+  out: { a: BotAct; at: number }[];
+  typedAt: number;
+  ended: boolean;
+  none: boolean;
+  /** 내보낸 채팅 수 · 대화를 되돌릴 때 알릴 "그래도 한 일" */
+  said: number;
+  did: string[];
+  /** 단계의 행동을 받았다(한 번에 하나) */
+  got: boolean;
+}
+const NO_CALL: LiarCall = { mail: [], room: [], play: [], heart: null };
+const between = ([a, b]: readonly [number, number] | readonly number[]): number => a! + Math.random() * (b! - a!);
+/** 40자(엔진이 자르는 수)를 넘으면 마지막 문장부호 · 띄어쓰기에서 — 말이 잘린 채 나가지 않게 */
+export function fitSay(x: string): string {
+  if ([...x].length <= LIAR.SAY_MAX_CHARS) return x;
+  const head = [...x].slice(0, LIAR.SAY_MAX_CHARS).join('');
+  const mark = Math.max(...['.', '?', '!', '…', '~', ','].map((c) => head.lastIndexOf(c))), gap = head.lastIndexOf(' ');
+  return mark >= 12 ? head.slice(0, mark + 1).replace(/,$/, '') : gap >= 12 ? head.slice(0, gap) : head;
+}
+/** 도담에게 보이는 이름 — 씻은 꼴이 "도담"이나 다른 사람과 겹치면 번호를 붙인다(이름으로 찍으므로 한 이름 = 한 사람) */
+class Names {
+  private by = new Map<string, string>();
+  of(nick: string): string {
+    let x = this.by.get(nick);
+    if (x) return x;
+    const base = safeName(nick), used = new Set([BOT_NAME, ...this.by.values()]);
+    x = base;
+    for (let i = 2; used.has(x); i += 1) x = `${base} ${i}`;
+    this.by.set(nick, x);
+    return x;
+  }
+}
 
 const tidy = (v: unknown, max: number): string => (typeof v === 'string' ? [...v.normalize('NFC').replace(/\s+/g, ' ').trim()].slice(0, max).join('') : '');
 
@@ -48,7 +107,8 @@ export function openLiarBot(room: Room): LiarBot | null {
   const brain = botBrain('liar');
   if (!room.bot || !brain) return null;
   try {
-    return new LiarBot(room, brain.open({ roomId: room.id, gameId: room.game?.gameId ?? null, mode: 'liar', people: [...room.players.values()].map((p) => p.nickname), order: room.game?.botOrder ?? null }));
+    const names = new Names();
+    return new LiarBot(room, brain.open({ roomId: room.id, gameId: room.game?.gameId ?? null, mode: 'liar', people: [...room.players.values()].map((p) => names.of(p.nickname)), order: room.game?.botOrder ?? null, voice: room.game?.botVoice ?? null }), names);
   } catch (err) {
     logErr('[bot] ★ 라이어 머리를 못 열었다:', err);
     return null;
@@ -78,16 +138,26 @@ export class LiarBot implements PlayingBot {
   private quietAt = 0;
   private out: { x: string; at: number }[] = [];
   private outAt = 0;
+  // 듣는 머리
+  private ear: Ear | null = null;
+  private work: Work | null = null;
+  /** 이 단계에서: 변론을 냈다 · 조용할 때 한 번 불렀다 · 결과 한마디를 불렀다 · 막힌 설명 수 */
+  private defended = false;
+  private idled = false;
+  private cheered = false;
+  private blocked = 0;
 
   constructor(
     private room: Room,
     private mind: BotMind,
+    private label: Names = new Names(),
   ) {
     this.gameId = room.game?.gameId ?? null;
     this.inRoom = this.people();
+    if (mind.listen) this.ear = new Ear(room.id, mind, () => this.die('막힘'), () => [...this.inRoom.values()], () => this.r && `${this.r.attempt}:${this.r.serial}`);
   }
 
-  private people = (): Map<string, string> => new Map([...this.room.players].map(([id, p]) => [id, p.nickname]));
+  private people = (): Map<string, string> => new Map([...this.room.players].map(([id, p]) => [id, this.label.of(p.nickname)]));
   /** 나간 사람도 그 문제 동안은 이름으로 부른다 */
   private name = (id: string): string => this.names.get(id) ?? '나간 사람';
   private same(r: LiarRound, serial: number): boolean {
@@ -97,17 +167,27 @@ export class LiarBot implements PlayingBot {
   private watched = (): boolean => [...this.room.players.values()].some((p) => p.connected);
 
   // ── 게임이 알려 주는 것 ────────────────────────────────────────────────────
-  hear(who: string, x: string): void {
+  hear(nick: string, x: string): void {
     if (!this.alive || !this.mem || !this.r) return;
-    this.lines.push({ who, x });
-    if (this.lines.length > 60) this.lines.shift();
+    const who = this.label.of(nick), r = this.r;
+    this.add({ who, x, ...(r.phase === 'defense' && r.accused !== null && this.name(r.accused) === who ? { fact: true as const } : {}) }, true);
     this.quietAt = Date.now();
     this.remember({ name: who, x });
   }
   news(x: string): void {
-    if (this.alive) this.lines.push({ who: '', x });
+    if (this.alive) this.add({ who: '', x }, true);
   }
-  private remember(l: { name: string; x: string; own?: true }): void {
+  /** 방에 보인 줄 하나 — 듣는 머리는 바로 받아 차례대로 지닌다(ear = 귀에도) · 아니면 다음에 부를 때까지 모은다 */
+  private add(l: BotLine, ear: boolean): void {
+    if (this.ear) {
+      this.mind.note?.(l);
+      if (ear) this.ear.note(l);
+      return;
+    }
+    this.lines.push(l);
+    if (this.lines.length > 60) this.lines.shift();
+  }
+  private remember(l: { name: string; x: string; own?: true; to?: string }): void {
     if (this.mem && this.r && this.mem.chat.length < LIAR_BOT.CHAT_KEEP) this.mem.chat.push({ ...l, phase: this.r.phase });
   }
 
@@ -120,10 +200,12 @@ export class LiarBot implements PlayingBot {
     if (r !== this.r) this.begin(r, v);
     if (r.serial === this.serial) return;
     this.serial = r.serial;
+    if (this.ear) this.moved(v);
     this.job?.cancel();
     this.asks = 0;
     this.out = [];
-    this.nextAt = this.quietAt = Date.now();
+    this.nextAt = Date.now();
+    if (!this.ear) this.quietAt = Date.now();
     this.note(v);
     if (r.phase === 'reveal') this.close(r, v);
   }
@@ -132,9 +214,9 @@ export class LiarBot implements PlayingBot {
     this.serial = -1;
     this.calls = this.answered = this.bad = 0;
     this.lines = [];
-    this.names = new Map(v.participants.map((a) => [a, a === BOT_ID ? (this.room.bot?.name ?? BOT_NAME) : (this.room.players.get(a)?.nickname ?? '나간 사람')]));
+    this.names = new Map(v.participants.map((a) => [a, a === BOT_ID ? (this.room.bot?.name ?? BOT_NAME) : this.label.of(this.room.players.get(a)?.nickname ?? '나간 사람')]));
     this.mem = { round: r.no, attempt: r.attempt, mode: v.mode, topic: v.nameKo, word: v.keyword, seats: v.participants.map(this.name), says: [], defenses: [], chat: [], events: [], mine: [] };
-    trace(this.room.id, 'round', { no: r.no, attempt: r.attempt, word: v.keyword, amLiar: v.amLiar });
+    trace(this.room.id, 'round', { no: r.no, attempt: r.attempt });
   }
   private note(v: LiarView): void {
     const e = this.mem?.events;
@@ -185,12 +267,14 @@ export class LiarBot implements PlayingBot {
     this.ended = true;
     this.alive = false;
     this.job?.cancel();
+    if (this.work) this.withdraw(this.work);
     this.shut();
     const pay = this.room.game?.botEnd;
     if (this.room.game) this.room.game.botEnd = undefined;
     pay?.(this.played);
   }
   private shut(): void {
+    this.ear?.close();
     try {
       this.mind.close();
     } catch (err) {
@@ -203,6 +287,7 @@ export class LiarBot implements PlayingBot {
     this.alive = false;
     logLine('bot', '이 판에서 멈춤', { room: this.room.id, why });
     this.job?.cancel();
+    if (this.work) this.withdraw(this.work);
     liarBotGone(this.room, why);
   }
   private save(r: LiarRound, played: boolean, why: string | null): void {
@@ -219,6 +304,7 @@ export class LiarBot implements PlayingBot {
     for (const [id, nick] of this.people()) if (!this.inRoom.has(id)) this.news(`${nick} 님이 들어왔다`);
     for (const [id, nick] of this.inRoom) if (!this.room.players.has(id)) this.news(`${nick} 님이 나갔다`);
     this.inRoom = this.people();
+    if (this.ear) return this.tickEar(this.ear, r, now);
     while (this.out.length && this.out[0]!.at <= now) this.talk(this.out.shift()!.x, r);
     if ((this.job && !this.job.over) || now < this.nextAt || this.calls >= LIAR_BOT.CALLS) return;
     const v = liarView(this.room, BOT_ID)!;
@@ -292,40 +378,43 @@ export class LiarBot implements PlayingBot {
   }
 
   // ── 행동 옮기기(종류가 분명한 꼴만 — 모르는 것 · 이상한 값은 버린다) ─────────
-  private act(a: BotAct, r: LiarRound): void {
+  private act(a: BotAct, r: LiarRound): boolean {
     const room = this.room, phase = r.phase;
     /** 한 일을 적고 한다(그 행동으로 문제가 끝나면 바로 기록되므로 먼저 적는다) — 안 됐으면 지운다 */
     const mine = (did: () => boolean, act: string, o: { x?: string; name?: string; yes?: boolean } = {}): boolean => {
       const list = this.mem?.mine, row = { phase, act, ...o };
       list?.push(row);
       const ok = did();
-      if (ok) trace(room.id, act, o);
+      if (ok) trace(room.id, 'act', { act });
       else list?.splice(list.indexOf(row), 1);
       return ok;
     };
     const seat = (): string | null => (Number.isInteger(a.who) ? (r.participants[(a.who as number) - 1] ?? null) : null);
     const x = tidy(a.x, RULES.CHAT_MAX_LENGTH);
     if (a.t === 'say') {
-      mine(() => this.put(x, 'say', (t) => liarSayIn(room, r, BOT_ID, t)), 'say', { x });
+      return mine(() => this.put(x, 'say', (t) => liarSayIn(room, r, BOT_ID, t)), 'say', { x });
     } else if (a.t === 'defense') {
       // 사람의 변론처럼 변론 창과 채팅에 같이 남는다
-      if (mine(() => this.put(x, 'defense', (t) => liarDefenseIn(room, r, BOT_ID, t)), 'defense', { x })) this.post(x);
+      const ok = mine(() => this.put(x, 'defense', (t) => liarDefenseIn(room, r, BOT_ID, t)), 'defense', { x });
+      if (ok) this.post(x, a.to, true);
+      return ok;
     } else if (a.t === 'guess') {
-      mine(() => this.put(x, 'guess', (t) => liarGuessIn(room, r, BOT_ID, t)), 'guess', { x });
+      return mine(() => this.put(x, 'guess', (t) => liarGuessIn(room, r, BOT_ID, t)), 'guess', { x });
     } else if (a.t === 'done') {
-      mine(() => liarDiscussEnd(room, BOT_ID, a.on !== false) === 'ok', 'done', { yes: a.on !== false });
+      return mine(() => liarDiscussEnd(room, BOT_ID, a.on !== false) === 'ok', 'done', { yes: a.on !== false });
     } else if (a.t === 'vote') {
       const who = seat();
-      if (who) mine(() => liarVote(room, BOT_ID, who) === 'ok', 'vote', { name: this.name(who) });
+      if (who) return mine(() => liarVote(room, BOT_ID, who) === 'ok', 'vote', { name: this.name(who) });
     } else if (a.t === 'final') {
       const { kill } = a;
-      if (typeof kill === 'boolean') mine(() => liarFinal(room, BOT_ID, kill) === 'ok', 'final', { yes: kill });
+      if (typeof kill === 'boolean') return mine(() => liarFinal(room, BOT_ID, kill) === 'ok', 'final', { yes: kill });
     } else if (a.t === 'appeal') {
-      mine(() => liarAppeal(room, BOT_ID) === 'ok', 'appeal');
+      return mine(() => liarAppeal(room, BOT_ID) === 'ok', 'appeal');
     } else if (a.t === 'appealVote') {
       const { yes } = a;
-      if (typeof yes === 'boolean') mine(() => liarAppealVote(room, BOT_ID, yes) === 'ok', 'appealVote', { yes });
+      if (typeof yes === 'boolean') return mine(() => liarAppealVote(room, BOT_ID, yes) === 'ok', 'appealVote', { yes });
     }
+    return false;
   }
   /** 글 하나를 규칙에 대 보고 기록한다(기록의 자리는 판이 바뀌기 전에 찍는다) — 막히면 사람과 같은 안내만 돌려준다 */
   private put(x: string, kind: 'say' | 'defense' | 'guess' | 'chat', gate: (t: string) => ChatGate): boolean {
@@ -333,18 +422,178 @@ export class LiarBot implements PlayingBot {
     const at = chatContext(this.room), g = gate(x);
     if (!g.ok && g.reason !== 'keyword') return false;
     noteBotChat(at, x, g.ok ? kind : 'reject');
-    if (!g.ok) this.lines.push({ who: '', x, blocked: true });
+    if (!g.ok) {
+      trace(this.room.id, 'blocked', { kind });
+      this.add({ who: '', x, blocked: true }, false);
+    }
     return g.ok;
   }
-  private talk(x: string, r: LiarRound): void {
-    if (this.put(x, 'chat', (t) => liarTalkGate(r, t))) this.post(x);
+  private talk(x: string, r: LiarRound, to?: unknown): boolean {
+    const ok = this.put(x, 'chat', (t) => liarTalkGate(r, BOT_ID, t));
+    if (ok) this.post(x, to);
+    return ok;
   }
-  private post(x: string): void {
+  private post(x: string, to?: unknown, fact = false): void {
     const b = this.room.bot;
     if (!b) return;
     postChat(this.room, { accountId: BOT_ID, nickname: b.name, colorIndex: b.colorIndex }, x);
-    this.lines.push({ who: b.name, x, own: true });
-    this.remember({ name: b.name, x, own: true });
+    this.add({ who: b.name, x, own: true, ...(fact ? { fact } : {}) }, true);
+    this.remember({ name: b.name, x, own: true, ...(typeof to === 'string' && to ? { to } : {}) });
     this.quietAt = Date.now();
+    if (this.ear) this.ear.spokeAt = this.quietAt;
+  }
+
+  // ── ★★★ R184 듣는 머리 ─────────────────────────────────────────────────────
+  private scene = (v: LiarView, now: number): LiarScene => sceneOf(v, this.name, now);
+  /** 단계가 바뀌었다 — 때가 지난 일을 거두고 · 이 단계의 소식을 머리에 건넨다 */
+  private moved(v: LiarView): void {
+    const w = this.work, others = v.phase === 'spotlight' || (v.phase === 'describe' && v.turn !== BOT_ID);
+    if (w && !(w.turns && others && w.r === this.r)) this.withdraw(w);
+    this.defended = this.idled = this.cheered = false;
+    if (!(v.phase === 'describe' && v.turn === BOT_ID)) this.blocked = 0;
+    const k = this.scene(v, Date.now()), l = newsOf(k);
+    if (l) this.mind.note?.(l);
+    if (v.phase === 'verdict' && v.verdict) this.add({ who: '', x: liarVerdictText(v.verdict, this.name), fact: true }, true);
+    // 놀자는 말을 따로 듣는 글(B)은 듣기에도 설명 원문을 준다
+    const s = k.says.at(-1);
+    if (this.mind.playful && v.phase === 'spotlight' && s) this.ear!.note({ who: '', x: `${k.seats[s.no - 1]?.name}의 설명: "${s.text}"` });
+  }
+  private tickEar(ear: Ear, r: LiarRound, now: number): void {
+    this.deliver(r, now);
+    if (!this.same(r, this.serial)) return;
+    let v = liarView(this.room, BOT_ID)!;
+    // [토론 끝] — 사람이 모두 눌렀으면 도담 몫은 서버가(취소하면 같이)
+    if (v.phase === 'discuss') {
+      const all = v.discussDone - (v.myDiscussDone ? 1 : 0) >= v.discussNeed - 1;
+      if (all !== v.myDiscussDone) {
+        liarDiscussEnd(this.room, BOT_ID, all);
+        if (!this.same(r, this.serial)) return;
+        v = liarView(this.room, BOT_ID)!;
+        if (v.phase !== 'discuss') return;
+      }
+    }
+    ear.tick(now, { word: null, drawer: '', scene: sceneFor(this.scene(v, now), this.mind.playful === true) });
+    const w = this.work;
+    if (w) {
+      // 변론을 여러 줄 내보내는 중에 질문이 왔다 — 남은 줄을 거두고 질문부터
+      if (w.kind === 'liar.defense' && w.ended && w.said > 0 && w.out.length && ear.mail.length) {
+        this.withdraw(w);
+        this.defended = true;
+      } else if (w.ended && !w.out.length) this.finish(w);
+      else return;
+    }
+    if (now < this.nextAt || this.calls >= LIAR_BOT.CALLS) return;
+    const duty = v.phase === 'defense' && this.defended ? null : this.wants(v);
+    if (duty && this.asks < (duty === 'liar.appeal' ? 1 : LIAR_BOT.ASKS) && this.blocked < 2) {
+      this.asks += 1;
+      return this.start(duty, v, r, now, { ...NO_CALL, mail: duty === 'liar.say' || duty === 'liar.guess' ? [] : ear.takeMail(), ...(this.blocked ? { blocked: true } : {}) });
+    }
+    if (v.phase === 'reveal' && !this.cheered) {
+      this.cheered = true;
+      return this.start('liar.reveal', v, r, now, NO_CALL);
+    }
+    // 내 설명 · 내 추측 자리에서는 채팅을 치지 않는다 · 2초짜리 알림(동점 · 결과)에서는 답이 늦으니 다음 단계에서
+    if (duty === 'liar.say' || duty === 'liar.guess' || v.phase === 'assign' || v.phase === 'tie' || v.phase === 'verdict') return;
+    if (ear.wants(now)) {
+      const { mail, room, play, heart } = ear.take(now);
+      return this.start('liar.talk', v, r, now, { mail, room, play, heart });
+    }
+    if (v.phase === 'discuss' && !this.idled && now - Math.max(v.phaseStartedAt, this.quietAt) >= LIAR_BOT.QUIET_MS && now - (ear.spokeAt ?? 0) > LIAR_BOT.SPOKE_MS) {
+      this.idled = true;
+      this.start('liar.idle', v, r, now, NO_CALL);
+    }
+  }
+  private start(kind: LiarAsk, v: LiarView, r: LiarRound, now: number, call: LiarCall): void {
+    const end = v.phaseEndsAt - LIAR_BOT.EDGE_MS - now;
+    const wait = kind === 'liar.say' ? between(LIAR_BOT.SAY_WAIT_MS) : kind === 'liar.vote' || kind === 'liar.final' || kind === 'liar.appealVote' ? between(LIAR_BOT.VOTE_WAIT_MS) : 0;
+    const w: Work = { kind, r, serial: r.serial, turns: kind === 'liar.talk' && (v.phase === 'describe' || v.phase === 'spotlight'), call, job: null, t0: now, wait: Math.max(0, Math.min(wait, end)), out: [], typedAt: 0, ended: false, none: false, said: 0, did: [], got: false };
+    this.work = w;
+    this.calls += 1;
+    trace(this.room.id, 'call', { why: kind, phase: v.phase, round: r.no, mail: call.mail.map((l) => `${l.who}: ${l.x}`), room: call.room.length, play: call.play.length, heart: call.heart !== null });
+    // 채팅 줄은 머리가 note 로 받은 바로 그 줄이어야 "너에게 온 말"을 찾는다 → 화면만 복사해 얼린다
+    const look: LiarLook = { kind, now: freeze(structuredClone(this.scene(v, now))), lines: [], past: [], call };
+    w.job = think(this.mind, look, {
+      valid: () => this.work === w && this.same(r, this.serial) && (w.turns || r.serial === w.serial),
+      timeoutMs: LIAR_BOT.THINK_MS,
+      onAct: (a) => this.take(w, a),
+      onEnd: (why) => this.over(w, why, r),
+    });
+  }
+  /** 머리가 낸 줄 하나 — 내보낼 때를 정해 둔다(첫 채팅은 바로 · 이어지는 채팅은 사람이 치는 만큼 · 단계의 행동은 뜸) */
+  private take(w: Work, a: BotAct): void {
+    const now = Date.now();
+    if (a.t === 'none') {
+      w.none = true;
+      return;
+    }
+    let at = Math.max(now, w.t0 + w.wait);
+    if (a.t === 'chat' || a.t === 'defense') {
+      const n = typeof a.x === 'string' ? [...a.x.trim()].length : 0;
+      if (!n) return;
+      at = w.typedAt ? Math.max(now, w.typedAt + LIAR_BOT.TYPE_MS + LIAR_BOT.TYPE_CHAR_MS * n) : now;
+      w.typedAt = at;
+    } else if (w.got) return;
+    else w.got = true;
+    const i = w.out.findIndex((o) => o.at > at);
+    w.out.splice(i < 0 ? w.out.length : i, 0, { a, at });
+    if (at <= now) this.deliver(w.r, now);
+  }
+  private deliver(r: LiarRound, now: number): void {
+    for (let w = this.work; w && w === this.work && w.out.length && w.out[0]!.at <= now; ) {
+      const { a } = w.out[0]!, chat = a.t === 'chat' || a.t === 'defense';
+      // 단계의 행동은 답이 다 온 뒤에(그 행동으로 단계가 넘어가면 받던 답이 끊겨 대화에 안 남는다)
+      if (!chat && !w.ended) return;
+      w.out.shift();
+      const x = typeof a.x === 'string' ? a.x.trim() : '', cut = a.t === 'say' || a.t === 'defense' ? fitSay(x) : x;
+      if (chat) {
+        w.said += 1;
+        w.did.push(`너는 방금 이렇게 말했다: ${cut}`);
+        if (a.t === 'defense' ? this.act({ ...a, x: cut }, r) : this.talk(tidy(x, RULES.CHAT_MAX_LENGTH), r, a.to)) trace(this.room.id, 'said', { why: w.kind, ms: now - w.t0, to: a.to });
+        else {
+          w.said -= 1;
+          w.did.pop();
+        }
+      } else {
+        w.did.push(a.t === 'vote' ? `너는 방금 ${this.r && Number.isInteger(a.who) ? this.name(r.participants[(a.who as number) - 1] ?? '') : ''}을(를) 찍었다` : '너는 방금 할 일을 냈다');
+        const ok = this.act({ ...a, x: cut }, r);
+        if (ok) trace(this.room.id, 'done', { why: w.kind, ms: now - w.t0 });
+        else {
+          w.did.pop();
+          if (a.t === 'say') this.blocked += 1;
+          if (a.t === 'vote') this.add({ who: '', x: '네가 적은 이름은 지금 찍을 수 있는 사람이 아니라 표가 들어가지 않았다' }, false);
+        }
+      }
+      if (cut !== x) this.add({ who: '', x: `네 말은 40자에서 잘려 "${cut}"까지만 나갔다` }, false);
+    }
+  }
+  /** 다 내보냈다 */
+  private finish(w: Work): void {
+    this.work = null;
+    if (w.kind === 'liar.defense') this.defended = true;
+    if (!w.said && !w.none) this.ear!.again(w.call.mail);
+    else if (!w.said && w.call.mail.length) trace(this.room.id, 'listened', { n: w.call.mail.length });
+  }
+  /** 때가 지났다 · 끊겼다 — 못 내보낸 것을 버리고 그 부르기를 없던 일로(이미 나간 것은 알린다) */
+  private withdraw(w: Work): void {
+    if (this.work !== w) return;
+    if (w.ended && !w.out.length) return this.finish(w);
+    this.work = null;
+    trace(this.room.id, 'drop', { why: w.kind, left: w.out.length, waiting: !w.ended, ms: Date.now() - w.t0, to: this.r?.phase });
+    w.job?.cancel();
+    this.mind.undo?.(w.did);
+    if (!w.said && !w.none) this.ear!.again(w.call.mail);
+  }
+  private over(w: Work, why: ThinkEnd, r: LiarRound): void {
+    if (why === 'ok') {
+      w.ended = true;
+      this.fails = 0;
+      this.answered += 1;
+      return;
+    }
+    if (this.work !== w) return;
+    // 늦은 실패는 실패가 아니다(살아남은 채팅이라도 부른 단계가 지났으면)
+    const late = r.serial !== w.serial;
+    this.withdraw(w);
+    if (!late) this.after(why, r, []);
   }
 }

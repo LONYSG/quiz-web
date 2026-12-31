@@ -12,8 +12,9 @@ import type { LiarView } from './engine.js';
 /**
  * 무엇 때문에 불렀나 — 이때 기대하는 행동(그 밖의 행동도 규칙에 맞으면 받는다)
  *   say 내 설명 차례 · talk 이야기(토론 · 누가 말함) · vote 지목(재투표 포함) · defense 내 변론 · final 죽인다/살린다 · guess 라이어인 내가 키워드를 맞힘 · appeal 이의제기할까 · appealVote 이의제기 표
+ *   ★ R184 idle 조용한 토론에서 한마디할까 · reveal 결과가 나온 뒤의 한마디
  */
-export type LiarAsk = 'liar.say' | 'liar.talk' | 'liar.vote' | 'liar.defense' | 'liar.final' | 'liar.guess' | 'liar.appeal' | 'liar.appealVote';
+export type LiarAsk = 'liar.say' | 'liar.talk' | 'liar.vote' | 'liar.defense' | 'liar.final' | 'liar.guess' | 'liar.appeal' | 'liar.appealVote' | 'liar.idle' | 'liar.reveal';
 
 export interface LiarScene {
   round: number;
@@ -76,11 +77,19 @@ export interface LiarMemory {
   seats: string[];
   says: { name: string; lap: number; text: string; missing?: true }[];
   defenses: { name: string; bout: number; text: string }[];
-  chat: { name: string; x: string; phase: LiarPhase; own?: true }[];
+  chat: { name: string; x: string; phase: LiarPhase; own?: true; to?: string }[];
   events: LiarEvent[];
   mine: { phase: LiarPhase; act: string; x?: string; name?: string; yes?: boolean }[];
 }
 
+/** ★ R184 — 듣는 머리에게: 왜 불렀나(온 말 · 방에 던져진 말 · 놀자는 말 · 끼고 싶은 까닭 · 방금 낸 설명이 막혔나) */
+export interface LiarCall {
+  mail: BotLine[];
+  room: BotLine[];
+  play: BotLine[];
+  heart: string | null;
+  blocked?: boolean;
+}
 export interface LiarLook extends BotLook {
   kind: LiarAsk;
   now: LiarScene;
@@ -88,6 +97,8 @@ export interface LiarLook extends BotLook {
   lines: BotLine[];
   /** 이 게임의 앞 문제들 */
   past: readonly LiarMemory[];
+  /** ★ R184 — 듣는 머리에게만. 이때 lines · past 는 비어 있다(머리가 note 로 이미 차례대로 받았다) */
+  call?: LiarCall;
 }
 
 export function freeze<T>(v: T): T {

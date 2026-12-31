@@ -8,7 +8,7 @@
 //   ★ 진짜 머리(R180)는 이 파일의 BotBrain 을 만들어 setBotBrain 으로 끼운다. 머리가 없으면 도담을 부를 수 없다(rooms/bot.ts).
 // =============================================================================
 
-import { botModeOk, type BotMode, type RoomMode } from '@quiz/shared';
+import { botModeOk, type BotMode, type BotVoice, type RoomMode } from '@quiz/shared';
 
 /** 봇이 볼 것 — kind 로 가른다. 함수(그림 사진)는 부를 때만 만든다 */
 export interface BotLook {
@@ -27,21 +27,38 @@ export interface BotLine {
   to?: string;
   /** 도담이 실제로 내보낸 말(기억 · 듣기에만 쓴다) */
   own?: true;
+  /** ★ R184 — 새 대화를 열 때도 빠지지 않는 사실(설명 · 변론 원문 · 공개된 일) */
+  fact?: true;
 }
 /** ★ R180 — 듣기: 새 채팅이 누구에게 한 말인지 */
 export interface BotEar {
   /** 도담이 그리는 중이면 낱말, 아니면 null */
   word: string | null;
   drawer: string;
+  /** ★ R184 — 라이어: 지금 장면 한 줄(위 둘 대신) */
+  scene?: string;
   lines: BotLine[];
 }
 export interface BotHeard {
   /** 도담에게 온 줄 · 방 모두에게 던진 줄(사람이 한 말만 센 번호 — 1부터) */
   me: number[];
   all: number[];
+  /** ★ R184 — 답을 기다리지는 않지만 도담과 놀자는 말(글 B) */
+  play?: number[];
 }
 /** 더 부르면 안 된다(월 한도 · 크레딧 · 열쇠) — 그 판에서 조용히 멈춘다 */
 export class BotStop extends Error {}
+/** ★ R184 — 글에 비밀이 없다고 우리가 정한 오류(기록에 글까지 남겨도 된다) */
+export class BotFault extends Error {}
+/**
+ * ★ R184 — 기록에 남길 오류: 우리가 쓴 글(BotFault)이 아니면 종류 이름과 자리(스택의 at 줄)만 — 예외 글에 모델이 낸 원문 · 건넨 글이 들어 있을 수 있다
+ */
+export function bareError(err: unknown): Error {
+  if (err instanceof BotFault) return err;
+  const e = err instanceof Error ? err : null, out = new Error(e ? e.constructor.name : typeof err);
+  out.stack = `${out.message}\n${(e?.stack ?? '').split('\n').filter((l) => /^\s+at /.test(l)).slice(0, 8).join('\n')}`;
+  return out;
+}
 
 /** 게임 한 판 동안의 머리 하나 — 기억은 이 안에(방끼리 섞이지 않게). 한 번에 think 하나만 부른다(그림왕 · 결과 한마디는 따로 겹칠 수 있다) */
 export interface BotMind<L extends BotLook = BotLook> {
@@ -57,6 +74,14 @@ export interface BotMind<L extends BotLook = BotLook> {
   listen?(ear: BotEar, first: (h: BotHeard) => void, signal: AbortSignal): Promise<{ heart: string; itch: number } | null>;
   /** 말수 0(거의 안 낌) ~ 5(보통) ~ 10(말마다) */
   chatty?(): number;
+  /** ★ R184 — 주문한 인물을 부르는 호칭(선장님 · 할머니). 이것으로 시작하는 말은 도담에게 온 말이다 */
+  calls?(): string[];
+  /** ★ R184 — 놀자는 말(play)을 따로 듣는 글인가 */
+  playful?: boolean;
+  /** ★ R184 — 방에 보인 줄 · 소식 하나(차례대로 한 번씩). 머리가 지녔다가 다음에 부를 때 건넨다 */
+  note?(l: BotLine): void;
+  /** ★ R184 — 방금 부른 것을 없던 일로 한다(때가 지나 다 내보내지 못함). did = 그래도 이미 나간 것 */
+  undo?(did: string[]): void;
   /** 판이 끝났다 — 켜 둔 것을 닫는다 */
   close(): void;
 }
@@ -64,12 +89,12 @@ export interface BotMind<L extends BotLook = BotLook> {
 export interface BotBrain {
   name: string;
   /** 판을 시작할 때 한 번 */
-  open(info: { roomId: string; gameId: string | null; mode: string; people?: string[]; order?: string | null }): BotMind;
+  open(info: { roomId: string; gameId: string | null; mode: string; people?: string[]; order?: string | null; voice?: BotVoice | null }): BotMind;
   /** ★ R180 — 곧 시작한다(카운트다운) — 미리 해 둘 것(주문 풀기) */
-  warm?(order: string | null): void;
+  warm?(order: string | null, voice?: BotVoice | null): void;
 }
 
-/** ★ R183 — 머리는 방식마다 따로 끼운다. 그 방식의 머리가 없으면 설정을 켜도 부를 수 없다(라이어의 진짜 머리는 R184 — setBotBrain(…, 'liar')) */
+/** ★ R183 — 머리는 방식마다 따로 끼운다. 그 방식의 머리가 없으면 설정을 켜도 부를 수 없다(끼우는 곳 = bot/key.ts) */
 const brains: Record<BotMode, BotBrain | null> = { draw: null, liar: null };
 export const botBrain = (mode: RoomMode | undefined = 'draw'): BotBrain | null => (botModeOk(mode) ? brains[mode] : null);
 export function setBotBrain(b: BotBrain | null, mode: BotMode = 'draw'): void {

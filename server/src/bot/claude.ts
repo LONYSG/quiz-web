@@ -9,7 +9,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { logLine } from '../log.js';
-import { BotStop } from './brain.js';
+import { BotFault, BotStop } from './brain.js';
 import { healed, holdMoney, note, spend, usdOf, type ShutWhy, type Tokens } from './money.js';
 
 export interface Api {
@@ -147,7 +147,7 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
         if (!q.signal.aborted) continue;
         return CUT_OFF;
       }
-      throw new Error(`AI ${c.tag}`);
+      throw new BotFault(`AI ${c.tag}`);
     } finally {
       hold.release();
     }
@@ -169,10 +169,18 @@ export class Convo {
     this.messages = [];
     this.size = 0;
   }
+  /** ★ R184 — 지금 자리 · 거기로 되돌리기(맨 뒤에 붙인 차례만 떼는 데 쓴다 — 앞은 그대로라 캐시가 산다) */
+  mark(): { messages: Anthropic.MessageParam[]; size: number } {
+    return { messages: this.messages, size: this.size };
+  }
+  back(m: { messages: Anthropic.MessageParam[]; size: number }): void {
+    this.messages = m.messages;
+    this.size = m.size;
+  }
   get turns(): number {
     return this.messages.length / 2;
   }
-  ask(text: string, img: Buffer | null, onLine: (line: string) => void, signal: AbortSignal): Promise<Answer> {
+  ask(text: string, img: Buffer | null, onLine: (line: string) => void, signal: AbortSignal, o: { /** 장부의 갈래(없으면 대화의 것) */ kind?: string; /** 답을 대화에 붙여도 되나 */ keep?: () => boolean } = {}): Promise<Answer> {
     const run = async (): Promise<Answer> => {
       if (signal.aborted) return CUT_OFF;
       const user: Anthropic.MessageParam = {
@@ -180,8 +188,8 @@ export class Convo {
         content: [...(img ? [{ type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: img.toString('base64') } }] : []), { type: 'text' as const, text }],
       };
       const from = this.messages;
-      const a = await ask(this.api, { ...this.base, system: this.system, messages: [...from, user], onLine, signal, grow: true });
-      if ((a.end === 'done' || a.end === 'cut') && from === this.messages && a.content.some((b) => b.type === 'text' && b.text.trim())) {
+      const a = await ask(this.api, { ...this.base, ...(o.kind ? { kind: o.kind } : {}), system: this.system, messages: [...from, user], onLine, signal, grow: true });
+      if ((a.end === 'done' || a.end === 'cut') && from === this.messages && (o.keep?.() ?? true) && a.content.some((b) => b.type === 'text' && b.text.trim())) {
         this.messages = [...from, user, { role: 'assistant', content: a.content }];
         this.size = a.size;
       }
