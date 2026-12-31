@@ -50,6 +50,7 @@ STATUS: 완료 — 타입 검사 통과 · 새 시험 단위 57 · 실제 서버
  · 회귀 모두 통과: 봇 draw 28 · drawking 27 · draworder 8 · r178 33 · r179 30 · r180 31 · solo 39 · r124 8 · r168 17 · lobby 39 · leave 37 · game 60 · points 7 · gongbang 38 · 화면 목록(크롬) PC · 360 · 아이패드 가로 각 24/24
    r168 은 기본 봇 계정의 포인트가 검사 DB 에서 -409P 라 시작을 못 해 새 계정 이름(--prefix)으로 돌렸다
  · 전체 단위 시험에서 파일 하나가 걸림: scripts/gpt-run.test.mjs — G193 이 만든 혼자 도는 시험이라 vitest 가 읽으면 process.exit 로 걸린다. 이 라운드와 무관 · 안 고침(이름을 .test 가 아닌 것으로 바꾸면 된다)
+ · 가끔 걸리는 시험 하나: server/src/bot/claude.test.ts "429 · 500 은 짧게 한 번 더"(R180) — 시험 묶음 셋과 타입 검사를 한꺼번에 돌리는 부하에서 9번에 1번. 이 PC 안의 가짜 서버와 연결이 끊겨 까닭 글이 달라진 것 · 혼자 돌리면 늘 통과 · 이번 변경과 무관 · 안 고침
  · 화면: node scripts/ui-check.mjs --r181[=webkit] — 11크기(PC 넷 · 휴대폰 넷 · 태블릿 셋) × 13장면. 화면 스크롤 0 · 겹침 0 · 잘림 0. 표 tmp/r181/shots-chromium.md · shots-webkit.md
    그림판 한 변: 아이폰 SE 308 · 갤럭시 S25 308 · 1366×768 488 · 1920×1080 758 · QHD 1066
  · 사진 ai-out/photos/R181/(38MB 라 git 에는 안 넣음). 내가 보고 고친 것:
