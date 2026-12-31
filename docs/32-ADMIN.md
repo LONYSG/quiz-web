@@ -106,6 +106,7 @@
 | GET `/api/audit` | 읽기 | admin_audit | — |
 | GET/POST `/api/notice` · POST `/api/notice/off` | 쓰기 | site_notice · 안쪽 API notice | 글 · 분 |
 | GET `/api/rooms` · POST `/api/rooms/:code/close` | 쓰기 | 안쪽 API close-room(games.end_reason admin_closed) | 방 · 사람 수 |
+| GET/POST `/api/bot` | 쓰기 | R178 도담 설정 — game_settings 'bot'(검사 = shared checkBotSettings) · 안쪽 API bot-settings | 앞 값 → 뒤 값 |
 | GET `/api/server` `health` · POST `/api/server/restart` `restart/cancel` | 쓰기 | sudo status · restartGame · site_notice · 자료 폴더 restart-plan | 그때 접속 · 방 · 혼자 |
 | GET `/api/backups` · POST `/api/backups/now` | 쓰기 | sudo backups · backupNow · backupState | 시작 |
 | GET `/api/logs/game|tunnel|admin?errors&q` | 읽기 | sudo journalctl(끝 200 · 가림) | — |

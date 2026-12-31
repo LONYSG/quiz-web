@@ -109,7 +109,7 @@ guide 40절이 카테고리별 성적 통계를 요구하고 52절이 카테고�
 ### `answer_events` 는 "정답 문자열과 일치한 메시지" 만 저장
 
 일반 오답 채팅은 저장하지 않는다. guide 54절의 "미친 듯이 입력하는" 특성상 양이 매우 많고,
-채팅 로그는 DB에 저장하지 않기로 확정했다.
+채팅 로그는 DB에 저장하지 않기로 확정했다. ★ **R178 에서 바뀜** — 개선용 통계를 위해 모든 방의 글을 90일 남긴다(맨 끝 "채팅 기록" 절).
 
 `matched` / `was_eligible` / `accepted` / `reject_reason` 을 함께 남겨
 **"왜 정답이 안 됐는지"** 까지 추적할 수 있게 한다. guide 18절의 순서 추적과
@@ -487,3 +487,15 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 - 표 추가 없음. 채팅은 여전히 DB 에 남기지 않는다(9장) — 토큰(표준 = 유니코드 글자 · 특별 = `:sp:<번호>:`)은 채팅 글 안에만 있다. 이모티콘만 1~3개면 chat.message 에 `emojiIds`(번호들 · emojiId 는 첫 번호).
 - `accounts.prefs.emojiInsert`(boolean) — 고르기 창 "입력창에 넣기" (없거나 false = 바로 보내기).
 - ★ 정답 판정 경로가 기다리지 않게 가진 특별 이모티콘을 메모리에 60초 둔다(GET /api/emoji · emoji.send 가 채움 · 뽑기 뒤 지움).
+
+## ★★★ 채팅 기록 · 게임 설정 (R178 / 0055)
+
+| 표 | 칸 | 규칙 |
+|---|---|---|
+| `chat_logs` | at · room_id · game_id(외래키 없음) · mode · phase('LOBBY' · 'QUESTION_ACTIVE' · 'DRAW:draw' · 'LIAR:describe' …) · item_no(몇 번째 문제 · 그림 · 판) · speaker('person' · 'bot') · account_id FK(계정 지우면 같이 · 봇은 null) · kind · reason(거절 까닭) · text(원문) · emoji_ids | 같이 하기 방에서 사람이 보낸 글 한 줄씩. kind = chat 보통 · answer 정답 · late 늦은 정답 · masked 가려진 글(원문) · reject 거절 · say 설명 · defense 변론 · guess 라이어의 답 · emoji. 도배로 버린 글 · 미니게임 입력칸의 답은 없다 |
+| `chat_daily` | day(한국 날짜) · mode · who('people' · 'excluded' = stat_exclude · 'bot') · kind('*' = 전체) · messages · speakers | 하루가 끝나면 한 번 셈 · 이름 없음 · 계속 남음 |
+| `game_settings` | key · value(jsonb) · updated_at | 관리 페이지가 쓰고 게임 서버가 읽음 · `bot` = 도담 설정(shared `bot.ts` BotSettings) · 줄이 없거나 깨졌으면 꺼짐 |
+
+- 쓰는 길: `noteChat()`(메모리 줄 · 최대 1만 줄) → 3초마다 모아 한 번에 · DB 가 죽으면 15초마다 다시 · 서버를 끌 때 남은 것을 씀(최대 5초).
+- 지우기: 켤 때 + 하루 한 번 — 90일 지난 원문(그날 통계가 있는 것만). 관리 DB 역할(quiz_admin)은 `chat_logs` 를 읽지 못한다.
+- 보기: `npm run chat:stats [-- --days 30 | --from 2027-01-01 --to 2027-01-07] [--with-excluded]`(읽기만 · 이름을 찍지 않음).

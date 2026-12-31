@@ -389,3 +389,10 @@ docker exec quiz-web-db dropdb -U quiz --force quizweb_dev
 - ops.bat 번호가 바뀌었다: 남은 것 = 1 개발 서버 켜기 · 2 끄기 · 3 개발 DB 복사 · 4 플레이 트리 · 5 사본 백업 정리 · 6 메모리 점검(옛 15~20). 옛 실 서버 메뉴는 `node scripts/ops.mjs --fallback`(관리 페이지가 안 열릴 때만 · 번호는 옛 번호 그대로).
 - 새 표: admin_auth · admin_sessions · admin_audit · site_notice · accounts 정지 칸(suspended_until · suspended_forever · suspended_note · suspended_at) · games.end_reason 'admin_closed'(마이그레이션 0049).
 - 정지 계정 보기: `SELECT login_id, nickname, suspended_until, suspended_forever, suspended_note FROM accounts WHERE suspended_forever OR suspended_until > now();`
+
+## 채팅 통계 (R178)
+
+npm run chat:stats                                      ← 최근 7일 · 방식별 · 갈래별 · 시간대별 · 자주 나온 짧은 말
+npm run chat:stats -- --from 2027-01-01 --to 2027-01-07
+서버 PC: cd /srv/quizdojang/current && node scripts/chat-stats.mjs --days 30
+(읽기만 · 닉네임 · 아이디를 찍지 않는다 · 원문은 90일만 남는다)

@@ -111,6 +111,7 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
   async function setup(n) {
     const bots = await makeBots(n);
     const ids = await Promise.all(bots.map(idOf));
+    touched = ids;
     await withDb(async (x) => {
       await x.query(`UPDATE accounts SET is_friend = (id::text = ANY($1)) WHERE id::text = ANY($2)`, [[ids[0], ids[1], ids[3]].filter(Boolean), ids]);
       await x.query(`DELETE FROM chat_logs WHERE account_id::text = ANY($1)`, [ids]);
@@ -120,12 +121,24 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
     await Promise.all(bots.map(connect));
     return { bots, ids };
   }
-  async function finish(bots, ids) {
+  /** 검사 DB 에 바꾼 것을 되돌린다 — 도중에 멈춰도(다른 봇이 같은 계정 · 설정을 쓴다) */
+  let touched = [];
+  async function restore() {
+    const ids = touched;
     await withDb(async (x) => {
       await x.query(`DELETE FROM game_settings WHERE key = 'bot'`);
       await x.query(`DELETE FROM chat_logs WHERE room_id LIKE 'r178-%'`);
       await x.query(`UPDATE accounts SET stat_exclude = 'bot' WHERE id::text = ANY($1)`, [ids]);
     });
+  }
+  const guarded = (fn) => async () => {
+    try {
+      return await fn();
+    } finally {
+      await restore();
+    }
+  };
+  function finish(bots) {
     for (const x of bots) x.disconnect?.();
     return checkSummary();
   }
@@ -262,7 +275,7 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
     const drawLogs = await rowsOf(`SELECT kind, reason, phase, item_no, speaker, mode, text FROM chat_logs WHERE game_id = $1 ORDER BY id`, [g1.gameId]);
     expectTrue('캐치 — 정답 세 줄(채팅에 안 보인 글) · 거절 한 줄(제시어) · 몇 번째 그림', drawLogs.filter((x) => x.kind === 'answer').map((x) => x.item_no).join() === '1,2,3' && drawLogs.filter((x) => x.kind === 'reject' && x.reason === 'keyword' && x.item_no === 1).length === 1 && drawLogs.every((x) => x.mode === 'draw' && x.speaker === 'person' && x.phase === 'DRAW:draw'), drawLogs);
 
-    return finish(bots, ids);
+    return finish(bots);
   }
 
   /** ⑥ 채팅 기록 */
@@ -388,7 +401,7 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
     });
     expectTrue('계정을 지우면 그 사람 글도 지워진다', gone === 0);
 
-    return finish(bots, ids);
+    return finish(bots);
   }
-  return { seatPart, chatPart };
+  return { seatPart: guarded(seatPart), chatPart: guarded(chatPart) };
 }

@@ -454,7 +454,8 @@ async function main(): Promise<void> {
     // ★★★ R178 — 소켓을 닫은 뒤(새 글이 안 오는 때) 남은 채팅 기록을 쓴다
     const unsaved = await drainChatLog();
     if (unsaved > 0) console.warn(`[shutdown] ★ 못 쓴 채팅 기록 ${unsaved}줄`);
-    await closePool();
+    // 답이 없는 DB 를 기다리다 꺼지지 못하는 일이 없게(못 쓴 것이 있을 때만 끊고 나간다)
+    if (unsaved === 0) await closePool();
     process.exit(0);
   };
   process.on('SIGINT', () => void shutdown('SIGINT'));

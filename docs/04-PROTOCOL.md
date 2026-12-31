@@ -459,7 +459,7 @@ selectNextQuestion(room):
 
 단계 4  DB 기록 (비동기, 여기서부터 await 허용)
         정답 문자열과 일치한 메시지만 answer_events INSERT
-        일반 채팅은 저장하지 않는다
+        일반 채팅은 여기(answer_events)에 저장하지 않는다 · ★ R178 채팅 기록은 chatlog/log.ts 가 따로 모아 쓴다(판정 · 전송 길에서 기다리지 않음)
 ```
 
 **단계 2가 단계 3보다 먼저인 이유**: 정답이 확정되면 `question.resolved` 를 보내야 하는데,
@@ -1177,3 +1177,11 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 
 - `site.update { at: number | null, postponed?: true }`(서버 → 화면): 붙을 때마다 한 번(없으면 `at: null`) + 바뀌는 순간 모두에게. `postponed` = 공지하던 것을 취소("업데이트가 미뤄졌어요" 한 번). 띠 · 10분/1분 전 알림은 화면이 `at` 으로 만든다(`shared updateBand · updateToast`).
 - `POST /internal/admin/update-plan { at, postponed? }`(루프백 + 비밀값 · 아니면 404): 예약 장치가 1분마다 같은 값을 보낸다. 메모리에만 둔다.
+
+## ★★★ R178 — 봇 자리(도담)
+
+- `room.botAdd {}` · `room.botRemove {}`(화면 → 서버 · 방장): 거절은 `error`(NOT_HOST · ROOM_FULL · INVALID_STATE + 사람 말). 조건 = 방장 · 지인 · 손님 아님 · 설정이 열림 · 캐치마인드 방 · 로비 · 자리 있음 · 방마다 하나(`server/src/rooms/bot.ts` botAddBlock).
+- `room.bot { seat: { name, colorIndex, joinOrder } | null, canAdd } | null`(서버 → 사람마다): 자리가 바뀔 때 · 방장이 바뀔 때 · 설정이 바뀔 때. `canAdd` = 이 사람이 부르고 뺄 수 있는 방장. 보일 것이 없으면 null.
+- `room.state` 의 `bot` = 같은 값. **보일 것이 없으면 칸 자체가 없다**(꺼진 서버는 전과 같은 모양).
+- 도담은 `players` · `activeCount` 에 없다. 정원과 견줄 때만 자리 하나로 센다. 목록 줄 `players` = 찬 자리 수 + `ai: 1`(도담이 있을 때만).
+- `POST /internal/admin/bot-settings`(루프백 + 비밀값): 설정을 DB 에서 다시 읽는다(값은 싣지 않음).
