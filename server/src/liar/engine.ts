@@ -368,7 +368,8 @@ export function liarView(room: Room, viewer: string): LiarView | null {
     guessOk: r.phase === 'reveal' || appealing ? r.guessOk : null,
     myAppealVote: r.appealVotes.has(viewer) ? r.appealVotes.get(viewer)! : null,
     appealVoted: r.appealVotes.size,
-    appealEligible: appealVoters(room, r).length,
+    // ★★★ R183 — 접속자에서 라이어를 뺀 수라 공개 전에 보내면 끊긴 사람이 라이어인지 셈으로 드러난다 → 이의제기 투표에서만
+    appealEligible: r.phase === 'appealVote' ? appealVoters(room, r).length : 0,
     appeal: r.phase === 'reveal' ? r.appeal : null,
     scores: r.phase === 'reveal' ? r.scores : null,
     discussDone: r.discussDone.size,
