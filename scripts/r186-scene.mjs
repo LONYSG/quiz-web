@@ -1,6 +1,6 @@
 // =============================================================================
 // ★ R186 — 한 장면만 여러 번(진짜 AI). 옛 코드와 나란히 · 글은 그대로 찍고 세는 것은 사람이
-//   node scripts/r186-scene.mjs <jun|toss|sorry|reveal> <되풀이> <묶을 저장소 폴더,…> [A,B]
+//   node scripts/r186-scene.mjs <jun|both|toss|sorry|reveal> <되풀이> <묶을 저장소 폴더,…> [A,B]
 //     jun    지하철: 준의 설명은 그대로 두고 도담의 첫 설명만 둘(졸음 · 끝자리) × 물음 셋 — 준이 하지 않은 일을 지어내나. 변론에는 도담이 토론에서 붙인 짐작이 이미 있다
 //     toss   선풍기: 9초 묵은 "전 분해 담당은 사양요"(그 뒤 친구들 말 4줄)를 이제 건네면 지나가나 · 막 던져져 아무도 안 받은 말은 받나
 //     sorry  사과 둘: 앞사람에게 "괜찮아"라고 한 뒤 둘째 사과
@@ -22,7 +22,10 @@ const JUN = Object.fromEntries([['졸음', '난 앉으면 꼭 졸다가 내릴 �
   [`${k} · 준한테 맞춘 거 아냐`, { says: subway(mine), before: () => [P('보리', '준아 나 오늘 반대로 탐', 9), P('준', '너 어제도 그럼', 7)], mail: () => [P('은재', '아까 준한테 맞춘 거 아냐 그거')] }],
   [`${k} · 변론(앞서 지어낸 말이 있다)`, { says: subway(mine), kind: 'liar.defense', now: { phase: 'defense', accused: 3 }, before: () => [P('준', '도담 그 말 그대로 밀 거임? 내 거랑 뭐가 달라', 40), own(claim, '준')], mail: () => [P('성호', '도담 첫 줄 다시 봐봐. 준 없어도 그 말 나와?')] }],
 ]));
+/** 실제 게임에서 지어내던 순간 그대로: 보리의 말과 준의 물음을 한꺼번에 받는다 */
+const BOTH = Object.fromEntries(['난 앉으면 꼭 졸다가 내릴 데 지나쳐', '난 자리 나도 끝자리 아니면 좀 아쉬움'].map((mine) => [`${mine} · 물음 둘을 한꺼번에`, { says: subway(mine), before: () => [P('성호', '도담아 첫 설명 지금 다시 봐도 맞아?', 20), own('맞지 어제도 졸다 두 정거장 더 감', '성호'), P('은재', '보리 너 아까 그거 무슨 뜻임', 16), P('준', '도담아 넌 지금 누구 의심해?', 15), own('보리. 뜻 물으니까 느낌이래', '준')], mail: () => [P('보리', '걍', 4), P('보리', '도담 네가', 3), P('준', '도담 그 말 그대로 밀 거임? 내 거랑 뭐가 달라', 2), P('보리', '제일 조용한데', 1)] }]));
 const SETS = {
+  both: BOTH,
   jun: JUN,
   toss: {
     '묵은 말(9초 · 4줄 지나감)': { says: fan, before: () => [P('은재', '보리 너 아까 그거 무슨 뜻임', 9), P('준', '도담아 넌 지금 누구 의심해?', 8.8)], room: () => [{ ...P('성호', '전 분해 담당은 사양요', 8.6), passed: 4 }], after: () => [P('보리', '은재 그냥 느낌이라고ㅋㅋ', 8), P('성호', '도담 네 설명 다시 말해봐', 7.4), P('은재', '나?', 6.6), P('보리', '역시 혼자 살겠다는 거구나', 4.5), own('보리. 또 느낌이라고 넘어가잖아ㅋㅋ', '준'), own('꼭 필요할 때만 안 보인다고. 넣어 두고 까먹어', '성호')] },
@@ -42,8 +45,9 @@ const out = await Promise.all(DIRS.flatMap((dir, d) => vs.split(',').map(async (
     const mind = open(), before = S.before(), room = S.room?.() ?? [], mail = S.lateMail ? [before.at(-2)] : (S.mail?.() ?? []), all = [...before, ...room, ...(S.after?.() ?? []), ...(S.lateMail ? [] : mail)];
     mind.note({ who: '', x: '2번째 문제 시작. 설명 차례 보리 → 준 → 도담 → 성호 → 은재', fact: true });
     for (const [n, x] of S.says) mind.note({ who: '', x: `${n}의 설명: "${x}"`, fact: true, ...(n === '도담' ? { own: true } : {}) });
-    const given = []; // 도담이 앞서 한 말도 머리의 대화에 있게(진짜 게임에서는 제 답이 대화에 남는다)
-    for (const l of all) mind.note(l.own ? l : l);
+    // 도담이 앞서 낸 설명과 한 말도 머리의 대화에 있게(진짜 게임에서는 제 답이 대화에 남는다)
+    mind.note({ who: '', x: `너는 이렇게 설명했다: ${S.says.find(([n]) => n === '도담')[1]}` });
+    for (const l of all) mind.note(l);
     for (const l of all.filter((x) => x.own)) mind.note({ who: '', x: `너는 방금 이렇게 말했다: ${l.x}` });
     const got = [], kind = S.kind ?? 'liar.talk';
     await mind.think({ kind, now: scene(S.says, S.now), lines: [], past: [], call: { mail, room, play: [], heart: null }, talk: all.map((l) => ({ name: l.who, x: l.x, phase: 'discuss', ...(l.own ? { own: true, to: l.to } : {}) })) }, (a) => got.push(a.x ? `${a.to ? `→${a.to} ` : ''}${a.x}` : a.t), AbortSignal.timeout(20_000));
@@ -58,7 +62,7 @@ const out = await Promise.all(DIRS.flatMap((dir, d) => vs.split(',').map(async (
       text += `\n[${name}]\n${got.map((x) => `  - ${x}`).join('\n')}`;
     }
   } else {
-    const jobs = Object.entries(SETS[WHAT]), all = await pool(jobs.flatMap(([, S]) => Array.from({ length: N }, () => () => one(S))));
+    const jobs = Object.entries(SETS[WHAT]).slice(0, Number(process.env.ONLY ?? 99)), all = await pool(jobs.flatMap(([, S]) => Array.from({ length: N }, () => () => one(S))));
     jobs.forEach(([name], i) => { text += `\n[${name}]\n${all.slice(i * N, i * N + N).map((x) => `  - ${x}`).join('\n')}`; });
   }
   return `${text}\n($${R.moneyNow().spent.toFixed(3)})`;

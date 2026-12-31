@@ -361,6 +361,7 @@ const names = (x: string, name: string): boolean => {
 const MINE = /(^|[^가-힣])(내|제)\s?(거|것|꺼|말|설명)|(^|[^가-힣])(나|저)(랑|하고|한테)/;
 /**
  * ★★ R186 — 친구를 두고 말하게 되는 자리(견주는 물음 · 내 변론)에서: 그 친구가 실제로 한 말 · 내 설명 · 내가 그 친구를 두고 한 말을 갈라 다시 건넨다
+ *   ★ 원문만 나란히 놓으면 짝을 맞추려고 더 지어낸다(같은 장면 8번에 4번) — "그 뒤에 어떻게 됐는지는 말한 적 없음"을 붙이면 1번(scripts/r186-scene.mjs both). 이름표를 떼지 않는다
  *   도담이 토론에서 붙인 짐작("넌 서서 못 내리고")을 변론에서 있었던 일로 쓰던 것(R185 채점 1절 ①)
  */
 export function apartOf(look: LiarLook, mail: readonly BotLine[]): string {
@@ -373,7 +374,7 @@ export function apartOf(look: LiarLook, mail: readonly BotLine[]): string {
   const me = k.seats.find((s) => s.me), rows = me && says(me.no).length ? [`- 네 설명: ${says(me.no).join(' · ')}`] : [];
   for (const s of who) {
     const said = [...says(s.no), ...k.defenses.filter((d) => d.no === s.no).map((d) => `"${safe(d.text)}"`)], chat = talk.filter((l) => !l.own && l.name === s.name).slice(-4), mine = about(s.name);
-    rows.push(`- ${s.name}의 말 전부: ${[`설명 ${said.join(' · ') || '없음'}`, chat.length ? `채팅 ${quote(chat)}` : ''].filter(Boolean).join(' / ')}`);
+    rows.push(`- ${s.name}의 말 전부(그 뒤에 어떻게 됐는지는 말한 적 없음): ${[`설명 ${said.join(' · ') || '없음'}`, chat.length ? `채팅 ${quote(chat)}` : ''].filter(Boolean).join(' / ')}`);
     if (mine.length) rows.push(`- 네가 ${s.name}에게 한 말(${s.name}의 말이 아니라 네 짐작이 섞인 말): ${quote(mine)}`);
   }
   return `적힌 그대로:\n<채팅>\n${rows.join('\n')}\n</채팅>`;

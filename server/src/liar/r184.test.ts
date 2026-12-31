@@ -416,7 +416,7 @@ describe('★ R186 — 몰아 말하지 않는다', () => {
     const talk: any = [{ name: '준', x: '어제도 그럼', phase: 'discuss' }, { name: '도담', x: '넌 못 내렸잖아', own: true, to: '준', phase: 'discuss' }], ask = (x: string, who = '준', kind: any = 'liar.talk') => apartOf({ kind, now, lines: [], past: [], talk }, x ? [{ who, x }] : []);
     for (const t of [ask('도담 내 거랑 뭐가 달라'), ask('아까 준한테 맞춘 거 아냐', '은재'), ask('', '준', 'liar.defense')]) {
       expect(t).toContain('- 네 설명: "꼭 졸아"');
-      expect(t).toContain('- 준의 말 전부: 설명 "서 있었음" / 채팅 "어제도 그럼"');
+      expect(t).toContain('- 준의 말 전부(그 뒤에 어떻게 됐는지는 말한 적 없음): 설명 "서 있었음" / 채팅 "어제도 그럼"');
       expect(t).toMatch(/네가 준에게 한 말\([^)]*\): "넌 못 내렸잖아"/);
       expect(t).not.toContain('은재이');
     }
