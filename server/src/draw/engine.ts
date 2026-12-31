@@ -574,7 +574,7 @@ export function drawStroke(room: Room, accountId: string, p: { id: string; color
   s.pts.push(...p.pts);
   if (tail) {
     const g = run.gallery.find((x) => x.no === r.no);
-    if (g) g.ops = drawThumb(r.strokes);
+    if (g) g.ops = drawThumb(r.strokes, DRAW.KING_GRID, !!run.bot);
   }
   emitRoom(room, 'draw.stroke', { round: r.no, id: s.id, color: s.color, width: s.width, pts: p.pts });
   return 'ok';
@@ -810,7 +810,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   r.phaseStartedAt = now;
   r.phaseEndsAt = now + REVEAL_MS;
   run.done += 1;
-  run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes) });
+  run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes, DRAW.KING_GRID, !!run.bot) });
   r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, seats(room, run.bot), false) : null;
   for (const a of r.participants) markSeen(run, a, r.itemId);
   // ★ R101 — 선착순이라 맞힌 사람은 0 · 1명(포기는 'none' — 기록 칸을 늘리지 않음 · 서버 로그에 포기 표시)

@@ -10,6 +10,7 @@
 |---|---|---|---|
 | 이모티콘 그림 | Twemoji © Twitter, Inc 및 기여자 · CC BY 4.0 | 둘 다 | jdecked/twemoji README "Graphics licensed under CC-BY 4.0" · "an 'About' section or footer on a website" 로 표기 받음 |
 | 이모티콘 한국어 이름 | emojibase · MIT | 둘 다 | `node_modules/emojibase(-data)/package.json` "license": "MIT" |
+| AI 도담의 손놀림(획의 휨 · 빠르기 표본 — `server/src/bot/human.ts`) | The Quick, Draw! Dataset (Google) · CC BY 4.0 · 획의 곧은 정도와 시각만 뽑아 고쳐 담음(R179) | 둘 다 | github.com/googlecreativelab/quickdraw-dataset — 시험판에서 옮긴 파일 머리의 표기 |
 | 글꼴 | Pretendard · SIL OFL 1.1 | 둘 다 | `node_modules/pretendard/package.json` "license": "OFL-1.1" |
 | 사진 | 사진 게임의 사진은 위키미디어 공용의 자유 이용 사진이며, 사진마다 정답 화면에 찍은 사람과 라이선스를 적습니다. | 둘 다 | 그림마다 `minigame_images.attribution` · `license` |
 | 노래 미리듣기 · 앨범 표지 | provided courtesy of iTunes (Apple) | 베타만 | performance-partners.apple.com/search-api — 아래 ★ |

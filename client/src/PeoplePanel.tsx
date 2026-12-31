@@ -33,7 +33,7 @@ interface Props {
   isHost: boolean;
   /** 게임 중·결과 — 점수·순위를 보인다 */
   showScore: boolean;
-  rankOf: (score: number) => number;
+  rankOf: ((score: number) => number) | null;
   rateOf: (accountId: string) => string | null;
   experiencedIds: Set<string>;
   onPick: (p: PlayerView) => void;
@@ -122,7 +122,7 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
                 </span>
                 {showScore ? (
                   <span className="people-score mono">
-                    {p.score > 0 && <span className="people-rank">{rankOf(p.score)}위</span>}
+                    {rankOf && p.score > 0 && <span className="people-rank">{rankOf(p.score)}위</span>}
                     {p.score}점
                   </span>
                 ) : (

@@ -1244,13 +1244,13 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     view.phase !== 'draw' || turnAlert ? null : view.botNoticed && Date.now() - noticedAt < 2500 ? (
       <div className="draw-turn-pane other" data-draw-bot-noticed>
         <span className="draw-turn-pill">
-          {av(BOT_ID, 'xs')} <b style={{ color: colorOf(BOT_ID) }}>{BOT_NAME}</b>이 정답을 알아챘다!
+          {av(BOT_ID, 'xs')} <span><b style={{ color: colorOf(BOT_ID) }}>{BOT_NAME}</b>이 정답을 알아챘다!</span>
         </span>
       </div>
     ) : view.drawer === BOT_ID && ops.current.length === 0 ? (
       <div className="draw-turn-pane other" data-draw-bot-thinking>
         <span className="draw-turn-pill">
-          {av(BOT_ID, 'xs')} <b style={{ color: colorOf(BOT_ID) }}>{BOT_NAME}</b>이 그림을 떠올리는 중
+          {av(BOT_ID, 'xs')} <span><b style={{ color: colorOf(BOT_ID) }}>{BOT_NAME}</b>이 그림을 떠올리는 중</span>
         </span>
       </div>
     ) : null;

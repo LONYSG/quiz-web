@@ -696,6 +696,8 @@ export default function Lobby({
   }, [floats.length]);
 
   /** 순위 (같은 점수는 같은 순위) — ★ 0점에는 붙이지 않는다 (R039 검수: 모두 0점이면 전원 "1위" 가 떠 군더더기) */
+  // ★ R179 — 도담과 둘이 하면 순위가 없다(점수만)
+  const soloWithBot = bot !== null && snapshot.players.length === 1;
   const rankOf = (score: number) => 1 + snapshot.players.filter((p) => p.score > score).length;
   // ── ★★★ 소감 칸 (R038 세레머니 → ★ R040 이름 "소감") — 정답 공개 동안 정답자가 친 채팅.
   //   ★ 기준점: 정답 공개를 처음 본 순간, 채팅 목록에 있던 정답자의 마지막 메시지(= 정답 메시지)
@@ -1223,10 +1225,10 @@ export default function Lobby({
         me={p?.accountId === snapshot.me.accountId}
         experienced={p ? experiencedIds.has(p.accountId) : false}
         showScore={showScore}
-        lead={Boolean(p && showScore && topScore > 0 && p.score === topScore)}
+        lead={Boolean(p && showScore && !soloWithBot && topScore > 0 && p.score === topScore)}
         rate={p && inLobby ? rateText(p.accountId) : null}
         emoji={p ? seatEmoji(p.accountId) : null}
-        rank={p && showScore && p.score > 0 ? rankOf(p.score) : null}
+        rank={p && showScore && !soloWithBot && p.score > 0 ? rankOf(p.score) : null}
         winnerKey={p && winnerId === p.accountId ? res?.epoch ?? 0 : null}
         onPick={p && canPick(p.accountId) ? () => pickPlayer(p) : undefined}
       />
@@ -1417,7 +1419,7 @@ export default function Lobby({
           myAccountId={snapshot.me.accountId}
           isHost={snapshot.me.isHost}
           showScore={showScore}
-          rankOf={rankOf}
+          rankOf={soloWithBot ? null : rankOf}
           rateOf={(id) => (inLobby ? rateText(id) : null)}
           experiencedIds={experiencedIds}
           onPick={pickPlayer}

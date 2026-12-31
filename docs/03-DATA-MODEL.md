@@ -499,3 +499,12 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 - 쓰는 길: `noteChat()`(메모리 줄 · 최대 1만 줄) → 3초마다 모아 한 번에 · DB 가 죽으면 15초마다 다시 · 서버를 끌 때 남은 것을 씀(최대 5초).
 - 지우기: 켤 때 + 하루 한 번 — 90일 지난 원문(그날 통계가 있는 것만). 관리 DB 역할(quiz_admin)은 `chat_logs` 를 읽지 못한다.
 - 보기: `npm run chat:stats [-- --days 30 | --from 2027-01-01 --to 2027-01-07] [--with-excluded]`(읽기만 · 이름을 찍지 않음).
+
+## ★★★ 도담이 있는 캐치마인드 판 (R179 / 0056)
+
+| 표 | 칸 | 규칙 |
+|---|---|---|
+| `bot_draw_rounds` | game_id(외래키 없음) · turn(차례 번호 · 접은 차례도 셈) · round(문제 번호) · at · drew(도담이 그렸나) · played(실제로 진행됐나) · why(아니면 까닭) · keyword · noticed_ms(알아챈 때) · solved_ms(맞혀 끝낸 때) · answers(머리가 제대로 답한 횟수) · ops(마지막 그림 `{grid, ops}` = shared drawThumb 꼴 · 최대 20만 글자) | 도담이 있는 판만 차례마다 한 줄. 포인트 셈(R180) = `played` 줄 수. ops 는 90일 뒤 비움(chatlog/daily.ts) · 줄은 남음 |
+
+- `draw_rounds`: 도담이 그린 그림은 `drawer_account_id` = NULL. participants · solved · scores 에 도담은 없다. 접은 차례는 줄이 없다.
+- 혼자 하기(끝날 때 사람 1명 + 도담): `game_players.final_rank` = NULL(final_score 는 남음).

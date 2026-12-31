@@ -1185,3 +1185,11 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 - `room.state` 의 `bot` = 같은 값. **보일 것이 없으면 칸 자체가 없다**(꺼진 서버는 전과 같은 모양).
 - 도담은 `players` · `activeCount` 에 없다. 정원과 견줄 때만 자리 하나로 센다. 목록 줄 `players` = 찬 자리 수 + `ai: 1`(도담이 있을 때만).
 - `POST /internal/admin/bot-settings`(루프백 + 비밀값): 설정을 DB 에서 다시 읽는다(값은 싣지 않음).
+
+## ★★★ R179 — 도담이 끼는 캐치마인드
+
+- 그림 보기 · 채팅에서 도담을 가리키는 값 = `'bot'`(shared BOT_ID). `players` · `participants` · `voters` · `solved` 에는 없다.
+- `draw.state` 의 `draw` 에 도담이 있는 판만 `botNoticed` · `botSolved` · `folds`(접은 차례 수 — 바뀌면 문제 번호가 같아도 새 차례).
+- `game.result` 의 `solo { mine, bot, done, pick }`(혼자 하기만 · pick = 'wait' 이면 뒤에 옴) → `game.botPick { gameId, pick | null }`.
+- 부르기는 머리(`server/src/bot/brain.ts` setBotBrain)가 있을 때만 된다 — 없으면 설정이 열려 있어도 `canAdd: false`.
+- 검사 서버만: `draw.testBot { delayMs, silent, fail, deaf, junk, quiet, say, only }` · `draw.testBotSeen`(가짜 머리가 받은 것).

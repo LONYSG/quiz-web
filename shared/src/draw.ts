@@ -218,6 +218,20 @@ function nearLine(ax: number, ay: number, bx: number, by: number, cx: number, cy
   return Math.abs(dy * (bx - ax) - dx * (by - ay)) / len < 1;
 }
 
+/** 뺀 점(과 지금 빼려는 점)이 모두 새 줄(q 의 끝에서 둘째 점 → x, y)에서 한 칸 안인가 */
+function cutOk(cut: readonly number[], q: readonly number[], n: number, x: number, y: number): boolean {
+  const ax = q[n - 4]!;
+  const ay = q[n - 3]!;
+  const dx = x - ax;
+  const dy = y - ay;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) return false;
+  const far = (px: number, py: number) => Math.abs(dy * (px - ax) - dx * (py - ay)) / len > 0.9;
+  if (far(q[n - 2]!, q[n - 1]!)) return false;
+  for (let i = 0; i < cut.length; i += 2) if (far(cut[i]!, cut[i + 1]!)) return false;
+  return true;
+}
+
 /** 작은 그림 점 글자: 앞 점과의 차이 -31 ~ +31 = 글자 하나(DELTA_CHARS) · 그보다 크면 "~" + 절대 좌표 두 글자(36진) */
 const DELTA_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
 export function drawThumbEncode(pts: readonly number[]): string {
@@ -251,9 +265,10 @@ export type DrawThumbOp = { kind: 'fill'; color: string; x: number; y: number } 
 /**
  * ★★★ R139 2-C — 그림왕 투표용 작은 그림: 좌표 0~SIZE → 0~KING_GRID(정수) · 굵기도 같은 비율 ·
  *   잇단 같은 점 · 곧은 줄(격자 한 칸 안) 가운데 점을 빼고 · 점은 앞 점과의 차이를 글자 하나로(drawThumbEncode) · 순서 그대로.
+ *   ★ R179 — smooth(도담이 있는 판): 뺀 점이 모두 새 줄에서 한 칸 안일 때만 뺀다. 옛 셈은 바로 앞 세 점만 봐서 촘촘한 동그라미가 각졌다(도담 없는 판은 옛 셈 그대로).
  *   까닭(잰 값은 보고 2-C): 원본 그림 20장을 숫자 배열로 보내면 1MB 를 넘는다 — 투표 화면의 큰 그림(R169)에는 500 격자면 한 칸이 1~2px 이다.
  */
-export function drawThumb<T extends { kind?: 'stroke' | 'fill'; color: string; width: number; pts: number[]; x?: number; y?: number }>(ops: readonly T[], grid: number = DRAW.KING_GRID): DrawThumbOp[] {
+export function drawThumb<T extends { kind?: 'stroke' | 'fill'; color: string; width: number; pts: number[]; x?: number; y?: number }>(ops: readonly T[], grid: number = DRAW.KING_GRID, smooth = false): DrawThumbOp[] {
   const k = grid / DRAW.SIZE;
   const out: DrawThumbOp[] = [];
   for (const op of ops) {
@@ -262,17 +277,20 @@ export function drawThumb<T extends { kind?: 'stroke' | 'fill'; color: string; w
       continue;
     }
     const q: number[] = [];
+    let cut: number[] = []; // 마지막 두 점 사이에서 뺀 점들
     for (let i = 0; i + 1 < op.pts.length; i += 2) {
       const x = Math.round(op.pts[i]! * k);
       const y = Math.round(op.pts[i + 1]! * k);
       const n = q.length;
       if (n >= 2 && q[n - 2] === x && q[n - 1] === y) continue;
-      if (n >= 4 && nearLine(q[n - 4]!, q[n - 3]!, q[n - 2]!, q[n - 1]!, x, y)) {
+      if (n >= 4 && nearLine(q[n - 4]!, q[n - 3]!, q[n - 2]!, q[n - 1]!, x, y) && (!smooth || cutOk(cut, q, n, x, y))) {
+        if (smooth) cut.push(q[n - 2]!, q[n - 1]!);
         q[n - 2] = x;
         q[n - 1] = y;
         continue;
       }
       q.push(x, y);
+      cut = [];
     }
     if (q.length) out.push({ color: op.color, width: Math.max(1, Math.round(op.width * k * 10) / 10), p: drawThumbEncode(q) });
   }

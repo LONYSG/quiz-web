@@ -407,7 +407,7 @@ export class DrawBot {
     r.botSaved = true;
     let ops: string | null = null;
     for (const grid of [DRAW.KING_GRID, DRAW.KING_GRID / 2]) {
-      const s = JSON.stringify({ grid, ops: drawThumb(r.strokes, grid) });
+      const s = JSON.stringify({ grid, ops: drawThumb(r.strokes, grid, true) });
       if (s.length <= BOT_PLAY.SAVE_MAX) {
         ops = r.strokes.length ? s : null;
         break;

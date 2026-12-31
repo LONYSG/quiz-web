@@ -44,3 +44,13 @@ describe('모양 검사', () => {
     expect(cleanShape({ p: [[-5, 2000], [3, 4], [9, 9]], c: 'constructor', w: 99, z: 1, f: '없는색' })).toEqual({ n: '선', c: '검정', w: 4, k: 'curve', p: [[0, 1000], [3, 4], [9, 9]], z: 1 });
   });
 });
+describe('작은 그림', () => {
+  const pts = Array.from({ length: 800 }, (_, i) => [Math.round(500 + 250 * Math.cos((i / 800) * 6.2832)), Math.round(500 + 250 * Math.sin((i / 800) * 6.2832))]).flat();
+  it('도담이 있는 판 — 촘촘한 동그라미가 각지지 않는다', () => {
+    const [o] = thumbToOps(drawThumb([{ kind: 'stroke', color: '#111111', width: 6, pts }], 500, true));
+    let worst = 0;
+    for (let i = 2; i < o!.pts.length; i += 2) worst = Math.max(worst, Math.abs(250 - Math.hypot((o!.pts[i]! + o!.pts[i - 2]!) / 2 - 500, (o!.pts[i + 1]! + o!.pts[i - 1]!) / 2 - 500)));
+    expect(worst).toBeLessThan(3);
+    expect(o!.pts.length).toBeLessThan(pts.length / 4);
+  });
+});
