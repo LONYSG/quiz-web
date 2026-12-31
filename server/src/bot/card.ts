@@ -10,6 +10,17 @@ import { ask, type Answer, type Api } from './claude.js';
 export const safe = (s: string): string => s.replace(/[<>\u0000-\u001f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim();
 export const safeName = (s: string): string => safe(s).replace(/[:()[\]{}"]/g, ' ').trim() || '이름없음';
 export const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+/**
+ * ★★★ R185 — 모델은 가끔 숫자 · 참거짓을 따옴표에 넣는다({"me":["1"]}). 한 번 그러면 제 말을 따라 그 게임 내내 그런다.
+ *   숫자만 받던 때는 그 게임의 듣기가 통째로 버려져 도담이 부른 말밖에 못 들었다(같은 대화 24판 가운데 4판) → 줄을 읽는 이 자리에서 풀어 준다.
+ *   글(x · n · to · who …)은 건드리지 않는다("2" 라고 답할 수도 있다).
+ */
+const PLAIN = new Set(['me', 'play', 'all', 'itch', 'gab', 'yes', 'ok', 'no', 'use', 'shake', 'speed', 'skill']);
+export function unquote(j: BotAct): BotAct {
+  const one = (v: unknown): unknown => (typeof v !== 'string' ? v : /^\s*-?\d+(\.\d+)?\s*$/.test(v) ? Number(v) : /^(true|false)$/i.test(v.trim()) ? v.trim().toLowerCase() === 'true' : v);
+  for (const k of Object.keys(j)) if (PLAIN.has(k)) j[k] = Array.isArray(j[k]) ? (j[k] as unknown[]).map(one) : one(j[k]);
+  return j;
+}
 /** 줄 → JSON(못 읽는 줄은 버린다) */
 export const lines = (on: (j: BotAct) => void) => (line: string): void => {
   let j: unknown;
@@ -18,7 +29,7 @@ export const lines = (on: (j: BotAct) => void) => (line: string): void => {
   } catch {
     return;
   }
-  if (j && typeof j === 'object' && !Array.isArray(j)) on(j as BotAct);
+  if (j && typeof j === 'object' && !Array.isArray(j)) on(unquote(j as BotAct));
 };
 /** ★ R185 — 듣기에 알리는 줄의 꼴: 이어 친 줄은 한 말로 묶여 온다(bot/ear.ts) */
 export const JOINED = ' / 로 이은 줄은 한 사람이 끊어 친 한 말이다. 앞에서 본 말이 뒤에 더 이어져 다시 오면 이어진 말 전체로 새로 가린다';

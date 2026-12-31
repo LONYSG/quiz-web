@@ -278,6 +278,14 @@ describe('도담의 머리', () => {
     expect(last(-2)[0].type).toBe('image');
     expect(last(-1).map((c: any) => c.type)).toEqual(['text']);
   });
+  it('★ R185 — 따옴표에 든 번호 · 참거짓도 알아듣는다(글은 그대로)', async () => {
+    const { lines } = await import('./card.js'), got: unknown[] = [], read = lines((j) => got.push(j));
+    read('{"me":["1"," 2 "],"play":[],"all":["3"]}');
+    read('{"heart":"3","itch":"7"}');
+    read('{"t":"kill","yes":"true"}');
+    read('{"t":"guess","x":"2"}');
+    expect(got).toEqual([{ me: [1, 2], play: [], all: [3] }, { heart: '3', itch: 7 }, { t: 'kill', yes: true }, { t: 'guess', x: '2' }]);
+  });
   it('엉뚱한 줄은 버린다', async () => {
     reply = () => ({ lines: ['```json', '그냥 글', '[1,2]', 'null', { t: 'say', x: '됨' }, '{"t":"say"'] });
     const acts: any[] = [];

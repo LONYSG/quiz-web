@@ -14,6 +14,7 @@ import pg from 'pg';
 import { io } from 'socket.io-client';
 import { BOT_ID, DEFAULT_BOT_SETTINGS } from '../shared/dist/index.js';
 import { fakeClaude } from './fake-claude.mjs';
+import { readKey } from './liar-real.mjs';
 import { TEST_DATABASE_URL } from './test-db.mjs';
 import { claimParallel } from './ui-check-parallel.mjs';
 
@@ -35,7 +36,7 @@ const fake = DRY ? await fakeClaude((b) => {
   return { lines: L, firstMs: 900, usage: { input_tokens: 500, output_tokens: 60 } };
 }) : null;
 await db.query(`INSERT INTO game_settings (key, value) VALUES ('bot', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ ...DEFAULT_BOT_SETTINGS, open: 'friends', price: 0, monthlyUsd: CAP, liar: { ...DEFAULT_BOT_SETTINGS.liar, open: 'friends', price: 0, voice: 'B' } })]);
-const srv = spawn(process.execPath, [SERVER], { env: { ...process.env, DATABASE_URL: slot.dbUrl, QUIZ_TEST_SERVER: '1', PORT: String(slot.port), GONGBANG: '1', SESSION_SECRET: 'r185-live-session-0123456789abcdef', BOT_BRAIN: 'claude', BOT_TRACE: TRACE, MINIGAME_TEST_STEP: '1', DRAW_TURN_ORDER: 'join', ...(fake ? { BOT_API_URL: fake.url } : {}) } });
+const srv = spawn(process.execPath, [SERVER], { env: { ...process.env, DATABASE_URL: slot.dbUrl, QUIZ_TEST_SERVER: '1', PORT: String(slot.port), GONGBANG: '1', SESSION_SECRET: 'r185-live-session-0123456789abcdef', BOT_BRAIN: 'claude', ...(DRY ? {} : { QUIZ_ANTHROPIC_API_KEY: readKey() }), BOT_TRACE: TRACE, MINIGAME_TEST_STEP: '1', DRAW_TURN_ORDER: 'join', ...(fake ? { BOT_API_URL: fake.url } : {}) } });
 let log = '';
 for (const s of [srv.stdout, srv.stderr]) s.on('data', (d) => (log += d));
 

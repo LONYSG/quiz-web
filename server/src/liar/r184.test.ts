@@ -307,7 +307,7 @@ describe('★ R185 — 물음을 묵히지 않는다', () => {
   });
   it('답이 유난히 안 오면 끊고 그사이 온 말까지 묶어 한 번 다시 부른다', async () => {
     let n0 = 0;
-    answer = (k, last) => (k === '말' ? { lines: [{ t: 'say', x: '이제 왔다' }], ms: (n0 += 1) === 1 ? 14_000 : 800 } : usual()(k, last));
+    answer = (k, last) => (k === '말' ? { lines: [{ t: 'say', to: '사람1', x: '이제 왔다' }, { t: 'say', to: '사람2', x: '안 잔다' }], ms: (n0 += 1) === 1 ? 14_000 : 800 } : usual()(k, last));
     const r = begin({ voice: 'B' });
     await people(r, { stop: () => cur(r).phase === 'discuss' });
     say(r, 'p1', '도담아 뭐해');
