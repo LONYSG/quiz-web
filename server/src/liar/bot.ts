@@ -58,7 +58,7 @@ export const LIAR_BOT = {
   /** 뜸이 단계를 넘기지 않게 끝에서 이만큼 앞 */
   EDGE_MS: 1_500,
   /** ★ R185 혼잣말을 내보내기 전에 못 들은 말을 기다리는 끝 */
-  HOLD_MS: 2_500,
+  HOLD_MS: 3_500,
 } as const;
 
 /** 듣는 머리에게 부른 일 하나 — 답이 다 오고(ended) 나온 것을 다 내보내면(out 이 빔) 끝난다 */
@@ -607,6 +607,7 @@ export class LiarBot implements PlayingBot {
     if (!who || w.told.has(who)) return;
     w.told.add(who);
     const mine = w.call.mail.filter((l) => safeName(l.who) === who);
+    this.ear!.answered(mine, w.t0);
     trace(this.room.id, 'replied', { to: who, x: mine.map((l) => l.x), ms: now - (this.ear!.at(mine.at(-1)!) ?? now) });
   }
   private left = (w: Work): BotLine[] => w.call.mail.filter((l) => !w.told.has(safeName(l.who)));

@@ -19,10 +19,11 @@ const STUB = {
 const ENTRY = `export * as eng from './server/src/liar/engine.ts';
 export { LIAR_BOT } from './server/src/liar/bot.ts';
 export { EAR } from './server/src/bot/ear.ts';
+export { sceneFor } from './server/src/liar/news.ts';
 export { makeLiarDodam } from './server/src/liar/mind.ts';
 export { setBotBrain } from './server/src/bot/brain.ts';
 export { makeApi } from './server/src/bot/claude.ts';
-export { setMoneyForTest, moneyNow } from './server/src/bot/money.ts';
+export { setMoneyForTest, moneyNow, usdOf } from './server/src/bot/money.ts';
 export { setBotSettingsForTest } from './server/src/bot/settings.ts';
 export { makeTopicSet } from './server/src/db/topics.ts';
 export { config } from './server/src/config.ts';

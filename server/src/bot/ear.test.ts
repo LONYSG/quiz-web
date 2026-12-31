@@ -109,6 +109,31 @@ describe('잃지 않는다', () => {
     ear.again([l]);
     expect(ear.mail).toEqual([]);
   });
+  it('다시 가려 보니 도담에게 한 말이 아니면 돌려놓아도 받지 않는다', async () => {
+    hear = (x) => ({ me: x[0]!.includes('롯데월드') ? [] : [1], all: [] });
+    ear.note(line('준호', '뭐'));
+    await go(1500);
+    const mail = ear.takeMail();
+    expect(mail).toHaveLength(1);
+    ear.note(line('준호', '롯데월드'));
+    await go(1600);
+    ear.back(mail);
+    ear.again(mail);
+    expect(ear.mail).toEqual([]);
+  });
+  it('이미 보고 답한 앞줄은 뒤늦게 가려져도 또 건네지 않는다', async () => {
+    hear = () => ({ me: [1], all: [] });
+    ear.note(line('준호', '지어낸거겠지'));
+    await go(1400);
+    ear.note(line('준호', 'ai라서')); // 이 줄까지 보고 답한다
+    await go(100);
+    const t = Date.now(), mail = ear.takeMail();
+    await go(1000);
+    ear.answered(mail, t);
+    ear.note(line('준호', '답 본거 아님?'));
+    await go(3500);
+    expect(ear.mail.map((l) => l.x)).toEqual(['답 본거 아님?']);
+  });
   it('누구의 말을 받은 답인가', () => {
     const two = [line('가', '1'), line('나', '2')];
     expect([answeredBy('나', two), answeredBy(undefined, two), answeredBy('다', two), answeredBy(undefined, two.slice(1)), answeredBy('다', two.slice(1))]).toEqual(['나', null, null, '나', null]);

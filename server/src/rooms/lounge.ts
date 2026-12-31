@@ -33,7 +33,7 @@ export const LOUNGE = {
   /** 연달아 실패 · 막힘이면 이만큼 쉰다 */
   FAILS: 3,
   REST_MS: 60_000,
-  HOLD_MS: 2_500,
+  HOLD_MS: 3_500,
   TYPE_MS: 900,
   TYPE_CHAR_MS: 70,
   TALK: 3,
@@ -280,6 +280,7 @@ export class Lounge {
     if (!who || w.told.has(who)) return;
     w.told.add(who);
     const mine = w.call.mail.filter((l) => safeName(l.who) === who);
+    this.ear?.answered(mine, w.t0);
     trace(this.room.id, 'replied', { to: who, x: mine.map((l) => l.x), ms: now - (mine.at(-1)!.at ?? now) });
   }
   private over(w: Work, why: ThinkEnd): void {

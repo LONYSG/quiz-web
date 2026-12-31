@@ -47,6 +47,10 @@ export class Ear {
   /** 큰 머리에 건넸다(앞줄과 함께 다시 가려도 또 건네지 않는다) · 한 번 못 들어 다시 듣는 줄 */
   private given = new WeakSet<BotLine>();
   private missed = new WeakSet<BotLine>();
+  /** 다시 가려 보니 도담에게 한 말이 아니다 — 거두거나 답을 못 한 부르기가 돌려놓아도 받지 않는다 */
+  private notMine = new WeakSet<BotLine>();
+  /** 이 말에는 이때까지 보고 답했다(뒤늦게 가려진 같은 말의 앞줄에 또 답하지 않는다) */
+  private met = new WeakMap<Said, number>();
   /** 듣는 중인 줄 가운데 가장 먼저 온 사람 말 */
   private hearing: number | null = null;
   private friendAt = 0;
@@ -122,12 +126,18 @@ export class Ear {
       const got: BotLine[] = [], play: BotLine[] = [], all: BotLine[] = [];
       said.forEach((u, i) => {
         // 앞줄에 내린 판단은 이번 것으로 바꾼다
-        const left = u.filter((l) => !this.given.has(l)), old = new Set(u);
+        const met = this.met.get(this.group.get(u[0]!)!) ?? 0, old = new Set(u);
+        const left = u.filter((l) => !this.given.has(l) && (this.saidAt.get(l) ?? 0) > met);
         this.mail = this.mail.filter((l) => !old.has(l));
         this.room = this.room.filter((r) => !old.has(r.l));
         this.plays = this.plays.filter((p) => !old.has(p.l));
-        if (h.me.includes(i + 1) || u.some((l) => CALLED.test(l.x) || calledBy(l.x, calls, people))) got.push(...left);
-        else if (h.play?.includes(i + 1) || (this.mind.playful && u.some((l) => l.x.includes('도담')))) play.push(...left);
+        if (h.me.includes(i + 1) || u.some((l) => CALLED.test(l.x) || calledBy(l.x, calls, people))) {
+          got.push(...left);
+          for (const l of u) this.notMine.delete(l);
+          return;
+        }
+        for (const l of u) this.notMine.add(l);
+        if (h.play?.includes(i + 1) || (this.mind.playful && u.some((l) => l.x.includes('도담')))) play.push(...left);
         else if (h.all.includes(i + 1)) all.push(...left);
       });
       direct = got.length;
@@ -199,7 +209,14 @@ export class Ear {
   /** ★ R185 — 거둔 부르기가 가져갔던 온 말을 돌려놓는다(건넨 적 없는 것으로) */
   back(l: BotLine[]): void {
     for (const x of l) this.given.delete(x);
-    this.mail.unshift(...l.filter((x) => !this.mail.includes(x)));
+    this.mail.unshift(...l.filter((x) => !this.mail.includes(x) && !this.notMine.has(x)));
+  }
+  /** ★ R185 — 이 말들에 답이 나갔다. seen = 그 답을 부른 때(그때까지 온 줄은 머리가 보고 답한 것) */
+  answered(l: readonly BotLine[], seen: number): void {
+    for (const x of l) {
+      const g = this.group.get(x);
+      if (g) this.met.set(g, Math.max(seen, this.met.get(g) ?? 0));
+    }
   }
   /** ★ R185 — 혼잣말을 거두고 온 말에 먼저 답한다: 그 혼잣말이 받으려던 방의 말도 같이 다시(놀자는 말은 지나간다) */
   release(room: BotLine[]): void {

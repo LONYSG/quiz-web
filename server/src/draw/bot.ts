@@ -36,7 +36,7 @@ export const BOT_PLAY = {
   THINK_MS: ms('BOT_THINK_MS', 45_000),
   TALK_THINK_MS: ms('BOT_THINK_MS', 20_000),
   /** ★ R185 — 혼잣말을 내보내기 전에 못 들은 말을 기다리는 끝 */
-  HOLD_MS: 2_500,
+  HOLD_MS: 3_500,
   /** 한 번 끝난 뒤 다음까지 · 실패한 뒤 다음까지 */
   GAP_MS: ms('BOT_GAP_MS', 1_200),
   RETRY_MS: ms('BOT_RETRY_MS', 3_000),
@@ -135,7 +135,7 @@ export class DrawBot {
   private misses: string[] = [];
   private out: { a: BotAct; at: number; mail?: BotLine[] }[] = [];
   /** ★ R185 — 지금 부르고 있는 말: 왜 불렀나 · 답을 들은 사람 · 무엇이든 냈나 */
-  private now: { call: BotCall; told: Set<string>; did: boolean } | null = null;
+  private now: { call: BotCall; told: Set<string>; did: boolean; t0: number } | null = null;
   private outAt = 0;
   private fails = 0;
   private folds = 0;
@@ -436,7 +436,7 @@ export class DrawBot {
   }
   private talk(look: Parameters<BotMind['think']>[0], call: BotCall, r: DrawRound): void {
     const names = new Set(call.mail.map((l) => l.who)), max = Math.min(3, Math.max(1, names.size + call.room.length));
-    const work: NonNullable<DrawBot['now']> = { call, told: new Set<string>(), did: false }, knew = r.botNoticed !== undefined;
+    const work: NonNullable<DrawBot['now']> = { call, told: new Set<string>(), did: false, t0: Date.now() }, knew = r.botNoticed !== undefined;
     const mute = call.why === 'look' && call.spokeAgo !== null && call.spokeAgo < BOT_PLAY.MUTE_MS;
     let says = 0;
     this.now = work;
@@ -458,6 +458,7 @@ export class DrawBot {
           if (!knew && r.botNoticed !== undefined && typeof a.to !== 'string') return;
           if (who) work.told.add(who);
           const mail = who ? call.mail.filter((l) => l.who === who) : [];
+          this.ear?.answered(mail, work.t0);
           this.queue(call.mail.length || (to && call.room.some((l) => l.who === to)) ? a : { ...a, hold: true }, r, mail);
         } else if (a.t === 'guess') this.guess(a, r);
         else if (a.t === 'none') trace(this.room.id, 'none');
