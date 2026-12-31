@@ -206,4 +206,14 @@ describe('설정 읽기', () => {
     query.mockResolvedValueOnce({ rows: [{ value: { ...DEFAULT_BOT_SETTINGS, open: 'friends', price: -5 } }] });
     expect((await set.reloadBotSettings()).open).toBe('off');
   });
+  it('먼저 시작한 읽기가 늦게 끝나도 새 값을 덮지 않는다', async () => {
+    let late!: (v: unknown) => void;
+    query.mockReturnValueOnce(new Promise((r) => { late = r; }));
+    const old = set.reloadBotSettings();
+    query.mockResolvedValueOnce({ rows: [{ value: { ...DEFAULT_BOT_SETTINGS, open: 'friends' } }] });
+    await set.reloadBotSettings();
+    late({ rows: [] });
+    await old;
+    expect(set.botSettings().open).toBe('friends');
+  });
 });

@@ -15,7 +15,6 @@ const OFF: BotSettings = { ...DEFAULT_BOT_SETTINGS, open: 'off' };
 
 let current: BotSettings = OFF;
 let readAt = 0;
-let reading: Promise<BotSettings> | null = null;
 let changed: () => void = () => undefined;
 
 /** 지금 설정(동기 — 판정에 쓴다) */
@@ -37,24 +36,27 @@ function apply(next: BotSettings): BotSettings {
   return next;
 }
 
-/** DB 에서 다시 읽는다 — 던지지 않는다(못 읽으면 꺼짐). 같이 부르면 한 번만 읽는다 */
-export function reloadBotSettings(): Promise<BotSettings> {
-  reading ??= query<{ value: unknown }>(`SELECT value FROM game_settings WHERE key = $1`, [BOT_SETTINGS_KEY])
-    .then((r) => {
-      const raw = r.rows[0]?.value;
-      if (raw === undefined) return apply(OFF);
+/** 읽기마다 번호 — 먼저 보낸 읽기의 답이 늦게 와도 뒤에 읽은 값을 덮지 않는다(저장 직전에 시작한 읽기) */
+let asked = 0;
+let answered = 0;
+
+/** DB 에서 다시 읽는다 — 던지지 않는다(못 읽으면 꺼짐) */
+export async function reloadBotSettings(): Promise<BotSettings> {
+  const n = (asked += 1);
+  let next = OFF;
+  try {
+    const raw = (await query<{ value: unknown }>(`SELECT value FROM game_settings WHERE key = $1`, [BOT_SETTINGS_KEY])).rows[0]?.value;
+    if (raw !== undefined) {
       const c = checkBotSettings(raw);
-      if (!c.ok) logError('bot', '설정 꼴이 틀려 꺼짐으로 본다', new Error(c.message));
-      return apply(c.ok ? c.value : OFF);
-    })
-    .catch((err) => {
-      logError('bot', '설정을 못 읽어 꺼짐으로 본다', err);
-      return apply(OFF);
-    })
-    .finally(() => {
-      reading = null;
-    });
-  return reading;
+      if (c.ok) next = c.value;
+      else logError('bot', '설정 꼴이 틀려 꺼짐으로 본다', new Error(c.message));
+    }
+  } catch (err) {
+    logError('bot', '설정을 못 읽어 꺼짐으로 본다', err);
+  }
+  if (n < answered) return current;
+  answered = n;
+  return apply(next);
 }
 
 /** 사본이 오래됐으면 뒤에서 다시 읽는다(기다리지 않는다) */

@@ -392,7 +392,7 @@ export function makeR178({ makeBots, withDb, sleep, expectTrue, checkSummary, an
 
     const s = spawnSync(process.execPath, ['scripts/chat-stats.mjs', '--with-excluded'], { env: { ...process.env, DATABASE_URL }, encoding: 'utf8' });
     log(s.stdout);
-    expectTrue('통계 스크립트 — 돌고 · 닉네임 · 아이디가 안 찍힌다', s.status === 0 && /캐치마인드/.test(s.stdout) && !bots.some((x) => s.stdout.includes(x.nickname) || s.stdout.includes(x.loginId)), s.stderr);
+    expectTrue('통계 스크립트 — 돌고 · 닉네임 · 아이디가 안 찍힌다', s.status === 0 && /퀴즈/.test(s.stdout) && /라이어/.test(s.stdout) && !bots.some((x) => s.stdout.includes(x.nickname) || s.stdout.includes(x.loginId)), s.stderr);
     const gone = await withDb(async (x) => {
       const id = (await x.query(`INSERT INTO accounts (login_id, password_hash, nickname) VALUES ('r178_gone', 'x', 'r178지움') RETURNING id::text`)).rows[0].id;
       await x.query(`INSERT INTO chat_logs (at, room_id, mode, phase, account_id, kind, text) VALUES (now(), 'r178-old', 'quiz', 'LOBBY', $1, 'chat', '지울 글')`, [id]);
