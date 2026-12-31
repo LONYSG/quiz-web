@@ -721,6 +721,9 @@ export function drawReroll(room: Room, accountId: string): DrawResult {
   // ★ R090 — 다른 제시어면 옛 그림의 되돌리기 · 다시 실행도 버린다(지운 옛 그림이 새 제시어에 되살아나지 않게)
   r.hist = [];
   r.redo = [];
+  // ★ R181 — 앞 제시어에 매인 도담의 알아챔 · 오답 · 추측도
+  delete r.botNoticed;
+  run.bot?.reworded(r);
   broadcast(room);
   return 'ok';
 }

@@ -180,15 +180,9 @@ export class DrawBot {
     for (const [id, nick] of this.people) if (!now.has(id)) this.add({ who: '', x: `${nick} 님이 나갔다` });
     this.people = new Map([...now].map(([id, p]) => [id, p.nickname]));
   }
-  /** 새 그림이 시작됐다(방에 알린 뒤) · second = 도담 차례일 때 바꿀 수 있는 다른 제시어 */
-  begin(r: DrawRound, second: Parameters<typeof botPickWord>[2]): void {
-    const now = Date.now();
-    this.stopJobs();
-    this.turn += 1;
-    this.r = r;
-    this.second = second;
-    this.calls = this.answered = 0;
-    this.got = false;
+  /** 그림 하나에 매인 기억을 비운다(새 차례 · 제시어 변경이 같이 쓴다) */
+  private blank(r: DrawRound, now: number): void {
+    this.calls = 0;
     this.nextAt = now;
     this.seen = '';
     this.seenAt = this.quietAt = now;
@@ -196,16 +190,37 @@ export class DrawBot {
     this.out = [];
     this.outAt = 0;
     this.emptyAt = this.aloneAt = null;
-    this.pen = null;
-    this.word = null;
-    this.clue = [];
     this.said = '';
-    this.bad = this.redo = 0;
-    this.cheer = this.wipe = false;
+    this.redo = 0;
+    this.cheer = false;
     this.guessAt = null;
     this.held = null;
     this.eyes = { n: 0, at: now, sig: '' };
     this.quietFor = some(r.drawer === BOT_ID ? BOT_PLAY.QUIET_MINE_MS : BOT_PLAY.QUIET_MS);
+  }
+  /** ★ R181 — 그리는 사람이 제시어를 바꿨다: 앞 제시어의 오답 · 기다리던 추측 · 알아챔은 새 그림과 상관없다 */
+  reworded(r: DrawRound): void {
+    if (!this.alive || this.r !== r) return;
+    this.stopJobs();
+    this.blank(r, Date.now());
+    this.nextAt = Date.now() + BOT_PLAY.GAP_MS; // 아직 빈 그림판이다
+    this.add({ who: '', x: '그리는 사람이 제시어를 바꿔서 그림을 새로 그린다. 앞에서 찍은 답은 잊는다' });
+  }
+  /** 새 그림이 시작됐다(방에 알린 뒤) · second = 도담 차례일 때 바꿀 수 있는 다른 제시어 */
+  begin(r: DrawRound, second: Parameters<typeof botPickWord>[2]): void {
+    const now = Date.now();
+    this.stopJobs();
+    this.turn += 1;
+    this.r = r;
+    this.second = second;
+    this.answered = 0;
+    this.got = false;
+    this.blank(r, now);
+    this.pen = null;
+    this.word = null;
+    this.clue = [];
+    this.bad = 0;
+    this.wipe = false;
     trace(this.room.id, 'round', { no: r.no, total: this.run?.roundsTotal, drawer: r.drawer === BOT_ID ? BOT_NAME : this.room.players.get(r.drawer)?.nickname, word: r.keyword, topic: r.nameKo });
     if (r.drawer !== BOT_ID) return;
     const turn = this.turn, room = this.room;
