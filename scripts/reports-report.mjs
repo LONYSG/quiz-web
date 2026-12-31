@@ -57,6 +57,8 @@ const LIAR = await has('liar_rounds');
 const DRAW = await has('draw_rounds');
 // ★★★ R172 — 낸 답(0053)
 const ANSWERS = (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'app_reports' AND column_name = 'submitted_answers'`)).rowCount > 0;
+// ★ R181 — 그림왕 판정(0058)
+const JUDGE = await has('drawsolo_pics');
 const TEAM = (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'games' AND column_name = 'team_mode'`)).rowCount > 0;
 const rows = (
   await db.query(
@@ -66,11 +68,13 @@ const rows = (
             left(q.question_text, 41) AS qtext, q.display_answer AS qanswer,
             g.mode AS game_mode, ${TEAM ? 'g.team_mode' : 'false'} AS team_mode, mr.item_key AS mg_round_key, mr.round_index AS mg_round,
             ${LIAR ? 'lr.round AS liar_round, lr.topic AS liar_topic, lr.keyword AS liar_keyword' : 'null AS liar_round, null AS liar_topic, null AS liar_keyword'},
-            ${DRAW ? 'dr.round AS draw_round, dr.topic AS draw_topic, dr.keyword AS draw_keyword' : 'null AS draw_round, null AS draw_topic, null AS draw_keyword'}
+            ${DRAW ? 'dr.round AS draw_round, dr.topic AS draw_topic, dr.keyword AS draw_keyword' : 'null AS draw_round, null AS draw_topic, null AS draw_keyword'},
+            ${JUDGE ? 'dp.word AS solo_word, dp.stage AS solo_stage, dp.why AS solo_why, dp.guesses AS solo_guesses, dp.letters AS solo_letters' : 'null AS solo_word'}
        FROM app_reports r LEFT JOIN accounts a ON a.id = r.account_id LEFT JOIN questions q ON q.id = r.question_id
        LEFT JOIN games g ON g.id = r.game_id
        LEFT JOIN LATERAL (SELECT m.item_key, m.round_index FROM minigame_rounds m WHERE m.run_id = r.minigame_run_id AND m.started_at <= r.created_at
                            ORDER BY m.started_at DESC LIMIT 1) mr ON true
+       ${JUDGE ? 'LEFT JOIN drawsolo_pics dp ON dp.id = r.drawsolo_pic_id' : ''}
        ${LIAR ? roundAt('liar_rounds') : ''}
        ${DRAW ? roundAt('draw_rounds') : ''}
       WHERE ${where.join(' AND ')}
@@ -91,8 +95,9 @@ const ctxOf = (r) =>
     r.game_mode === 'liar' && r.liar_topic && `라이어 ${r.liar_round}라운드 · 주제 ${r.liar_topic} · 제시어 ${r.liar_keyword}`,
     r.game_mode === 'draw' && r.draw_topic && `캐치마인드 ${r.draw_round}번째 · 주제 ${r.draw_topic} · 제시어 ${r.draw_keyword}`,
     r.question_id && `문항 #${r.question_id}${r.question_index !== null ? `(${r.question_index}번째)` : ''}`,
-    r.minigame_key && `미니게임 ${r.minigame_key}${r.minigame_run_id ? ` #${r.minigame_run_id}` : ''}`,
-    r.minigame_item && `문항 ${r.minigame_item}`,
+    r.solo_word && `그림왕 ${r.solo_stage}단계 · 제시어 ${r.solo_word} · ${r.solo_why} · AI 답 ${(r.solo_guesses ?? []).map((g) => g.text).join(', ') || '없음'}${r.solo_letters ? ` · 읽은 글자 "${r.solo_letters.read}"` : ''}`,
+    r.minigame_key && !r.solo_word && `미니게임 ${r.minigame_key}${r.minigame_run_id ? ` #${r.minigame_run_id}` : ''}`,
+    r.minigame_item && !r.solo_word && `문항 ${r.minigame_item}`,
     !r.minigame_item && r.mg_round_key && `${r.mg_round + 1}라운드 ${r.mg_round_key}`,
     r.device?.mobile !== undefined && (r.device.mobile ? '모바일' : 'PC'),
     // ★ R063 — "1536×864 @1.25 · 모니터 1920×1080 · 밤"

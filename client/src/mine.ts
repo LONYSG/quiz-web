@@ -7,10 +7,11 @@
 import type { SoloMeView } from '@quiz/shared';
 import { fetchPoints, fetchShop, type PointBalance, type ShopView } from './api.js';
 import { fetchSoloMe } from './solo/useSolo.js';
+import { fetchDrawSoloMe } from './drawsolo/useDrawSolo.js';
 import { drop, put, warm } from './warm.js';
 import { siteInfo } from './site.js';
 
-export const MINE = { points: 'mine:points', soloMe: 'mine:soloMe', stats: 'mine:stats', shop: 'mine:shop' } as const;
+export const MINE = { points: 'mine:points', soloMe: 'mine:soloMe', drawSoloMe: 'mine:drawSoloMe', stats: 'mine:stats', shop: 'mine:shop' } as const;
 
 export const loadPoints = (): Promise<PointBalance | null> => fetchPoints();
 export const loadSoloMe = (): Promise<SoloMeView | null> => fetchSoloMe();
@@ -22,6 +23,9 @@ export async function loadStats<T>(): Promise<T | null> {
 
 export const warmPoints = () => warm(MINE.points, loadPoints);
 export const warmSoloMe = () => warm(MINE.soloMe, loadSoloMe);
+/** ★ R181 — 솔로 그림왕(열려 있나 · 최고 점수 · 이어 할 판) */
+export const loadDrawSoloMe = fetchDrawSoloMe;
+export const warmDrawSoloMe = () => warm(MINE.drawSoloMe, fetchDrawSoloMe);
 export const putSoloMe = (m: SoloMeView) => put(MINE.soloMe, m);
 
 /** 공방 목록 세 종류(종류마다 'dir:<kind>' — Directory 가 읽는다) */
@@ -41,6 +45,7 @@ export async function warmMine(waitMs = 1500): Promise<void> {
   const s = siteInfo();
   const first: Promise<unknown>[] = [warmPoints()];
   if (s.solo || s.belt) first.push(warmSoloMe());
+  if (s.solo) first.push(warmDrawSoloMe());
   if (s.gongbang) first.push(warmDirLists());
   await Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, waitMs))]);
   setTimeout(() => {

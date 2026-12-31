@@ -113,6 +113,8 @@ export function trackReportEvents(socket: Socket): () => void {
   return () => socket.offAny(on);
 }
 
+/** 제보에 같이 보내는 기기 정보(★ R181 그림왕 판정 제보도 쓴다) */
+export { device as reportDevice };
 function device(mobile: boolean) {
   return {
     mobile,

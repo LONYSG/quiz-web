@@ -1,6 +1,7 @@
 // ★★★ R147 2부 2-2 — 제보: 처리 안 됨(기본) · 전부 · 종류 거르기 · 글 찾기 · [처리 표시](메모 필수 · 여러 줄) · [처리 풀기]
 import { useState } from 'react';
-import { FEEDBACK_ADOPT_POINTS, feedbackReasonLabel } from '@quiz/shared';
+import { FEEDBACK_ADOPT_POINTS, feedbackReasonLabel, type DrawThumbOp } from '@quiz/shared';
+import { Thumb } from '../../../../client/src/Thumb.js';
 import { ApiError, get, post, when } from '../api.js';
 import { A, Ask, Badge, Page, Result, usePoll } from '../ui.js';
 
@@ -29,8 +30,10 @@ interface Rep {
   display_answer: string | null;
   grade: number | null;
   category: string | null;
+  /** ★ R181 — 그림왕 판정(90일이 지나면 그림은 비어 있다) */
+  drawing: { word: string; stage: number; why: string; guesses: { text: string; ok: boolean }[]; letters: { read: string; by: string; why?: string } | null; ops: DrawThumbOp[] | null; grid: number | null } | null;
 }
-const kindOf = (r: Rep) => (r.target_account_id ? ['person', '사람'] : r.kind === 'question' ? ['question', '문제'] : ['general', '전반']);
+const kindOf = (r: Rep) => (r.target_account_id ? ['person', '사람'] : r.kind === 'draw_judge' ? ['draw', '그림왕'] : r.kind === 'question' ? ['question', '문제'] : ['general', '전반']);
 /** ★★★ R172 — 사유 칩 이름(글 없이 사유만 고른 제보가 빈 줄로 보이던 것) */
 const reasonsOf = (r: Rep) => (r.reasons ?? []).map(feedbackReasonLabel).join(' · ');
 const KLABEL: Record<string, string> = {
@@ -39,7 +42,9 @@ const KLABEL: Record<string, string> = {
   idea: '제안',
   other: '기타',
   question: '이 문제',
+  draw_judge: '그림왕 판정',
 };
+const DRAW_WHY: Record<string, string> = { blank: '빈 그림', letters: '글자를 써서 탈락', miss: '답 셋이 모두 틀림' };
 
 export function Reports() {
   const [all, setAll] = useState(false);
@@ -114,6 +119,7 @@ export function Reports() {
           <option value="general">전반</option>
           <option value="question">문제</option>
           <option value="person">사람</option>
+          <option value="draw">그림왕 판정</option>
         </select>
         <input placeholder="글 찾기" value={q} onChange={(e) => setQ(e.target.value)} />
       </form>
@@ -168,6 +174,23 @@ export function Reports() {
                     ))}
                   </p>
                 ) : null}
+                {r.drawing && (
+                  <div className="qa-rep-draw" data-qa-rep-draw>
+                    {r.drawing.ops ? <Thumb ops={r.drawing.ops} grid={r.drawing.grid ?? undefined} size={180} /> : <span className="dim">그림은 90일이 지나 지웠어요</span>}
+                    <div>
+                      <p>
+                        제시어 <b>{r.drawing.word}</b> <span className="dim">{r.drawing.stage}단계</span>
+                      </p>
+                      <p>{DRAW_WHY[r.drawing.why] ?? r.drawing.why}</p>
+                      <p>AI 답 {r.drawing.guesses.length ? r.drawing.guesses.map((g) => g.text).join(', ') : '없음'}</p>
+                      {r.drawing.letters && (
+                        <p>
+                          읽은 글자 <b>{r.drawing.letters.read}</b> <span className="dim">{[r.drawing.letters.by, r.drawing.letters.why].filter(Boolean).join(', ')}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
                 {r.target_account_id && (
                   <p className="qa-rep-q">
                     대상{' '}

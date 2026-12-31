@@ -6,7 +6,7 @@
 // =============================================================================
 
 import type { Socket } from 'socket.io';
-import { DRAW_SOLO_MEMO_MAX, isDrawSoloItem, type DrawSoloItem } from '@quiz/shared';
+import { DRAW_SOLO_MEMO_MAX, cleanDevice, isDrawSoloItem, type DrawSoloItem } from '@quiz/shared';
 import { config } from '../config.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import { WindowCounter } from '../security/limits.js';
@@ -80,19 +80,19 @@ export function registerDrawSoloHandlers(socket: Socket): void {
     if (!(await drawSoloQuit(session.accountId))) s.emit('drawsolo.none', {});
   });
   on(socket, 'drawsolo.close', none, ({ session }) => drawSoloClose(session.accountId));
-  on<{ n: number; text: string; device: string }>(
+  on<{ n: number; text: string; device: Record<string, unknown> }>(
     socket,
     'drawsolo.report',
     {
       parse: (raw) => {
         const o = parseObject(raw), n = numOf(o?.n);
         if (n === null) return null;
-        const line = (v: unknown, max: number) => (typeof v === 'string' ? v.normalize('NFC').replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max) : '');
-        return { n, text: line(o?.text, DRAW_SOLO_MEMO_MAX), device: line(o?.device, 200) };
+        const text = typeof o?.text === 'string' ? o.text.normalize('NFC').replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, DRAW_SOLO_MEMO_MAX) : '';
+        return { n, text, device: cleanDevice(parseObject(o?.device) ?? {}) };
       },
     },
     async ({ socket: s, session, payload }) => {
-      const error = reports.hit(session.accountId) ? await drawSoloReport(session.accountId, payload.n, payload.text, { ua: payload.device }) : '너무 빨라요. 잠시 뒤에 다시 보내 주세요.';
+      const error = reports.hit(session.accountId) ? await drawSoloReport(session.accountId, payload.n, payload.text, payload.device) : '너무 빨라요. 잠시 뒤에 다시 보내 주세요.';
       s.emit('drawsolo.reported', { n: payload.n, error });
     },
   );

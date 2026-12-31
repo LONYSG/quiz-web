@@ -3,7 +3,7 @@
 import { BOT_ID } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import { BotBadge } from './BotSeat.js';
-import { Thumb } from './DrawKing.js';
+import { Thumb } from './Thumb.js';
 import FitText from './FitText.js';
 import type { GameResultView, PlayerView } from './useRoom.js';
 

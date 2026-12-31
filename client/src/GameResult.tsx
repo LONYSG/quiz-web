@@ -16,7 +16,7 @@ import type { GameResultView, PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
 import { ResultFeedback } from './QuestionFeedback.js';
 import { Crown, RotateCcw } from 'lucide-react';
-import { Thumb } from './DrawKing.js';
+import { Thumb } from './Thumb.js';
 import SoloDrawResult from './SoloDrawResult.js';
 import { sfx } from './sound.js';
 import { fitHalfRows, markFade } from './chatFade.js';

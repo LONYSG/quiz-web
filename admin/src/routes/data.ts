@@ -346,7 +346,8 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     if (!all) where.push('r.handled_at IS NULL');
     if (kind === 'question') where.push(`r.kind = 'question'`);
     else if (kind === 'person') where.push('r.target_account_id IS NOT NULL');
-    else if (kind === 'general') where.push(`r.kind <> 'question' AND r.target_account_id IS NULL`);
+    else if (kind === 'draw') where.push(`r.kind = 'draw_judge'`);
+    else if (kind === 'general') where.push(`r.kind NOT IN ('question', 'draw_judge') AND r.target_account_id IS NULL`);
     if (q) {
       params.push(`%${q}%`);
       where.push(`(r.text ILIKE $${params.length} OR EXISTS (SELECT 1 FROM jsonb_array_elements(r.submitted_answers) x WHERE x ->> 't' ILIKE $${params.length}))`);
@@ -356,10 +357,13 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
         `SELECT r.id::text, r.created_at, r.kind, r.text, r.reasons, r.screen, r.handled_at, r.adopted_at, r.note, r.game_id::text, r.room_id,
                 r.account_id::text, a.login_id, a.nickname, a.stat_exclude,
                 r.target_account_id::text, t.login_id AS target_login, t.nickname AS target_nickname, r.chat_excerpt, r.submitted_answers,
-                r.question_id::text, q.question_text, q.display_answer, q.difficulty_score AS grade, c.name_ko AS category
+                r.question_id::text, q.question_text, q.display_answer, q.difficulty_score AS grade, c.name_ko AS category,
+                -- ★ R181 — 그림왕 판정: 그림 · 제시어 · AI 답 · 읽은 글자
+                CASE WHEN dp.id IS NOT NULL THEN jsonb_build_object('word', dp.word, 'stage', dp.stage, 'why', dp.why, 'guesses', dp.guesses, 'letters', dp.letters, 'ops', dp.ops -> 'ops', 'grid', dp.ops -> 'grid') END AS drawing
            FROM app_reports r
            LEFT JOIN accounts a ON a.id = r.account_id LEFT JOIN accounts t ON t.id = r.target_account_id
            LEFT JOIN questions q ON q.id = r.question_id LEFT JOIN categories c ON c.id = q.category_id
+           LEFT JOIN drawsolo_pics dp ON dp.id = r.drawsolo_pic_id
           ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY r.created_at DESC LIMIT 300`,
         params,
       )

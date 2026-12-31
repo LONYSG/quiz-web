@@ -17,7 +17,7 @@
 
 import HintTagChips from '../HintTagChips.js';
 import NextDots from '../NextDots.js';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Socket } from 'socket.io-client';
 import { createPortal } from 'react-dom';
 import { ArrowRight, ChevronLeft, Crown, Eye, Heart, Home, Lightbulb, Lock, Minus, Pause, Play, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
@@ -87,6 +87,8 @@ interface Props {
   /** ★ R123 B1 — 로비가 들고 있는 내 기록(있으면 첫 그림부터 다 그린다) · 새로 받은 값을 로비에도 돌려준다 */
   initialMe?: SoloMeView | null;
   onMe?: (m: SoloMeView) => void;
+  /** ★★★ R181 — 시작 화면 머리 줄: 제목 자리의 퀴즈 / 그림왕 고르기 */
+  tabs?: ReactNode;
 }
 
 const ITEM_ICON: Record<SoloItemKind, LucideIcon> = { hint: Lightbulb, initial: Type, skip: SkipForward };
@@ -261,7 +263,7 @@ function BeltTable({ me, onClose }: { me: SoloMeView; onClose: () => void }) {
   );
 }
 
-export default function SoloScreen({ socket, serverNow, resume, onClose, initialMe = null, onMe }: Props) {
+export default function SoloScreen({ socket, serverNow, resume, onClose, initialMe = null, onMe, tabs }: Props) {
   const { s, start, answer, away, quit, item, giveup, next, reset, pause, resumePaused } = useSolo(socket, resume, serverNow);
   const belt = siteInfo().belt;
   const guest = useIsGuest();
@@ -562,7 +564,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const urgent = active && remain <= 3000;
   const sec = Math.ceil(remain / 1000);
 
-  const head = (title: string, back: (() => void) | null) => (
+  const head = (title: ReactNode, back: (() => void) | null) => (
     <header className="room-head solo-head">
       <div className="room-title">
         {back && (
@@ -570,7 +572,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
             <Icon icon={ChevronLeft} />
           </button>
         )}
-        <h1>{title}</h1>
+        {typeof title === 'string' ? <h1>{title}</h1> : title}
       </div>
     </header>
   );
@@ -590,7 +592,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     };
     return (
       <div className="solo-screen solo-start" data-solo="start">
-        {head('혼자 하기', onClose)}
+        {head(tabs ?? '혼자 하기', onClose)}
         <section className="card solo-me">
           {belt && (
             <BeltLine

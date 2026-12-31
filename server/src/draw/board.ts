@@ -150,4 +150,5 @@ export function sheetFresh(b: Sheet, send: SheetSend): void {
   b.hist = [];
   b.redo = [];
   send('draw.clear', { fresh: true });
+  tellHist(b, send); // 되돌리기 단추도 흐려진다(옛: 바꾼 뒤에도 눌리는 채로 남았다)
 }

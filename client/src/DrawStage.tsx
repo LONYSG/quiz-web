@@ -28,7 +28,7 @@
 import { isGuestNow } from './guest.js';
 import HintTagChips from './HintTagChips.js';
 import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { normHex, pushRecent } from './drawRecent.js';
 import type { Socket } from 'socket.io-client';
 import { Check, ChevronRight, Ellipsis, Eraser, Flag, Lightbulb, Minimize2, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, TriangleAlert, Undo2, type LucideIcon } from 'lucide-react';
@@ -59,6 +59,20 @@ interface Props {
   bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean; ai?: boolean }[];
   /** 말풍선을 누르면 지난 채팅 창(Lobby 💬 창) */
   onBubbles?: () => void;
+  /** ★★★ R181 — 솔로 그림왕: 같은 그림판 · 도구 줄에 이 모드의 것만 끼운다(없으면 같이 하기 그대로) */
+  solo?: DrawSoloSlot;
+}
+export interface DrawSoloSlot {
+  /** 남은 초(null = 시계 없음) · 시계 왼쪽(보너스 딱지) */
+  clock: number | null;
+  tag: ReactNode;
+  /** 힌트 띠 자리(그리는 동안) · 도구 줄 자리(판정 · 결과) */
+  band: ReactNode;
+  foot: ReactNode;
+  /** 시간이 다 됐다 — 서버가 받을 때까지 더 못 긋는다 */
+  closed: boolean;
+  /** 긋던 선을 끊어 보낸다(내기 바로 전에 부른다) */
+  flush: MutableRefObject<() => void>;
 }
 
 type Tool = 'pen' | 'eraser' | 'fill' | 'pick';
@@ -127,7 +141,7 @@ export function DrawBubble({ b }: { b: { id: string; nickname: string; colorInde
   );
 }
 
-function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = [], onBubbles }: Props) {
+function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = [], onBubbles, solo }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => tick((n) => n + 1), 250);
@@ -141,7 +155,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const av = (id: string | null, size: 'xs' | 'md' | 'lg' = 'md') => (
     <Avatar nickname={nameOf(id) || '?'} colorIndex={pl(id)?.colorIndex ?? 0} accountId={id ?? undefined} avatarV={pl(id)?.avatarV ?? null} xs={size === 'xs'} large={size === 'lg'} />
   );
-  const canDraw = view.amDrawer && view.phase === 'draw';
+  const canDraw = view.amDrawer && view.phase === 'draw' && !solo?.closed;
 
   // ── op 목록 · 공용 격자(오프스크린 1000×1000 · 흰 바탕) · 격자에 넣은 op 수
   const ops = useRef<DrawStrokeView[]>([]);
@@ -326,7 +340,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   //   힌트 띠가 따로 한 줄을 먹어 그리는 사람 힌트 단추가 머리 줄과 겹치고(34×11 · 55×13) 맞히는 사람 [n글자…] 단추가 5~7px 잘렸다(R147 못 한 것 1).
   //   판정은 viewportFit 한 길(low)로 — 따로 된 높이 판정을 만들지 않는다.
   const phoneHead = phoneKb || (form === 'phone' && vfitLow);
-  const hintInHead = (tabLand && kbOpen) || phoneHead;
+  const hintInHead = !solo && ((tabLand && kbOpen) || phoneHead);
   // ★★★ R146 C (찬종 12-08 · docs/27 §1 — D-325 의 하나뿐인 예외) — 태블릿 가로 + 키보드가 뜬 동안 **그리는 사람**이 그림판 · 도구 줄을 건드리면
   //   채팅 입력칸의 초점을 풀어 키보드를 내린다(그림판 101 → 373). 채팅을 치려면 입력칸을 다시 누르면 된다(그림은 그대로).
   //   그림판: 닿은 그 획은 **그리지 않는다** — 키보드가 내려가며 그림판이 커지는 동안 좌표(toLogical = 그 순간 그림판 상자)가 바뀌어 선이 엉뚱한 자리로 튄다(R146 C 표).
@@ -456,6 +470,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     }
     if (final) cur.current = null;
   };
+  if (solo) solo.flush.current = () => flush(true);
   /** 격자 픽셀 색(그림 안 스포이드) */
   const pickAt = (x: number, y: number) => {
     sync();
@@ -793,7 +808,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
 
   // ── 알림: 차례(내 차례 크게 · 남 작게) · 제시어 바꿈(맞히는 사람) · 효과음
   const sinceStart = serverNow() - view.phaseStartedAt;
-  const turnAlert = view.phase === 'draw' && sinceStart < 2200 && sinceStart >= -500;
+  const turnAlert = !solo && view.phase === 'draw' && sinceStart < 2200 && sinceStart >= -500;
   const [rerollNote, setRerollNote] = useState(0);
   const lastRerolls = useRef<{ round: number; n: number }>({ round: view.round, n: view.rerolls ?? 0 });
   useEffect(() => {
@@ -1182,7 +1197,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const solver = view.botSolved ? BOT_ID : (view.solved[0]?.accountId ?? null);
   const last = view.round >= view.rounds && !view.nextDrawer;
   const alone = players.filter((p) => p.accountId !== BOT_ID).length === 1;
-  const revealPane = view.phase === 'reveal' && (
+  const revealPane = !solo && view.phase === 'reveal' && (
     <div className={solver ? 'draw-reveal-pane ok' : 'draw-reveal-pane'} data-draw-reveal={solver ? 'solved' : view.gaveUp ? 'gaveup' : 'timeout'}>
       {revealImg && <img className="draw-reveal-img" src={revealImg} alt="" />}
       {solver ? (
@@ -1256,31 +1271,35 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       </div>
     ) : null;
 
-  const drawerSide = canDraw;
+  // 솔로 — 시간이 다 된 뒤 판정이 오기까지 도구 줄은 그대로(그림판 크기가 두 번 바뀌지 않게)
+  const drawerSide = solo ? view.phase === 'draw' : canDraw;
   const cardClass = ['card', 'draw-card', `draw-${view.phase}`, compact ? 'draw-compact' : '', drawerSide ? 'giver' : 'guesser'].filter(Boolean).join(' ');
   return (
     <section ref={card} className={cardClass} data-draw-phase={view.phase} data-draw-solved={view.solved.length} data-draw-compact={compact ? '1' : undefined} aria-live="polite">
       <header ref={headRef} className={['draw-head', hintInHead ? 'with-hint' : '', !hintInHead && !compact && rerollTier >= 1 && rerollOn ? 'notag' : ''].filter(Boolean).join(' ')}>
         <span className="draw-head-l">
-          {!compact && <span className="mg-badge draw-badge">캐치마인드</span>}
-          <span className="mono draw-round">
-            {view.round} / {view.rounds}
-          </span>
-          {!compact && view.amDrawer && view.phase === 'draw' && <span className="draw-mine-chip">내 차례</span>}
+          {!compact && !solo && <span className="mg-badge draw-badge">캐치마인드</span>}
+          {!solo && (
+            <span className="mono draw-round">
+              {view.round} / {view.rounds}
+            </span>
+          )}
+          {!compact && !solo && view.amDrawer && view.phase === 'draw' && <span className="draw-mine-chip">내 차례</span>}
         </span>
         <span className="draw-head-c">{center}</span>
         {hintInHead && hintBand}
         <span className="draw-head-r">
-          {!compact && canDraw && (
+          {!compact && canDraw && !solo && (
             <button type="button" className="ghost tiny draw-giveup" data-draw-giveup-btn data-draw-head-btn title="이 그림을 포기하고 다음 사람에게(점수 없음)" onClick={() => setGiveUpOpen(true)}>
               <Icon icon={Flag} /> 포기
             </button>
           )}
-          <PlayClock sec={left} urgent={left <= 5 && left > 0 && view.phase === 'draw'} game="draw" data-draw-left={left} />
+          {solo?.tag}
+          {(!solo || solo.clock !== null) && <PlayClock sec={solo?.clock ?? left} urgent={left <= 5 && left > 0 && view.phase === 'draw'} game={solo ? 'drawsolo' : 'draw'} data-draw-left={left} />}
         </span>
       </header>
       {/* ★★★ R142 E4 (찬종 12-06 "타이머가 위에도 있고 아래에도 있다 → 하나만") — 머리 줄의 남은 초만 남기고 그 아래 줄어드는 막대는 뺐다 */}
-      {!hintInHead && hintBand}
+      {solo ? solo.band : !hintInHead && hintBand}
       <div className="draw-wrap" ref={wrap} style={side > 0 ? { width: side, height: side } : undefined} data-zoom={Math.round(zoom.s * 100)}>
         <canvas
           ref={canvas}
@@ -1358,7 +1377,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           {!compact && redoBtn()}
           {!compact && clearBtn()}
           {compact && (
-            <button type="button" className="draw-tool draw-ico draw-more-btn" data-draw-more-btn aria-label="도구 더 보기 — 채우기 · 색 뽑기 · 다시 실행 · 모두 지우기 · 이 그림 포기" aria-expanded={moreOpen2} title="더 보기" onClick={() => { closePal(); setMoreOpen2((o) => !o); }}>
+            <button type="button" className="draw-tool draw-ico draw-more-btn" data-draw-more-btn aria-label={`도구 더 보기 — 채우기 · 색 뽑기 · 다시 실행 · 모두 지우기${solo ? '' : ' · 이 그림 포기'}`} aria-expanded={moreOpen2} title="더 보기" onClick={() => { closePal(); setMoreOpen2((o) => !o); }}>
               <Icon icon={Ellipsis} />
             </button>
           )}
@@ -1370,6 +1389,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           )}
         </div>
       )}
+      {solo?.foot}
       {compact && moreOpen2 && canDraw && (
         <Sheet id="draw-more" className="modal draw-more-sheet" title="" label="도구 더 보기" bare onClose={() => setMoreOpen2(false)} data={{ drawMore: '1' }}>
           <div className="draw-more-grid" data-draw-more-pop>
@@ -1378,17 +1398,19 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
             {redoBtn(true)}
             {clearBtn(true)}
           </div>
-          <button
-            type="button"
-            className="ghost draw-giveup-wide"
-            data-draw-giveup-btn
-            onClick={() => {
-              setMoreOpen2(false);
-              setGiveUpOpen(true);
-            }}
-          >
-            <Icon icon={Flag} /> 이 그림 포기
-          </button>
+          {!solo && (
+            <button
+              type="button"
+              className="ghost draw-giveup-wide"
+              data-draw-giveup-btn
+              onClick={() => {
+                setMoreOpen2(false);
+                setGiveUpOpen(true);
+              }}
+            >
+              <Icon icon={Flag} /> 이 그림 포기
+            </button>
+          )}
         </Sheet>
       )}
       {phoneHead && giveOpen && view.amDrawer && view.phase === 'draw' && (

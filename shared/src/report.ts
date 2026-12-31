@@ -98,7 +98,7 @@ export function parseReportInput(body: unknown): { ok: true; value: ReportInput 
 }
 
 /** 기기 정보는 아는 칸만 · 짧게 */
-function cleanDevice(d: Record<string, unknown>): Record<string, unknown> {
+export function cleanDevice(d: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   if (typeof d.mobile === 'boolean') out.mobile = d.mobile;
   if (typeof d.viewport === 'string') out.viewport = d.viewport.slice(0, 20);
@@ -124,5 +124,6 @@ export function reportRefs(text: string): { questionId: string | null; minigameI
 }
 
 export function reportKindLabel(code: string): string {
+  if (code === 'draw_judge') return '그림왕 판정'; // ★ R181 — 판정 화면의 [제보]로만 온다
   return REPORT_KINDS.find((k) => k.code === code)?.label ?? code;
 }

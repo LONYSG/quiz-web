@@ -1903,3 +1903,8 @@ select,
 .qa-bot-table th:first-child { text-align: left; }
 .qa-bot-table tr:last-child > * { border-bottom: 0; }
 .qa-bot-table thead th { color: var(--text-dim); font-size: 0.85rem; }
+
+/* ★★★ R181 — 제보의 그림왕 판정: 그림 왼쪽 · 제시어와 AI 답 오른쪽(좁으면 아래로) */
+.qa-rep-draw { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin-top: 6px; font-size: var(--qa-fs-s); }
+.qa-rep-draw > canvas { border: var(--qa-line); border-radius: var(--radius-sm); background: #fff; }
+.qa-rep-draw > div { flex: 1 1 180px; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }

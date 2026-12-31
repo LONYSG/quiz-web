@@ -14364,3 +14364,90 @@ body:has(.solo-play) .update-band > .ub-solo { display: inline; }
 .result-card > .info:has(+ .bot-points) { margin-bottom: 0; }
 /* 휴대폰 참여자 창에서 부르다 막히면 알림이 창 뒤 어둠에 묻히지 않게 */
 body:has(.people-modal) .toast-layer { z-index: 90; }
+
+/* =============================================================================
+   ★★★ R181 — 솔로 그림왕. 그림판 · 머리 줄 · 도구 줄은 캐치마인드(.draw-*) · 위 줄과 시작 · 끝은 퀴즈 혼자 하기(.solo-*) · 그림 넘기기는 그림왕 투표(.king-*) 부품 그대로.
+   여기는 이 모드에만 있는 자리(아이템과 [제출] 띠 · 판정 자리 · 그린 그림 카드)의 배치뿐 — 새 색 없음
+   ============================================================================= */
+.solo-kind { flex: 0 1 15rem; flex-wrap: nowrap; }
+.solo-kind .seg-btn { min-height: 40px; font-size: 0.95rem; white-space: nowrap; }
+.dsolo-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dsolo-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dsolo-four .solo-stat { justify-content: flex-start; }
+.solo-start .solo-rules p > span:last-child { min-width: 0; line-height: 1.4; word-break: keep-all; }
+
+/* 그리는 화면: 폭 = 높이로 정해지는 그림판에 맞춘다(넓은 화면에서 그림판 양옆이 비지 않게) */
+:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.dsolo-play) { max-width: max(35rem, calc(100dvh - var(--ub, 0px) - 13rem)); }
+.solo-screen.dsolo-play { gap: 8px; }
+.dsolo-play > .draw-card { flex: 1 1 0; }
+.dsolo-bar { flex: none; min-width: 0; }
+.dsolo-stage { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-left: 6px; }
+.dsolo-stage .vote-dots { flex-wrap: nowrap; gap: 3px; }
+.dsolo-plus { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2em; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 900; }
+.dsolo-plus.gone { visibility: hidden; }
+
+.dsolo-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dsolo-item-slot { position: relative; display: flex; min-width: 0; }
+.dsolo-band button { margin: 0; width: 100%; min-height: max(48px, 2.9rem); padding: 4px 6px; }
+.dsolo-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.2; white-space: nowrap; }
+.dsolo-item-name { display: inline-flex; align-items: center; gap: 4px; font-size: 0.86rem; font-weight: 800; }
+.dsolo-item small { font-size: 0.74rem; font-weight: 700; color: var(--text-dim); }
+.dsolo-item.short { opacity: 0.55; filter: grayscale(1); }
+.dsolo-item.shake { opacity: 1; filter: none; color: var(--bad); border-color: var(--bad); animation: draw-shake 0.4s ease; }
+.dsolo-item-slot:first-child > .draw-short-note { left: 0; transform: none; }
+
+/* 판정 자리 — 보는 중 · 결과 · 멈춤이 같은 높이 */
+.dsolo-foot { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; min-height: 9.6rem; text-align: center; }
+.dsolo-foot p { margin: 0; }
+.dsolo-verdict { font-size: 1.2rem; font-weight: 900; line-height: 1.25; }
+.dsolo-foot.ok .dsolo-verdict { color: var(--ok); }
+.dsolo-foot.bad .dsolo-verdict { color: var(--bad); }
+.dsolo-pts { margin-left: 8px; }
+.dsolo-line { margin: 0; min-height: 1.4em; font-size: 0.88rem; font-weight: 700; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.dsolo-read b { color: var(--bad); }
+.dsolo-actions { display: flex; gap: 8px; }
+.dsolo-actions > button { flex: 1 1 0; margin: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
+.dsolo-actions > button.primary { flex-grow: 2; }
+.dsolo-answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.dsolo-answers > li { min-width: 0; min-height: 36px; padding: 2px 6px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: var(--radius-sm); background: var(--surface-2); font-weight: 800; text-align: center; }
+.dsolo-answers > li > .fit-text { min-width: 0; max-width: 100%; }
+.dsolo-answers > li > svg { flex: none; }
+.dsolo-answers > li.ok { background: var(--ok-soft); color: var(--ok); }
+.dsolo-answers.slow > li { animation: pop-in 220ms var(--ease-pop) backwards; }
+.dsolo-answers.slow > li:nth-child(2) { animation-delay: 220ms; }
+.dsolo-answers.slow > li:nth-child(3) { animation-delay: 440ms; }
+.dsolo-looking { display: inline-flex; justify-content: center; gap: 6px; }
+.dsolo-looking > i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: dsolo-look 1.2s ease-in-out infinite; }
+.dsolo-looking > i:nth-child(2) { animation-delay: 0.2s; }
+.dsolo-looking > i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dsolo-look { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dsolo-answers.slow > li, .dsolo-looking > i { animation: none; } }
+
+/* 끝 — 그린 그림 카드가 남는 높이를 갖고 그 안에서 그림이 줄어든다(화면은 안 길어진다) */
+:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.dsolo-end) { max-width: 47.5rem; }
+.dsolo-closed { margin: 0; text-align: center; font-weight: 800; }
+.dsolo-gallery { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap-block); max-height: 40rem; }
+.dsolo-look { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.dsolo-pic { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; }
+.dsolo-info { flex: none; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.dsolo-nav { display: flex; align-items: center; gap: 8px; }
+.dsolo-word { flex: 1; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; font-size: 1.1rem; }
+.dsolo-mark { display: inline-flex; align-items: center; gap: 3px; font-size: 0.9rem; font-weight: 800; }
+.dsolo-mark.ok { color: var(--ok); }
+.dsolo-mark.bad { color: var(--bad); }
+button.dsolo-report { margin: 0 auto; min-height: 40px; min-width: 9em; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
+.dsolo-gallery .king-strip { contain: inline-size; }
+.king-mini-check.dsolo-x { background: var(--bad); }
+:where(.ui-pc) .dsolo-look { flex-direction: row; gap: 16px; }
+:where(.ui-pc) .dsolo-info { flex: 0 0 17rem; justify-content: center; gap: var(--gap-block); }
+
+.dsolo-report-pop { width: min(400px, calc(100vw - 24px)); box-sizing: border-box; }
+.dsolo-report-pop .sheet-body { display: flex; flex-direction: column; gap: 10px; }
+.dsolo-report-pop :is(input, button.primary) { margin: 0; width: 100%; box-sizing: border-box; }
+.dsolo-report-pop button.primary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
+
+@media (max-height: 640px) {
+  :where(.ui-mobile) .solo-screen.dsolo-play { gap: 6px; }
+  :where(.ui-mobile) .dsolo-foot { min-height: 8.6rem; gap: 4px; }
+  :where(.ui-mobile) .dsolo-answers > li { min-height: 32px; }
+}

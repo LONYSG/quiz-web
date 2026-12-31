@@ -18,6 +18,16 @@ export async function readBotState(db: Db): Promise<BotState | null> {
   return v && typeof v === 'object' ? { why: typeof v.why === 'string' ? v.why : null, since: Number(v.since) || 0 } : null;
 }
 
+/** '나만'의 계정 — 아이디로 찾는다(회원 · 지인만). 빈칸 = 없음 */
+export async function friendByLogin(db: Db, raw: unknown): Promise<string | null> {
+  const login = String(raw ?? '').trim().toLowerCase();
+  if (!login) return null;
+  const a = (await db.query<{ id: string; is_friend: boolean }>(`SELECT id::text, is_friend FROM accounts WHERE login_id = $1`, [login])).rows[0];
+  if (!a) throw new UserError('그 아이디의 계정이 없어요');
+  if (!a.is_friend) throw new UserError('지인 계정만 정할 수 있어요');
+  return a.id;
+}
+
 export function botRoutes(app: express.Express, d: Deps, act: Act): void {
   const { db, game } = d;
   const read = async (): Promise<{ settings: BotSettings; broken: boolean }> => {
@@ -68,14 +78,7 @@ export function botRoutes(app: express.Express, d: Deps, act: Act): void {
     const b = (req.body ?? {}) as Record<string, unknown>;
     const r = await act(req, '도담 설정', '도담', async () => {
       // 계정은 아이디로 받아 여기서 찾는다(회원 · 지인만 — 지인이 아니면 켜도 못 부른다)
-      const login = String(b.ownerLogin ?? '').trim().toLowerCase();
-      let ownerId: string | null = null;
-      if (login) {
-        const a = (await db.query<{ id: string; is_friend: boolean }>(`SELECT id::text, is_friend FROM accounts WHERE login_id = $1`, [login])).rows[0];
-        if (!a) throw new UserError('그 아이디의 계정이 없어요');
-        if (!a.is_friend) throw new UserError('지인 계정만 정할 수 있어요');
-        ownerId = a.id;
-      }
+      const ownerId = await friendByLogin(db, b.ownerLogin);
       const c = checkBotSettings({ ...b, ownerId });
       if (!c.ok) throw new UserError(c.message);
       const before = await read();

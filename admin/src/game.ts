@@ -29,6 +29,8 @@ export interface GameBridge {
   notice(): Promise<{ ok: boolean }>;
   /** ★ R178 — 도담 설정을 다시 읽으라고 알린다 */
   botSettings(): Promise<{ ok: boolean }>;
+  /** ★ R181 — 솔로 그림왕 설정을 다시 읽어라 */
+  drawSoloSettings(): Promise<{ ok: boolean }>;
   health(): Promise<boolean>;
 }
 
@@ -64,6 +66,10 @@ export function makeGame(baseUrl: string, secret: string): GameBridge {
     },
     async botSettings() {
       const r = await call('/bot-settings', {});
+      return { ok: !!r?.ok };
+    },
+    async drawSoloSettings() {
+      const r = await call('/drawsolo-settings', {});
       return { ok: !!r?.ok };
     },
     async health() {

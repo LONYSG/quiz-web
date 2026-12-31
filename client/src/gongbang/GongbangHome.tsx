@@ -41,10 +41,11 @@ import { siteInfo } from '../site.js';
 import { gateIfGuest, openGuestSignup, useIsGuest } from '../guest.js';
 import { GuestLine } from '../GuestBits.js';
 import SoloScreen from '../solo/SoloScreen.js';
-import { MINE, loadSoloMe, putSoloMe, warmSoloMe } from '../mine.js';
+import { MINE, loadDrawSoloMe, loadSoloMe, putSoloMe, warmDrawSoloMe, warmSoloMe } from '../mine.js';
+import DrawSoloScreen from '../drawsolo/DrawSoloScreen.js';
 import { useWarm } from '../warm.js';
 import ContactLine from '../ContactLine.js';
-import type { SoloMeView } from '@quiz/shared';
+import { DRAW_SOLO_CLOSED, DRAW_SOLO_NAME, type DrawSoloMe, type SoloMeView } from '@quiz/shared';
 
 interface Props {
   socket: Socket;
@@ -197,6 +198,9 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
   const beltOn = siteInfo().belt;
   // ★ R118 — 혼자 하기 화면(null = 로비) · 'resume' = 도는 판을 이어받는다(새로 고침 · 새 탭)
   const [solo, setSolo] = useState<null | 'new' | 'resume'>(null);
+  // ★★★ R181 — 혼자 하기 둘: 퀴즈 · 그림왕(고른 것은 이 화면에 있는 동안 남는다)
+  const [soloKind, setSoloKind] = useState<'quiz' | 'draw'>('quiz');
+  const drawMe = useWarm<DrawSoloMe>(soloOn ? MINE.drawSoloMe : null, loadDrawSoloMe, false) ?? null;
   // ★★★ R125 B1 — 내 기록은 앱이 켜질 때 받아 둔 값(mine)으로 첫 그림부터 · 로비로 돌아올 때마다 뒤에서 새로
   const soloMe = useWarm<SoloMeView>(soloOn || beltOn ? MINE.soloMe : null, loadSoloMe, false) ?? null;
   const setSoloMe = useCallback((m: SoloMeView | null) => {
@@ -207,8 +211,18 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
     if (solo !== null) return;
     let live = true;
     void warmSoloMe().then((m) => {
-      if (live && m?.running && soloOn) setSolo('resume');
+      if (live && m?.running && soloOn) {
+        setSoloKind('quiz');
+        setSolo('resume');
+      }
     });
+    if (soloOn)
+      void warmDrawSoloMe().then((m) => {
+        if (live && m?.running) {
+          setSoloKind('draw');
+          setSolo('resume');
+        }
+      });
     return () => {
       live = false;
     };
@@ -216,10 +230,19 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
   // 다른 탭에서 판이 이어지면(서버가 이 소켓에 solo.state 를 보냄) 그 화면으로
   useEffect(() => {
     if (!soloOn) return;
-    const on = () => setSolo((v) => v ?? 'resume');
-    socket.on('solo.state', on);
+    const open = (kind: 'quiz' | 'draw') => () => {
+      setSolo((v) => {
+        if (v) return v;
+        setSoloKind(kind);
+        return 'resume';
+      });
+    };
+    const quiz = open('quiz'), draw = open('draw');
+    socket.on('solo.state', quiz);
+    socket.on('drawsolo.state', draw);
     return () => {
-      socket.off('solo.state', on);
+      socket.off('solo.state', quiz);
+      socket.off('drawsolo.state', draw);
     };
   }, [socket, soloOn]);
   const pc = ui !== 'mobile';
@@ -317,10 +340,34 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
   const openRooms = counts ? counts.quiz + counts.draw + counts.liar : null;
 
   if (solo) {
+    const tabs = (
+      <div className="seg solo-kind" role="group" aria-label="혼자 하기">
+        {([['quiz', '퀴즈'], ['draw', DRAW_SOLO_NAME]] as const).map(([k, name]) => (
+          <button
+            key={k}
+            type="button"
+            className={soloKind === k ? 'seg-btn active' : 'seg-btn'}
+            aria-pressed={soloKind === k}
+            data-solo-kind={k}
+            onClick={() => {
+              if (k === 'draw' && !drawMe?.open) return onNotice(DRAW_SOLO_CLOSED);
+              setSolo('new');
+              setSoloKind(k);
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+    );
     return (
       <div className={`gb-home gb-solo ${pc ? 'gb-pc' : 'gb-m'}`} data-gb-home="solo">
         {/* ★ R123 B1 — 로비가 들고 있는 내 기록을 넘겨 첫 그림부터 다 그린 채로 연다 */}
-        <SoloScreen socket={socket} serverNow={serverNow} resume={solo === 'resume'} onClose={() => setSolo(null)} initialMe={soloMe} onMe={setSoloMe} />
+        {soloKind === 'draw' ? (
+          <DrawSoloScreen socket={socket} serverNow={serverNow} accountId={account.accountId} resume={solo === 'resume'} tabs={tabs} me={drawMe} onMe={() => void warmDrawSoloMe()} onClose={() => setSolo(null)} />
+        ) : (
+          <SoloScreen socket={socket} serverNow={serverNow} resume={solo === 'resume'} onClose={() => setSolo(null)} initialMe={soloMe} onMe={setSoloMe} tabs={tabs} />
+        )}
       </div>
     );
   }

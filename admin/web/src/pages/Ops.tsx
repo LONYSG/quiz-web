@@ -4,11 +4,13 @@ import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
 import { Ask, Page, Result, Row, Sec, Seg, Sheet, State, Table, go, useIsMobile, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
 import { BotSettings } from './BotSettings.js';
+import { DrawSoloSettings } from './DrawSoloSettings.js';
 
 const TABS: [string, string][] = [
   ['notice', '공지'],
   ['rooms', '방'],
   ['bot', '도담'],
+  ['drawsolo', '그림왕'],
   ['server', '서버'],
   ['backups', '백업'],
   ['logs', '로그'],
@@ -23,6 +25,7 @@ export function Ops({ tab }: { tab: string }) {
       {t === 'notice' && <Notice />}
       {t === 'rooms' && <Rooms />}
       {t === 'bot' && <BotSettings />}
+      {t === 'drawsolo' && <DrawSoloSettings />}
       {t === 'server' && <Server />}
       {t === 'backups' && <Backups />}
       {t === 'logs' && <Logs />}
