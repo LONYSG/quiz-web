@@ -250,6 +250,14 @@ try {
   await db.query('COMMIT');
   const h7 = await one(`SELECT handled_at IS NOT NULL AS handled, adopted_at IS NULL AS plain FROM app_reports WHERE id = $1`, [reps[0]]);
   ok('그림 하나에 제보 하나 · 채택해도 처리만(포인트 0)', reps.length === 1 && plan7.points === 0 && h7.handled && h7.plain && (await bal()) === b0, [reps, plan7, h7]);
+
+  console.log('── 90일 지난 그림');
+  const total = (await one(`SELECT count(*)::int AS n FROM drawsolo_pics`)).n;
+  await db.query(`UPDATE drawsolo_pics SET at = now() - interval '91 days' WHERE id IN (SELECT p.id FROM drawsolo_pics p LEFT JOIN app_reports r ON r.drawsolo_pic_id = p.id WHERE p.ops IS NOT NULL ORDER BY r.id NULLS LAST LIMIT 2)`);
+  const daily = spawn(process.execPath, ['--input-type=module', '-e', `const d = await import('./server/dist/chatlog/daily.js'); await d.runChatDaily(); process.exit(0)`], { env: { ...process.env, DATABASE_URL: slot.dbUrl } });
+  await new Promise((r) => daily.once('exit', r));
+  const p90 = await one(`SELECT count(*)::int AS n, count(*) FILTER (WHERE at < now() - interval '90 days' AND ops IS NULL)::int AS gone, count(*) FILTER (WHERE at < now() - interval '90 days' AND ops IS NOT NULL)::int AS kept, bool_or(ops IS NULL AND id = (SELECT drawsolo_pic_id FROM app_reports WHERE drawsolo_pic_id IS NOT NULL LIMIT 1)) AS rep FROM drawsolo_pics`);
+  ok('그림만 비우고 줄은 남는다 · 제보한 그림도', p90.n === total && p90.gone === 2 && p90.kept === 0 && p90.rep, p90);
 } catch (err) {
   ok('흐름', false, err.stack);
   console.log(log.slice(-1500));

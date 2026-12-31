@@ -500,14 +500,15 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 - 지우기: 켤 때 + 하루 한 번 — 90일 지난 원문(그날 통계가 있는 것만). 관리 DB 역할(quiz_admin)은 `chat_logs` 를 읽지 못한다.
 - 보기: `npm run chat:stats [-- --days 30 | --from 2027-01-01 --to 2027-01-07] [--with-excluded]`(읽기만 · 이름을 찍지 않음).
 
-## ★★★ 솔로 그림왕 (R181 / 0058)
+## ★★★ 솔로 그림왕 (R181 / 0058 · R182 / 0059)
 
 | 표 | 칸 | 규칙 |
 |---|---|---|
 | `drawsolo_runs` | account_id FK · started_at · ended_at · end_reason(lives · quit · closed) · score · passed · stage · rules(시작할 때의 숫자) · device · site · state | 판 하나. `state` = 이어 하는 데 필요한 것 전부(하는 중에만 · 끝나면 NULL). 한 사람에 열린 판 하나(`drawsolo_runs_open_uq`). 최고 점수 = 끝난 판의 max(score) |
 | `drawsolo_pics` | run_id FK · n · word_id · word · stage · limit_ms · draw_ms · how(button · time) · strokes · ops · pass · why(blank · letters · miss · void · NULL = 통과) · guesses · letters(read · kind · by · out · why) · bonus · points · items · tokens · usd · judge_ms | 그림 하나. `ops`(작은 그림)는 90일 뒤 비움 · 나머지는 남음 |
 
-- `app_reports.kind` 'draw_judge' · `drawsolo_pic_id`(그림 하나에 제보 하나 · 다시 보내면 글만 바뀜). `point_spends.reason` 'drawsolo-item' · ref `drawsolo:<판>:<몇 번째>:<change|time>`(없던 그림이면 줄을 지움).
+- ★ R182(0059): `drawsolo_runs.shown` text[] = 그 판에서 보여 준 낱말(차례대로 · 옛 판은 NULL → 그림 기록으로 셈). `state` 에 seq(저장 번호 — 작은 번호는 큰 번호를 못 덮음) · tries(이 그림에 물은 횟수) · voids. 아이템 값(`point_spends`)과 아이템이 든 state 는 한 거래 · 그림 줄과 판의 점수 · 돌려줄 값은 한 문장.
+- `app_reports.kind` 'draw_judge' · `drawsolo_pic_id`(그림 하나에 제보 하나 · 다시 보내면 글만 바뀜). `point_spends.reason` 'drawsolo-item' · ref `drawsolo:<판>:<몇 번째>:<change|time>:<이 판의 몇 번째 구매>`(없던 그림이면 줄을 지움).
 - 돈 = `bot_usage` 갈래 '그림왕'(game_id NULL). `game_settings` 'drawsolo' = 설정(shared `drawSolo.ts`).
 
 ## ★★★ 도담의 돈 · 포인트 (R180 / 0057)

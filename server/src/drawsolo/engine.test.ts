@@ -648,6 +648,13 @@ describe('★ R182 — 막은 길', () => {
     for (let i = 0; i < 20; i += 1) { await start(); seen.push(run().word.id); await Promise.all([E.drawSoloQuit(A), wait(20)]); }
     expect(new Set(seen).size).toBe(20);
   });
+  it('한 시간 40판 · 그림 300장까지 — 넘으면 기록을 지키고 끝', async () => {
+    for (let i = 0; i < E.TUNE.RUNS_PER_HOUR; i += 1) { await start(); if (i < E.TUNE.RUNS_PER_HOUR - 1) await Promise.all([E.drawSoloQuit(A), wait(20)]); }
+    let n = E.TUNE.RUNS_PER_HOUR;
+    for (; run().phase !== 'end' && n < 400; n += 1) { looks.push(right); line(); submit(); await wait(80); await next(); }
+    expect([n, view().end.reason, view().lives]).toEqual([E.TUNE.PICS_PER_HOUR + 1, 'closed', 3]);
+    expect(await E.startDrawSolo(sock(), A, null)).toMatch(/40판까지/);
+  });
   it('시간을 산 그림은 새로고침 · 서버 다시 켜기 뒤에도 보너스가 없다', async () => {
     await start();
     line();

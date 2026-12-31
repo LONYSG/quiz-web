@@ -127,6 +127,20 @@ const group = async (g, i) => {
   await p.locator('.confirm-modal button', { hasText: '바꾸기' }).click();
   await p.waitForFunction(() => document.querySelector('[data-draw-canvas]').dataset.strokes === '0');
   await doodle(p, HOUSE);
+  // ★ R182 — 도구는 서버가 받아야 화면이 바뀐다: 제시어를 바꾼 뒤에도 판 · 장 · 변경 횟수가 맞게 붙나
+  if (g === 'pc') {
+    const n = (k) => p.waitForFunction((x) => document.querySelector('[data-draw-canvas]').dataset.strokes === String(x), k, { timeout: 3000 }).then(() => 1, () => 0);
+    let good = await n(3);
+    for (const [sel, k] of [['[data-draw-undo]', 2], ['[data-draw-redo]', 3], ['[data-draw-clear]', 0], ['[data-draw-undo]', 3]]) { await p.locator(sel).click(); good += await n(k); }
+    await p.locator('[data-draw-tool=fill]').click();
+    const b = await p.locator('[data-draw-canvas]').boundingBox();
+    await p.mouse.click(b.x + b.width * 0.5, b.y + b.height * 0.4);
+    good += await n(4);
+    await p.locator('[data-draw-undo]').click();
+    good += await n(3);
+    await p.locator('[data-draw-tool=pen]').click();
+    ok('되돌리기 · 다시 · 지우기 · 채우기가 바꾼 제시어의 그림에 먹는다', good === 7, good);
+  }
   const submit = (make, slow = 60) => turn(async () => {
     answer = make(await p.locator('[data-draw-keyword]').innerText());
     wait = slow;

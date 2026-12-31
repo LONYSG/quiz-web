@@ -1201,6 +1201,7 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 ## ★★★ R181 — 솔로 그림왕 (`server/src/drawsolo/index.ts`)
 
 - 화면 → 서버: `drawsolo.start` · `.sync` · `.stroke { id, color, width, pts, round, rr }` · `.fill` · `.undo` · `.redo` · `.clear` · `.item { n, kind: 'change' | 'time' }` · `.submit { n, auto }` · `.next { n }` · `.resume` · `.quit` · `.close` · `.report { n, text, device }`. n · round = 몇 번째 그림(지난 그림의 것은 버림) · rr = 제시어를 바꾼 횟수.
+- ★ R182 — 요청마다 `run`(판 번호) · `n` · `rr` 이 붙고 하나라도 다르면 버린다: `.stroke` · `.fill` · `.undo` · `.redo` · `.clear` · `.item { …, kind, left }`(left = 화면에 보이던 남은 횟수 — 같은 구매가 다시 오면 다르다) · `.submit { …, auto }` · `.next { run, n }` · `.report { run, n, … }` · `.resume { run }`. run 이 없으면(배포 전에 열어 둔 화면) 새로고침을 권하는 `error`.
 - 서버 → 화면: `drawsolo.state`(판의 모습 전부 — shared `DrawSoloView` · phase draw · judge · result · held · end) · `drawsolo.none` · `drawsolo.itemDone { ok }` · `drawsolo.reported { n, error }` · `points.changed`. 그림판은 같이 하기와 같은 `draw.fill` · `draw.undo` · `draw.redo` · `draw.ops` · `draw.clear` · `draw.hist`(round = n).
 - 붙으면(새 탭 · 다시 붙음 · 서버 다시 켬) 도는 판의 `drawsolo.state` 가 저절로 온다. 거절은 `error`(INVALID_STATE — 닫힘 · 한도면 "현재 개발중인 모드입니다").
 - HTTP `GET /api/drawsolo/me` → open · best · runs · words · running · rules. `/healthz` 의 `solo` 와 안쪽 API `live.soloActive` 에 이 판도 든다. 안쪽 API `POST drawsolo-settings`.

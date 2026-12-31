@@ -100,7 +100,7 @@
 | POST `/api/accounts/grant/preview` → `/api/accounts/grant` | 쓰기 | point_grants INSERT(규칙 = adminRules.grantProblem · bot 거절) | 사람마다 "누구 +N · 까닭 · 전 → 후 · 메모" |
 | POST `/api/accounts/:id/reset-password` | 쓰기 | accounts(password_hash · must_change_password) · sessions DELETE · 안쪽 API kick | 발급 · 세션 · 접속 수(★ 임시 비밀번호는 응답에만 · 기록 없음) |
 | POST `/api/accounts/:id/friend` `tag` `suspend` `unsuspend` `kick` | 쓰기 | accounts 정한 열 · sessions · 안쪽 API kick | 전 → 후 · 메모 · 까닭 |
-| GET `/api/reports` · POST `/api/reports/handle` | 읽기 / 쓰기 | app_reports(handled_at · note) · R177 채택 칸을 켜면(`adopt: true`) 제보마다 5P 지급 + adopted 두 칸 · 풀기는 준 포인트도 되돌림(`shared/src/reportAdopt.ts`) | 건수 · 사람별 포인트 · 메모 |
+| GET `/api/reports` · POST `/api/reports/handle` | 읽기 / 쓰기 | app_reports(handled_at · note) · R177 채택 칸을 켜면(`adopt: true`) 제보마다 5P 지급 + adopted 두 칸 · 풀기는 준 포인트도 되돌림(`shared/src/reportAdopt.ts`) · ★ R182 그림왕 판정(`draw_judge`)은 채택해도 처리만(0P) | 건수 · 사람별 포인트 · 메모 |
 | GET `/api/questions/summary` `search` `:id` | 읽기 | questions · categories · question_answers · game_questions · answer_events · solo_answers · video_questions | — |
 | GET `/api/stats?days=7|30|90|custom&from&to&n` | 읽기 | 위 표들(통계 묻기 9개 함께) | — |
 | GET `/api/audit` | 읽기 | admin_audit | — |
