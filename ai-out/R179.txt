@@ -1,0 +1,73 @@
+===========================================
+ROUND: R179 (끝 커밋 = "R179 끝")
+DATE: 2026-12-31 (데스크탑 · MAIN Opus 5.6)
+TASK: 도담(AI 캐치마인드 봇) ② 가짜 AI 로 한 게임 완주 · 혼자 하기
+STATUS: 완료 — 타입 검사 통과 · 단위 시험 1,382/1,382 · 봇 · 화면 검사 통과(3번) · 실 DB 쓰기 0 · 실 반영은 설계 몫
+===========================================
+
+━━ ★ 서버 다시 켜기: 필요(게임 서버 · 화면 코드) · 마이그레이션 필요: 0056 · 새 env 없음 ━━
+ 배포 순서: 늘 하던 배포 한 번(0056 → 새 코드).
+ ★ 배포해도 실 서버에서는 도담을 부를 수 없다 — 관리 페이지에서 "나만"이나 "지인"으로 켜도 단추가 안 뜬다(진짜 머리가 없어서 · 뜻한 것). 진짜 머리는 R180.
+ 되돌리는 법: 코드를 옛 릴리스로. 0056 의 표(bot_draw_rounds)는 옛 코드가 모르니 남겨도 된다.
+
+━━ 1. 무엇이 생겼나 ━━
+ · 도담이 사람과 같은 순서로 그리고 · 맞히고 · 말하고 · 투표하는 게임이 10문제 끝까지 돈다(머리는 정해진 대로 움직이는 가짜).
+ · 그릴 때: 시험판의 손을 그대로 옮겨 획이 흘러나온다. 첫 획 전에는 "도담이 그림을 떠올리는 중" 알약. 25초 안에 첫 모양이 없으면 접고 다음 사람(문제 번호 그대로).
+ · 맞힐 때: 오답은 채팅에. 먼저 맞히면 "도담이 정답을 알아챘다!"(채팅 한 줄 + 그림판 위 알약 2.5초)뿐, 그 뒤에는 말만.
+ · 혼자 하기: 지인 방장 한 명 + 도담으로 시작. 결과 = 둘이 맞힌 수 + 도담이 꼽은 내 그림과 한마디.
+ · 출처: 안내 "출처 · 라이선스"와 docs/22 에 The Quick, Draw! Dataset (Google) · CC BY 4.0.
+ · R178 다듬기: 부르기 단추를 PC · 휴대폰 모두 로봇 그림 + "도담 부르기"로. 보라 점선은 마우스가 올라간 때문이었다(사람 칸도 같다 · 안 고침 · 사진은 마우스를 치우고 다시 찍음).
+   로비의 도담 칸 둘째 줄에 "같이 그리고 맞혀요".
+
+━━ 2. 고른 짜임과 까닭 ━━
+ · 머리와 손발: bot/brain.ts(약속) ← bot/think.ts(부르는 길 하나: 시간 끝 · 지난 답 버리기 · 거두기) ← draw/bot.ts(언제 부를지 · 행동 옮기기). 규칙 검사는 전부 draw/engine.ts.
+ · 도담이 볼 것은 draw/botLook.ts 한 곳. 남이 그릴 때는 방의 값을 읽지 않고 "맞히는 사람의 화면"(drawView)만 읽는다 → 화면이 안 새면 머리에도 안 샌다.
+ · 제시어가 든 말은 추측이든 잡담이든 알아챔이 될 뿐 어디에도 안 나간다. 초성을 그대로 읊는 말도 막는다.
+ · 시간 · 횟수는 draw/bot.ts BOT_PLAY 한 곳(첫 모양 25초 · 한 번 45초 · 한마디 15초 · 연달아 3번 실패나 2번 접으면 그 판에서 빠짐).
+   ★ 도담이 생각하는 동안에도 120초는 그대로 흐른다. 진짜 머리의 첫 획까지 시간을 재 보고 정할 것.
+ · 그림왕 표는 마지막 정답 알림 동안 미리 묻는다. 사람이 다 내면 안 기다린다. "몇 명 냈다"에 도담은 안 보인다.
+ · 새 표 bot_draw_rounds: 차례마다 진행됐나 · 알아챈 때 · 답한 횟수 · 마지막 그림(90일 뒤 비움).
+ · 전적 질의 확인: 업적 "게임 1위" · 진행 막대 = 참가 3명 이상 + final_rank 1 → 혼자 하기는 final_rank 를 비워 안 들어감(판 끝 업적 판정도 안 부름) ·
+   업적 "그림왕" = 그린 계정이 있는 줄만 → 도담 그림 안 들어감 · 전적 화면(stats.ts)은 퀴즈 판만 셈 · 관리 페이지 · activity 는 순위를 보이기만 함.
+
+━━ 3. 검사 ━━
+ · 단위 시험 새 것 40개(botPlay · raster): 침묵 · 오류 · 늦음 · 엉뚱한 값 · 제시어 바꾼 뒤 답 · 동시에 맞힘 · 모두 끊김 · 도중 입장 · 두 방 · 누출. 알아챌 때 답을 채팅에 내는 고장을 일부러 넣으면 누출 시험이 실패하는 것도 확인.
+ · 봇 r179 30/30: 2명+도담 · 3명+도담 · 혼자+도담을 동시에 10문제씩 끝까지 · 침묵 · 늦은 답 · 재접속 · 도중 입장 · 게임 중 끄기 · 방장 나감 · 중단.
+   누출 = 맞히는 사람 소켓이 받은 모든 것(재접속 보기 포함) + 머리가 받은 것에 제시어 0.
+ · 시험하다 찾아 고친 것: 앞 차례의 취소가 새 차례의 첫 생각을 3초 늦추던 것(시험이 가끔 실패해서 드러남).
+ · 봇 draw 28/28: 옛 실패 아홉은 시험이 "도중 입장자는 구경만"(R174 전 규칙)으로 정답을 쳐 그림을 끝내던 것 → 시험을 고침. r178 은 "혼자 시작 못 함" 기대를 새 규칙으로 바꿔 33/33.
+ · 회귀(봇 33묶음 · 도담 없는 방): lobby 39 · game 60 · result 31 · song 19 · liar 36 · mgonly 51 · minigame 61 · drawking 27 · draworder 8 · midjoin 19 · leave 37 · leavematrix 60 · countdown 43 ·
+   pause 28 · abandon 9 · gongbang 38 · gongbangoff 6 · full 15 · race 7 · kick 16 · hostmove 11 · mask 23 · friends 27 · again 16 · points 7 · achievements 11 · spam 19 · attack 49 · draw 28 · r178 33 · r178chat 10 모두 통과 ·
+   chat · reconnect 는 "통과"로 끝남(수를 안 찍는 봇). liar · leavematrix · mgonly 는 처음에 제가 건 400초 제한에 잘려 제한 없이 다시 돌린 결과다.
+ · 화면 목록(--catalog --env all) 크롬 · 사파리 엔진 144/144 통과(실패 0 · 못 잰 것 0).
+ · 안 한 것: 진짜 AI 의 속도 · 비용(R180) · 실제 폰 기기 · 사파리 엔진으로 r179-shots(크롬만 — 사파리는 화면 목록 검사가 옛 화면만 봄).
+ · 그림 → PNG(워커 스레드에서 · 게임은 안 멈춤): 보통 20획 35ms · 100획 211ms · 점 12만 195ms · 채우기 10번 149ms. 그동안 게임 스레드의 가장 긴 멈춤 16ms(시계 눈금).
+   크롬이 그린 같은 선과 많이 다른 픽셀 0(먹 24,489 가운데) · 견준 사진 raster-left-screen-right-server.png
+ · 사진 docs/design/r179(scripts/r179-shots.mjs 24/24 · 크롬):
+   사진 | docs/29 에서 걸린 것 | 고친 것
+   noticed-* · thinking-* | "도담 이" 사이가 벌어짐 | 붙임
+   solo-result-* | AI 딱지가 이름에서 멂 · 왼쪽 칸에 "1위" | 딱지를 이름 옆으로 · 혼자면 순위 안 보임
+   king-* | 도담의 동그라미가 각짐 | 아래 4번
+   chat-* · bot-draws-* · lobby-bot-* · solo-wait-* | 없음 |
+
+━━ 4. 설계가 볼 것 ━━
+ · 투표용 작은 그림(drawThumb)은 점이 촘촘한 둥근 선을 각지게 줄이고 있었다(R139 부터 · 사람 그림도 같다). 도담이 있는 판만 고쳤다 — "도담 없는 판은 그대로"라는 지시 때문. 모든 판에 켜려면 engine.ts 의 !!run.bot 두 곳을 true 로.
+ · 그림왕을 도담의 한 표가 정하면 사람의 그림왕 업적에 그대로 들어간다(결정 2 의 "투표는 한다"대로).
+ · 도담이 맞혀 끝낸 그림도 "진행됨"으로 센다(혼자 하기의 포인트 셈).
+ · 머리가 뒤에서 멎었는데 획은 이미 받은 차례: 여럿이면 그린 데까지로 계속, 혼자면 그 자리에서 게임이 끝난다.
+
+━━ 5. R180 이 알아야 할 것 ━━
+ 진짜 머리를 끼우는 곳:
+ · 새 파일(예: server/src/bot/claude.ts)에 BotBrain 을 만들고 server/src/index.ts 의 useFakeBrainIfTest() 옆에서 setBotBrain(…) 한 줄. 열쇠가 없으면 부르지 말 것 → 도담 단추가 저절로 안 뜬다.
+ · 모양: open({roomId, gameId, mode}) → { think(look, act, signal), close() }. think 는 한 줄이 올 때마다 act(객체)를 부르고, 다 오면 끝난다. 실패는 던진다. signal 이 울리면 요청을 끊는다(돈).
+ · look.kind(draw/botLook.ts 에 꼴): draw.start(제시어 둘) · draw.more(그리는 중) · draw.guess(남이 그림) · draw.king(투표) · draw.pick(한마디).
+   look.lines = 지난번 뒤의 채팅 · 소식(blocked = 도담이 하려다 막힌 말 · 앞 그림의 답도 여기로) · look.picture(크기) = PNG(부를 때만 만든다 · 그리는 중이면 모양 좌표로 편 그림).
+ · 행동 이름은 시험판 프롬프트와 같다: word(use · shake · speed · skill) · draw · next · skip · clear · say · guess. 더한 것: hint(kind) · vote(no) · pick(no, x). 모르는 것은 버린다.
+ · 기억은 mind 안에(판마다 하나). king · pick 은 다른 think 와 겹칠 수 있고 앞 대화를 섞지 말 것(그린 사람을 알게 된다).
+ · 아직 없는 것: 시험판의 "듣기"(누구에게 한 말인지 · 속마음) — 지금은 새 말이 오면 그냥 부른다(그림 하나에 40번까지 · 사이 1.2초). 비용을 정하는 곳이 여기다. 머리 안에서 Haiku 로 거르고 아무 행동 없이 끝내면 된다.
+ · 특별 주문 · 설정의 모델 이름은 botSettings() 에서. open() 에 주문을 실으려면 BotBrain.open 의 칸을 늘린다.
+ · 포인트: bot_draw_rounds 에서 그 game_id 의 played = true 줄 수 = 실제로 한 문제 수(botCost 의 questions). 마지막 그림의 줄은 그 그림이 끝난 2.2초 뒤에 써진다. 돈 낸 방장은 시작 때 적어 둘 것(게임 중 방장이 바뀔 수 있다).
+ · 월 한도에 닿으면 setBotBrain(null) 이면 새로 못 부르지만 열려 있던 방의 단추는 broadcastBot 을 불러야 사라진다. 하던 판은 이어진다.
+ · 시험: BOT_BRAIN=fake + QUIZ_TEST_SERVER=1 이면 가짜 머리(production 이면 안 켜짐). 고장 켜기 = 소켓 draw.testBot.
+
+만진 파일: migrations/0056(새) / shared bot · draw · settings · credits / server bot(brain · think · fake · hand · human 새) · draw(bot · botLook · pen · picture · raster · rasterWorker 새 · engine) · rooms(post 새 · bot · types · lifecycle) · chatlog/daily · db(draw · gameQuestions) · game(start · question) · socket · index / client SoloDrawResult(새) · BotSeat · DrawStage · DrawKing · GameResult · Lobby · PeoplePanel · useRoom · styles / scripts bot-r179 · r179-shots(새) · bot · bot-r178 / docs 01 · 03 · 04 · 22 · 23
