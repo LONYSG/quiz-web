@@ -12848,6 +12848,12 @@ button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); co
 @media (max-height: 620px) {
   :where(.ui-mobile) .room[data-state='LIAR']:has(.liar-table.m:not(.many)[data-liar-table='6']) .liar-now { display: none; }
 }
+/* ★ R183 — 9 · 10명(정원 가득)도 같은 까닭: 아이폰 SE 토론 24 · 결과 21 · 갤럭시 S25 토론 4 가 넘쳐 마지막 줄이 잘렸다(사람만 있어도 같았다) → 참가자 표 · 점수가 먼저 */
+@media (max-height: 640px) {
+  :where(.ui-mobile) .room[data-state='LIAR']:has(:is(.liar-table.m.many:is([data-liar-table='9'], [data-liar-table='10']), .liar-scores:is([data-liar-scores='9'], [data-liar-scores='10']))) .liar-now { display: none; }
+}
+/* ★ R183 — 태블릿 가로 9 · 10명: 한 열이면 마지막 줄이 통째로 가려진다(52 넘침) → PC 표처럼 두 열(번호는 위에서 아래로) */
+html.tab-land .liar-table.m:is([data-liar-table='9'], [data-liar-table='10']) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--liar-rows, 5), auto); }
 .liar-band-topic { flex: 0 0 auto; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
 .liar-band-topic b { color: var(--text); }
 .liar-band-word { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 1.55rem; font-weight: 900; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -13435,6 +13441,10 @@ button.dir-row:focus-visible { outline: 2px solid var(--accent); outline-offset:
 button.dir-row { border-bottom: 0; position: relative; }
 button.dir-row + button.dir-row::before { content: ''; position: absolute; top: 0; left: 10px; right: 10px; height: var(--bw); background: var(--border); pointer-events: none; }
 button.dir-row:hover::before, button.dir-row:hover + button.dir-row::before, button.dir-row:active::before, button.dir-row:active + button.dir-row::before { opacity: 0; }
+/* ★ R183 — 낮은 휴대폰 최종 투표 · 결과 알림: 변론 두 줄이면 4 넘쳤다 → 말 상자 위아래 여백만 줄인다 */
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='LIAR'] .liar-bubble { padding-top: 5px; padding-bottom: 5px; }
+}
 /* D13 — 라이어 휴대폰: 판 카드 아래가 텅 비고 [토론 끝] 줄이 위에 몰림(채팅 기록이 5줄에서 멈춰 남는 높이를 판 카드가 받았다)
    → 채팅 기록이 남는 높이로 8줄까지 큰다(판 카드는 내용 높이 · 투표 줄이 카드 바닥) · 단계마다 채팅 줄 수 차이 = 투표 줄 높이만큼(2줄 남짓) */
 :where(.ui-mobile) .room[data-state='LIAR'] .chat-card { max-height: calc(var(--liar-line) * 8 + 22px + var(--liar-foot, 76px)); }
