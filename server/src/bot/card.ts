@@ -37,7 +37,7 @@ export interface Card {
 export type Once = (kind: string, model: string, system: string, text: string, onJson: (j: BotAct) => void, o: { gameId: string | null; signal: AbortSignal; maxTokens: number; imgs?: { label: string; png: Buffer }[] }) => Promise<Answer>;
 
 /** 짧게 한 번 묻고 JSON 줄을 받는다 */
-export const onceWith = (api: Api): Once => (kind, model, system, text, onJson, o) =>
+export const onceWith = (api: Api, onSpend?: (usd: number) => void): Once => (kind, model, system, text, onJson, o) =>
   ask(api, {
     kind,
     model,
@@ -45,6 +45,7 @@ export const onceWith = (api: Api): Once => (kind, model, system, text, onJson, 
     gameId: o.gameId,
     maxTokens: o.maxTokens,
     signal: o.signal,
+    onSpend,
     onLine: lines(onJson),
     messages: [
       {

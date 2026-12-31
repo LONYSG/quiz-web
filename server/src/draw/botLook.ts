@@ -62,6 +62,14 @@ export interface GuessLook extends Base {
   noticed: boolean;
   picture: Picture;
 }
+/** ★ R185 — 답이 공개된 동안(다음 그림 · 그림왕 투표를 기다리며) 나누는 말. 그림은 없다 */
+export interface TableLook extends Base {
+  kind: 'draw.table';
+  /** 방금 끝난 그림의 답 */
+  word: string;
+  king: boolean;
+  call: BotCall;
+}
 /** ★ R180 — 새 눈: 그림만 처음 보듯이 다시 본다(앞 대화 없이) */
 export interface FreshLook {
   kind: 'draw.fresh';
@@ -73,7 +81,7 @@ export interface RateLook {
   kind: 'draw.king' | 'draw.pick';
   drawings: { no: number; keyword: string; picture: Picture }[];
 }
-export type DrawLook = StartLook | MoreLook | GuessLook | FreshLook | RateLook;
+export type DrawLook = StartLook | MoreLook | GuessLook | TableLook | FreshLook | RateLook;
 
 function base(room: Room, lines: BotLine[]): Base {
   const v = drawView(room, BOT_ID)!;
@@ -90,6 +98,9 @@ export function startLook(room: Room, lines: BotLine[], words: StartLook['words'
 export function moreLook(room: Room, lines: BotLine[], pen: { drawn: string[]; waiting: string[]; warp: Warp }, call?: BotCall): MoreLook {
   const v = drawView(room, BOT_ID)!;
   return { kind: 'draw.more', ...base(room, lines), word: v.keyword ?? '', topic: v.nameKo ?? '', drawn: [...pen.drawn], waiting: pen.waiting, hintsLeft: v.hintsLeft, picture: board(room, pen.warp), ...(call ? { call } : {}) };
+}
+export function tableLook(room: Room, lines: BotLine[], king: boolean, call: BotCall): TableLook {
+  return { kind: 'draw.table', ...base(room, lines), word: drawView(room, BOT_ID)!.keyword ?? '', king, call };
 }
 export const freshLook = (room: Room, misses: string[]): FreshLook => ({ kind: 'draw.fresh', misses: [...misses], picture: board(room) });
 export function guessLook(room: Room, lines: BotLine[], misses: string[], call?: BotCall): GuessLook {

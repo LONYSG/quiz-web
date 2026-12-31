@@ -8,7 +8,7 @@
 
 import { BOT_NAME, DRAW, stripEmojiTokens } from '@quiz/shared';
 import { logLine } from '../log.js';
-import type { DrawLook, FreshLook, GuessLook, MoreLook, RateLook, StartLook } from '../draw/botLook.js';
+import type { DrawLook, FreshLook, GuessLook, MoreLook, RateLook, StartLook, TableLook } from '../draw/botLook.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotMind } from './brain.js';
 import { agoOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, type Card, type Once } from './card.js';
 import { Convo, type Answer, type Api } from './claude.js';
@@ -70,6 +70,8 @@ class Dodam implements BotMind<DrawLook> {
   private seen: Buffer | null = null;
   private told = '';
   private opened = new Set<string>();
+  /** 지금 부르고 있는 말 — 거두면(undo) 그 자리에서 없던 일로 */
+  private turn: { dead: boolean; back: () => void } | null = null;
 
   constructor(
     api: Api,
@@ -191,7 +193,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
   // ── 생각 ───────────────────────────────────────────────────────────────────
   async think(look: DrawLook, act: (a: BotAct) => void, signal: AbortSignal): Promise<void> {
     if (look.kind === 'draw.start') return this.start(look, act, signal);
-    if (look.kind === 'draw.more' || look.kind === 'draw.guess') return this.talk(look, act, signal);
+    if (look.kind === 'draw.more' || look.kind === 'draw.guess' || look.kind === 'draw.table') return this.talk(look, act, signal);
     if (look.kind === 'draw.fresh') return this.fresh(look, act, signal);
     return this.rate(look, act, signal);
   }
@@ -263,8 +265,17 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
   }
 
   /** 말 · 덧그림 · 맞히기 */
-  private async talk(look: MoreLook | GuessLook, act: (a: BotAct) => void, signal: AbortSignal): Promise<void> {
+  undo(): void {
+    const t = this.turn;
+    if (!t || t.dead) return;
+    t.dead = true;
+    t.back();
+  }
+  private async talk(look: MoreLook | GuessLook | TableLook, act: (a: BotAct) => void, signal: AbortSignal): Promise<void> {
+    const me: { dead: boolean; back: () => void } = { dead: false, back: () => undefined };
+    this.turn = me;
     const { talk } = await this.ready;
+    if (me.dead || signal.aborted) return;
     if (look.no !== this.talkNo && talk.size > LIMIT.TALK_MAX) {
       talk.reset();
       this.seen = null;
@@ -275,7 +286,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
     this.newRound(look.no);
     const mine = look.kind === 'draw.more', call = look.call, mail = call?.mail ?? [], room = call?.room ?? [];
     this.take(look.lines, mail);
-    const pend = this.pend;
+    const pend = this.pend, told = this.told, mark = talk.mark();
     this.pend = [];
     const left = Math.round(look.leftMs / 1000), part = 1 - look.leftMs / DRAW.ROUND_MS;
     const when = `${part < 0.5 ? '초반' : part < 0.85 ? '후반' : '막판'}${mine ? (part < 0.5 ? '(힌트는 아직 멀리서)' : part < 0.85 ? '(헤매면 조금 좁혀서)' : '(큰 힌트도 좋다)') : ''}`;
@@ -297,30 +308,44 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
       if (drawn) this.told = drawn;
       text = `[${look.no}번째 문제 · 네가 "${look.word}" 그리는 중 · ${when} · 남은 ${left}초${look.hintsLeft.length < 3 ? ` · 안 연 힌트 ${look.hintsLeft.join(', ') || '없음'}` : ''}]${chat}${shapes}${look.waiting.length ? `\n아직 못 그린 모양: ${look.waiting.join(', ')}` : ''}
 ${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : toss ? '' : '손이 비었다.')}`;
+    } else if (look.kind === 'draw.table') {
+      text = `[${look.no}번째 문제가 끝났다 · 답은 "${look.word}"(모두에게 공개됨) · ${look.king ? '그림왕 투표 중' : look.no < look.total ? '곧 다음 문제' : '곧 게임이 끝난다'}]${chat}
+${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : '')}`;
     } else {
       const h = look.hints, hints = [h.topic && `주제 ${h.topic}`, h.length && `글자 수 ${h.length}`, h.initial && `초성 ${h.initial}`].filter(Boolean).join(' · ');
       text = `[${look.no}번째 문제 · ${safeName(look.drawer)}이(가) 그리는 중 · ${when} · 남은 ${left}초${call?.spokeAgo != null ? ` · 네가 말한 지 ${Math.round(call.spokeAgo / 1000)}초` : ''}]${chat}${hints ? `\n[게임 힌트] ${hints}` : ''}
 ${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 맞혔다. 답을 흘리지 말고 말만 한다.\n') : look.misses.length ? `아직 못 맞혔다. 틀린 답: ${look.misses.join(', ')}\n` : ''}${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : toss || call?.cheer ? '' : call?.why === 'idle' ? '방이 조용하다. 네 눈에 걸린 걸 툭 꺼내도 좋다. 지난 대화는 다시 꺼내지 않는다.' : '그림이 바뀌었다.')}${!look.noticed && call?.guessAgo != null && call.guessAgo > 20_000 ? ` 마지막으로 찍은 지 ${Math.round(call.guessAgo / 1000)}초 됐다. 앞의 답은 잊고 지금 그림 전체를 처음 보는 눈으로 다시 보고 guess 를 하나 낸다.` : ''}`;
     }
-    const pic = await look.picture();
-    // 그림이 그대로면 사진을 다시 보내지 않는다
-    const img = this.seen?.equals(pic) ? null : pic;
     const did: string[] = [];
     let a: Answer;
     const back = () => {
+      if (me.dead) return;
+      restore();
+    };
+    const restore = () => {
       // 못 받은 차례는 없던 일 — 건넨 말을 다음 차례에 다시 건넨다(이미 한 말은 했다고 알린다)
       this.pend.unshift(...pend, ...did.map((x) => `[너는 방금 이렇게 말했다: ${x}]`));
     };
+    me.back = () => {
+      talk.back(mark);
+      this.told = told;
+      restore();
+    };
+    const pic = look.kind === 'draw.table' ? null : await look.picture();
+    if (me.dead) return;
+    // 그림이 그대로면 사진을 다시 보내지 않는다
+    const img = !pic || this.seen?.equals(pic) ? null : pic;
     const turns = talk.turns;
     try {
       a = await talk.ask(`${head}${text}`, img, lines((j) => {
         if ((j.t === 'say' || j.t === 'guess') && typeof j.x === 'string') did.push(safe(j.x));
         act(j);
-      }), AbortSignal.any([signal, this.gone.signal]));
+      }), AbortSignal.any([signal, this.gone.signal]), { keep: () => !me.dead });
     } catch (err) {
       back();
       throw err;
     }
+    if (me.dead) return;
     if (talk.turns > turns) {
       this.blank = false;
       if (img) this.seen = img;

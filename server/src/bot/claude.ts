@@ -27,6 +27,8 @@ export interface Ask {
   /** 글이 오는 대로(줄 단위) */
   onLine: (line: string) => void;
   signal: AbortSignal;
+  /** ★ R185 — 값이 나갈 때마다(끊긴 것은 어림으로) — 로비의 값 뚜껑 */
+  onSpend?: (usd: number) => void;
   /** 이어지는 대화 — 끝까지 캐시한다(아니면 규칙 글까지만) */
   grow?: boolean;
 }
@@ -76,7 +78,11 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
     const t0 = Date.now();
     let began = 0, firstMs: number | null = null, text = '', buf = '', done = false;
     const use: Tokens = { input: 0, output: 0, write: 0, read: 0 };
-    const book = (why: string | null, est: boolean) => spend({ ...use, gameId: q.gameId, kind: q.kind, model: q.model, ms: Date.now() - t0, firstMs, est, why });
+    const book = (why: string | null, est: boolean) => {
+      const usd = spend({ ...use, gameId: q.gameId, kind: q.kind, model: q.model, ms: Date.now() - t0, firstMs, est, why });
+      q.onSpend?.(usd);
+      return usd;
+    };
     const guess = () => {
       use.output = Math.max(use.output, text.length, began ? Math.ceil(((Date.now() - began) / 1000) * OUT_PER_SEC) : 0);
     };
@@ -161,7 +167,7 @@ export class Convo {
   size = 0;
   constructor(
     private api: Api,
-    private base: Pick<Ask, 'kind' | 'gameId' | 'model' | 'maxTokens'>,
+    private base: Pick<Ask, 'kind' | 'gameId' | 'model' | 'maxTokens' | 'onSpend'>,
     readonly system: string,
   ) {}
   /** 처음부터(앞 대화를 버린다 — 고치는 것이 아니라 새 대화) */

@@ -92,6 +92,8 @@ export interface BotBrain {
   name: string;
   /** 판을 시작할 때 한 번 */
   open(info: { roomId: string; gameId: string | null; mode: string; people?: string[]; order?: string | null; voice?: BotVoice | null }): BotMind;
+  /** ★★★ R185 — 게임 밖(로비 · 카운트다운 · 결과 화면)에서 떠드는 머리. 없으면 게임이 시작돼야 말한다(rooms/lounge.ts) */
+  lounge?(info: { roomId: string; people?: string[]; order?: string | null; voice?: BotVoice | null; onSpend: (usd: number) => void }): BotMind;
   /** ★ R180 — 곧 시작한다(카운트다운) — 미리 해 둘 것(주문 풀기) */
   warm?(order: string | null, voice?: BotVoice | null): void;
 }

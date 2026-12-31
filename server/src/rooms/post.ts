@@ -9,6 +9,7 @@ export function postChat(room: Room, who: { accountId: string; nickname: string;
   const masked = o.masked ?? null;
   const entry = { id: randomUUID(), seq: o.seq ?? nextSeq(), accountId: who.accountId, nickname: who.nickname, colorIndex: who.colorIndex, rawNfc, maskedText: masked, ts: o.ts ?? Date.now(), system: false };
   pushChat(room, entry);
+  room.lounge?.heard(who, masked ?? rawNfc); // ★ R185 — 도담은 방에 보인 말을 안다(게임 중의 말은 로비로 돌아왔을 때의 앞 얘기)
   // ★★ 발신자 본인에게는 **원문**을 보낸다 (테스트 케이스 #16).
   //   ★ 근거: 자기가 무엇을 썼는지 모르면 대화가 불가능하다.
   //     ★ masked=true 는 그대로 실어 "남에게는 가려져서 나갔다" 를 알린다.

@@ -163,6 +163,12 @@ export class LiarBot implements PlayingBot {
     this.gameId = room.game?.gameId ?? null;
     this.inRoom = this.people();
     if (mind.listen) this.ear = new Ear(room.id, mind, () => this.die('막힘'), () => [...this.inRoom.values()], () => this.r && `${this.r.attempt}:${this.r.serial}`);
+    // ★ R185 — 로비에서 나눈 말과 아직 답을 못 들은 말을 이어받는다
+    const lobby = this.ear && room.lounge?.leave();
+    if (lobby) {
+      for (const l of lobby.lines) mind.note?.({ ...l, ...(l.who ? { who: this.label.of(l.who) } : {}) });
+      this.ear!.mail.push(...lobby.mail.map((l) => ({ ...l, who: this.label.of(l.who) })));
+    }
   }
 
   private people = (): Map<string, string> => new Map([...this.room.players].map(([id, p]) => [id, this.label.of(p.nickname)]));
@@ -277,6 +283,7 @@ export class LiarBot implements PlayingBot {
     this.job?.cancel();
     if (this.work) this.withdraw(this.work);
     this.shut();
+    if (this.ear) this.room.lounge?.back(this.ear.mail); // ★ R185 — 마지막 물음은 결과 화면에서 답한다
     const pay = this.room.game?.botEnd;
     if (this.room.game) this.room.game.botEnd = undefined;
     pay?.(this.played);

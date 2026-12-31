@@ -118,6 +118,51 @@ describe('언제 부르나', () => {
     expect(said(r)).toContain('기다려 봐');
     expect(g.cur.drawer).toBe(BOT_ID);
   });
+  it('★ R185 — 답이 공개된 5초에도 듣고 답한다 · 다음 그림까지 묵지 않는다', async () => {
+    say = (look, act) => { if (look.call?.mail.length) act({ t: 'say', to: look.call.mail[0].who, x: '아깝다' }); };
+    hear = () => ({ me: [1] });
+    const r = game();
+    const g = start(r, '1');
+    await run(r, 1_000);
+    g.cur.phaseEndsAt = Date.now();
+    await run(r, 300);
+    expect(g.cur.phase).toBe('reveal');
+    g.bot.hear('사람2', '도담아 넌 뭔지 알았어?');
+    await run(r, 1_500);
+    expect(g.cur.phase).toBe('reveal');
+    expect(looks.at(-1)).toMatchObject({ kind: 'draw.table', word: g.cur.keyword, king: false });
+    expect(said(r)).toEqual(['아깝다']);
+  });
+  it('★ R185 — 그림을 보고 꺼내려던 혼잣말보다 온 말이 먼저다', async () => {
+    let undone = 0;
+    const open = brain.open;
+    setBotBrain({ ...brain, open: (i: any) => ({ ...open(i), undo: () => { undone += 1; } }) } as any);
+    say = async (look, act) => {
+      if (look.call?.mail.length) act({ t: 'say', to: '사람2', x: '응 보고 있어' });
+      else if (look.kind === 'draw.guess') { await sleep(3_000); act({ t: 'say', x: '저 선은 뭐야' }); }
+    };
+    const r = game();
+    const g = start(r, '1');
+    draw.drawStroke(r, '1', line());
+    await run(r, 5_300);
+    expect(looks.at(-1).call.why).toBe('look');
+    hear = () => ({ me: [1] });
+    g.bot.hear('사람2', '도담아 보고 있어?');
+    await run(r, 1_500);
+    expect([undone, said(r)]).toEqual([1, ['응 보고 있어']]);
+    await run(r, 3_000);
+    expect(said(r)).not.toContain('저 선은 뭐야');
+  });
+  it('★ R185 — 두 사람이 물었는데 한 사람에게만 답했으면 다른 사람의 말을 다시 챙긴다', async () => {
+    say = (look, act) => { if (look.call?.mail.length) act({ t: 'say', to: look.call.mail[0].who, x: `${look.call.mail[0].who} 답` }); };
+    hear = () => ({ me: [1, 2] });
+    const r = game();
+    const g = start(r, '1');
+    g.bot.hear('사람2', '도담아 뭐 같아');
+    g.bot.hear('사람3', '도담 넌 어디 살아');
+    await run(r, 4_000);
+    expect(said(r)).toEqual(['사람2 답', '사람3 답']);
+  });
   it('듣기가 안 되면 이름을 부른 말만 챙긴다', async () => {
     hear = () => new Error('고장');
     const r = game();

@@ -55,6 +55,7 @@ export function destroyRoom(roomId: string, reason: GameEndReason, why: string):
   const r = getRoom(roomId);
   if (r?.minigame) abandonMinigame(r);
   botInGame(r?.game)?.end('방 닫힘'); // ★ R179 — 도담이 하던 생각 · 획을 거둔다
+  r?.lounge?.close(); // ★ R185
   closeOpenGame(roomId, reason);
   unregisterRoom(roomId);
   void closeRoom(roomId).catch((err) =>

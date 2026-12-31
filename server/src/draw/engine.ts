@@ -756,6 +756,7 @@ export function checkDraw(room: Room, now: number): void {
   if (run.bot) {
     if (r.phase === 'draw' && now < r.phaseEndsAt) run.bot.tick(now);
     else if (r.phase === 'reveal' && !run.king && run.done >= run.roundsTotal && now > r.phaseStartedAt + Math.min(DRAW.TAIL_MS, REVEAL_MS / 2)) run.bot.rate(run);
+    if (r.phase === 'reveal' && run.cur === r) run.bot.table(now); // ★ R185 — 공개 · 그림왕 투표 중에도 듣고 말한다
     if (run.cur !== r || room.state !== 'DRAW') return; // 접음 · 끝남
   }
   if (now < r.phaseEndsAt) return;

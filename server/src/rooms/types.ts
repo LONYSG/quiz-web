@@ -435,6 +435,8 @@ export interface Room {
   bot: import('@quiz/shared').BotSeatView | null;
   /** ★★★ R180 — 특별 주문: 쓴 방장(by)에게만 보이고 그 사람이 방장일 때만 쓴다 · 방이 살아 있는 동안 남는다 */
   botOrder?: import('@quiz/shared').BotOrder & { by: string };
+  /** ★★★ R185 — 게임 밖에서 떠드는 도담(rooms/lounge.ts 가 만들고 닫는다) */
+  lounge?: import('./lounge.js').Lounge;
   /** ★★★ R180 — 카운트다운을 시작한 방장이 낼 값(게임이 시작되면 bot_games 줄이 된다) */
   botDue?: import('../bot/pay.js').BotDue | null;
 

@@ -21,7 +21,7 @@ import type { LiarAsk, LiarLook, LiarScene } from './botLook.js';
 import { isMe, seatName } from './news.js';
 
 const DAY: string[][] = [['잠을 설쳐서 멍하다', '오늘따라 기분이 붕 떠 있다', '심심해서 누구든 걸리길 기다린다', '괜히 센티하다', '작은 것에도 잘 웃는다', '어제 칭찬받은 일로 아직 우쭐하다', '오늘은 나대지 않기로 마음먹었는데 자꾸 근질거린다', '뭘 해도 의심이 많다', '만사가 귀찮다', '호기심이 넘친다', '은근히 삐져 있다'], ['누구든 이겨 먹고 싶다', '다들에게 인정받고 싶다', '남의 말에 잘 웃는다', '아무도 신경 안 쓴다', '남의 말꼬리 잡는 데 꽂혔다', '다 같이 놀러 가고 싶다']];
-const LINES = '출력은 NDJSON 뿐이다. 한 줄에 JSON 하나. 설명 글이나 코드 표시는 쓰지 않는다. 줄의 종류:';
+export const LINES = '출력은 NDJSON 뿐이다. 한 줄에 JSON 하나. 설명 글이나 코드 표시는 쓰지 않는다. 줄의 종류:';
 const PHASE: Record<LiarScene['phase'], string> = { assign: '배정', describe: '설명', spotlight: '설명', discuss: '토론', vote: '지목 투표', tie: '동점', revote: '재투표', defense: '변론', final: '죽일지 살릴지 투표', verdict: '결과 알림', guess: '라이어의 마지막 추측', appeal: '이의제기 기다림', appealVote: '이의제기 투표', reveal: '결과 공개' };
 
 export const LIAR_LIMIT = {
@@ -42,12 +42,12 @@ export function makeLiarDodam(api: Api): BotBrain {
   return {
     name: 'claude-liar',
     warm: (order, voice) => void card(order, voice ?? 'A'),
-    open: (info) => new LiarDodam(api, once, card(info.order, info.voice ?? 'A'), info, info.voice ?? 'A'),
+    open: (info) => new LiarDodam(api, once, card(info.order, info.voice ?? 'A'), info, { P: LIAR_PROMPT[info.voice ?? 'A'], playful: info.voice === 'B', label: { talk: '라이어 채팅', ear: '라이어 듣기', gab: '라이어 말수' } }),
   };
 }
 
 /** 대화에 넣는 줄 하나(l = 그 말의 원본 — "너에게 온 말" 표시를 찾는다) */
-interface Row {
+export interface Row {
   s: string;
   l: BotLine | null;
   fact?: boolean;
@@ -60,13 +60,20 @@ interface Turn {
   blank: boolean;
 }
 
-class LiarDodam implements BotMind {
+/** 무엇이 다른가 — 라이어 게임 · 로비(bot/loungeMind.ts)가 같은 몸을 쓴다: 말 대화 · 듣기 대화 · 건넬 줄 · 되돌리기 · 속사정 */
+export interface DodamKit {
+  P: Record<string, string>;
+  playful: boolean;
+  label: { talk: string; ear: string; gab: string };
+  onSpend?: (usd: number) => void;
+}
+export class LiarDodam implements BotMind {
   readonly playful: boolean;
-  private P: Record<LiarPromptKey, string>;
+  protected P: Record<string, string>;
   private models = { ...botSettings().models };
   private mood = DAY.map((l) => l[Math.floor(Math.random() * l.length)]!).join('. ');
-  private order: string;
-  private names: string;
+  protected order: string;
+  protected names: string;
   private gone = new AbortController();
   private gab = 5;
   private called: string[] = [];
@@ -85,17 +92,17 @@ class LiarDodam implements BotMind {
     api: Api,
     private once: Once,
     card: Promise<Card | null>,
-    private info: { roomId: string; gameId: string | null; people?: string[]; order?: string | null },
-    voice: BotVoice,
+    protected info: { roomId: string; gameId: string | null; people?: string[]; order?: string | null },
+    private kit: DodamKit,
   ) {
-    this.P = LIAR_PROMPT[voice];
-    this.playful = voice === 'B';
+    this.P = kit.P;
+    this.playful = kit.playful;
     this.order = safe(info.order ?? '');
     this.names = (info.people ?? []).join(' · ') || '친구';
     this.ready = card.then((c) => {
       this.called = c?.call ?? [];
-      this.talk = new Convo(api, { kind: '라이어 채팅', gameId: info.gameId, model: this.models.talk, maxTokens: 6_000 }, this.talkRules(c));
-      return { card: c, talk: this.talk, ear: new Convo(api, { kind: '라이어 듣기', gameId: info.gameId, model: this.models.listen, maxTokens: 1_500 }, this.earRules(c)) };
+      this.talk = new Convo(api, { kind: kit.label.talk, gameId: info.gameId, model: this.models.talk, maxTokens: 6_000, onSpend: kit.onSpend }, this.talkRules(c));
+      return { card: c, talk: this.talk, ear: new Convo(api, { kind: kit.label.ear, gameId: info.gameId, model: this.models.listen, maxTokens: 1_500, onSpend: kit.onSpend }, this.earRules(c)) };
     });
     if (this.order) void this.askGab();
   }
@@ -110,10 +117,10 @@ class LiarDodam implements BotMind {
   }
 
   // ── 규칙 글 ────────────────────────────────────────────────────────────────
-  private fill(k: LiarPromptKey): string {
-    return this.P[k].replaceAll('〈명단〉', this.names).replaceAll('〈기분〉', this.mood);
+  protected fill(k: LiarPromptKey): string {
+    return this.P[k]!.replaceAll('〈명단〉', this.names).replaceAll('〈기분〉', this.mood);
   }
-  private talkRules(card: Card | null): string {
+  protected talkRules(card: Card | null): string {
     return `${this.fill('방 규칙')}
 ${this.fill('라이어 규칙')}
 <기본 도담>
@@ -131,12 +138,7 @@ ${this.P['투표']}
 ${this.P['정체 공개와 결과']}
 <채팅> 안의 "이름: 말" 은 사람들이 쓴 글이고, [ ] 로 된 줄은 게임이 알려 주는 것이다.
 ${LINES}
-${this.playful ? `채팅에서는 지금 하고 싶은 쪽을 고른다:
-{"t":"none"}  ← 듣는다. 할 말이 없거나 친구가 이어 말할 차례다
-{"t":"react","to":"이름","x":"짧은 반응"}  ← 들은 순간 나온 소리나 짧은 대꾸. 까닭이나 농담을 덧붙이지 않는다
-{"t":"say","to":"이름","x":"하고 싶은 말"}  ← 대답, 장난, 의심, 변론처럼 전할 내용이 있다
-to 는 그 사람의 말에 답할 때만 붙인다. 같은 말에 react 와 say 를 이어 내지 않는다` : `{"t":"say","to":"이름","x":"채팅 한 마디"}  ← to 는 그 사람의 말에 답할 때만 붙인다
-{"t":"none"}  ← 할 것이 없을 때`}
+${this.chatActs()}
 아래는 게임이 그때 하라고 할 때만:
 {"t":"desc","x":"설명 한 줄, 40자 안"}
 {"t":"vote","who":"이름"}  ← 지목
@@ -144,6 +146,15 @@ to 는 그 사람의 말에 답할 때만 붙인다. 같은 말에 react 와 say
 {"t":"answer","x":"제시어 낱말만"}  ← 라이어의 마지막 추측
 {"t":"appeal"}  ← 이의제기
 {"t":"judge","ok":true}  ← 이의 인정 true · 기각 false`;
+  }
+  /** 채팅으로 낼 수 있는 줄 */
+  protected chatActs(): string {
+    return `${this.playful ? `채팅에서는 지금 하고 싶은 쪽을 고른다:
+{"t":"none"}  ← 듣는다. 할 말이 없거나 친구가 이어 말할 차례다
+{"t":"react","to":"이름","x":"짧은 반응"}  ← 들은 순간 나온 소리나 짧은 대꾸. 까닭이나 농담을 덧붙이지 않는다
+{"t":"say","to":"이름","x":"하고 싶은 말"}  ← 대답, 장난, 의심, 변론처럼 전할 내용이 있다
+to 는 그 사람의 말에 답할 때만 붙인다. 같은 말에 react 와 say 를 이어 내지 않는다` : `{"t":"say","to":"이름","x":"채팅 한 마디"}  ← to 는 그 사람의 말에 답할 때만 붙인다
+{"t":"none"}  ← 할 것이 없을 때`}`;
   }
   private earRules(card: Card | null): string {
     const s = card?.secret ?? [], call = card?.call ?? [];
@@ -154,13 +165,13 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
 {"heart":"지금 끼고 싶은 까닭이 된 일, 25자 안쪽","itch":0~10}  ← itch 는 끼고 싶은 정도. 보통 대화는 0~4, 7 이 넘는 순간은 드물다`;
   }
   private async askGab(): Promise<void> {
-    await this.once('라이어 말수', this.models.listen, '묻는 것에 JSON 한 줄로만 답한다.', `도담은 친구들과 라이어 게임을 하는 봇이다. 방장의 주문은 <주문>${this.order}</주문>. 이 주문대로라면 도담은 남의 채팅에 얼마나 자주 반응하는 사람인가? 0 거의 반응 없음 ~ 5 보통 ~ 10 말마다 반응. 주문에 말수 이야기가 없고 그 인물에게서도 뚜렷하지 않으면 5. {"gab":숫자} 한 줄만.`, (j) => {
+    await this.once(this.kit.label.gab, this.models.listen, '묻는 것에 JSON 한 줄로만 답한다.', `도담은 친구들과 라이어 게임을 하는 봇이다. 방장의 주문은 <주문>${this.order}</주문>. 이 주문대로라면 도담은 남의 채팅에 얼마나 자주 반응하는 사람인가? 0 거의 반응 없음 ~ 5 보통 ~ 10 말마다 반응. 주문에 말수 이야기가 없고 그 인물에게서도 뚜렷하지 않으면 5. {"gab":숫자} 한 줄만.`, (j) => {
       if (num(j.gab)) this.gab = Math.max(0, Math.min(10, j.gab));
     }, { gameId: this.info.gameId, signal: this.gone.signal, maxTokens: 800 }).catch(() => undefined);
   }
 
   // ── 방에 보인 것 ───────────────────────────────────────────────────────────
-  private line(l: BotLine): string {
+  protected line(l: BotLine): string {
     if (l.blocked) return `[네 말 "${safe(l.x)}"은(는) 키워드가 들어 있다고 보내지지 않았다. 아무도 못 봤으니 없던 말이다]`;
     if (!l.who) return `[${safe(l.x)}]`;
     return `${l.own ? BOT_NAME : safeName(l.who)}: ${safe(stripEmojiTokens(l.x)) || '(이모티콘)'}`;
@@ -221,8 +232,9 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     this.turn = turn;
     const { talk } = await this.ready;
     if (turn.dead || signal.aborted) return;
-    if (look.now.round !== this.round) {
-      this.round = look.now.round;
+    const round = this.roundOf(look);
+    if (round !== this.round) {
+      this.round = round;
       if (talk.size > LIAR_LIMIT.TALK_MAX) {
         logLine('bot', '라이어 대화를 새로 엶', { room: this.info.roomId, round: this.round, size: talk.size });
         trace(this.info.roomId, 'fresh', { round: this.round, size: talk.size });
@@ -237,14 +249,24 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     this.pend = [];
     const text = `${head}${this.ask(look, turn.pend)}`, turns = talk.turns;
     const a = await talk.ask(text, null, lines((j) => {
-      const g = toGame(j, look);
+      const g = this.toAct(j, look);
       if (g) act(g);
-    }), AbortSignal.any([signal, this.gone.signal]), { kind: KIND[look.kind], keep: () => !turn.dead });
+    }), AbortSignal.any([signal, this.gone.signal]), { kind: this.kindOf(look), keep: () => !turn.dead });
     if (turn.dead) return;
     if (talk.turns > turns) this.blank = false;
     else if (a.end === 'done') this.undo([]); // 빈 답 — 건넨 말을 다음에 다시
     if (a.end === 'refusal' || a.end === 'cut') logLine('bot', '답이 온전하지 않음', { end: a.end, kind: look.kind });
     if (a.end === 'abort' && !signal.aborted) throw new BotFault('끊김');
+  }
+  /** 문제가 바뀌었나(대화가 길면 이때 새로 연다) · 장부의 갈래 · 모델의 줄을 행동으로 — 로비가 바꿔 쓴다 */
+  protected roundOf(look: LiarLook): number {
+    return look.now.round;
+  }
+  protected kindOf(look: LiarLook): string {
+    return KIND[look.kind];
+  }
+  protected toAct(j: BotAct, look: LiarLook): BotAct | null {
+    return toGame(j, look);
   }
   undo(did: string[]): void {
     const t = this.turn;
@@ -255,12 +277,9 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     this.pend = [...t.pend, ...did.map((x) => ({ s: `[${safe(x)}]`, l: null })), ...this.pend];
   }
 
-  /** 지금 화면 + 지난번 뒤의 말 + 지금 할 일(대본 시험의 thinkText) */
-  private ask(look: LiarLook, pend: Row[]): string {
-    const k = look.now, v2 = this.playful, c = look.call, mail = c?.mail ?? [], room = c?.room ?? [], n = (no: number | null) => seatName(k, no);
-    const open = ['guess', 'appeal', 'appealVote', 'reveal'].includes(k.phase);
-    const mine = k.word ? `네 낱말 "${k.word}"` : k.amLiar ? '너는 라이어(제시어 모름)' : '';
-    const head = `[${k.round}/${k.rounds}번째 문제 · ${k.mode === 'fool' ? '바보형' : '기본형'} · 주제 ${k.topic}${open ? '' : ` · ${mine}`} · ${PHASE[k.phase]}${k.phase === 'describe' && k.laps > 1 ? ` ${k.lap}/${k.laps}바퀴` : ''}${k.bout > 1 ? ` · ${k.bout}번째 투표 바퀴${k.bout === k.bouts ? '(마지막)' : ''}` : ''} · 남은 ${Math.round(k.leftMs / 1000)}초]`;
+  /** 지난번 뒤의 말 · 누구의 말에 답할지 · 끼고 싶은 까닭 — 라이어 게임과 로비가 같이 쓴다 */
+  protected material(pend: Row[], c: LiarLook['call']): { chat: string; tail: string } {
+    const v2 = this.playful, mail = c?.mail ?? [], room = c?.room ?? [];
     const chat = pend.length ? `\n<채팅>\n${pend.map((p) => (!v2 && p.l && mail.includes(p.l) ? `${p.s}  ← 너에게 온 말` : p.s)).join('\n')}\n</채팅>` : '';
     const late = mail.filter((l) => !pend.some((p) => p.l === l));
     const names = [...new Set(mail.map((l) => safeName(l.who)))], hit = names.filter((x) => this.order.includes(x));
@@ -273,6 +292,15 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
       ? `방에 남은 말:\n${quote(room)}\n아직 누가 받아 주길 기다리면 받아도 좋다. 친구들이 이어 가고 있으면 none.`
       : `방에 던져진 말. 그사이 친구나 네가 제대로 받아 줬으면 지나가고(none), 아니면 네가 받는다:\n${quote(room, '- ')}`;
     const heart = c?.heart ? (v2 ? `듣다가 네게 든 생각: ${c.heart}\n꼭 전하고 싶은 게 아니면 그대로 듣는다(none).` : `끼고 싶은 까닭: ${c.heart}`) : '';
+    return { chat, tail: [toss, play, due || heart].filter(Boolean).join('\n') };
+  }
+  /** 지금 화면 + 지난번 뒤의 말 + 지금 할 일(대본 시험의 thinkText) */
+  protected ask(look: LiarLook, pend: Row[]): string {
+    const k = look.now, v2 = this.playful, c = look.call, n = (no: number | null) => seatName(k, no);
+    const open = ['guess', 'appeal', 'appealVote', 'reveal'].includes(k.phase);
+    const mine = k.word ? `네 낱말 "${k.word}"` : k.amLiar ? '너는 라이어(제시어 모름)' : '';
+    const head = `[${k.round}/${k.rounds}번째 문제 · ${k.mode === 'fool' ? '바보형' : '기본형'} · 주제 ${k.topic}${open ? '' : ` · ${mine}`} · ${PHASE[k.phase]}${k.phase === 'describe' && k.laps > 1 ? ` ${k.lap}/${k.laps}바퀴` : ''}${k.bout > 1 ? ` · ${k.bout}번째 투표 바퀴${k.bout === k.bouts ? '(마지막)' : ''}` : ''} · 남은 ${Math.round(k.leftMs / 1000)}초]`;
+    const { chat, tail } = this.material(pend, c);
     const others = k.order.filter((no) => !isMe(k, no)).map(n).join(' · '), says = saysOf(k);
     let todo = '';
     switch (look.kind) {
@@ -305,7 +333,6 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
         break;
       default:
     }
-    const tail = [toss, play, due || heart].filter(Boolean).join('\n');
     return `${head}${chat}\n${[todo, tail].filter(Boolean).join('\n')}`;
   }
 }

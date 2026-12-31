@@ -38,6 +38,7 @@ import { checkMinigame } from './minigame/engine.js';
 import { activeCount, allRooms, expireAway, nextHostCandidate } from './rooms/registry.js';
 import { transferHost } from './rooms/host.js';
 import { settleBot } from './rooms/bot.js';
+import { tickLounge } from './rooms/lounge.js';
 import { destroyRoom } from './rooms/lifecycle.js';
 import { toPlayerView } from './rooms/snapshot.js';
 import type { Room } from './rooms/types.js';
@@ -106,6 +107,7 @@ function tick(): void {
       // ★★★ R083 — 캐치마인드 진행 (상태 DRAW 에서만)
       checkDraw(room, now);
       checkHostTransfer(room, now);
+      tickLounge(room, now); // ★ R185 — 로비 · 결과 화면의 도담
       settleBot(room); // ★ R178 — 로비로 돌아오는 모든 길(카운트다운 취소 등)의 그물
       checkDisconnectDisplay(room, now);
       checkAway(room, now);
