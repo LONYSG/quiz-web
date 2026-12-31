@@ -5,7 +5,7 @@
 // =============================================================================
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { loadReal, readKey, ROOT, save } from './liar-real.mjs';
+import { loadReal, readKey, ROOT, save, watchApi } from './liar-real.mjs';
 
 const N = Number(process.argv[2] ?? 3), OLD = process.argv[3];
 const L = readFileSync(path.join(ROOT, 'tmp/liar-bot/play/결과.jsonl'), 'utf8').split('\n').filter(Boolean).map((l, i) => ({ ...JSON.parse(l), row: i + 1 })).filter((l) => l.game === '261231132436');
@@ -15,7 +15,7 @@ const NOT = [112, 114, 116, 130, 132, 134, 137, 143, 178, 180, 182, 184, 187, 19
 const names = ['준호', '서연', '태민'];
 
 async function once(R, joined, voice) {
-  const mind = R.makeLiarDodam(R.makeApi(readKey())).open({ roomId: 'x', gameId: null, mode: 'liar', people: names, voice }), got = [];
+  const raw = [], mind = R.makeLiarDodam(watchApi(R.makeApi(readKey()), (c) => raw.push(`${c.end} ${c.use.input_tokens}+${c.use.cache_read_input_tokens} ${c.got}`))).open({ roomId: 'x', gameId: null, mode: 'liar', people: names, voice }), got = [];
   let pend = [], group = null, says = [], phase = 'assign', accused = null, seats = [];
   const no = (n) => seats.find((s) => s.name === n)?.no ?? null;
   for (const l of L) {
@@ -51,6 +51,7 @@ async function once(R, joined, voice) {
     }
   }
   mind.close();
+  got.forEach((g, i) => (g.raw = raw[i]));
   return got;
 }
 

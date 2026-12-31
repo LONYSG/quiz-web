@@ -37,6 +37,8 @@ export const BOT_PLAY = {
   TALK_THINK_MS: ms('BOT_THINK_MS', 20_000),
   /** ★ R185 — 혼잣말을 내보내기 전에 못 들은 말을 기다리는 끝 */
   HOLD_MS: 3_500,
+  /** ★ R185 온 말의 답이 이만큼 아무것도 안 오면(그림 사진과 함께라 보통 3.6초 · 백에 하나가 7초) 끊고 한 번 다시 */
+  STALL_MS: 7_000,
   /** 한 번 끝난 뒤 다음까지 · 실패한 뒤 다음까지 */
   GAP_MS: ms('BOT_GAP_MS', 1_200),
   RETRY_MS: ms('BOT_RETRY_MS', 3_000),
@@ -354,7 +356,14 @@ export class DrawBot {
   /** 온 말이 왔는데 하던 것이 혼잣말이고 아직 아무것도 안 냈으면 거둔다 */
   private yield1(ear: Ear): void {
     const n = this.now;
-    if (!ear.mail.length || !this.job || this.job.over || !n || n.did || n.call.mail.length || n.call.cheer || !this.mind.undo) return;
+    if (!this.job || this.job.over || !n || n.did || !this.mind.undo) return;
+    if (n.call.mail.length) {
+      if (Date.now() - n.t0 < BOT_PLAY.STALL_MS || !ear.stalled(n.call.mail)) return;
+      trace(this.room.id, 'drop', { why: n.call.why, to: 'stall' });
+      this.mind.undo([]);
+      return this.job.cancel();
+    }
+    if (!ear.mail.length || n.call.cheer) return;
     this.mind.undo([]);
     this.job.cancel();
     ear.release(n.call.room);

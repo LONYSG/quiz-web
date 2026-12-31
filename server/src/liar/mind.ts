@@ -31,7 +31,8 @@ export const LIAR_LIMIT = {
   /** 새 대화에 글로 건네는 채팅(글자) — 설명 · 변론 · 결과는 이것과 상관없이 다 */
   KEEP: Number(process.env.BOT_LIAR_KEEP ?? 20_000),
   FULL: 4_000,
-  EAR_MS: 9_000,
+  /** ★ R185 9초 → 5초: 실제 게임 232번에서 가장 긴 듣기가 3.8초였다. 끊기면 귀가 한 번 더 듣는다 */
+  EAR_MS: 5_000,
 };
 /** 장부의 갈래(그림 쪽 이름과 안 겹치게) */
 const KIND: Record<LiarAsk, string> = { 'liar.say': '라이어 설명', 'liar.talk': '라이어 채팅', 'liar.idle': '라이어 채팅', 'liar.vote': '라이어 표', 'liar.final': '라이어 표', 'liar.appealVote': '라이어 표', 'liar.defense': '라이어 변론', 'liar.guess': '라이어 추측', 'liar.appeal': '라이어 추측', 'liar.reveal': '라이어 결과' };

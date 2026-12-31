@@ -34,7 +34,7 @@ const api: any = {
         const b = structuredClone(body);
         sent.push(b);
         const a = answer(kindOf(b), lastOf(b), b), text = a.lines.map((l) => JSON.stringify(l)).join('\n');
-        const wait = (ms: number) => new Promise<void>((ok) => { const t = setTimeout(ok, ms); o.signal.addEventListener('abort', () => { clearTimeout(t); ok(); }, { once: true }); });
+        const wait = (ms: number) => new Promise<void>((ok) => { if (o.signal.aborted) return ok(); const t = setTimeout(ok, ms); o.signal.addEventListener('abort', () => { clearTimeout(t); ok(); }, { once: true }); });
         return {
           async *[Symbol.asyncIterator]() {
             await wait((a.ms ?? 600) / 2);
@@ -250,6 +250,73 @@ describe('받은 낱말 거르개', () => {
     const s = sent.filter((b) => kindOf(b) === '설명');
     expect(s).toHaveLength(2);
     expect(lastOf(s[1]!)).toContain('방금 낸 설명은 키워드가 들어 있다고 막혔다');
+  });
+});
+
+describe('★ R185 — 물음을 묵히지 않는다', () => {
+  const heardAll = (last: string) => ({ lines: [{ me: [...last.matchAll(/(\d+)\) /g)].map((m) => +m[1]!), all: [] }, { heart: '', itch: 0 }], ms: 400 });
+  it('두 사람이 한꺼번에 물었는데 한 사람에게만 답했으면 다른 사람의 물음을 다시 챙긴다', async () => {
+    answer = (k, last) => (k === '듣기' ? heardAll(last) : k === '말' ? { lines: [{ t: 'say', to: /기다리는 말[^]*사람2: /.test(last) && !/기다리는 말[^]*사람1: /.test(last) ? '사람2' : '사람1', x: /기다리는 말[^]*사람1: /.test(last) ? '1에게' : '2에게' }] } : usual()(k, last));
+    const r = begin({ voice: 'B' });
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '넌 누구 같아');
+    say(r, 'p2', '네 설명 뭔 뜻이야');
+    await go(r, 4000);
+    expect(mine()).toEqual(['1에게', '2에게']);
+  });
+  it('조용해서 꺼내려던 말보다 막 온 말의 답이 먼저 · 꺼내려던 말은 안 나간다', async () => {
+    answer = usual({ 조용: { lines: [{ t: 'say', x: '근데 그건 왜' }], ms: 1800 } });
+    const r = begin({ voice: 'B' });
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    await until(r, () => sent.some((b) => kindOf(b) === '조용'));
+    await go(r, 600);
+    say(r, 'p1', '도담아 넌 여물어라'); // 꺼내려던 말이 다 됐을 때 아직 못 들은 말
+    await go(r, 3000);
+    expect(mine()).toEqual(['나 불렀어?']);
+  });
+  it('할 일이 없는 화면으로 바뀌면 하던 답이 살아서 나간다', async () => {
+    answer = usual({ 말: { lines: [{ t: 'say', x: '살아 있다' }], ms: 2500 } });
+    const r = begin();
+    await people(r, { vote: 'p1', stop: () => cur(r).phase === 'defense' });
+    expect(cur(r).accused).toBe('p1');
+    cur(r).accused = BOT_ID; // 도담이 지목된 변론이 막 끝난다고 보면 다음(죽일까 살릴까)에 도담의 할 일은 없다
+    cur(r).says.push({ accountId: BOT_ID, text: '변론', missing: false, kind: 'defense', bout: cur(r).bout });
+    say(r, 'p2', '도담아 답 본 거 아님?');
+    await go(r, 1500);
+    cur(r).phaseEndsAt = Date.now();
+    await go(r, 300);
+    expect(cur(r).phase).toBe('final');
+    await go(r, 1800);
+    expect(mine()).toEqual(['살아 있다']);
+    expect(talks().filter((b) => kindOf(b) === '말')).toHaveLength(1);
+  });
+  it('공개되면 거두고 · 기다리던 말은 결과 한마디와 한 번에 부른다', async () => {
+    answer = usual({ 말: { lines: [{ t: 'say', x: '공개 전에 쓴 말' }], ms: 4000 } });
+    const r = begin();
+    await people(r, { kill: true, stop: () => cur(r).phase === 'guess' });
+    say(r, 'p2', '도담아 미안');
+    await go(r, 1500);
+    eng.liarChatGate(r, 'p0', NAMES[0]!);
+    expect(cur(r).phase).toBe('reveal');
+    await go(r, 2500);
+    expect(mine()).not.toContain('공개 전에 쓴 말');
+    const last = talks().filter((b) => kindOf(b) === '결과');
+    expect(last).toHaveLength(1);
+    expect(lastOf(last[0]!)).toContain('도담아 미안');
+    expect(talks().at(-1)).toBe(last[0]);
+  });
+  it('답이 유난히 안 오면 끊고 그사이 온 말까지 묶어 한 번 다시 부른다', async () => {
+    let n0 = 0;
+    answer = (k, last) => (k === '말' ? { lines: [{ t: 'say', x: '이제 왔다' }], ms: (n0 += 1) === 1 ? 14_000 : 800 } : usual()(k, last));
+    const r = begin({ voice: 'B' });
+    await people(r, { stop: () => cur(r).phase === 'discuss' });
+    say(r, 'p1', '도담아 뭐해');
+    await go(r, 3000);
+    say(r, 'p2', '도담아 자냐');
+    await go(r, 4000);
+    expect(n0).toBe(2);
+    expect(mine()[0]).toBe('이제 왔다');
+    expect(lastOf(talks().at(-1)!)).toMatch(/뭐해[^]*자냐/);
   });
 });
 

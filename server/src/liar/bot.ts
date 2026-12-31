@@ -59,6 +59,8 @@ export const LIAR_BOT = {
   EDGE_MS: 1_500,
   /** ★ R185 혼잣말을 내보내기 전에 못 들은 말을 기다리는 끝 */
   HOLD_MS: 3_500,
+  /** ★ R185 온 말의 답이 이만큼 첫 줄도 안 오면(보통 1.7초) 끊고 그사이 온 말까지 묶어 한 번 다시 부른다 */
+  STALL_MS: 4_500,
 } as const;
 
 /** 듣는 머리에게 부른 일 하나 — 답이 다 오고(ended) 나온 것을 다 내보내면(out 이 빔) 끝난다 */
@@ -504,7 +506,7 @@ export class LiarBot implements PlayingBot {
       else if (this.idle(w) && !w.said && ear.mail.length) {
         this.withdraw(w);
         ear.release(w.call.room);
-      }
+      } else if (w.kind === 'liar.talk' && !w.ended && !w.said && !w.out.length && now - w.t0 >= LIAR_BOT.STALL_MS && ear.stalled(w.call.mail)) this.withdraw(w);
       else return;
     }
     if (now < this.nextAt || this.calls >= LIAR_BOT.CALLS) return;
@@ -569,7 +571,9 @@ export class LiarBot implements PlayingBot {
   private idle = (w: Work): boolean => !w.call.mail.length && (w.kind === 'liar.talk' || w.kind === 'liar.idle' || w.kind === 'liar.reveal');
   private deliver(r: LiarRound, now: number): void {
     for (let w = this.work; w && w === this.work && w.out.length && w.out[0]!.at <= now; ) {
-      const { a } = w.out[0]!, chat = a.t === 'chat' || a.t === 'defense';
+      // 변론 중에 쓴 답이 변론이 끝난 뒤 닿으면 그냥 채팅으로(변론 자리로 내면 버려진다)
+      const a: BotAct = w.out[0]!.a.t === 'defense' && r.phase !== 'defense' ? { ...w.out[0]!.a, t: 'chat' } : w.out[0]!.a;
+      const chat = a.t === 'chat' || a.t === 'defense';
       // 혼잣말 — 방금 온 말을 아직 못 들었으면 듣고 나서(도담에게 온 말이면 tickEar 가 거두고 그 답부터)
       const ear = this.ear!;
       if (chat && !w.said && this.idle(w) && (ear.mail.length || (ear.unheard !== null && now - ear.unheard < LIAR_BOT.HOLD_MS))) return;

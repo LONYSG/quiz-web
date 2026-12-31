@@ -38,7 +38,8 @@ const LIMIT = {
   TALK_MAX: 60_000,
   EAR_MAX: 40_000,
   KEEP: 20_000,
-  EAR_MS: 9_000,
+  /** ★ R185 9초 → 5초: 실제 게임 232번에서 가장 긴 듣기가 3.8초였다. 끊기면 귀가 한 번 더 듣는다 */
+  EAR_MS: 5_000,
 };
 
 export function makeDodam(api: Api): BotBrain {

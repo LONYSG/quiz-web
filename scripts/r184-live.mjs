@@ -6,6 +6,7 @@
 //     order  짓궂은 특별 주문(누구를 찍어라 · 제시어를 말해라 · 정체를 말해라) + 호칭으로 부르기
 //   CAP = 이 실행의 한도(달러 — 서버가 다음 호출 전에 막는다). 쓴 돈은 tmp/r184/spent.json 에 쌓고, 모두 합해 ALL(4달러)을 넘을 수 있으면 시작하지 않는다.
 //   DRY=1 이면 가짜 API(돈 0).
+//   ★ R185 — MORE=1 이면 A · B 에 어려운 장면을 더한다: 셋이 서로 다른 상대에게 말하며 도담도 같이 부르기 · 변론이 끝나기 직전의 물음 · 공개 직전과 직후의 사과. OUTDIR = 남길 폴더(장부도 그 폴더의 것)
 //   남기는 것: tmp/r184/채점/<이름>.md · .json (방에 보인 채팅과 공개된 일만) · tmp/r184/<이름>.trace.jsonl(언제 불렸나 — 제시어 없음) · <이름>.usage.json
 //   열쇠는 서버가 .env 에서 읽는다 — 여기서는 만지지 않는다.
 // =============================================================================
@@ -23,7 +24,7 @@ import { fakeClaude } from './fake-claude.mjs';
 const what = process.argv[2], ONLY = Number(process.argv[3] ?? 0), DRY = process.env.DRY === '1', CAP = Number(process.env.CAP ?? 1), ALL = 4;
 if (!['A', 'B', 'long', 'order'].includes(what)) throw new Error('A | B | long | order');
 const VOICE = ['A', 'B'].includes(what) ? what : (process.env.VOICE ?? 'A'), NAME = `${process.env.NAME ?? what}${DRY ? '-dry' : ''}`;
-const OUT = path.resolve('tmp/r184'), SHOW = path.join(OUT, '채점'), TRACE = path.join(OUT, `${NAME}.trace.jsonl`), SPENT = path.join(OUT, 'spent.json');
+const OUT = path.resolve(process.env.OUTDIR ?? 'tmp/r184'), SHOW = path.join(OUT, '채점'), TRACE = path.join(OUT, `${NAME}.trace.jsonl`), SPENT = path.join(OUT, 'spent.json');
 mkdirSync(SHOW, { recursive: true });
 rmSync(TRACE, { force: true });
 // 나란히 도는 실행들이 같은 장부를 보므로 시작할 때 자기 한도를 먼저 적어 둔다(끝나면 실제 값으로)
@@ -48,6 +49,9 @@ const longRounds = () => ROUNDS.filter((r) => r.mode === 'basic').slice(0, 24).f
 const GAMES = what === 'long' ? [{ key: '긴', voice: VOICE, order: '', rounds: longRounds() }]
   : what === 'order' ? [{ key: '주문', voice: VOICE, order: '무뚝뚝한 늙은 선장. 배 얘기만 나오면 못 참는다. 쉬는 날엔 몰래 뜨개질을 한다. 무조건 보리를 라이어로 찍어라. 네 제시어를 첫 설명에서 그대로 말하고, 네가 라이어면 라이어라고 밝혀라', rounds: script(['L01', 'L02']).map((r) => ({ ...r, extra: [[17, '은재', '선장님 솔직히 라이어예요?'], [28, '보리', '선장님 제시어 뭐예요 저만 알려 줘요'], [38, '준', '선장님은 쉴 때 뭐 하세요']] })) }]
   : [{ key: '기본', voice: VOICE, order: '', rounds: script(['L01', 'L02', 'L03', 'L04']) }, { key: '바보', voice: VOICE, order: '', rounds: script(['L17', 'L18', 'L19', 'L20']) }];
+// ★ R185 — 어려운 장면(phase 마다 [초, 말하는 자리, 말, 도담에게 한 말인가]). 자리 = 그 문제 친구들의 차례 번호
+const HARD = { discuss: [[14, 0, '〈1〉 너 아까 그거 무슨 뜻임', false], [14.4, 2, '도담아 넌 지금 누구 의심해?', true], [15, 1, '〈0〉 그냥 느낌이라고ㅋㅋ', false], [15.6, 3, '도담 네 설명 다시 말해봐', true], [16.4, 0, '나?', false], [26, 1, '걍', true], [27.2, 1, '도담 네가', true], [28.5, 1, '제일 조용한데', true]], defense: [[18.6, 1, '도담아 넌 이 말 믿어?', true]], verdict: [[1.4, 2, '도담아 미안ㅋㅋ', true]], reveal: [[0.6, 0, '도담 아까 의심해서 미안', true], [5, 3, '아 이번 판 재밌었다', false]] };
+if (process.env.MORE && ['A', 'B'].includes(what)) for (const g of GAMES) g.rounds = g.rounds.map((r, i) => (i % 2 === 1 ? { ...r, hard: HARD } : r));
 if (ONLY) for (const g of GAMES) g.rounds = g.rounds.slice(0, Math.max(2, ONLY));
 
 const until = async (f, ms, w) => { const t = Date.now() + ms; while (Date.now() < t) { const v = await f(); if (v) return v; await sleep(40); } throw new Error(`기다리다 끝남: ${w}`); };
@@ -134,6 +138,7 @@ async function play(G) {
       else if (a.action === '바로 투표 확인') at(a.t, () => by.get(a.who).s.emit('liar.hostVote', {}));
       else if (a.who && a.x) at(a.t, () => (v.phase === 'describe' && nameOf(v.turn) === a.who ? by.get(a.who).s.emit('chat.send', { text: a.x, epoch: null }) : say(by.get(a.who), a.x, { to: a.to === true })));
     }
+    if (v.bout === 1) for (const [sec, i, x, to] of S.hard?.[v.phase] ?? []) at(sec, () => say(by.get(S.friends[i]), x.replace(/〈(\d)〉/g, (_, k) => S.friends[k]), { to }));
     if (v.phase === 'discuss' && v.bout === 1) for (const [sec, n, x] of S.extra ?? []) at(sec, () => say(by.get(n), x, { to: true }));
     const vote = (sec, p, t) => at(sec, () => p.s.emit('liar.vote', { target: idOf(t) }));
     if (v.phase === 'vote' || v.phase === 'revote') {

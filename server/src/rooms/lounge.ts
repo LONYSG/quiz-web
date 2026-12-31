@@ -34,6 +34,7 @@ export const LOUNGE = {
   FAILS: 3,
   REST_MS: 60_000,
   HOLD_MS: 3_500,
+  STALL_MS: 4_500,
   TYPE_MS: 900,
   TYPE_CHAR_MS: 70,
   TALK: 3,
@@ -227,6 +228,10 @@ export class Lounge {
     if (own && w.kind === 'lounge.talk' && !w.did.length && ear.mail.length) {
       this.withdraw(w);
       ear.release(w.call.room);
+      return true;
+    }
+    if (!w.ended && !w.did.length && !w.out.length && now - w.t0 >= LOUNGE.STALL_MS && ear.stalled(w.call.mail)) {
+      this.withdraw(w);
       return true;
     }
     while (w.out.length && w.out[0]!.at <= now) {

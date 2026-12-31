@@ -14,7 +14,7 @@ import { trace } from './trace.js';
 import { logLine } from '../log.js';
 
 /** PLAY = 놀자는 말(글 B): 이만큼 뒤에 · 문턱은 이만큼 낮게 */
-export const EAR = { WAIT_MS: 150, TOSS_MS: 4_500, FAIL_MS: 3_000, PLAY_MS: 1_200, PLAY_BAR: 1.5, JOIN_MS: 4_000 };
+export const EAR = { WAIT_MS: 150, TOSS_MS: 4_500, FAIL_MS: 3_000, PLAY_MS: 1_200, PLAY_BAR: 1.5, JOIN_MS: 4_000, LATE_MS: 300 };
 /** 이름을 부른 말 — ★ R184 "도담 …"으로 시작하는 말도(대본 시험에서 듣기가 놓쳤다) */
 const CALLED = /^도담(?![가-힣])|도담(아|이야)(?![가-힣])/;
 /**
@@ -170,7 +170,8 @@ export class Ear {
         this.mail.push(...named.filter((l) => !this.mail.includes(l)));
         for (const l of again) this.missed.add(l);
         this.pending.unshift(...again);
-        this.from = Date.now() + EAR.FAIL_MS;
+        // 답이 늦어서 끊은 것이면 바로 다시 · 못 부른 것이면 잠깐 쉬고
+        this.from = Date.now() + (Date.now() - now >= EAR.FAIL_MS ? EAR.LATE_MS : EAR.FAIL_MS);
       })
       .finally(() => {
         this.busy = false;
@@ -211,6 +212,13 @@ export class Ear {
     for (const x of l) this.given.delete(x);
     this.mail.unshift(...l.filter((x) => !this.mail.includes(x) && !this.notMine.has(x)));
   }
+  /** ★ R185 — 부르기가 유난히 안 와서 끊고 다시 부르는 말들(한 번만 — 두 번째는 끝까지 기다린다) */
+  stalled(l: readonly BotLine[]): boolean {
+    if (!l.length || l.some((x) => this.slow.has(x))) return false;
+    for (const x of l) this.slow.add(x);
+    return true;
+  }
+  private slow = new WeakSet<BotLine>();
   /** ★ R185 — 이 말들에 답이 나갔다. seen = 그 답을 부른 때(그때까지 온 줄은 머리가 보고 답한 것) */
   answered(l: readonly BotLine[], seen: number): void {
     for (const x of l) {
