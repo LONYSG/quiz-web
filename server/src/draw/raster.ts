@@ -104,6 +104,9 @@ export function rasterize(ops: readonly RasterOp[]): Uint8ClampedArray {
   return board;
 }
 
+/** ★ R181 — 보이는 것이 하나도 없나 */
+export const isBlank = (ops: readonly RasterOp[]): boolean => !rasterize(ops).some((v, i) => i % 4 < 3 && v < 250);
+
 /** 줄이기(칸 평균) · warp 가 있으면 편 좌표로 */
 function shrink(d: Uint8ClampedArray, n: number, warp?: Warp): Buffer {
   const out = Buffer.alloc((n * 3 + 1) * n);
@@ -189,3 +192,7 @@ export function fillSeeds(ops: readonly RasterOp[], pts: readonly (readonly [num
     }
   return out;
 }
+
+export type PictureAsk = { what: 'png'; ops: readonly RasterOp[]; size: number; warp?: Warp } | { what: 'seeds'; ops: readonly RasterOp[]; outline: [number, number][] } | { what: 'sheet'; ops: readonly RasterOp[]; size: number };
+/** picture.ts 가 시키는 일 하나(워커와 vitest 가 같이 쓴다) */
+export const paint = (m: PictureAsk): unknown => (m.what === 'png' ? drawPng(m.ops, m.size, m.warp) : m.what === 'seeds' ? fillSeeds(m.ops, m.outline) : { png: drawPng(m.ops, m.size), blank: isBlank(m.ops) });

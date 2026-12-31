@@ -16,6 +16,8 @@ import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from './rooms/registry
 import { emitToSocket, leaveIoRoom } from './rooms/emit.js';
 import { destroyRoom } from './rooms/lifecycle.js';
 import { soloActiveCount } from './solo/engine.js';
+import { drawSoloActive } from './drawsolo/engine.js';
+import { reloadDrawSolo } from './drawsolo/settings.js';
 import { retryMoney } from './bot/money.js';
 import { reloadBotSettings } from './bot/settings.js';
 import { query } from './db/pool.js';
@@ -138,7 +140,7 @@ export function adminInternalRouter(): express.Router {
       locked: !!room.password,
       people: [...room.players.values()].map((p) => ({ accountId: p.accountId, nickname: p.nickname, connected: p.connected })),
     }));
-    res.json({ online: ids.size, onlineIds: [...ids], rooms, soloActive: soloActiveCount() });
+    res.json({ online: ids.size, onlineIds: [...ids], rooms, soloActive: soloActiveCount() + drawSoloActive() });
   });
   r.post('/close-room', (req, res) => {
     const room = findRoomByCodeOrId(String(req.body?.code ?? ''));
@@ -199,6 +201,11 @@ export function adminInternalRouter(): express.Router {
   r.post('/bot-settings', async (_req, res) => {
     const s = await reloadBotSettings();
     retryMoney(); // ★ R180 — 열쇠 · 크레딧을 고친 뒤 저장하면 바로 다시 해 본다 · 시작하는 날이 바뀌었으면 다시 센다
+    res.json({ ok: true, open: s.open });
+  });
+  // ★ R181 — 솔로 그림왕 설정도 같은 길(다음 판부터 먹는다)
+  r.post('/drawsolo-settings', async (_req, res) => {
+    const s = await reloadDrawSolo();
     res.json({ ok: true, open: s.open });
   });
   r.post('/notice', async (_req, res) => {

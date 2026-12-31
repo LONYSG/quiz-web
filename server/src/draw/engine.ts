@@ -31,14 +31,11 @@ import {
   type DrawThumbOp,
   drawLengthHint,
   drawLengthPattern,
-  drawPointsOk,
   drawSolverScore,
   drawInitials,
-  isDrawColor,
   matchTopic,
   flexCanon,
   normalizeAnswer,
-  type DrawColor,
   type DrawHintKind,
   wordHintTags,
   type HintTags,
@@ -54,24 +51,12 @@ import { broadcastSystem } from '../rooms/systemChat.js';
 import { logErr } from '../log.js';
 import { config } from '../config.js';
 import { openDrawBot, type DrawBot } from './bot.js';
+import { newSheet, sheetClear, sheetFill, sheetFresh, sheetRedo, sheetStroke, sheetUndo, type DrawStroke, type Sheet, type SheetSend } from './board.js';
 
-/**
- * ★★ R089 (D-346) — 그림 = op 목록(순서 그대로 · 모든 화면이 공용 1000×1000 격자에 같은 순서로 그린다)
- *   stroke = 선(색 · 굵기 · 점 — 조각으로 이어 붙음 · 'erase' = 흰색 선) · fill = 페인트통(x · y · 색 — 각 화면이 격자에서 영역 채우기)
- *   ★ 이름은 옛 그대로 DrawStroke · 칸 strokes(스냅샷 · 늦게 온 사람) — 옛 선(kind 없음)은 stroke.
- */
-export interface DrawStroke {
-  id: string;
-  kind?: 'stroke' | 'fill';
-  color: DrawColor;
-  width: number;
-  pts: number[];
-  /** fill 의 점(격자 좌표) */
-  x?: number;
-  y?: number;
-}
+/** ★ R181 — 그림판의 셈(획 · 되돌리기)은 board.ts */
+export type { DrawHistEntry, DrawRedoEntry, DrawStroke } from './board.js';
 
-export interface DrawRound {
+export interface DrawRound extends Sheet {
   no: number;
   drawer: string;
   topic: string;
@@ -81,9 +66,6 @@ export interface DrawRound {
   set: TopicSet;
   keys: string[];
   participants: string[];
-  strokes: DrawStroke[];
-  /** ★★★ R171 — 이번 차례에 받은 점 수(지운 것까지 — DRAW.MAX_POINTS_ROUND) */
-  pointsIn: number;
   solved: { accountId: string; ms: number }[];
   phase: 'draw' | 'reveal';
   phaseStartedAt: number;
@@ -93,11 +75,6 @@ export interface DrawRound {
   rerolls: number;
   /** ★★★ R139 2-C — 정답 알림(reveal)에 작게 보일 다음 차례(판의 마지막 그림이면 null) */
   nextDrawer: string | null;
-  /** ★ R089 — 되돌린 op id(늦게 온 조각이 같은 id 로 다시 생기지 않게 · 다시 실행돼도 남김 — 조각은 더 안 받는다) */
-  undone: Set<string>;
-  /** ★ R090 (D-347) — 되돌리기 스택(op 하나 · 전체 지우기 = 그때 목록 통째) · 다시 실행 스택 — 서버에만(늦게 온 사람은 보이는 op 만) */
-  hist: DrawHistEntry[];
-  redo: DrawRedoEntry[];
   /** ★ R087 — 출제자가 연 힌트 */
   hints: DrawHints;
   scores: Record<string, number> | null;
@@ -112,26 +89,7 @@ export interface DrawRound {
   botSaved?: boolean;
 }
 
-/** ★ R090 — 되돌리기 칸: op(보이는 목록 끝의 id) · clear(지우기 전 목록) */
-export type DrawHistEntry = { t: 'op'; id: string } | { t: 'clear'; ops: DrawStroke[] };
-/** ★ R090 — 다시 실행 칸: op(되돌린 op 통째) · clear(다시 지우기) */
-export type DrawRedoEntry = { t: 'op'; op: DrawStroke } | { t: 'clear' };
-
-/** 보관 op 합(지우기 보관분 + 다시 실행 대기 op) — 넘으면 가장 오래된 되돌리기 칸부터 버린다 */
-function trimHistory(r: Pick<DrawRound, 'hist' | 'redo'>): void {
-  const kept = () => r.hist.reduce((n, e) => n + (e.t === 'clear' ? e.ops.length : 0), 0) + r.redo.filter((e) => e.t === 'op').length;
-  while (r.hist.length && kept() > DRAW.HISTORY_MAX_OPS) r.hist.shift();
-}
-/** 새 op(선 · 채우기 · 지우기)가 들어오면 다시 실행 스택을 비운다 */
-function pushHistory(room: Room, r: DrawRound, e: DrawHistEntry): void {
-  r.hist.push(e);
-  r.redo = [];
-  trimHistory(r);
-  emitHist(room, r);
-}
-function emitHist(room: Room, r: DrawRound): void {
-  emitRoom(room, 'draw.hist', { round: r.no, undo: r.hist.length, redo: r.redo.length });
-}
+const sendTo = (room: Room, r: DrawRound): SheetSend => (event, p) => emitRoom(room, event, { round: r.no, ...p });
 
 /** ★ R087 — 공개된 힌트(없으면 칸 없음) */
 export interface DrawHints {
@@ -458,8 +416,7 @@ function startRound(room: Room, now: number): boolean {
     set: word.set,
     keys: [],
     participants,
-    strokes: [],
-    pointsIn: 0,
+    ...newSheet(),
     solved: [],
     phase: 'draw',
     phaseStartedAt: now,
@@ -467,9 +424,6 @@ function startRound(room: Room, now: number): boolean {
     rerolled: false,
     rerolls: 0,
     nextDrawer: null,
-    undone: new Set(),
-    hist: [],
-    redo: [],
     hints: {},
     scores: null,
     gaveUp: false,
@@ -571,25 +525,12 @@ export function drawStroke(room: Room, accountId: string, p: { id: string; color
   if (typeof p.round === 'number' && p.round !== r.no) return 'not_now';
   if (tail && (run.king || typeof p.round !== 'number' || typeof p.t0 !== 'number' || p.t0 > r.phaseStartedAt + DRAW.TAIL_SLACK_MS || Date.now() - r.phaseStartedAt > DRAW.TAIL_MS)) return 'not_now';
   if (accountId !== r.drawer) return 'bad';
-  if (!drawPointsOk(p.pts) || !isDrawColor(p.color) || typeof p.width !== 'number' || p.width < 1 || p.width > 60) return 'bad';
-  if (r.undone.has(p.id) || (typeof p.rr === 'number' && p.rr !== r.rerolls)) return 'bad';
-  let s = r.strokes.find((x) => x.id === p.id);
-  if (s && s.kind === 'fill') return 'bad';
-  if (s && tail && s !== r.strokes[r.strokes.length - 1]) return 'bad';
-  if (r.pointsIn + p.pts.length / 2 > DRAW.MAX_POINTS_ROUND) return 'bad';
-  if (!s) {
-    if (r.strokes.length >= DRAW.MAX_STROKES) return 'bad';
-    s = { id: p.id, color: p.color, width: Math.round(p.width), pts: [] };
-    r.strokes.push(s);
-    if (!tail) pushHistory(room, r, { t: 'op', id: s.id });
-  }
-  r.pointsIn += p.pts.length / 2;
-  s.pts.push(...p.pts);
+  if (typeof p.rr === 'number' && p.rr !== r.rerolls) return 'bad';
+  if (!sheetStroke(r, sendTo(room, r), p, tail)) return 'bad';
   if (tail) {
     const g = run.gallery.find((x) => x.no === r.no);
     if (g) g.ops = drawThumb(r.strokes, DRAW.KING_GRID);
   }
-  emitRoom(room, 'draw.stroke', { round: r.no, id: s.id, color: s.color, width: s.width, pts: p.pts });
   return 'ok';
 }
 
@@ -598,13 +539,7 @@ export function drawFill(room: Room, accountId: string, p: { id: string; x: unkn
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
   if (accountId !== r.drawer) return 'bad';
-  const okXY = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < DRAW.SIZE;
-  if (!okXY(p.x) || !okXY(p.y) || !isDrawColor(p.color) || r.undone.has(p.id) || r.strokes.some((x) => x.id === p.id)) return 'bad';
-  if (r.strokes.length >= DRAW.MAX_STROKES) return 'bad';
-  r.strokes.push({ id: p.id, kind: 'fill', color: p.color, width: 0, pts: [], x: p.x, y: p.y });
-  emitRoom(room, 'draw.fill', { round: r.no, id: p.id, x: p.x, y: p.y, color: p.color });
-  pushHistory(room, r, { t: 'op', id: p.id });
-  return 'ok';
+  return sheetFill(r, sendTo(room, r), p) ? 'ok' : 'bad';
 }
 
 /**
@@ -615,29 +550,7 @@ export function drawUndo(room: Room, accountId: string): DrawResult {
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
   if (accountId !== r.drawer) return 'bad';
-  const e = r.hist.pop();
-  if (!e) return 'bad';
-  if (e.t === 'op') {
-    const op = r.strokes[r.strokes.length - 1];
-    if (!op || op.id !== e.id) {
-      // 방어 — 목록과 스택이 어긋나면 스택을 버린다(되돌리기 못 함)
-      r.hist = [];
-      r.redo = [];
-      emitHist(room, r);
-      return 'bad';
-    }
-    r.strokes.pop();
-    r.undone.add(op.id);
-    r.redo.push({ t: 'op', op });
-    emitRoom(room, 'draw.undo', { round: r.no, id: op.id });
-  } else {
-    r.strokes = e.ops;
-    r.redo.push({ t: 'clear' });
-    emitRoom(room, 'draw.ops', { round: r.no, ops: r.strokes });
-  }
-  trimHistory(r);
-  emitHist(room, r);
-  return 'ok';
+  return sheetUndo(r, sendTo(room, r)) ? 'ok' : 'bad';
 }
 
 /** ★ R090 — 다시 실행: 되돌린 작업 하나를 다시(op = 목록 끝에 다시 · 지우기 = 다시 지움) · 새 작업이 오면 비워진다 */
@@ -645,23 +558,7 @@ export function drawRedo(room: Room, accountId: string): DrawResult {
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
   if (accountId !== r.drawer) return 'bad';
-  const e = r.redo[r.redo.length - 1];
-  if (!e) return 'bad';
-  if (e.t === 'op') {
-    if (r.strokes.length >= DRAW.MAX_STROKES) return 'bad';
-    r.redo.pop();
-    r.strokes.push(e.op);
-    r.hist.push({ t: 'op', id: e.op.id });
-    emitRoom(room, 'draw.redo', { round: r.no, op: e.op });
-  } else {
-    r.redo.pop();
-    r.hist.push({ t: 'clear', ops: r.strokes });
-    r.strokes = [];
-    emitRoom(room, 'draw.clear', { round: r.no });
-  }
-  trimHistory(r);
-  emitHist(room, r);
-  return 'ok';
+  return sheetRedo(r, sendTo(room, r)) ? 'ok' : 'bad';
 }
 
 /** ★ R090 — 전체 지우기도 작업 하나(되돌리면 되살아남) · 빈 그림이면 아무것도 안 함 */
@@ -669,11 +566,7 @@ export function drawClear(room: Room, accountId: string): DrawResult {
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
   if (accountId !== r.drawer) return 'bad';
-  if (r.strokes.length === 0) return 'ok';
-  const prev = r.strokes;
-  r.strokes = [];
-  emitRoom(room, 'draw.clear', { round: r.no });
-  pushHistory(room, r, { t: 'clear', ops: prev });
+  sheetClear(r, sendTo(room, r));
   return 'ok';
 }
 
@@ -714,13 +607,8 @@ export function drawReroll(room: Room, accountId: string): DrawResult {
   r.rerolls += 1;
   r.hints = {};
   // ★★★ R139 2-C — 그림을 지운다(되돌리기로 살릴 수 없게 — 옛 선 id 는 undone 에 넣어 늦게 온 조각도 버림) · 남은 시간은 그대로(phaseEndsAt 안 건드림)
-  for (const op of r.strokes) r.undone.add(op.id);
-  r.strokes = [];
-  // ★★★ R171 — fresh = 새 그림: 그리는 사람 화면은 누르고 있던 선을 거기서 놓는다
-  emitRoom(room, 'draw.clear', { round: r.no, fresh: true });
-  // ★ R090 — 다른 제시어면 옛 그림의 되돌리기 · 다시 실행도 버린다(지운 옛 그림이 새 제시어에 되살아나지 않게)
-  r.hist = [];
-  r.redo = [];
+  // ★★★ R171 — fresh = 새 그림: 그리는 사람 화면은 누르고 있던 선을 거기서 놓는다 · ★ R090 — 되돌리기 · 다시 실행도 버린다
+  sheetFresh(r, sendTo(room, r));
   // ★ R181 — 앞 제시어에 매인 도담의 알아챔 · 오답 · 추측도
   delete r.botNoticed;
   run.bot?.reworded(r);

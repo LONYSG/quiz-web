@@ -103,6 +103,8 @@ import { setFakeMode, fakeSeen, type FakeMode } from '../bot/fake.js';
 import { chatContext, noteChat } from '../chatlog/log.js';
 import { readIsFriend } from '../db/accounts.js';
 import { registerSoloHandlers } from '../solo/index.js';
+import { registerDrawSoloHandlers } from '../drawsolo/index.js';
+import { attachDrawSolo, drawSoloDisconnected, drawSoloRunning } from '../drawsolo/engine.js';
 import { attachSoloOrPaused, soloDisconnected, soloRunning } from '../solo/engine.js';
 import { setBelt } from '../solo/belts.js';
 import { readBeltSteps } from '../solo/db.js';
@@ -195,7 +197,7 @@ export function registerSocketHandlers(io: Server): void {
   // ★★ R136 B-1 — 세션이 사라진 소켓 끊기(관리자 초기화 · 만료) — 붙은 로그인 소켓이 있을 때만 몇 초마다 한 질의
   startSessionCheck(io);
   // ★★★ R162 — 30일 안 온 손님 지우기(하루 한 번 · 지금 소켓 · 방 · 혼자 하기 중인 계정은 건너뜀)
-  startGuestSweep((id) => socketByAccount.has(id) || Boolean(getRoomOfAccount(id)) || soloRunning(id));
+  startGuestSweep((id) => socketByAccount.has(id) || Boolean(getRoomOfAccount(id)) || soloRunning(id) || drawSoloRunning(id));
   // ★★ R136 B-8 — 계정별 메모리 캐시는 끊긴 뒤(30분 · 방에도 없을 때) 지운다 — "지금 쓰는 계정" = 소켓이 붙었거나 방에 있음
   bindAccountActive((id) => socketByAccount.has(id) || Boolean(getRoomOfAccount(id)));
 
@@ -283,6 +285,7 @@ export function registerSocketHandlers(io: Server): void {
     registerFriendHandlers(socket);
     // ★★★ R118 — 혼자 하기(스위치 SOLO 가 꺼져 있으면 이벤트마다 거절)
     registerSoloHandlers(socket);
+    registerDrawSoloHandlers(socket);
 
     // ── 재접속: 이미 방에 소속되어 있으면 자동으로 다시 붙인다
     const existingRoom = getRoomOfAccount(accountId);
@@ -295,6 +298,8 @@ export function registerSocketHandlers(io: Server): void {
       // ★★★ R118 (docs/24 4-7) — 도는 솔로 판이 있으면 이 소켓(새 탭 · 다시 붙음)이 이어받는다(시계는 그대로 · solo.state)
       // ★★★ R128 D — 메모리에 없으면 DB 의 멈춘 판까지(서버를 다시 켠 뒤 · 다른 기기 — 화면이 이어 할지 묻는다)
       if (config.solo) void attachSoloOrPaused(socket, accountId).catch(() => undefined);
+      // ★★★ R181 — 솔로 그림왕도(판정 중에 끊겼으면 그 결과까지)
+      if (config.solo) void attachDrawSolo(socket, accountId).catch(() => undefined);
     }
 
     socket.on('disconnect', () => {
@@ -306,6 +311,7 @@ export function registerSocketHandlers(io: Server): void {
       }
       // ★★★ R118 — 솔로 판의 소켓이면 30초 시계(문제 시계는 그대로 간다)
       soloDisconnected(accountId, socket.id);
+      drawSoloDisconnected(accountId, socket.id);
       const room = getRoomOfAccount(accountId);
       if (!room) return;
       // 현재 소켓이 그 플레이어의 소켓일 때만 끊김으로 처리한다
@@ -416,7 +422,7 @@ function registerRoomHandlers(socket: Socket): void {
         return;
       }
       // ★★★ R118 (docs/24 4-1) — 솔로 중에는 방에 들어갈 수 없다(끝내고 가기)
-      if (soloRunning(session.accountId)) {
+      if (soloRunning(session.accountId) || drawSoloRunning(session.accountId)) {
         sayError(s, 'ALREADY_HAS_ROOM', SOLO_BUSY); // ★★★ R125 B2 — 옛 detail 'solo'(개발 말)가 알림 둘째 줄에 보였다
         return;
       }
@@ -494,7 +500,7 @@ function registerRoomHandlers(socket: Socket): void {
         sayError(s, 'ALREADY_HAS_ROOM', '다른 방에 참가한 상태입니다.');
         return;
       }
-      if (!already && soloRunning(session.accountId)) {
+      if (!already && (soloRunning(session.accountId) || drawSoloRunning(session.accountId))) {
         sayError(s, 'ALREADY_HAS_ROOM', SOLO_BUSY); // ★★★ R125 B2 — 옛 detail 'solo'(개발 말)가 알림 둘째 줄에 보였다
         return;
       }
@@ -1713,7 +1719,7 @@ function attachToRoom(
     return false;
   }
   // ★★★ R118 — 솔로 중에는 새로 들어가지 않는다(빠른 입장 · 친구 초대 등 모든 길 · 이미 그 방 사람의 다시 붙음은 통과)
-  if (reason === 'join' && soloRunning(session.accountId) && !getRoom(roomId)?.players.has(session.accountId)) {
+  if (reason === 'join' && (soloRunning(session.accountId) || drawSoloRunning(session.accountId)) && !getRoom(roomId)?.players.has(session.accountId)) {
     sayError(socket, 'ALREADY_HAS_ROOM', SOLO_BUSY); // ★★★ R125 B2
     return false;
   }

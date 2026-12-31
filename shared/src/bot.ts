@@ -177,11 +177,12 @@ export function botCost(s: BotPrice, use: { questions: number; order: boolean })
 // 넣기 거절 까닭(서버가 정하고 화면은 그대로 보인다)
 // ─────────────────────────────────────────────────────────────────────────────
 export type BotRefuse = 'not_host' | 'closed' | 'dev' | 'mode' | 'state' | 'full' | 'already';
+/** ★ R180 — 월 한도 · 크레딧 · 열쇠(찬종이 정한 글 · 진짜 까닭은 관리 페이지에) · R181 그림왕도 같은 글 */
+export const BOT_CLOSED_TEXT = '현재 개발중인 모드입니다';
 export const BOT_REFUSE_TEXT: Record<BotRefuse, string> = {
   not_host: '방장만 할 수 있어요.',
   closed: `지금은 ${BOT_NAME}을 부를 수 없어요.`,
-  // ★ R180 — 월 한도 · 크레딧 · 열쇠(찬종이 정한 글 · 진짜 까닭은 관리 페이지에)
-  dev: '현재 개발중인 모드입니다',
+  dev: BOT_CLOSED_TEXT,
   mode: `${BOT_NAME}은 캐치마인드 방에만 들어와요.`,
   state: '방에서 기다리는 동안에만 할 수 있어요.',
   full: '방이 가득 찼어요.',

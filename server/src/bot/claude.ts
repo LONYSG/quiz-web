@@ -36,7 +36,11 @@ export interface Answer {
   content: Anthropic.ContentBlock[];
   /** 넣은 것 전부(캐시 포함) */
   size: number;
+  /** ★ R181 — 이번 부름의 토큰과 달러(장부에 적은 것과 같다 · 끊겼으면 0) */
+  tokens: Tokens;
+  usd: number;
 }
+const CUT_OFF: Answer = { end: 'abort', content: [], size: 0, tokens: { input: 0, output: 0, write: 0, read: 0 }, usd: 0 };
 
 /** 끊긴 답의 냄 어림 — 한 글자 한 토큰 · 숨은 생각은 1초에 80토큰 가운데 큰 쪽 */
 const OUT_PER_SEC = 80;
@@ -105,9 +109,9 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
       const end = m.stop_reason === 'refusal' ? 'refusal' : m.stop_reason === 'max_tokens' ? 'cut' : 'done';
       // 잘린 마지막 줄은 JSON 이 덜 닫혀 저절로 버려진다
       if (buf.trim() && end !== 'refusal') q.onLine(buf.trim());
-      book(end === 'done' ? null : end, false);
+      const usd = book(end === 'done' ? null : end, false);
       healed();
-      return { end, content: m.content, size: use.input + use.write + use.read };
+      return { end, content: m.content, size: use.input + use.write + use.read, tokens: use, usd };
     } catch (err) {
       if (began) {
         if (!done) guess();
@@ -122,7 +126,7 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
         guess();
         book('abort', true);
       }
-      if (q.signal.aborted) return { end: 'abort', content: [], size: 0 };
+      if (q.signal.aborted) return CUT_OFF;
       const c = classify(err);
       logLine('bot', 'AI 를 부르지 못함', { kind: q.kind, why: c.tag, turn });
       if (c.shut) {
@@ -132,7 +136,7 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
       if (turn === 1 && c.again && !text) {
         await new Promise((r) => setTimeout(r, RETRY_MS));
         if (!q.signal.aborted) continue;
-        return { end: 'abort', content: [], size: 0 };
+        return CUT_OFF;
       }
       throw new Error(`AI ${c.tag}`);
     }
@@ -159,7 +163,7 @@ export class Convo {
   }
   ask(text: string, img: Buffer | null, onLine: (line: string) => void, signal: AbortSignal): Promise<Answer> {
     const run = async (): Promise<Answer> => {
-      if (signal.aborted) return { end: 'abort', content: [], size: 0 };
+      if (signal.aborted) return CUT_OFF;
       const user: Anthropic.MessageParam = {
         role: 'user',
         content: [...(img ? [{ type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: img.toString('base64') } }] : []), { type: 'text' as const, text }],

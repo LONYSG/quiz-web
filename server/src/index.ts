@@ -30,6 +30,9 @@ import { avatarRouter } from './http/avatarRoutes.js';
 import { meRouter, profileRouter } from './http/meRoutes.js';
 import { feedbackRouter } from './http/feedbackRoutes.js';
 import { soloRouter } from './http/soloRoutes.js';
+import { drawSoloRouter } from './http/drawSoloRoutes.js';
+import { drainDrawSolo, drawSoloActive } from './drawsolo/engine.js';
+import { reloadDrawSolo } from './drawsolo/settings.js';
 import { peopleRouter } from './http/peopleRoutes.js';
 import { gongbangRouter } from './gongbang/http.js';
 import { reportRouter } from './http/reportRoutes.js';
@@ -131,6 +134,7 @@ async function main(): Promise<void> {
     .then((n) => n && logLine('bot', '지난번에 못 한 값 정산', { games: n }))
     .catch((err) => logErr('[bot] ★ 남은 정산을 못 봄:', err));
   void reloadBotSettings().then(loadMoney);
+  void reloadDrawSolo();
   startChatDaily();
 
   const app = express();
@@ -157,7 +161,7 @@ async function main(): Promise<void> {
       uptimeMs: Date.now() - BOOTED_AT,
       dbActiveMs: getDbActiveMs(),
       rooms: roomCount(),
-      solo: soloActiveCount(), // ★★★ R168 — 도는 혼자 하기 판(멈춘 판 뺌) — 배포 막는 장치가 본다
+      solo: soloActiveCount() + drawSoloActive(), // ★ R181 솔로 그림왕도 셈 · ★★★ R168 — 도는 혼자 하기 판(멈춘 판 뺌) — 배포 막는 장치가 본다
       // ★ R060 — 검사 스크립트가 "이미 떠 있는 서버" 를 쓰기 전에 본다(실 서버면 쓰지 않는다)
       testServer: isTestServer(),
       devServer: isDevServer(), // ★ R078 — ops 메뉴 4 가 3001 을 본다
@@ -357,6 +361,7 @@ async function main(): Promise<void> {
   app.use('/api/gongbang', gongbangRouter);
   // ★★★ R118 — 혼자 하기 · 띠(스위치 SOLO · BELT 를 켰을 때만 — 꺼져 있으면 404)
   app.use('/api/solo', soloRouter);
+  app.use('/api/drawsolo', drawSoloRouter);
   // ★ R049 — 포인트샵 · 뽑기 (D-231)
   app.use('/api/shop', shopRouter);
   // ★ R052 — 퀴즈류 미니게임 그림 (DB bytea · 로그인만)
@@ -457,6 +462,12 @@ async function main(): Promise<void> {
       logErr('[shutdown] ★ 혼자 하기 저장 실패:', err);
       return null;
     });
+    // ★★★ R181 — 솔로 그림왕도(그리던 그림 · 남은 시간까지 저장)
+    const dd = await drainDrawSolo(SHUTDOWN_DRAIN_MS).catch((err) => {
+      logErr('[shutdown] ★ 솔로 그림왕 저장 실패:', err);
+      return null;
+    });
+    if (dd) console.log(`[shutdown] 솔로 그림왕 ${dd.held}판 멈춰 저장${dd.left > 0 ? ` · ★ 못 끝낸 쓰기 ${dd.left}` : ''}`);
     if (d) console.log(`[shutdown] 혼자 하기 ${d.held}판 멈춰 저장${d.left > 0 ? ` · ★ 못 끝낸 쓰기 ${d.left}` : ''}`);
     io.close();
     httpServer.close();

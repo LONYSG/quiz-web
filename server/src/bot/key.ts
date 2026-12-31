@@ -5,6 +5,7 @@
 //   검사 서버는 BOT_API_URL(이 PC 의 가짜 API 서버)로 돌릴 수 있다 — 그때는 열쇠 대신 가짜 글자를 보낸다.
 // =============================================================================
 import { isTestServer } from '../db/testGuard.js';
+import { makeJudge, setDrawJudge } from '../drawsolo/judge.js';
 import { logLine } from '../log.js';
 import { setBotBrain } from './brain.js';
 import { makeApi } from './claude.js';
@@ -21,7 +22,9 @@ export function useClaudeBrain(env: NodeJS.ProcessEnv = process.env): boolean {
     logLine('bot', '열쇠가 없어 도담을 부를 수 없음', { name: NAME });
     return false;
   }
-  setBotBrain(makeDodam(makeApi(fake ? 'fake-key' : key, fake)));
+  const api = makeApi(fake ? 'fake-key' : key, fake);
+  setBotBrain(makeDodam(api));
+  setDrawJudge(makeJudge(api)); // ★ R181 — 솔로 그림왕의 판정기도 같은 열쇠 · 같은 장부
   logLine('bot', fake ? '★ 가짜 API 서버' : '진짜 머리 켬');
   return true;
 }

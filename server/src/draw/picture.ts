@@ -4,10 +4,8 @@
 // =============================================================================
 
 import { Worker } from 'node:worker_threads';
-import { drawPng, fillSeeds, type RasterOp, type Warp } from './raster.js';
+import { paint, type PictureAsk, type RasterOp, type Warp } from './raster.js';
 import { logError } from '../log.js';
-
-export type PictureAsk = { what: 'png'; ops: readonly RasterOp[]; size: number; warp?: Warp } | { what: 'seeds'; ops: readonly RasterOp[]; outline: [number, number][] };
 
 const IDLE_MS = 60_000;
 const LIMIT_MS = 8_000;
@@ -48,7 +46,7 @@ function start(): Worker {
 }
 
 function ask(m: PictureAsk): Promise<unknown> {
-  if (inline) return Promise.resolve().then(() => (m.what === 'png' ? drawPng(m.ops, m.size, m.warp) : fillSeeds(m.ops, m.outline)));
+  if (inline) return Promise.resolve().then(() => paint(m));
   return new Promise((ok, no) => {
     const w = (worker ??= start());
     const id = (seq += 1);
@@ -66,3 +64,8 @@ function ask(m: PictureAsk): Promise<unknown> {
 export const drawPicture = async (ops: readonly RasterOp[], size: number, warp?: Warp): Promise<Buffer> => Buffer.from((await ask({ what: 'png', ops, size, warp })) as Uint8Array);
 /** 닫힌 모양을 칠할 자리(없으면 칠하지 않는다) */
 export const paintSeeds = async (ops: readonly RasterOp[], outline: [number, number][]): Promise<[number, number][]> => (await ask({ what: 'seeds', ops, outline })) as [number, number][];
+/** ★ R181 — 사진과 "아무것도 안 그렸나"(흰 바탕에 흰 선뿐이어도 빈 그림) */
+export const sheetPicture = async (ops: readonly RasterOp[], size: number): Promise<{ png: Buffer; blank: boolean }> => {
+  const r = (await ask({ what: 'sheet', ops, size })) as { png: Uint8Array; blank: boolean };
+  return { png: Buffer.from(r.png), blank: r.blank };
+};

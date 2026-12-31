@@ -12,6 +12,7 @@
 import type { Socket } from 'socket.io';
 import { SOLO, isSoloItemKind, soloItemCounts, type SoloItemCounts, type SoloItemKind } from '@quiz/shared';
 import { config } from '../config.js';
+import { drawSoloRunning } from '../drawsolo/engine.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import { on, parseObject, sayError, sendError, type SocketData } from '../socket/guard.js';
 import { attachSoloOrPaused, isPauseWhy, soloAnswer, soloAway, soloGiveup, soloItem, soloNext, soloPause, soloQuit, soloResume, startSolo } from './engine.js';
@@ -40,6 +41,7 @@ export function registerSoloHandlers(socket: Socket): void {
       const m = '방에서 나온 뒤 혼자 하기를 할 수 있어요.';
       return sayError(s, 'ALREADY_HAS_ROOM', m);
     }
+    if (drawSoloRunning(session.accountId)) return sayError(s, 'INVALID_STATE', '그림왕을 끝낸 뒤 할 수 있어요.');
     const fail = await startSolo(s, session.accountId, (s.data as SocketData).site ?? null, payload.items, arrivedAt, payload.royal);
     // ★ R123 — 사람 말이 제목(오류 코드는 화면에 안 보인다)
     if (fail?.code === 'GUEST') sendError(s, 'GUEST', 'item', fail.message);

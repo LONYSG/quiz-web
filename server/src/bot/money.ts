@@ -84,9 +84,14 @@ export async function learnPrice(): Promise<void> {
 
 const freshCycle = (now = Date.now()): boolean => spent !== null && cycle === botCycleStart(botSettings().cycleDay, now);
 
+/** ★ R181 — 방이 아닌 곳(솔로 그림왕)이 곧 쓸 몫 — 판을 직접 세는 함수를 걸어 둔다 */
+let elsewhere: () => number = () => 0;
+export function onPromised(fn: () => number): void {
+  elsewhere = fn;
+}
 /** 도는 게임(카운트다운 포함)들이 앞으로 더 쓸 몫 — 방을 직접 세므로 풀어 줄 일이 없다 */
 function promised(except?: Room): number {
-  let sum = 0;
+  let sum = elsewhere();
   for (const r of allRooms()) {
     if (r === except || !r.bot || r.state === 'LOBBY' || r.state === 'GAME_RESULT') continue;
     const run = r.game?.draw;
@@ -98,23 +103,27 @@ function promised(except?: Room): number {
 
 /** 새 게임을 막는 까닭(null = 열 수 있다) — questions = 그 게임의 문제 수 */
 export function botShut(questions: number, except?: Room, now = Date.now()): ShutWhy | 'wait' | null {
+  return shutFor(perQuestion * questions, except, now);
+}
+/** ★ R181 — 이만큼(달러) 더 쓸 새 일을 막는 까닭 */
+export function shutFor(usd: number, except?: Room, now = Date.now()): ShutWhy | 'wait' | null {
   if (shut && shut.why !== 'cap' && now - shut.at < HEAL_MS) return shut.why;
   if (!freshCycle(now)) {
     void loadMoney();
     return 'wait';
   }
-  if (spent! + promised(except) + perQuestion * questions > botSettings().monthlyUsd) {
+  if (spent! + promised(except) + usd > botSettings().monthlyUsd) {
     note('cap', now);
     return 'cap';
   }
   if (shut?.why === 'cap') retryMoney(); // 달이 바뀌었거나 한도를 올렸다
   return null;
 }
-/** 도는 게임도 더 부르지 않는다 */
-export function spentOut(now = Date.now()): ShutWhy | null {
+/** 도는 게임도 더 부르지 않는다 · ★ R181 next = 곧 쓸 값(그만큼도 안 남았으면 막는다) */
+export function spentOut(now = Date.now(), next = 0): ShutWhy | null {
   if (shut && shut.why !== 'cap' && now - shut.at < HEAL_MS) return shut.why;
   if (spent !== null && !freshCycle(now)) void loadMoney();
-  if (spent !== null && freshCycle(now) && spent >= botSettings().monthlyUsd) {
+  if (spent !== null && freshCycle(now) && (next > 0 ? spent + next > botSettings().monthlyUsd : spent >= botSettings().monthlyUsd)) {
     note('cap', now);
     return 'cap';
   }

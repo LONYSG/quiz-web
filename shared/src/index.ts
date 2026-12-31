@@ -104,3 +104,5 @@ export { TRIM, NO_TRIM, type TrimFlags } from './trim.js';
 export * from './guestName.js';
 // ★★★ R178 — 봇 자리(도담)
 export * from './bot.js';
+// ★★★ R181 — 솔로 그림왕
+export * from './drawSolo.js';
