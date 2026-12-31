@@ -392,7 +392,7 @@ describe('★ R186 — 몰아 말하지 않는다', () => {
     expect(sent.filter((b) => kindOf(b) === '듣기' && /\[결과: /.test(lastOf(b)))).toHaveLength(1);
     expect(talks().filter((b) => kindOf(b) === '결과')).toHaveLength(0);
   });
-  it('찍은 사람이 라이어가 아니었으면 그 까닭으로 부른다 — 머리가 none 이면 조용하다', async () => {
+  it('죽이자고 한 사람이 라이어가 아니었으면 그 까닭으로 부른다 — 머리가 none 이면 조용하다', async () => {
     answer = (k, last) => (k === '듣기' ? { lines: [{ me: [], all: [] }, { heart: '', itch: 0 }], ms: 400 } : k === '최종' ? { lines: [{ t: 'kill', yes: true }] } : k === '결과' ? { lines: [{ t: 'none' }] } : usual()(k, last));
     const r = begin({ liar: 'p0' });
     await people(r, { vote: 'p1' });

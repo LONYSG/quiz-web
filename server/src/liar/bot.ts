@@ -492,13 +492,12 @@ export class LiarBot implements PlayingBot {
     const s = k.says.at(-1);
     if (v.phase === 'spotlight' && s) this.ear!.note({ who: '', x: `${k.seats[s.no - 1]?.name}의 설명: "${s.text}"` });
   }
-  /** ★ R186 — 결과가 도담이 믿던 것(마지막으로 낸 표)을 뒤집었나 */
+  /** ★ R186 — 결과가 도담이 믿던 것(변론까지 듣고 죽이자 · 살리자로 정한 것)을 뒤집었나. 지목 표가 빗나간 것은 흔한 일이라 까닭으로 치지 않는다(귀가 정한다) */
   private flipped(v: LiarView): string | null {
     if (!v.liar) return null;
     if (v.liar === BOT_ID) return v.mode === 'fool' ? '너는 네가 라이어인 줄 몰랐는데, 라이어는 너였다' : null;
-    const m = this.mem?.mine.filter((x) => x.act === 'vote' || x.act === 'final').at(-1), liar = this.name(v.liar);
-    if (m?.act === 'vote') return m.name !== liar ? `네가 라이어로 보고 찍은 ${m.name}은(는) 라이어가 아니었다. 라이어는 ${liar}` : null;
-    if (m?.act !== 'final' || !v.accused || m.yes === (v.accused === v.liar)) return null;
+    const m = this.mem?.mine.filter((x) => x.act === 'final').at(-1), liar = this.name(v.liar);
+    if (!m || !v.accused || m.yes === (v.accused === v.liar)) return null;
     return m.yes ? `네가 죽이자고 한 ${this.name(v.accused)}은(는) 라이어가 아니었다. 라이어는 ${liar}` : `네가 살리자고 한 ${this.name(v.accused)}이(가) 라이어였다`;
   }
   private mySay = false;

@@ -19,5 +19,14 @@ for (const { name, rec, T } of jobs) {
   }
   const G = groups(says), ms = rep.map((r) => r.ms / 1000);
   console.log(`${name}: 도담의 말 ${says.length}줄 · 10초 안 네 줄부터의 묶음 ${G.length}개(${G.map((g) => g.length).join(' · ') || '-'}줄) · 그 안에서 온 말의 답이 아닌 줄 ${G.flat().filter((s) => !s.reply).length} · 지나간 말에 답한 줄 모두 ${says.filter((s) => s.old).length} · 온 말의 답까지 가운데 ${mid(ms).toFixed(1)} 가장 긴 ${Math.max(0, ...ms).toFixed(1)}초(${ms.length}건, 6초 안 ${ms.filter((x) => x <= 6.05).length}) · 부르기 ${T.filter((t) => t.what === 'call').length} 거둠 ${T.filter((t) => t.what === 'drop').length}`);
+  if (dir !== 'draw') {
+    // 온 물음(대본에서 도담에게 한 말) → 그 사람에게 간 답: 부르기가 이은 것 · 없으면 그 뒤 12초 안에 그 사람 이름으로 간 첫 말
+    const asks = rec.filter((r) => r.kind === '대본' && (r.to === true || /맞춘 거 아냐/.test(r.x))).map((a) => { const r = rep.find((t) => t.x.includes(a.x) && t.at >= a.at - 200 && t.at - a.at < 30_000), s = said.find((t) => t.to?.split(',').map((x) => x.trim()).includes(a.who) && t.at > a.at && t.at - a.at < 12_000), at = Math.min(r?.at ?? Infinity, s?.at ?? Infinity); return { ...a, sec: (at - a.at) / 1000 }; });
+    const named = asks.filter((a) => a.x.includes('도담') && !/미안|네가$/.test(a.x)), show = (l) => `${l.filter((a) => a.sec <= 6.05).length}/${l.length} 6초 안 · 가운데 ${mid(l.map((a) => a.sec)).toFixed(1)} · 가장 긴 ${Math.max(...l.map((a) => a.sec)).toFixed(1)}`;
+    console.log(`   온 말 모두 ${show(asks)} | 이름 부른 물음 ${show(named)} | 맞춘 거 아냐 ${asks.filter((a) => /맞춘/.test(a.x)).map((a) => a.sec.toFixed(1))}초 | 6초 넘음: ${asks.filter((a) => a.sec > 6.05).map((a) => `${a.sec.toFixed(1)} ${a.x}`).join(' / ')}`);
+    const rev = Object.groupBy(chat.filter((r) => r.who === '도담' && r.phase === 'reveal'), (r) => r.round);
+    console.log(`   결과 뒤 도담의 말(문제별): ${[1, 2, 3, 4].map((n) => `${n}) ${(rev[n] ?? []).map((r) => r.x).join(' ⏎ ') || '없음'}`).join(' | ')}`);
+    console.log(`   필수 행동 ${JSON.stringify(T.filter((t) => t.what === 'done').reduce((o, t) => ({ ...o, [t.why.slice(5)]: (o[t.why.slice(5)] ?? 0) + 1 }), {}))} 변론 ${new Set(rec.filter((r) => r.who === '도담' && r.kind === '변론').map((r) => `${r.round}-${r.bout}`)).size} · 거둔 딴 얘기 ${T.filter((t) => t.what === 'skip').length} · 먼저 답한 물음 ${T.filter((t) => t.what === 'addressed').length}`);
+  }
   if (process.env.SHOW) for (const g of G) console.log(g.map((s) => `    ${s.t ?? ''} ${s.reply ? '답' : '  '}${s.old ? '★지난' : ''} ${s.x}`).join('\n'), '\n');
 }

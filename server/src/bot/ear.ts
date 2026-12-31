@@ -252,6 +252,10 @@ export class Ear {
     for (const g of this.groups) if (nameOf(g.who) === name) this.settle(g, seen);
     return this.mail.length < before;
   }
+  /** ★ R186 — 인사가 나갔다: 그때까지 온 반기는 말(놀자는 말)은 인사로 받은 것이다 */
+  greeted(seen: number): void {
+    this.plays = this.plays.filter((p) => (this.saidAt.get(p.l) ?? 0) > seen);
+  }
   private settle(g: Said, seen: number): void {
     this.met.set(g, Math.max(seen, this.met.get(g) ?? 0));
     const done = (l: BotLine): boolean => this.group.get(l) === g && (this.saidAt.get(l) ?? Infinity) <= seen;

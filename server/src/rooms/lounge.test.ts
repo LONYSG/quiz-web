@@ -140,3 +140,29 @@ it('막히거나 잇달아 실패하면 쉰다 — 방은 그대로', async () =
   await go(50_000);
   expect(looks.length).toBeGreaterThan(1);
 });
+it('★ R186 — 인사를 쓰는 사이 반기면 그 말까지 보고 한 번만 인사한다', async () => {
+  say = (l) => (l.kind === 'lounge.greet' ? [{ t: 'chat', x: l.call.mail.length ? '나 왔다ㅋㅋ 반갑' : '나 왔다', ...(l.call.mail.length ? { to: '사람1' } : {}) }] : [{ t: 'chat', to: '사람1', x: '또 인사' }]);
+  seat();
+  await go(900);
+  talk(1, '오 도담 왔네');
+  await go(12_000);
+  expect(chat).toEqual(['사람1: 오 도담 왔네', '도담: 나 왔다ㅋㅋ 반갑']);
+  expect([looks.map((l) => l.kind), undone]).toEqual([['lounge.greet', 'lounge.greet'], 1]);
+});
+it('★ R186 — 방에 던진 말에 끼려던 말: 그사이 친구가 받았으면 거두고 다시 본다', async () => {
+  seat();
+  await go(4_000);
+  me = () => [];
+  const mind = r.lounge.ear;
+  talk(0, '이 방 이름 누가 지음');
+  await go(200);
+  mind.heart = '궁금해서';
+  say = (l) => (l.call.heart ? [{ t: 'chat', x: '내가 지었나' }] : [{ t: 'none' }]);
+  await go(600);
+  talk(1, '내가');
+  await go(1_500);
+  expect(undone).toBe(1);
+  say = () => [{ t: 'none' }];
+  await go(6_000);
+  expect(chat.filter((x) => x.startsWith('도담'))).toEqual(['도담: 나 왔다']);
+});

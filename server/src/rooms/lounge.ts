@@ -215,6 +215,7 @@ export class Lounge {
     ear.tick(now, { word: null, drawer: '', scene: `[${this.scene()}]`, answering: this.work && !this.work.none ? this.unanswered(this.work) : [] });
     if (!this.step(now) || now < this.nextAt) return;
     if (!this.greeted) {
+      if (this.relook && ear.unheard !== null && now - ear.unheard < LOUNGE.HOLD_MS) return;
       this.greeted = true;
       return this.start('lounge.greet', { ...NO_CALL, mail: ear.takeMail() }, now);
     }
@@ -236,6 +237,13 @@ export class Lounge {
     }
     if (!w.ended && !w.did.length && !w.out.length && now - w.t0 >= LOUNGE.STALL_MS && ear.stalled(w.call.mail)) {
       this.withdraw(w);
+      return true;
+    }
+    // ★ R186 — 인사를 쓰는 사이 누가 말했다(대개 반기는 말) → 그 말까지 보고 한 번에 인사한다(한 번만)
+    if (w.kind === 'lounge.greet' && !w.second && !w.did.length && w.out.length && ear.movedOn(w.t0)) {
+      this.withdraw(w);
+      this.greeted = false;
+      this.relook = true;
       return true;
     }
     while (w.out.length && w.out[0]!.at <= now) {
@@ -301,6 +309,7 @@ export class Lounge {
     if (this.ear) this.ear.spokeAt = now;
     w.did.push(`너는 방금 이렇게 말했다: ${x}`);
     trace(this.room.id, 'said', { why: w.kind, ms: now - w.t0, to: a.to });
+    if (w.kind === 'lounge.greet') this.ear?.greeted(w.t0);
     const all = answeredAll(a.to, w.call.mail, safeName);
     if (!all.length && typeof a.to === 'string' && ![...w.call.room, ...w.call.play].some((l) => safeName(l.who) === safeName(a.to as string))) this.ear?.addressed(safeName(a.to), w.t0, safeName);
     for (const who of all) {
