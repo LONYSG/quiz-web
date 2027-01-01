@@ -1,0 +1,2713 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "j-022-01",
+ "cards": [
+  {
+   "id": 10046,
+   "rev": "r4",
+   "blind1": "OTP(일회용 비밀번호)",
+   "blind2": "OTP(일회용 비밀번호)",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "한 번만 쓰는 접속용 비밀번호",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%ED%9A%8C%EC%9A%A9_%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8&action=raw",
+      "quote": "한 번 생성되면 그 인증값이 임시적으로 한 번에 한해서만 유효한 OTP 방식"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%ED%9A%8C%EC%9A%A9_%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8&action=raw",
+      "quote": "한 번 생성되면 그 인증값이 임시적으로 한 번에 한해서만 유효한 OTP 방식"
+     },
+     {
+      "at": "hint",
+      "text": "숫자 6~8자리를 추가로 입력",
+      "v": "unverified",
+      "gist": "연 문서에서 자릿수를 못 봄"
+     },
+     {
+      "at": "exp",
+      "text": "2011년 RSA SecurID 침해",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=RSA_Security&action=raw",
+      "quote": "In March 2011, RSA [[#SecurID security breach|suffered a security breach]] and its most valuable secrets were leaked"
+     },
+     {
+      "at": "exp",
+      "text": "비밀번호를 만드는 계산식 등이 유출",
+      "v": "unverified",
+      "gist": "영문 문서는 seed 자료 도난 정황을 말함. 계산식 유출 대목은 못 봄"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "인증용 비밀번호",
+    "rival": "보안 카드 번호",
+    "block": "한 번만 사용할 수 있게 만든"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "은행 이체나 게임 로그인 때 OTP 번호를 직접 입력한다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 로그인 추가 인증을 할 때 번호가 매번 바뀌는 까닭을 설명할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "고정된 접속 정보를 입력한 뒤 숫자 6~8자리 → 은행 앱에서 추가로 치는 OTP 번호 → 일회용 비밀번호"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "OTP",
+      "v": "keep"
+     },
+     {
+      "t": "동적 암호",
+      "v": "keep"
+     },
+     {
+      "t": "일회용 인증번호",
+      "v": "keep"
+     },
+     {
+      "t": "일회용 암호",
+      "v": "doubt",
+      "rule": "A8",
+      "why": "문서 첫머리에서 '일회용 암호'는 원타임 패드(암호화 기술)로 넘어가 다른 대상을 뜻하기도 함"
+     },
+     {
+      "t": "일회용 패스워드",
+      "v": "keep"
+     },
+     {
+      "t": "오티피",
+      "v": "keep"
+     },
+     {
+      "t": "1회용 비밀번호",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "숫자로 적는 흔한 꼴"
+     },
+     {
+      "t": "원타임 패스워드",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "one-time password 의 소리 옮김"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 1567,
+   "rev": "r4",
+   "blind1": "쿼티",
+   "blind2": "쿼티",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "영문 자판 왼쪽 위 여섯 글자가 배열 이름",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=QWERTY_%EC%9E%90%ED%8C%90&action=raw",
+      "quote": "자판의 왼쪽 상단의 여섯 글자를 따서 이름 붙여졌다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=QWERTY_%EC%9E%90%ED%8C%90&action=raw",
+      "quote": "자판의 왼쪽 상단의 여섯 글자를 따서 이름 붙여졌다."
+     },
+     {
+      "at": "hint",
+      "text": "ㅂㅈㄷㄱㅅㅛ 자리가 영문 q·w·e·r·t·y",
+      "v": "unverified",
+      "gist": "두벌식과 QWERTY 가 자판을 같이 쓴다는 것까지만 보였고 글쇠 대응표는 글로 못 봄"
+     },
+     {
+      "at": "exp",
+      "text": "활자 엉킴 설은 의심받는다",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=QWERTY_%EC%9E%90%ED%8C%90&action=raw",
+      "quote": "신뢰성을 의심받고 있다"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "자판 배열",
+    "rival": "드보락",
+    "block": "왼쪽 여섯 글자가 배열 이름"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "b",
+    "reachWhy": "컴퓨터 자판과 휴대전화 입력 설정 화면에서 배열 이름으로 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "leak",
+    "why": "'ㅂㅈㄷㄱㅅㅛ'를 같은 자리의 영문으로 치면 답의 글자가 그대로 찍힌다고 알려 줌"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "fix",
+    "spots": [
+     {
+      "at": "explain",
+      "text": "지어냈거나 틀렸을 수도 있는 설명입니다",
+      "why": "번역 투. '사실인지는 분명하지 않습니다'처럼 다시 세울 자리"
+     }
+    ]
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "QWERTY",
+      "v": "keep"
+     },
+     {
+      "t": "쿼티 자판",
+      "v": "keep"
+     },
+     {
+      "t": "QWERTY 자판",
+      "v": "keep"
+     },
+     {
+      "t": "쿼티 배열",
+      "v": "keep"
+     },
+     {
+      "t": "QWERTY 배열",
+      "v": "keep"
+     },
+     {
+      "t": "쿼티 키보드",
+      "v": "keep"
+     },
+     {
+      "t": "QWERTY 키보드",
+      "v": "candidate",
+      "rule": "A2",
+      "why": "대표 표기와 인정 답 꼬리말을 섞은 꼴"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     6272
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 13605,
+   "rev": "r4",
+   "blind1": "ASMR",
+   "blind2": "ASMR",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "속삭임 같은 소리에 느끼는 전율·안정감",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EC%9C%A8_%EA%B0%90%EA%B0%81_%EC%BE%8C%EB%9D%BD_%EB%B0%98%EC%9D%91&action=raw",
+      "quote": "가장 보편적인 트리거로 속삭이는 소리를 들 수 있다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EC%9C%A8_%EA%B0%90%EA%B0%81_%EC%BE%8C%EB%9D%BD_%EB%B0%98%EC%9D%91&action=raw",
+      "quote": "가장 보편적인 트리거로 속삭이는 소리를 들 수 있다."
+     },
+     {
+      "at": "hint",
+      "text": "연필 사각·구기는 소리 콘텐츠",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EC%9C%A8_%EA%B0%90%EA%B0%81_%EC%BE%8C%EB%9D%BD_%EB%B0%98%EC%9D%91&action=raw",
+      "quote": "연필 사각거리는 소리 등의 환경소음을 통해서 ASMR을 느끼기도"
+     },
+     {
+      "at": "exp",
+      "text": "사람마다 자극이 다름",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EC%9C%A8_%EA%B0%90%EA%B0%81_%EC%BE%8C%EB%9D%BD_%EB%B0%98%EC%9D%91&action=raw",
+      "quote": "사람들마다 선호하는 자극이 다르므로"
+     },
+     {
+      "at": "exp",
+      "text": "두피에서 시작해 목덜미와 등 위쪽으로",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=ASMR&action=raw",
+      "quote": "usually begins on the [[scalp]] and moves down the back of the neck and upper"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "영어 약자",
+    "rival": "ASMR 말고는 없음. 프리송(frisson)은 약자가 아니다",
+    "block": "속삭임 같은 소리를 듣고"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑦",
+    "areaSub": "감정·인지",
+    "reach": "a",
+    "reachWhy": "유튜브 영상 제목과 광고에서 ASMR이라는 말을 자주 본다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "마이크 가까이서 연필로 사각사각 → 유튜브의 소리 영상 장르 → ASMR"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "자율 감각 쾌락 반응",
+      "v": "keep"
+     },
+     {
+      "t": "에이에스엠알",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 13922,
+   "rev": "r4",
+   "blind1": "브라운관",
+   "blind2": "브라운관",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "전자총의 전자빔으로 화면에 영상을 그리는 부품",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4%EA%B4%80&action=raw",
+      "quote": "하나 이상의 [[전자총]]을 포함하는 [[진공관]]"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4%EA%B4%80&action=raw",
+      "quote": "하나 이상의 [[전자총]]을 포함하는 [[진공관]]"
+     },
+     {
+      "at": "hint",
+      "text": "모니터 무게의 대부분",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4%EA%B4%80&action=raw",
+      "quote": "이 관이 음극선관 TV와 컴퓨터 모니터 무게의 대부분을 차지한다."
+     },
+     {
+      "at": "exp",
+      "text": "1897년 브라운의 초기 장치를 브라운관이라 부름",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%9D%BC%EC%9A%B4%EA%B4%80&action=raw",
+      "quote": "음극선관의 초기 버전은 1897년 독일의 물리학자"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "표시 부품",
+    "rival": "전자총",
+    "block": "전자총으로 전자빔을 쏴 화면에 영상을 그리던 부품"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "a",
+    "reachWhy": "옛날 TV를 이야기할 때 브라운관 TV라고 흔히 부른다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "뒤가 불룩한 옛날 컴퓨터 모니터 → 뒤통수를 차지한 커다란 유리관 → 브라운관"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "음극선관",
+      "v": "keep"
+     },
+     {
+      "t": "CRT",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     2298,
+     12357
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 1563,
+   "rev": "r4",
+   "blind1": "반도체",
+   "blind2": "반도체",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "도체와 절연체 사이, 불순물로 전도성 조절",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%98%EB%8F%84%EC%B2%B4&action=raw",
+      "quote": "반도체의 전도성은 [[결정 구조]]에 불순물을 추가하는"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%98%EB%8F%84%EC%B2%B4&action=raw",
+      "quote": "반도체의 전도성은 [[결정 구조]]에 불순물을 추가하는"
+     },
+     {
+      "at": "hint",
+      "text": "삼성전자·SK하이닉스 메모리 칩의 바탕 물질",
+      "v": "unverified",
+      "gist": "메모리 칩과 규소의 관계만 훑었고 두 회사 대목은 안 봄"
+     },
+     {
+      "at": "exp",
+      "text": "비소화 갈륨의 쓰임과 두 번째로 흔함",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%98%EB%8F%84%EC%B2%B4&action=raw",
+      "quote": "규소 다음으로 비소화 갈륨은 두 번째로 흔한 반도체이며 [[반도체 레이저]], [[태양 전지]]"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "물질의 갈래",
+    "rival": "준금속",
+    "block": "도체와 절연체 사이의 전도도"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "a",
+    "reachWhy": "반도체 수출 뉴스와 회사 광고에서 늘 듣는다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 경제 뉴스를 볼 때 칩이 왜 전기를 조절할 수 있는지 설명할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "삼성전자와 SK하이닉스가 만드는 메모리 칩 → 반도체 공장 → 반도체"
+   },
+   "explain": {
+    "v": "fix",
+    "flaws": [
+     "E3"
+    ],
+    "why": "해설 두 문장이 모두 비소화 갈륨 이야기라 반도체가 무엇인지 보태는 것이 적음"
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "세미컨덕터",
+      "v": "keep"
+     },
+     {
+      "t": "세미콘덕터",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "semiconductor 의 다른 소리 옮김"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     376,
+     6587
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 1562,
+   "rev": "r4",
+   "blind1": "무어의 법칙",
+   "blind2": "무어의 법칙",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "트랜지스터 수가 2년마다 두 배라는 관찰",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%96%B4%EC%9D%98_%EB%B2%95%EC%B9%99&action=raw",
+      "quote": "[[트랜지스터 수]]가 약 2년마다 두 배로 증가한다는 관찰이다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%96%B4%EC%9D%98_%EB%B2%95%EC%B9%99&action=raw",
+      "quote": "[[트랜지스터 수]]가 약 2년마다 두 배로 증가한다는 관찰이다."
+     },
+     {
+      "at": "hint",
+      "text": "물리 법칙이 아닌 경험적 예측",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%96%B4%EC%9D%98_%EB%B2%95%EC%B9%99&action=raw",
+      "quote": "[[물리학 법칙]]이라기보다는 [[경험적 관계]]이다."
+     },
+     {
+      "at": "exp",
+      "text": "1965년 매년 두 배 예측",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%96%B4%EC%9D%98_%EB%B2%95%EC%B9%99&action=raw",
+      "quote": "1965년에 집적 회로의 구성 요소 수가 매년 두 배로"
+     },
+     {
+      "at": "exp",
+      "text": "1975년 2년마다로 수정",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%96%B4%EC%9D%98_%EB%B2%95%EC%B9%99&action=raw",
+      "quote": "1975년, 그는 다음 10년을 내다보며 예측을 2년마다 두 배로 증가하는 것으로 수정"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "경험 법칙",
+    "rival": "황의 법칙",
+    "block": "트랜지스터 수가 약 2년마다 두 배"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "b",
+    "reachWhy": "반도체 기사와 교양 과학책에서 되풀이해 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 기기 성능이 해마다 좋아진다는 뉴스를 볼 때 그 흐름을 설명할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "질문의 '경험적 관찰'을 '물리 규칙이 아닌 예측'으로 다시 말함"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "무어 법칙",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     2293
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 9147,
+   "rev": "r4",
+   "blind1": "싸이월드",
+   "blind2": "싸이월드",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "미니홈피로 교류하던 서비스",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%9B%94%EB%93%9C&action=raw",
+      "quote": "개인의 일상이나 사진, 음악 등을 미니홈피 서비스를 통해"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%9B%94%EB%93%9C&action=raw",
+      "quote": "개인의 일상이나 사진, 음악 등을 미니홈피 서비스를 통해"
+     },
+     {
+      "at": "hint",
+      "text": "도토리로 아이템 구입",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%9B%94%EB%93%9C&action=raw",
+      "quote": "이 미니홈피를 꾸미려면 사이버 머니인 [[도토리]]를 이용해 아이템을 구입해야 한다."
+     },
+     {
+      "at": "exp",
+      "text": "2001년 여름 자금 고갈",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%9B%94%EB%93%9C&action=raw",
+      "quote": "창업 이후 3년 동안 큰 성장을 하지 못하던 싸이월드는 현금이 거의 고갈된 2001년 여름"
+     },
+     {
+      "at": "exp",
+      "text": "마지막 프로젝트에서 미니미·미니룸",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%9B%94%EB%93%9C&action=raw",
+      "quote": "미니홈피, 미니미, 미니룸, 도토리와 같은"
+     },
+     {
+      "at": "exp",
+      "text": "2004년 천만 가입자",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4%EC%9B%94%EB%93%9C&action=raw",
+      "quote": "2004년 한 해만에 1000만 가입자를 달성"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "소셜 네트워크 서비스",
+    "rival": "버디버디",
+    "block": "미니홈피를 열어"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑬",
+    "areaSub": "예능",
+    "reach": "a",
+    "reachWhy": "2000년대 추억 이야기와 방송에서 싸이월드와 도토리가 자주 나온다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "가상 화폐인 ‘도토리’ → 도토리로 사던 미니홈피 배경음악 → 싸이월드"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Cyworld",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "로마자 서비스 이름이 그대로 통함"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 10044,
+   "rev": "r4",
+   "blind1": "샌드박스",
+   "blind2": "샌드박스",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "프로그램을 격리해 실행하는 보안 방식",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4_(%EC%BB%B4%ED%93%A8%ED%84%B0_%EB%B3%B4%EC%95%88)&action=raw",
+      "quote": "실행 중인 프로그램을 분리하여 시스템 실패나 소프트웨어"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4_(%EC%BB%B4%ED%93%A8%ED%84%B0_%EB%B3%B4%EC%95%88)&action=raw",
+      "quote": "실행 중인 프로그램을 분리하여 시스템 실패나 소프트웨어"
+     },
+     {
+      "at": "hint",
+      "text": "바깥 연결을 막거나 제한",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sandbox_(computer_security)&action=raw",
+      "quote": "Network access, the ability to inspect the host system, or read from input devices are usually disallowed or heavily restricted."
+     },
+     {
+      "at": "exp",
+      "text": "아이들이 노는 모래 상자",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sandpit&action=raw",
+      "quote": "filled with soft (beach) [[sand]] in which [[children]] can play."
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "보안 방식",
+    "rival": "가상 머신",
+    "block": "격리된 영역에 가두어 실행"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "보안 기사와 앱 권한 설명, 게임의 샌드박스라는 말에서 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 앱이 다른 앱의 자료를 못 건드리는 까닭을 설명할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "바깥과 끊는다는 말은 질문의 '격리된 영역에 가두어'를 다시 말한 것"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "샌드박싱",
+      "v": "keep"
+     },
+     {
+      "t": "모래상자",
+      "v": "keep"
+     },
+     {
+      "t": "sandbox",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "컴퓨터 말로 로마자가 그대로 쓰임"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 11382,
+   "rev": "r4",
+   "blind1": "천공카드",
+   "blind2": "천공카드",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "직사각형 구멍을 뚫은 초기 저장 매체",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EA%B3%B5_%EC%B9%B4%EB%93%9C&action=raw",
+      "quote": "직사각형 모양의 구멍을 뚫어 사용하는 [[종이]] 카드로서 초기의 저장매체이다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EA%B3%B5_%EC%B9%B4%EB%93%9C&action=raw",
+      "quote": "직사각형 모양의 구멍을 뚫어 사용하는 [[종이]] 카드로서 초기의 저장매체이다."
+     },
+     {
+      "at": "hint",
+      "text": "80자리 12자리",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EA%B3%B5_%EC%B9%B4%EB%93%9C&action=raw",
+      "quote": "천공 위치는 가로 80자리, 세로 12자리가 있다."
+     },
+     {
+      "at": "exp",
+      "text": "종이말이와 직기, 1801년 자카르",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EA%B3%B5_%EC%B9%B4%EB%93%9C&action=raw",
+      "quote": "프랑스에서 [[직기]]를 제어하는 데 이용하였다. 이 기술은 1801년에"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "저장 매체",
+    "rival": "천공 테이프",
+    "block": "직사각형 구멍"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑨",
+    "areaSub": "생활·문화사",
+    "reach": "b",
+    "reachWhy": "컴퓨터 역사 사진과 교과서에서 구멍 뚫린 카드로 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "80자리·12자리 규격 수치는 답을 모르는 사람을 카드로 이어 주지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "펀치 카드",
+      "v": "keep"
+     },
+     {
+      "t": "펀칭 카드",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "punched card 를 소리 옮긴 다른 꼴"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 13600,
+   "rev": "r4",
+   "blind1": "스캐너",
+   "blind2": "스캐너",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "그림·사진을 읽어 입력하는 장치",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EC%BA%90%EB%84%88&action=raw",
+      "quote": "그림이나 사진을 읽는 컴퓨터 입력 장치"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EC%BA%90%EB%84%88&action=raw",
+      "quote": "그림이나 사진을 읽는 컴퓨터 입력 장치"
+     },
+     {
+      "at": "hint",
+      "text": "유리판 위에 놓고 씀",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EB%AF%B8%EC%A7%80_%EC%8A%A4%EC%BA%90%EB%84%88&action=raw",
+      "quote": "스캔할 물체가 정지 상태로 놓이는 유리판"
+     },
+     {
+      "at": "exp",
+      "text": "1957년 드럼 방식 첫 스캐너",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EB%AF%B8%EC%A7%80_%EC%8A%A4%EC%BA%90%EB%84%88&action=raw",
+      "quote": "이미지를 디지털 방식으로 컴퓨터에 저장한 최초의 스캐너는 1957년"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "입력 장치",
+    "rival": "디지털카메라",
+    "block": "빛으로 읽어 디지털 파일로 바꾸는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "생활 도구",
+    "reach": "a",
+    "reachWhy": "사무실과 학교에서 서류를 스캔할 때 직접 쓴다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "뚜껑을 열고 유리판 위에 문서를 뒤집어 → 사무실 복합기에서 서류 읽기 → 스캐너"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "이미지 스캐너",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 13601,
+   "rev": "r4",
+   "blind1": "슈퍼컴퓨터",
+   "blind2": "슈퍼컴퓨터",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "일반 컴퓨터보다 훨씬 빠른 대규모 계산 장비",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%BB%B4%ED%93%A8%ED%84%B0&action=raw",
+      "quote": "최상급 수준의 처리 능력(특히 연산 속도)"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%BB%B4%ED%93%A8%ED%84%B0&action=raw",
+      "quote": "최상급 수준의 처리 능력(특히 연산 속도)"
+     },
+     {
+      "at": "hint",
+      "text": "캐비닛 형태의 장비",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Supercomputer&action=raw",
+      "quote": "A cabinet of the massively parallel [[Blue Gene]]/L"
+     },
+     {
+      "at": "exp",
+      "text": "1988년 2GFlops 첫 도입",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%BB%B4%ED%93%A8%ED%84%B0&action=raw",
+      "quote": "중앙전산기로 도입된 2GFlops 성능의"
+     },
+     {
+      "at": "exp",
+      "text": "1993년 16GFlops 2호기",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%BB%B4%ED%93%A8%ED%84%B0&action=raw",
+      "quote": "슈퍼컴퓨터 2호기로 16GFlops 성능의"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "컴퓨터의 갈래",
+    "rival": "서버",
+    "block": "일반 PC보다 훨씬 빠른 연산 속도"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "날씨 예보 뉴스에서 기상청 슈퍼컴퓨터를 자주 듣는다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "커다란 캐비닛 여러 대가 전산실에 줄지어 선 → 방을 채운 거대한 계산기 → 슈퍼컴퓨터"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "수퍼컴퓨터",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "super 의 다른 표기"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 7223,
+   "rev": "r4",
+   "blind1": "아두이노",
+   "blind2": "아두이노",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "센서·구동기를 다루는 오픈 소스 보드 프로젝트",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arduino&action=raw",
+      "quote": "create devices that interact with their environment using [[sensor]]s and [[actuator]]s."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arduino&action=raw",
+      "quote": "create devices that interact with their environment using [[sensor]]s and [[actuator]]s."
+     },
+     {
+      "at": "hint",
+      "text": "2005년 이브레아 연구소의 학생용 도구",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arduino&action=raw",
+      "quote": "The Arduino project began in 2005 as a tool for students at the [[Interaction Design Institute Ivrea]]"
+     },
+     {
+      "at": "exp",
+      "text": "술집 이름에서 옴",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arduino&action=raw",
+      "quote": "comes from the Bar di Re Arduino, where some of the project's founders used to meet."
+     },
+     {
+      "at": "exp",
+      "text": "술집 이름은 아르두인에서",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arduino&action=raw",
+      "quote": "named after [[Arduin of Ivrea|Arduin]]"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "전자 보드 프로젝트",
+    "rival": "라즈베리 파이",
+    "block": "오픈 소스 마이크로컨트롤러 보드"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "c",
+    "reachWhy": "학교·메이커 교실의 코딩 수업과 전자 공작 영상에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "2005년·연구소 위치는 답을 모르는 사람에게 이어지지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "fix",
+    "spots": [
+     {
+      "at": "question",
+      "text": "전자 공작을 하는 프로젝트는 무엇일까요",
+      "why": "'프로젝트'가 두 번 겹쳐 문장이 어색함"
+     }
+    ]
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Arduino",
+      "v": "keep"
+     },
+     {
+      "t": "아르두이노",
+      "v": "keep"
+     },
+     {
+      "t": "아두이노 보드",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 1673,
+   "rev": "r4",
+   "blind1": "토머스 에디슨",
+   "blind2": "토머스 에디슨",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "멘로파크의 마법사",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Edison&action=raw",
+      "quote": "Edison, known as \"The Wizard of Menlo Park\""
+     },
+     {
+      "at": "rel",
+      "text": "백열전구로 알려진 발명가",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Edison&action=raw",
+      "quote": "known for his work on the [[incandescent light bulb]]"
+     },
+     {
+      "at": "hint",
+      "text": "1% 영감 99% 땀",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Edison&action=raw",
+      "quote": "one percent inspiration and 99 percent perspiration."
+     },
+     {
+      "at": "exp",
+      "text": "대나무 필라멘트가 200시간 넘게 감",
+      "v": "unverified",
+      "gist": "영문 문서는 'over 1,200 hours'. 200은 틀린 말은 아니어도 문서 수치와 다름. '1,'이 빠졌는지 확인 필요"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "발명가",
+    "rival": "조지프 스완",
+    "block": "'멘로파크의 마법사'라 불린"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "a",
+    "reachWhy": "위인전과 전구·축음기 이야기에서 늘 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "'1%의 영감과 99%의 땀' → 위인전의 발명왕 명언 → 에디슨"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "토머스 에디슨",
+      "v": "keep"
+     },
+     {
+      "t": "토마스 에디슨",
+      "v": "keep"
+     },
+     {
+      "t": "토머스 앨바 에디슨",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     8163,
+     9022
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 1559,
+   "rev": "r4",
+   "blind1": "바이트",
+   "blind2": "바이트",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "비트 여덟 개를 묶은 단위",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EC%9D%B4%ED%8A%B8&action=raw",
+      "quote": "근에는 사실상 1바이트를 8비트로 간주하는 경우가 흔하다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EC%9D%B4%ED%8A%B8&action=raw",
+      "quote": "근에는 사실상 1바이트를 8비트로 간주하는 경우가 흔하다."
+     },
+     {
+      "at": "hint",
+      "text": "킬로 등을 붙여 용량 표시",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EC%9D%B4%ED%8A%B8&action=raw",
+      "quote": "1024 바이트는 1 킬로바이트이다."
+     },
+     {
+      "at": "exp",
+      "text": "1956년 부흐홀츠가 만듦",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Byte&action=raw",
+      "quote": "coined by [[Werner Buchholz]] in June 1956"
+     },
+     {
+      "at": "exp",
+      "text": "bit와 혼동 않게 bite 철자 변경",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Byte&action=raw",
+      "quote": "It is a deliberate respelling of ''[[bite]]'' to avoid accidental mutation to ''[[bit]]''."
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "정보 단위",
+    "rival": "옥텟(8비트 묶음 — 같은 크기의 다른 이름이라 인정 답 후보로 둠)",
+    "block": "보통 비트 여덟 개를 묶은"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "파일 크기와 휴대전화 저장 용량의 MB·GB에서 날마다 본다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 파일 용량과 저장 공간 표시를 읽고 비교할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "킬로·메가·기가·테라를 앞에 붙여 → KB·MB·GB의 B → 바이트"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "옥텟",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "정확히 8비트 묶음을 가리키는 이름. 확인 줄에서 이 질문에 맞는지 볼 것"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9148,
+   "rev": "r4",
+   "blind1": "아이러브스쿨",
+   "blind2": "아이러브스쿨",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "1999년 동창 찾기 인맥 사이트",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C%EC%8A%A4%EC%BF%A8&action=raw",
+      "quote": "학연을 기반으로 한 인맥 구축 누리집으로 1999년 설립되었다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C%EC%8A%A4%EC%BF%A8&action=raw",
+      "quote": "학연을 기반으로 한 인맥 구축 누리집으로 1999년 설립되었다."
+     },
+     {
+      "at": "hint",
+      "text": "500억 원 인수 제안",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C%EC%8A%A4%EC%BF%A8&action=raw",
+      "quote": "500억원 규모의 인수 제의가 있었으나"
+     },
+     {
+      "at": "exp",
+      "text": "KAIST 박사과정 김영삼이 시작",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C%EC%8A%A4%EC%BF%A8&action=raw",
+      "quote": "KAIST 경영정보공학과 박사과정에 있던 김영삼이 동료들과"
+     },
+     {
+      "at": "exp",
+      "text": "지분을 금양에 넘기고 떠남",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C%EC%8A%A4%EC%BF%A8&action=raw",
+      "quote": "창업자들은 지분을 금양에 넘기고 회사를 떠났다"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "인맥 사이트",
+    "rival": "다모임",
+    "block": "1999년 문을 열고"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑨",
+    "areaSub": "생활·문화사",
+    "reach": "b",
+    "reachWhy": "2000년 무렵 동창 찾기 열풍을 돌아보는 방송과 기사에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "인수 제안 금액은 답을 모르는 사람에게 이름을 떠올리게 하지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "iloveschool",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "로마자 이름이 곧 사이트 이름"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9331,
+   "rev": "r4",
+   "blind1": "터치스크린",
+   "blind2": "터치스크린",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "화면을 눌러 입력하는 장치",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0&action=raw",
+      "quote": "터치 입력을 감지할 수 있는 [[전자시각표시장치|디스플레이]]의 한 종류"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0&action=raw",
+      "quote": "터치 입력을 감지할 수 있는 [[전자시각표시장치|디스플레이]]의 한 종류"
+     },
+     {
+      "at": "hint",
+      "text": "불투명 입력판을 투명하게 바꾸는 연구",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0&action=raw",
+      "quote": "기존의 불투명 터치패드 기술인"
+     },
+     {
+      "at": "exp",
+      "text": "왕립 레이더 연구소의 에릭 존슨",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0&action=raw",
+      "quote": "[[왕립 레이더 연구소]]의 에릭 존슨(Eric Johnson)이 개발했으며"
+     },
+     {
+      "at": "exp",
+      "text": "짧은 글 뒤에 자세한 설명",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%84%B0%EC%B9%98%EC%8A%A4%ED%81%AC%EB%A6%B0&action=raw",
+      "quote": "1965년에 발표된 짧은 기사에서 용량성 터치스크린에 대한 연구를 설명"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "입력 장치",
+    "rival": "터치패드",
+    "block": "화면을 손가락으로 직접 눌러"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "스마트폰과 키오스크에서 날마다 쓴다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "투명하게 바꾸는 연구 이력은 떠올리는 데 이어지지 않음"
+   },
+   "explain": {
+    "v": "fix",
+    "flaws": [
+     "E3"
+    ],
+    "why": "발명자가 글을 어떤 차례로 발표했는지는 곁가지이고 정답에 대해 얻는 것이 없음"
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "터치패널",
+      "v": "keep"
+     },
+     {
+      "t": "터치 화면",
+      "v": "keep"
+     },
+     {
+      "t": "터치 디스플레이",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 1558,
+   "rev": "r4",
+   "blind1": "GPU",
+   "blind2": "GPU",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "화상 처리와 그래픽 가속용 회로",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%B8%EB%9E%98%ED%94%BD_%EC%B2%98%EB%A6%AC_%EC%9E%A5%EC%B9%98&action=raw",
+      "quote": "[[디지털 화상 처리]]와 [[컴퓨터 그래픽스]] 가속을 위해 설계된 특수 [[전자 회로]]"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%B8%EB%9E%98%ED%94%BD_%EC%B2%98%EB%A6%AC_%EC%9E%A5%EC%B9%98&action=raw",
+      "quote": "[[디지털 화상 처리]]와 [[컴퓨터 그래픽스]] 가속을 위해 설계된 특수 [[전자 회로]]"
+     },
+     {
+      "at": "hint",
+      "text": "신경망 학습 계산에 활용",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%B8%EB%9E%98%ED%94%BD_%EC%B2%98%EB%A6%AC_%EC%9E%A5%EC%B9%98&action=raw",
+      "quote": "[[인공 신경망#학습|신경망]] 훈련"
+     },
+     {
+      "at": "exp",
+      "text": "1999년 지포스 256 마케팅으로 대중화",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%B8%EB%9E%98%ED%94%BD_%EC%B2%98%EB%A6%AC_%EC%9E%A5%EC%B9%98&action=raw",
+      "quote": "1999년 [[엔비디아]]가 [[지포스 256]]을 \"세계 최초의 GPU\"로 마케팅하면서 대중화"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "회로의 영문 약자",
+    "rival": "NPU",
+    "block": "화상 처리와 그래픽 가속"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "b",
+    "reachWhy": "인공지능 반도체 뉴스와 게임용 PC 사양에서 되풀이해 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 AI 뉴스에서 왜 그래픽 칩이 모자란다는지 이해할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "거대한 데이터로 신경망을 학습 → AI 붐과 엔비디아 칩 → GPU"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "그래픽카드",
+      "v": "doubt",
+      "rule": "A8",
+      "why": "그래픽카드는 GPU를 얹은 부품 전체이고 질문은 회로의 영문 약자를 물음"
+     },
+     {
+      "t": "지피유",
+      "v": "keep"
+     },
+     {
+      "t": "그래픽처리장치",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 13920,
+   "rev": "r4",
+   "blind1": "번인",
+   "blind2": "번인",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "OLED 등에서 남는 영구 잔상",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%88%EC%9D%B8&action=raw",
+      "quote": "이러한 개체의 영구적인 잔상을 만들거나"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%88%EC%9D%B8&action=raw",
+      "quote": "이러한 개체의 영구적인 잔상을 만들거나"
+     },
+     {
+      "at": "hint",
+      "text": "방송사 로고·게임 표시가 자국",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%88%EC%9D%B8&action=raw",
+      "quote": "게임 또는 방송사의 로고같은"
+     },
+     {
+      "at": "exp",
+      "text": "화면 보호기로 줄임",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%88%EC%9D%B8&action=raw",
+      "quote": "[[화면 보호기]]는 번인현상을 막기 위한 유효한 방법이었다."
+     },
+     {
+      "at": "exp",
+      "text": "그림 위치를 옮김",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Screensaver&action=raw",
+      "quote": "shifting the position of the display contents every few seconds"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "화면 현상",
+    "rival": "화면 잔상(일시적 이미지 지속)",
+    "block": "흔적이 영구히 남는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "b",
+    "reachWhy": "OLED TV를 살 때와 전자제품 후기·기사에서 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 TV나 휴대전화를 쓸 때 고정 화면을 오래 두면 안 되는 까닭을 설명할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "늘 같은 자리에 뜨는 방송사 로고 → TV 구석에 남은 로고 자국 → 번인"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "번인 현상",
+      "v": "keep"
+     },
+     {
+      "t": "화면 번인",
+      "v": "keep"
+     },
+     {
+      "t": "스크린 번인",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "screen burn-in 의 소리 옮김"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     9610
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 1564,
+   "rev": "r4",
+   "blind1": "트랜지스터",
+   "blind2": "트랜지스터",
+   "fact": {
+    "v": "wrong",
+    "items": [
+     {
+      "at": "q",
+      "text": "증폭·스위칭 반도체 소자",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B8%EB%9E%9C%EC%A7%80%EC%8A%A4%ED%84%B0&action=raw",
+      "quote": "[[전기 신호]]와 [[전력]]을 [[앰프|증폭]]하거나 [[스위칭 (전기)|스위칭]]하는"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B8%EB%9E%9C%EC%A7%80%EC%8A%A4%ED%84%B0&action=raw",
+      "quote": "[[전기 신호]]와 [[전력]]을 [[앰프|증폭]]하거나 [[스위칭 (전기)|스위칭]]하는"
+     },
+     {
+      "at": "hint",
+      "text": "1947년 바딘·브래튼의 점접촉형",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B8%EB%9E%9C%EC%A7%80%EC%8A%A4%ED%84%B0&action=raw",
+      "quote": "바딘과 브래튼은 1947년 [[점접촉 트랜지스터]]를 발명"
+     },
+     {
+      "at": "hint",
+      "text": "쇼클리와 노벨 물리학상",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B8%EB%9E%9C%EC%A7%80%EC%8A%A4%ED%84%B0&action=raw",
+      "quote": "1956년 [[노벨 물리학상]]을 공동 수상"
+     },
+     {
+      "at": "exp",
+      "text": "'1954년 첫 상용 라디오인 리전시 TR-1' — 첫 상용 라디오가 아니라 첫 상용 트랜지스터 라디오",
+      "v": "wrong",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transistor&action=raw",
+      "quote": "The first production-model pocket transistor radio was the [[Regency TR-1]]"
+     },
+     {
+      "at": "exp",
+      "text": "2023년 920억 개",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transistor&action=raw",
+      "quote": "92 billion transistors on a die"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "반도체 소자",
+    "rival": "다이오드",
+    "block": "증폭하거나 스위치처럼 켜고 끄며"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "b",
+    "reachWhy": "과학 교과와 반도체 기사에서 되풀이해 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 컴퓨터 칩이 켜고 끄기로 계산하는 원리를 이해할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "1947년 발명자와 수상 이력은 그 역사를 아는 사람에게만 이어짐"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "TR",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "회로에서 흔히 쓰는 약자"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     13921,
+     11534
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 6888,
+   "rev": "r4",
+   "blind1": "밈",
+   "blind2": "밈",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "인터넷에서 퍼지는 문화 요소",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%88&action=raw",
+      "quote": "인터넷 상에서 유행하는 '문화 요소'이자"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%88&action=raw",
+      "quote": "인터넷 상에서 유행하는 '문화 요소'이자"
+     },
+     {
+      "at": "hint",
+      "text": "1976년 도킨스의 이기적 유전자",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%88&action=raw",
+      "quote": "[[1976년]], [[리처드 도킨스]]의 〈[[이기적 유전자]]〉에서"
+     },
+     {
+      "at": "exp",
+      "text": "모방·gene처럼 한 음절",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%88&action=raw",
+      "quote": "유전자(gene)와 유사한 한 [[음절]] [[단어]]로 만들어서"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "인터넷 문화 말",
+    "rival": "짤",
+    "block": "짤이나 유행어를 무엇이라고"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑬",
+    "areaSub": "예능",
+    "reach": "a",
+    "reachWhy": "방송 자막과 기사에서 인터넷 밈이라는 말을 자주 쓴다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "도킨스가 1976년 책 ‘이기적 유전자’ → 그 책이 만든 문화 유전자라는 말 → 밈"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "인터넷 밈",
+      "v": "keep"
+     },
+     {
+      "t": "meme",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "인터넷 말로 로마자도 쓰임"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 893,
+   "rev": "r4",
+   "blind1": "무차별 대입 공격",
+   "blind2": "무차별 대입 공격",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "모든 조합을 시도하는 공격",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%B0%A8%EB%B3%84_%EB%8C%80%EC%9E%85_%EA%B3%B5%EA%B2%A9&action=raw",
+      "quote": "가능한 모든 값을 대입하는 것을 의미한다."
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%B0%A8%EB%B3%84_%EB%8C%80%EC%9E%85_%EA%B3%B5%EA%B2%A9&action=raw",
+      "quote": "가능한 모든 값을 대입하는 것을 의미한다."
+     },
+     {
+      "at": "hint",
+      "text": "시도 횟수 제한",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brute-force_attack&action=raw",
+      "quote": "limiting the number of attempts that a password can be tried"
+     },
+     {
+      "at": "exp",
+      "text": "NIST의 약한·유출 비밀번호 거부 요구",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Password_policy&action=raw",
+      "quote": "a different password if they have chosen a weak or compromised password"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "공격 방식",
+    "rival": "사전 공격",
+    "block": "가능한 조합을 하나씩 전부 시도"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "해킹·개인정보 기사와 보안 안내에서 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 비밀번호를 길게 만들고 로그인 횟수를 제한하는 까닭을 설명할 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "로그인에 여러 번 실패하면 잠시 계정을 잠그는 → 비밀번호를 계속 넣어 보는 해커 → 무차별 대입 공격"
+   },
+   "explain": {
+    "v": "fix",
+    "flaws": [
+     "E3"
+    ],
+    "why": "해설이 비밀번호 목록 대조 이야기뿐이라 무차별 대입 공격과 이어지지 않음"
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "브루트포스",
+      "v": "keep"
+     },
+     {
+      "t": "브루트포스 공격",
+      "v": "keep"
+     },
+     {
+      "t": "무차별 대입",
+      "v": "keep"
+     },
+     {
+      "t": "무작위 대입 공격",
+      "v": "keep"
+     },
+     {
+      "t": "brute force",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "컴퓨터 말로 로마자가 통함"
+     },
+     {
+      "t": "전수 대입 공격",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "brute force 의 다른 번역 꼴"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 95,
+   "rev": "r4",
+   "blind1": "SSD",
+   "blind2": "SSD",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "낸드 플래시 보조기억장치",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%94%EB%A6%AC%EB%93%9C_%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8A%B8_%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&action=raw",
+      "quote": "대부분의 SSD는 전원이 꺼져도 데이터를 유지하는 비휘발성 [[NAND 플래시]]"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%94%EB%A6%AC%EB%93%9C_%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8A%B8_%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&action=raw",
+      "quote": "대부분의 SSD는 전원이 꺼져도 데이터를 유지하는 비휘발성 [[NAND 플래시]]"
+     },
+     {
+      "at": "hint",
+      "text": "하드디스크보다 빨라 켜는 시간이 줄어듦",
+      "v": "unverified",
+      "gist": "더 빠르다는 대목은 있으나 부팅 시간 대목은 못 봄"
+     },
+     {
+      "at": "exp",
+      "text": "움직이는 부품이 없어 조용함",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solid-state_drive&action=raw",
+      "quote": "SSDs have no moving parts and are silent."
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "저장 장치 약자",
+    "rival": "USB 메모리",
+    "block": "자기 디스크 대신"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "컴퓨터를 살 때 저장 장치 항목에서 SSD 용량을 고른다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 컴퓨터를 살 때 HDD와 SSD의 속도 차이를 따져 고를 수 있다"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "컴퓨터를 켜는 시간을 크게 줄여 주는 → 느린 컴퓨터에 바꿔 끼우는 부품 → SSD"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Solid State Drive",
+      "v": "keep"
+     },
+     {
+      "t": "솔리드 스테이트 드라이브",
+      "v": "keep"
+     },
+     {
+      "t": "에스에스디",
+      "v": "keep"
+     },
+     {
+      "t": "솔리드 스테이트 디스크",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "SSD 의 D 를 디스크로 부르는 흔한 꼴"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "seen": true,
+    "ids": [
+     4844,
+     5779
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 8781,
+   "rev": "r4",
+   "blind1": "허니팟",
+   "blind2": "허니팟",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "접근을 탐지하려 둔 미끼 시스템",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%88%EB%8B%88%ED%8C%9F&action=raw",
+      "quote": "비정상적인 접근을 탐지하기 위해 의도적으로 설치해 둔"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%88%EB%8B%88%ED%8C%9F&action=raw",
+      "quote": "비정상적인 접근을 탐지하기 위해 의도적으로 설치해 둔"
+     },
+     {
+      "at": "hint",
+      "text": "경찰 함정 수사에 비유",
+      "v": "unverified",
+      "gist": "비유 대목은 연 문서에서 못 봄"
+     },
+     {
+      "at": "exp",
+      "text": "접근해야 관찰할 수 있음",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%88%EB%8B%88%ED%8C%9F&action=raw",
+      "quote": "크래킹]]하기 위해 시도하는 것을 탐지할 수 있다."
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "보안 시스템",
+    "rival": "허니넷",
+    "block": "따로 마련해 감시하는 미끼 시스템"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "보안 기사와 해킹을 다룬 드라마·교양 영상에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "함정 수사 비유는 질문의 '공격자를 꾀는 미끼'를 다시 말한 것"
+   },
+   "explain": {
+    "v": "fix",
+    "flaws": [
+     "E2"
+    ],
+    "why": "접근하면 관찰한다는 말이 질문의 '접근하도록 마련해 감시하는'을 되풀이"
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "하니팟",
+      "v": "keep"
+     },
+     {
+      "t": "허니 포트",
+      "v": "keep"
+     },
+     {
+      "t": "honeypot",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "컴퓨터 말로 로마자가 통함"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 4351,
+   "rev": "r4",
+   "blind1": "폰 노이만 구조",
+   "blind2": "폰 노이만 구조",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "명령과 데이터를 같은 메모리에 두는 설계",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%B0_%EB%85%B8%EC%9D%B4%EB%A7%8C_%EA%B5%AC%EC%A1%B0&action=raw",
+      "quote": "[[데이터 (컴퓨팅)|데이터]]와 [[명령어 집합|명령어]]를 저장하는 [[주기억장치|메모리]]"
+     },
+     {
+      "at": "rel",
+      "text": "그 사실이 이 정답을 가리킴",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%B0_%EB%85%B8%EC%9D%B4%EB%A7%8C_%EA%B5%AC%EC%A1%B0&action=raw",
+      "quote": "[[데이터 (컴퓨팅)|데이터]]와 [[명령어 집합|명령어]]를 저장하는 [[주기억장치|메모리]]"
+     },
+     {
+      "at": "q",
+      "text": "1945년 EDVAC 보고서 초안",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%B0_%EB%85%B8%EC%9D%B4%EB%A7%8C_%EA%B5%AC%EC%A1%B0&action=raw",
+      "quote": "1945년 [[존 폰 노이만]]이 펜실베이니아"
+     },
+     {
+      "at": "hint",
+      "text": "고정 프로그램 기계는 재배선",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%B0_%EB%85%B8%EC%9D%B4%EB%A7%8C_%EA%B5%AC%EC%A1%B0&action=raw",
+      "quote": "고정 프로그램 기계의 프로그램을 변경하려면 기계를 재배선하거나"
+     },
+     {
+      "at": "exp",
+      "text": "에커트·모클리의 사전 설계",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Von_Neumann_architecture&action=raw",
+      "quote": "Eckert and Mauchly had essentially finished designing a stored program computer"
+     },
+     {
+      "at": "exp",
+      "text": "폰 노이만 이름만 달려 당황",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Von_Neumann_architecture&action=raw",
+      "quote": "bore only von Neumann's name (to the consternation of Eckert and Mauchly)"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "컴퓨터 설계 방식",
+    "rival": "하버드 구조",
+    "block": "명령과 데이터를 같은 메모리에 저장"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "발명·작동 원리",
+    "reach": "c",
+    "reachWhy": "컴퓨터 역사 교양서와 과학 영상, 정보 교과에서 만난다",
+    "payoff": "high",
+    "v": "want",
+    "payoffWhy": "이 답을 알면 오늘날 컴퓨터가 프로그램을 바꿔 가며 여러 일을 하는 원리를 설명할 수 있다"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "배선 대신 메모리를 바꾼다는 말은 질문의 저장 방식 설명을 다시 한 것이고 수학자 이름으로 이어지지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "폰 노이만 아키텍처",
+      "v": "keep"
+     },
+     {
+      "t": "폰 노이만 방식",
+      "v": "keep"
+     },
+     {
+      "t": "폰 노이만 모델",
+      "v": "keep"
+     },
+     {
+      "t": "폰 노이만형",
+      "v": "keep"
+     },
+     {
+      "t": "폰 노이만 컴퓨터",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급과 어긋날 까닭이 없음"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  }
+ ]
+}
