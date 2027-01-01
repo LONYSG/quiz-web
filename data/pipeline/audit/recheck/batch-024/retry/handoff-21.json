@@ -1,0 +1,4997 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-21",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 11831,
+   "hash": "382e9d6416929e19",
+   "grade": 5,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "숨을 쉴 때마다 폐를 둘러싼 공간에 공기가 들어가지만 빠져나가지 못해 압력이 계속 높아지는 응급 상태는 무엇일까요?",
+    "answer": "긴장성 기흉",
+    "also": [
+     "긴장 기흉"
+    ],
+    "hint": "몸이 더 빠르고 깊게 숨을 쉬려고 하면 상태가 악화될 수 있습니다.",
+    "explain": "긴장성 기흉에서는 한쪽에 쌓인 공기가 심장을 반대편으로 밀고 혈액이 심장으로 돌아오는 것을 방해해 쇼크가 올 수 있습니다. 중증이면 의료진이 영상 검사보다 처치를 먼저 하기도 합니다."
+   },
+   "answerScope": {
+    "kind": "응급 상태(질환) 이름",
+    "mustDistinguish": [
+     "단순 기흉 — 공기가 계속 쌓여 압력이 오르지는 않는다",
+     "혈흉 — 공기가 아니라 피가 고인다",
+     "심장눌림증 — 심장 주위에 액체가 고인다"
+    ],
+    "finalAnswers": [
+     "긴장성 기흉",
+     "긴장 기흉"
+    ]
+   },
+   "purpose": "이 답을 알면 가슴 외상 응급 장면에서 왜 바늘로 먼저 공기를 빼는지를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "숨 쉴 때마다 폐 주위에 공기가 들어가고 못 빠져 압력이 오르는 응급 상태"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "쌓인 공기가 심장을 밀고 혈액 귀환을 막아 쇼크 · 영상 검사보다 처치를 먼저 하기도 함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "숨소리가 유난히 작게 들릴 수 있습니다",
+     "why": "재료는 탈 난 쪽 숨소리가 작게 들릴 수 있다고만 합니다. ‘유난히’는 정도를 새로 키운 말이고, 이 응급 상태만의 소견이 아니라는 범위와도 어긋납니다.",
+     "direction": "지난 새 글: \"청진기를 대면 한쪽 가슴에서 숨소리가 유난히 작게 들릴 수 있습니다. 의료진은 보통 가슴에 급히 바늘을 찔러 압력을 낮춥니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "대개 급히 바늘을 찔러 압력을 풀어 주는 처치를 한다",
+     "scope": {
+      "who": "이 상태의 환자",
+      "limit": "보통의 치료"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "청진기로 들으면 탈이 난 쪽 가슴의 숨소리가 작게 들릴 수 있다",
+     "scope": {
+      "who": "폐 주위 공간에 공기가 찬 환자",
+      "limit": "그럴 수 있다는 것. 이 응급 상태만의 소견은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 공기가 소리 전달을 약하게 한다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pneumothorax&action=raw",
+     "quote": "Tension pneumothorax is usually treated with urgent needle decompression."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pneumothorax&action=raw",
+     "quote": "[[respiratory sounds|breath sounds]] (heard with a [[stethoscope]]) may be diminished on the affected side"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "기흉",
+     "긴장",
+     "공기가슴",
+     "흉강천자"
+    ],
+    "paraphrase": [
+     "공기 찬 가슴",
+     "가슴에 공기가 차는 병",
+     "팽팽한"
+    ],
+    "claims": [
+     "바늘 처치만으로 치료가 끝난다",
+     "기관이 반대쪽으로 밀리는 것이 믿을 만한 진단 징후다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12671,
+   "hash": "9eff4b8f6dedf7a7",
+   "grade": 5,
+   "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+   "original": {
+    "question": "저체온증이 심해진 사람이 추운 환경에서 스스로 몸을 감싼 옷을 벗는 행동은 무엇일까요?",
+    "answer": "역설적 탈의",
+    "also": [
+     "이상 탈의",
+     "역설 탈의",
+     "이상탈의 현상"
+    ],
+    "hint": "산악 구조대원들은 이 행동이 나타날 수 있다고 배웁니다.",
+    "explain": "역설적 탈의는 몸의 열이 빠져나가는 속도를 더 높입니다. 좁은 공간에 파고드는 행동과 함께 나타나기도 합니다."
+   },
+   "answerScope": {
+    "kind": "저체온증에서 나타나는 행동 이름",
+    "mustDistinguish": [
+     "말단 파고들기(좁은 곳으로 숨기) — 옷 벗기가 아니라 틈에 숨는 행동"
+    ],
+    "finalAnswers": [
+     "역설적 탈의",
+     "이상 탈의",
+     "역설 탈의",
+     "이상탈의 현상"
+    ]
+   },
+   "purpose": "이 답을 알면 추위에 숨진 사람이 옷을 벗고 발견되는 까닭을 범죄로 오해하지 않고 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "심한 저체온증에서 추운 곳인데 스스로 옷을 벗는 행동"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "열 손실이 더 빨라짐 · 좁은 곳에 파고드는 행동과 함께 나타나기도 함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "영어판 위키백과에 실린 한 가설에 따르면",
+     "why": "조사 메모처럼 출처를 밝히는 말이 힌트 앞을 차지합니다. 여러 설명 가운데 하나라는 범위는 ‘~라는 설명이 있습니다’로 충분히 담깁니다.",
+     "direction": "지난 새 글: \"영어판 위키백과에 실린 한 가설에 따르면, 몸이 식어 가는 중에도 팔다리로 피와 열이 한꺼번에 몰리면 오히려 더위를 느낄 수 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "혈관을 조이던 근육이 지쳐 풀리면 피와 열이 팔다리로 한꺼번에 몰려 덥다고 느낀다는 설명이 있다",
+     "scope": {
+      "who": "심한 저체온증 환자",
+      "limit": "여러 설명 가운데 하나"
+     },
+     "certainty": "claim",
+     "causal": "문서가 든 설명: 말초 혈관 근육이 지쳐 풀려 피와 열이 몰린다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "도시에서 이렇게 숨진 채 발견되면 성범죄를 당한 것으로 잘못 짐작되기도 한다",
+     "scope": {
+      "who": "도시에서 저체온증으로 숨져 옷이 벗겨진 채 발견된 사람",
+      "limit": "때때로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hypothermia&action=raw",
+     "quote": "leading to a sudden surge of blood (and heat) to the extremities, causing the victim to feel overheated."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hypothermia&action=raw",
+     "quote": "people who die from hypothermia in urban environments and are found undressed are sometimes incorrectly assumed to have been subjected to [[sexual assault]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "탈의",
+     "역설",
+     "이상"
+    ],
+    "paraphrase": [
+     "거꾸로",
+     "반대로 벗",
+     "모순",
+     "옷 벗기"
+    ],
+    "claims": [
+     "덥다고 느끼는 원인이 밝혀졌다",
+     "저체온증 환자는 모두 옷을 벗는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10148,
+   "hash": "25774a56f75fb244",
+   "grade": 4,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "구멍을 뚫은 카드를 써서 무늬 있는 직물을 짜는 작업을 쉽게 한 직조 장치는 무엇일까요?",
+    "answer": "자카드 직기",
+    "also": [
+     "자카드 문직기",
+     "재카드 문직기",
+     "자카르 직기"
+    ],
+    "hint": "카드 한 장 전체가 직물 무늬 한 줄에 해당합니다.",
+    "explain": "자카드 직기에서 작업 순서를 제어하던 교체식 천공 카드는 찰스 배비지가 구상한 계산 장치인 분석 엔진에 영감을 주었습니다. 구멍을 뚫은 카드는 1980년대 중반까지도 컴퓨터에 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "직조 장치 이름",
+    "mustDistinguish": [
+     "도비 직기 — 작은 반복 무늬용",
+     "플라잉 셔틀·방적기 — 무늬를 제어하지 않는다"
+    ],
+    "finalAnswers": [
+     "자카드 직기",
+     "자카드 문직기",
+     "재카드 문직기",
+     "자카르 직기",
+     "자카르"
+    ]
+   },
+   "purpose": "이 답을 알면 복잡한 무늬 천이 사람 손 대신 카드의 지시로 짜이게 된 변화를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "구멍 뚫은 카드로 무늬 직물 짜기를 쉽게 한 직조 장치"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "교체식 천공 카드가 배비지의 분석 엔진에 영감 · 1980년대 중반까지 컴퓨터에 쓰임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "초상화를 짜 넣을 때는 카드가 2만 4천 장이나 들었습니다",
+     "why": "재료는 1839년에 주문 제작한 초상 직물 한 점의 수치입니다. ‘짜 넣을 때는’은 초상화를 짤 때마다 그만큼 든다는 말로 읽힙니다.",
+     "direction": "지난 새 글: \"이 장치로 비단에 발명가의 초상화를 짜 넣을 때는 카드가 2만 4천 장이나 들었습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "발명가의 초상화",
+     "why": "어느 발명가인지 가리키는 앞말이 없습니다. 이 장치를 발명한 사람이라는 것이 드러나야 합니다.",
+     "direction": "지난 새 글: \"이 장치로 비단에 발명가의 초상화를 짜 넣을 때는 카드가 2만 4천 장이나 들었습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "예전에는 짜는 사람이 아닌 보조 일꾼이 무늬에 따라 끌어올릴 실을 손으로 골랐다",
+     "scope": {
+      "who": "이 장치 이전의 끌어올림 직기",
+      "limit": "전통 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 장치로 비단에 짠 발명가의 초상은 천공 카드 2만 4천 장이 들었다",
+     "scope": {
+      "who": "1839년에 주문 제작한 초상 직물",
+      "limit": "그 작품 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "브로케이드·다마스크 같은 복잡한 무늬 직물을 만드는 과정을 간단하게 했다",
+     "scope": {
+      "who": "이 장치",
+      "limit": "무늬 직물 제조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jacquard_machine&action=raw",
+     "quote": "manually selected by a second operator, the draw boy, not the weaver."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jacquard_machine&action=raw",
+     "quote": "was woven in [[silk]] on a Jacquard loom and required 24,000 punched cards to create (1839)"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jacquard_machine&action=raw",
+     "quote": "simplifies the process of manufacturing [[textile]]s with such complex patterns as [[brocade]], [[damask]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "자카드",
+     "자카르",
+     "재카드",
+     "문직",
+     "Jacquard",
+     "배비지"
+    ],
+    "paraphrase": [
+     "무늬 짜는 기계"
+    ],
+    "claims": [
+     "초상 직물 한 장이 흔한 상품이었다",
+     "발명가가 혼자 처음부터 만든 장치다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1677,
+   "hash": "9e408a98e9344d61",
+   "grade": 4,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "1854년 뉴욕의 공개 시연에서 승강기 밧줄을 끊어, 추락을 막는 안전장치를 증명한 미국 발명가는 누구일까요?",
+    "answer": "오티스",
+    "also": [
+     "엘리샤 오티스",
+     "일라이샤 오티스"
+    ],
+    "hint": "그가 세운 회사는 지금도 그의 성을 내걸고 승강기와 에스컬레이터를 만듭니다.",
+    "explain": "그는 1861년 디프테리아로 49세에 세상을 떠났습니다."
+   },
+   "answerScope": {
+    "kind": "인물(미국 발명가) 이름",
+    "mustDistinguish": [
+     "지멘스 — 전기 승강기",
+     "암스트롱 — 수압 승강기"
+    ],
+    "finalAnswers": [
+     "오티스",
+     "엘리샤 오티스",
+     "일라이샤 오티스",
+     "엘리샤 그레이브스 오티스"
+    ]
+   },
+   "purpose": "이 답을 알면 고층 건물이 가능해진 데에 안전장치가 한 몫을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1854년 뉴욕 공개 시연에서 밧줄을 끊어 추락 방지 장치를 증명한 미국 발명가"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 그가 세운 회사는 지금도 그의 성을 내걸고 승강기와 에스컬레이터를 만듭니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-말투",
+     "text": "온라인 백과사전 엔사이클로피디아닷컴은 … 평가합니다",
+     "why": "출처 이름을 읽어 주는 ‘~가 전합니다’ 꼴이라 해설이 조사 메모처럼 들립니다. 평가라는 범위는 ‘~고 꼽힙니다’로 담을 수 있습니다.",
+     "direction": "지난 새 글: \"오티스는 밧줄이 끊어진 뒤 “여러분, 모두 안전합니다!”라고 외쳤습니다. 온라인 백과사전 엔사이클로피디아닷컴은 그의 안전 승강기가 고층 건물의 발달을 가능하게 했다고 평가합니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "그가 세운 회사는 지금도 그의 성을 달고 있다",
+     "scope": {
+      "who": "이 발명가가 1853년에 세운 회사",
+      "limit": "회사 이름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 회사는 지금 승강기와 에스컬레이터를 만든다",
+     "scope": {
+      "who": "그 회사",
+      "limit": "현재 제품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "그의 승강기 발명은 고층 건물이 생겨날 수 있게 했다고 꼽힌다",
+     "scope": {
+      "who": "안전장치를 갖춘 승강기",
+      "limit": "19세기의 중요한 돌파구라는 평가"
+     },
+     "certainty": "claim",
+     "causal": "문서가 말한 까닭: 안전한 승강기가 고층 건물 발달을 가능하게 했다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "시연에서 줄을 끊은 뒤 모두 안전하다고 외쳤다",
+     "scope": {
+      "who": "이 발명가의 공개 시연",
+      "limit": "전해지는 발언"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.encyclopedia.com/people/science-and-technology/technology-biographies/elisha-graves-otis",
+     "quote": "he founded the company that still bears his name in 1853"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Otis_Worldwide&action=raw",
+     "quote": "develops, manufactures and markets [[elevator]]s, [[escalator]]s"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.encyclopedia.com/people/science-and-technology/technology-biographies/elisha-graves-otis",
+     "quote": "for it made possible the development of the skyscraper"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.encyclopedia.com/people/science-and-technology/technology-biographies/elisha-graves-otis",
+     "quote": "\"All safe, gentlemen, all safe.\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오티스",
+     "엘리샤",
+     "일라이샤",
+     "그레이브스",
+     "OTIS",
+     "Elisha"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "승강기를 처음 발명했다",
+     "그 혼자 힘으로 고층 건물이 생겼다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12631,
+   "hash": "871074e85ad776ef",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "선로가 하나인 철도에서 정해진 구간에 열차가 들어가도 된다는 증표로 쓰인 물건은 무엇일까요?",
+    "answer": "통표",
+    "also": [
+     "타블렛"
+    ],
+    "hint": "구간마다 원형이나 사각형처럼 서로 다른 모양을 썼습니다.",
+    "explain": "통표는 작은 경우 고리 달린 가죽 주머니에 넣었습니다. 지나가는 기관차에서 팔을 고리에 끼워 주고받을 수 있었죠."
+   },
+   "answerScope": {
+    "kind": "철도에서 쓰는 증표 물건의 이름",
+    "mustDistinguish": [
+     "승차권 — 손님이 갖는 표",
+     "폐색 — 물건이 아니라 운행 방식",
+     "신호기 — 선로 옆 설비"
+    ],
+    "finalAnswers": [
+     "통표",
+     "타블렛",
+     "패찰"
+    ]
+   },
+   "purpose": "이 답을 알면 선로가 하나인 구간에서 마주 오는 열차가 부딪치지 않게 한 원리를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "단선 철도 · 구간에 들어가도 된다는 증표 물건"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고리 달린 가죽 주머니 · 지나가며 팔에 끼워 주고받음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "이것을 손에 쥔 열차만 달릴 수 있었습니다",
+     "why": "열차는 손으로 쥘 수 없고, 재료의 '그 구간에'가 빠져 어디를 달릴 수 있다는 말인지 알 수 없다",
+     "direction": "지난 새 글: \"이어달리기의 바통처럼, 이것을 손에 쥔 열차만 달릴 수 있었습니다. 양쪽 역이 합의해야 기계에서 하나가 빠져나오는 방식도 있었습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "구간마다 이 물건은 하나만 꺼내 쓸 수 있어, 손에 쥔 열차만 그 구간에 들어갔다",
+     "scope": {
+      "who": "단선 구간",
+      "limit": "물건 하나 원칙의 기본 방식(변형 방식 있음)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "양쪽 역의 기계가 전기로 서로 잠겨 있어, 두 역이 합의해야 한 개가 빠져나왔다",
+     "scope": {
+      "who": "전기 방식을 쓴 단선 구간",
+      "limit": "국내 문서가 설명한 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Token_(railway_signalling)&action=raw",
+     "quote": "having a single physical object, known as a \"token\", available for the single track section, and ruling that a driver may enter the single line section only if in physical possession of that object."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%90%EC%83%89&action=raw",
+     "quote": "단선 운행 폐색 구간의 양쪽 역에서 서로 전기적으로 쇄정된"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "통표",
+     "타블렛",
+     "태블릿",
+     "패찰",
+     "토큰"
+    ],
+    "paraphrase": [
+     "통행 표",
+     "지나가도 된다는 표"
+    ],
+    "claims": [
+     "모든 단선 철도가 지금도 쓴다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9639,
+   "hash": "adb3c28fc57b658e",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "차도와 보도를 가르는 턱이나 차선 표시와 신호등을 줄여 보행자와 운전자 사이의 구분을 완화하는 도시 설계는 무엇일까요?",
+    "answer": "셰어드 스페이스",
+    "also": [
+     "공유 공간",
+     "쉐어드 스페이스"
+    ],
+    "hint": "네덜란드 프리슬란트에서 교통 기술자 한스 몬더만이 이 방식을 개척했습니다.",
+    "explain": "한스 몬더만을 비롯해 셰어드 스페이스를 지지하는 사람들은 누가 먼저 갈지 분명하지 않으면 운전자가 속도를 줄인다고 주장합니다. 반면 시각·청각 장애인 단체들은 차와 사람의 분리가 사라지는 것을 반대해 왔습니다."
+   },
+   "answerScope": {
+    "kind": "도로 설계 방식의 이름",
+    "mustDistinguish": [
+     "보행자 전용 거리 — 차를 아예 막는다",
+     "보차분리 — 반대로 나누는 설계",
+     "스쿨존 · 교통 정온화 — 속도를 낮추는 장치를 더하는 방식"
+    ],
+    "finalAnswers": [
+     "셰어드 스페이스",
+     "공유 공간",
+     "쉐어드 스페이스"
+    ]
+   },
+   "purpose": "이 답을 알면 신호와 경계를 일부러 덜어 속도를 낮추려는 거리 설계를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "턱 · 차선 표시 · 신호등을 줄여 보행자와 운전자의 구분을 완화"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 한스 몬더만을 비롯해 셰어드 스페이스를 지지하는 사람들은 누가 먼저 갈지 분명하지 않으면 운전자가 속도를 줄인다고 주장합니다. 반면 시각·청각 장애인 단체들은 차와 사람의 분리가 사라지는 것을 반대해 왔습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "런던 세븐 다이얼스는 사람들이 찻길을 자연스럽게 건너다니도록 길을 다시 포장했습니다",
+     "why": "재료의 핵심인 '찻길과 인도의 경계를 없애'가 빠져 그냥 새로 포장한 일로 읽히고 답을 떠올릴 단서가 되지 않는다",
+     "direction": "지난 새 글: \"스웨덴 노르셰핑의 한 광장은 건널목과 교통 표지를 없앤 자리에 분수와 벤치를 놓았습니다. 런던 세븐 다이얼스는 사람들이 찻길을 자연스럽게 건너다니도록 길을 다시 포장했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "스웨덴 노르셰핑의 한 광장은 건널목과 교통 표지를 없앤 자리에 분수와 벤치를 놓았다",
+     "scope": {
+      "who": "노르셰핑 스크발레르토리에트 광장",
+      "limit": "한 광장"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "런던 세븐 다이얼스는 찻길과 인도의 경계를 없애 다시 포장해 사람들이 길을 자연스럽게 건너다니게 했다",
+     "scope": {
+      "who": "런던 세븐 다이얼스",
+      "limit": "한 지점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "누가 먼저인지 분명치 않게 만들면 운전자가 속도를 줄인다는 것이 몬더만 등의 주장이다",
+     "scope": {
+      "who": "몬더만과 지지자들",
+      "limit": "설계 이론"
+     },
+     "certainty": "claim",
+     "causal": "불확실해서 운전자가 속도를 줄인다는 주장",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "시각 · 청각 장애인 단체들은 차와 사람의 분리가 사라지는 것을 반대해 왔다",
+     "scope": {
+      "who": "장애인 단체",
+      "limit": "여러 단체"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "드라흐턴 라베이플레인 평가에서는 기록된 사고가 줄었지만 자전거 · 자동차 이용자의 안전 체감은 조금 떨어졌다",
+     "scope": {
+      "who": "드라흐턴의 한 교차 광장(신호를 회전교차 · 건널목으로 바꿈)",
+      "limit": "그곳의 평가 보고"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "traffic signs were replaced with a spacious fountain, benches, and other street furniture"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "the road surface has been re-laid to remove the distinction between the roadway and the footway and [[Curb (road)|kerbs]] have been lowered to encourage people to wander across the street."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "by creating a greater sense of uncertainty and making it unclear who has priority, drivers will reduce their speed"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "Shared space is often opposed by organisations representing the interests of [[Blindness|blind]]"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "The evaluation states that there has been a reduction in recorded accidents, but cyclist and motorist perceptions of traffic safety have slightly declined."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "셰어드",
+     "쉐어드",
+     "공유",
+     "shared"
+    ],
+    "paraphrase": [
+     "함께 쓰는",
+     "나눠 쓰는",
+     "같이 쓰는 길"
+    ],
+    "claims": [
+     "드라흐턴에서 사고가 크게 줄었다는 강한 말",
+     "눈을 맞춘다는 설명(이번에 확인 못 함)",
+     "어디서나 안전해진다는 말"
+    ]
+   },
+   "short": [
+    "힌트: 이름의 뜻(함께 씀)을 비키면 이름으로 가는 길이 좁다 — 장면 단서뿐"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 3400,
+   "hash": "acd5d839dc0e99e6",
+   "grade": 4,
+   "path": "문화·예술 > 건축 > 건축가",
+   "original": {
+    "question": "잠실의 서울올림픽주경기장을 설계하고, 올림픽 체조·사이클·수영 경기장도 설계한 건축가는 누구일까요?",
+    "answer": "김수근",
+    "also": [],
+    "hint": "1966년 한국 최초의 종합 예술지인 월간 《공간》을 펴냈습니다.",
+    "explain": "고문과 공포의 상징이 된 남영동 대공분실도 설계했습니다. 제자들은 그가 용도를 모르고 설계했을 것이라고 감쌌습니다."
+   },
+   "answerScope": {
+    "kind": "한국 현대 건축가",
+    "mustDistinguish": [
+     "김중업 — 프랑스 대사관을 설계한 같은 세대 건축가",
+     "류춘수 — 서울월드컵경기장 설계",
+     "승효상 — 김수근에게서 배운 다음 세대"
+    ],
+    "finalAnswers": [
+     "김수근"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 현대 건축을 연 세대와 서울의 여러 건물 이야기를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "잠실 올림픽주경기장과 체조 · 사이클 · 수영 경기장 설계"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "1966년 월간 《공간》 발행"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-재료밖",
+     "text": "1971년에는 자신의 설계사무소인 공간사옥을 짓고, 그 안의 소극장을 … 무대로 열었습니다",
+     "why": "재료의 범위는 '1971년 이후'인데 소극장을 연 때까지 1971년으로 못 박는다",
+     "direction": "지난 새 글: \"김수근은 김중업과 함께 한국 현대 건축 1세대로 평가받습니다. 1971년에는 자신의 설계사무소인 공간사옥을 짓고, 그 안의 소극장을 전위극과 무용, 전통 연희의 무대로 열었습니다. 1977년 미국 잡지 타임은 문화를 후원한 그를 르네상스의 후원가 로렌초 데 메디치에 비유했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "자신의 설계사무소인 공간사옥",
+     "why": "사무소와 그 건물(사옥)을 같은 것으로 적어 말이 어긋난다",
+     "direction": "지난 새 글: \"김수근은 김중업과 함께 한국 현대 건축 1세대로 평가받습니다. 1971년에는 자신의 설계사무소인 공간사옥을 짓고, 그 안의 소극장을 전위극과 무용, 전통 연희의 무대로 열었습니다. 1977년 미국 잡지 타임은 문화를 후원한 그를 르네상스의 후원가 로렌초 데 메디치에 비유했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "significance",
+     "text": "김중업과 함께 한국 현대 건축 1세대로 한국 건축사에 큰 영향을 끼쳤다고 평가받는다",
+     "scope": {
+      "who": "김수근",
+      "limit": "평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1971년 자신의 설계사무소 공간사옥을 짓고 그 안의 소극장을 전위극 · 무용 · 전통 연희 무대로 열었다",
+     "scope": {
+      "who": "공간사옥의 소극장",
+      "limit": "1971년 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1977년 미국 잡지 타임은 문화 후원 때문에 그를 르네상스의 후원가 로렌초 데 메디치에 비유했다",
+     "scope": {
+      "who": "타임의 비유",
+      "limit": "1977년"
+     },
+     "certainty": "fact",
+     "causal": "다방면에 걸친 문화 후원이 비유의 까닭",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%EA%B7%BC_(%EA%B1%B4%EC%B6%95%EA%B0%80)&action=raw",
+     "quote": "[[김중업]]과 함께 대한민국 현대 건축 1세대로, 한국건축사에서 중대한 영향을 끼친 것으로 평가받는다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%EA%B7%BC_(%EA%B1%B4%EC%B6%95%EA%B0%80)&action=raw",
+     "quote": "1971년 자신의 설계사무소인 \"[[공간사옥]]\"을 건립하였고"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%EA%B7%BC_(%EA%B1%B4%EC%B6%95%EA%B0%80)&action=raw",
+     "quote": "르네상스 시대의 예술 후원가인 [[메디치가|로렌초 데 메디치]]에 비유되기도 하였다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "김수근"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "설계 용도를 알았다 · 몰랐다를 단정하는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9077,
+   "hash": "daaaeafbe0fc9ceb",
+   "grade": 4,
+   "path": "문화·예술 > 음악 이론·악기 > 건반·타악기",
+   "original": {
+    "question": "크기가 서로 다른 유리 그릇을 문질러 여러 높이의 음을 내는 악기는 무엇일까요?",
+    "answer": "글라스 하모니카",
+    "also": [
+     "글라스 아르모니카",
+     "아르모니카",
+     "유리 하모니카",
+     "글래스 하모니카",
+     "글래스 아르모니카"
+    ],
+    "hint": "그릇들을 쇠 축에 가로로 꿰어 발판으로 통째로 돌리고, 물에 적신 손가락을 그릇 가장자리에 대어 연주했습니다.",
+    "explain": "벤저민 프랭클린은 1761년에 유리 그릇을 새롭게 배열한 이 악기를 완성했습니다. 훗날 모차르트도 이 유리 악기를 위해 곡을 썼습니다."
+   },
+   "answerScope": {
+    "kind": "악기 이름",
+    "mustDistinguish": [
+     "글라스 하프 — 물 담은 잔을 늘어놓고 문지르는 것",
+     "하모니카(입으로 부는 것) — 전혀 다른 악기"
+    ],
+    "finalAnswers": [
+     "글라스 하모니카",
+     "글라스 아르모니카",
+     "아르모니카",
+     "유리 하모니카",
+     "글래스 하모니카",
+     "글래스 아르모니카"
+    ]
+   },
+   "purpose": "이 답을 알면 유리를 문질러 소리 내는 악기와 프랭클린의 발명을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "크기가 다른 유리 그릇을 문질러 음을 내는 악기"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 그릇들을 쇠 축에 가로로 꿰어 발판으로 통째로 돌리고, 물에 적신 손가락을 그릇 가장자리에 대어 연주했습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-겹침",
+     "text": "그릇을 축에 꿰어 돌리는 글라스 하모니카는",
+     "why": "새 힌트의 '그릇들을 쇠 축에 가로로 꿰어 … 돌리고'를 그대로 다시 말해 이어 읽으면 겹친다",
+     "direction": "지난 새 글: \"그릇을 축에 꿰어 돌리는 글라스 하모니카는 벤저민 프랭클린이 1761년에 만들었습니다. 이 악기를 쓰면 연주자도 듣는 사람도 미친다는 이상한 소문이 돌았다는 주장도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F4 F5 F3)",
+     "uses": [
+      "F4",
+      "F5",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "개량형은 그릇 37개를 쇠 축에 가로로 꿰어 발판으로 통째로 돌렸다",
+     "scope": {
+      "who": "프랭클린의 방식",
+      "limit": "발판식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "연주자는 물에 적신 손가락을 돌아가는 그릇 가장자리에 대어 소리를 냈다",
+     "scope": {
+      "who": "연주 방식",
+      "limit": "발판식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "생상스의 《동물의 사육제》 가운데 두 곡에 쓰였다",
+     "scope": {
+      "who": "생상스의 1886년 작품",
+      "limit": "7번과 14번 악장"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "벤저민 프랭클린이 1761년에 이 형태를 만들었다",
+     "scope": {
+      "who": "프랭클린",
+      "limit": "1761년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "이 악기를 쓰면 연주자와 듣는 사람이 미친다는 이상한 소문이 돌았다는 주장이 있다",
+     "scope": {
+      "who": "악기에 대한 소문",
+      "limit": "인용된 예는 주로 독일·빈"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glass_harmonica&action=raw",
+     "quote": "In Franklin's treadle-operated version, 37 bowls were mounted horizontally on an iron spindle—the whole spindle being turned by means of a foot pedal."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glass_harmonica&action=raw",
+     "quote": "The sound was produced by touching the rims of the bowls with water-moistened fingers."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glass_harmonica&action=raw",
+     "quote": "[[Camille Saint-Saëns]] used this instrument in his 1886 ''[[The Carnival of the Animals]]'' (in movements 7 and 14)."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glass_harmonica&action=raw",
+     "quote": "| developed      = 1761"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glass_harmonica&action=raw",
+     "quote": "Some claim this was due to strange rumors that using the instrument caused both musicians and their listeners to go mad."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하모니카",
+     "아르모니카",
+     "harmonica",
+     "armonica"
+    ],
+    "paraphrase": [
+     "입으로 부는 악기와 같은 이름",
+     "유리로 만든 화음"
+    ],
+    "claims": [
+     "소문이 사실로 증명됐다는 말",
+     "납중독 때문에 사라졌다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12974,
+   "hash": "c826f7b91d960398",
+   "grade": 4,
+   "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+   "original": {
+    "question": "오선보의 관습에서 벗어나 그림과 시각 기호로 소리를 지시하는 기보 방식은 무엇일까요?",
+    "answer": "그래픽 노테이션",
+    "also": [
+     "그래픽 악보",
+     "도형 악보",
+     "그래픽 기보",
+     "그래픽 스코어"
+    ],
+    "hint": "1950년대에 널리 퍼졌습니다.",
+    "explain": "그래픽 노테이션은 악보를 어떻게 소리로 옮길지 연주자에게 맡기는 부분이 큽니다. 그래서 같은 악보로도 연주할 때마다 결과가 달라지곤 합니다."
+   },
+   "answerScope": {
+    "kind": "기보 방식의 이름",
+    "mustDistinguish": [
+     "넣은 소리를 우연에 맡기는 작곡법(우연성 음악) — 질문의 \"기보 방식\"으로 가른다"
+    ],
+    "finalAnswers": [
+     "그래픽 노테이션",
+     "그래픽 악보",
+     "도형 악보",
+     "그래픽 기보",
+     "그래픽 스코어",
+     "그래픽 기보법"
+    ]
+   },
+   "purpose": "이 답을 알면 선과 도형만 그려진 현대음악 악보를 보고 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오선보를 벗어나 그림 · 시각 기호로 소리를 지시"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "연주자에게 맡기는 부분이 커 연주마다 결과가 달라짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "코닐리어스 카듀의 《Treatise》는 펼치면 …",
+     "why": "재료의 '악보'가 빠져 《Treatise》가 책인지 그림인지 알 수 없고 소리를 적는 방식과 이어지지 않는다",
+     "direction": "지난 새 글: \"코닐리어스 카듀의 《Treatise》는 펼치면 흰 바탕에 선과 갖가지 모양이 193쪽에 걸쳐 이어집니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "코닐리어스 카듀의 《Treatise》 악보는 흰 바탕에 선과 모양을 그린 193쪽으로 돼 있다",
+     "scope": {
+      "who": "카듀의 《Treatise》",
+      "limit": "이 한 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "얼 브라운의 《December 1952》는 형식 · 음 재료 · 악기 편성을 연주자에게 맡긴다",
+     "scope": {
+      "who": "브라운의 《December 1952》",
+      "limit": "이 한 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Graphic_notation_(music)&action=raw",
+     "quote": "The score consists of 193 pages of lines and shapes on a white background."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Graphic_notation_(music)&action=raw",
+     "quote": "''December 1952'', where the form, pitch material and instrumentation are left up to the performer."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "그래픽",
+     "도형",
+     "노테이션"
+    ],
+    "paraphrase": [
+     "그림으로 그린 악보",
+     "그림 악보"
+    ],
+    "claims": [
+     "모든 이런 악보가 즉흥 연주라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12493,
+   "hash": "875c71313ec7084f",
+   "grade": 5,
+   "path": "문화·예술 > 음악 이론·악기 > 음계·화성",
+   "original": {
+    "question": "두 음의 주파수 비가 3대 2인 간격으로 열두 번 올라갔을 때 일곱 옥타브보다 아주 조금 높아지는데 이 차이를 무엇이라고 할까요?",
+    "answer": "피타고라스 콤마",
+    "also": [
+     "이조 콤마",
+     "디토닉 콤마"
+    ],
+    "hint": "여러 조율 체계에서 음 간격을 조정해 다루는 오차입니다.",
+    "explain": "오늘날 가장 흔한 평균율은 5도마다 피타고라스 콤마의 12분의 1씩 좁혀 옥타브를 딱 맞춥니다. 이 간격은 일찍부터 알려져 있었습니다. 그리스 수학자 유클리드가 그 비율을 언급했고, 중국 책 《회남자》에도 계산이 자세히 실려 있습니다."
+   },
+   "answerScope": {
+    "kind": "조율에서 생기는 작은 음정 차이의 이름",
+    "mustDistinguish": [
+     "신토닉(디디모스) 콤마 81:80, 약 21.5센트 — 5도 열두 번과 7옥타브의 차이(약 23.46센트)로 가른다",
+     "이명동음의 일반적인 차이 — 이 조율에서의 특정 값"
+    ],
+    "finalAnswers": [
+     "피타고라스 콤마",
+     "이조 콤마",
+     "디토닉 콤마"
+    ]
+   },
+   "purpose": "이 답을 알면 5도를 쌓아 음계를 만들면 왜 처음 음으로 딱 돌아오지 않는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "3대2 간격 열두 번이 일곱 옥타브보다 조금 높아지는 차이"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 오늘날 가장 흔한 평균율은 5도마다 피타고라스 콤마의 12분의 1씩 좁혀 옥타브를 딱 맞춥니다. 이 간격은 일찍부터 알려져 있었습니다. 그리스 수학자 유클리드가 그 비율을 언급했고, 중국 책 《회남자》에도 계산이 자세히 실려 있습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "이 음률로 맞추면 시♯이 도보다 조금 높습니다",
+     "why": "'이 음률'이 가리킬 말이 질문에도 힌트에도 없다",
+     "direction": "지난 새 글: \"이 음률로 맞추면 시♯이 도보다 조금 높습니다. 그 틈은 반음의 4분의 1쯤 됩니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 조율에서는 시♯과 도처럼 이름만 다른 두 음 사이에 작은 간격이 남고, 시♯ 쪽이 조금 더 높다",
+     "scope": {
+      "who": "이 음률의 이명동음",
+      "limit": "C와 B♯, D♭과 C♯"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 크기는 약 23.46센트로 반음의 4분의 1쯤이다",
+     "scope": {
+      "who": "이 간격",
+      "limit": "약 23.46센트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이 간격의 비 531441:524288을 처음 언급한 사람은 유클리드다",
+     "scope": {
+      "who": "유클리드",
+      "limit": "비율의 첫 언급"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "중국의 수학자들은 기원전 122년 무렵 이 간격을 알고 있었고 계산이 《회남자》에 자세히 실려 있다",
+     "scope": {
+      "who": "중국 수학자",
+      "limit": "늦어도 기원전 122년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "오늘날 가장 흔한 평균율은 5도마다 이 간격의 12분의 1(약 2센트)씩 좁혀 옥타브를 딱 맞춘다",
+     "scope": {
+      "who": "서양의 평균율",
+      "limit": "약 2센트씩"
+     },
+     "certainty": "fact",
+     "causal": "5도마다 조금씩 좁혀서 옥타브가 딱 맞게 된다",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pythagorean_comma&action=raw",
+     "quote": "is slightly higher in pitch (than C{{music|natural}})"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pythagorean_comma&action=raw",
+     "quote": "or about 23.46 [[Cent (music)|cents]], roughly a quarter of a [[semitone]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pythagorean_comma&action=raw",
+     "quote": "The first to mention the comma's proportion of 531441:524288 was [[Euclid]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pythagorean_comma&action=raw",
+     "quote": "Chinese mathematicians were aware of the Pythagorean comma as early as 122 BC (its calculation is detailed in the ''[[Huainanzi]]'')"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pythagorean_comma&action=raw",
+     "quote": "by flattening each fifth by a twelfth of a Pythagorean comma (approximately 2 cents), thus producing perfect octaves."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "피타고라스",
+     "콤마",
+     "comma"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "시♯과 도의 차이가 모든 조율에서 같다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10522,
+   "hash": "6b87b5fe0f700864",
+   "grade": 4,
+   "path": "생활·상식 > 반려동물·원예 > 화초·원예",
+   "original": {
+    "question": "가지나 줄기를 어미 식물에서 자르기 전에 뿌리를 내리게 해 새 개체를 얻는 번식법은 무엇일까요?",
+    "answer": "취목",
+    "also": [
+     "휘묻이",
+     "고취법"
+    ],
+    "hint": "공중에서 뿌리를 내리게 하는 방식은 가지의 상처에 물을 머금는 이끼 등을 둘러 줍니다.",
+    "explain": "취목의 장점은 새로 기를 부분에 뿌리가 자라는 동안에도 모체에서 물과 영양분을 계속 받을 수 있다는 점입니다."
+   },
+   "answerScope": {
+    "kind": "식물 번식법 이름",
+    "mustDistinguish": [
+     "꺾꽂이 — 먼저 잘라서 뿌리를 내린다",
+     "접붙이기 — 다른 나무에 이어 붙인다"
+    ],
+    "finalAnswers": [
+     "취목",
+     "휘묻이"
+    ]
+   },
+   "purpose": "가지를 자르기 전에 뿌리부터 받는 번식법을 가리켜 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "어미 식물에서 자르기 전에 뿌리를 내리게 해 새 개체를 얻는 번식법"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "뿌리가 자라는 동안 모체에서 물과 양분을 계속 받는 장점"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "공중에서 할 때는 가지에 낸 상처를 물이끼로 감싸고",
+     "why": "재료는 '물이끼나 천처럼 습기를 머금는 것'인데 공중에서 하면 늘 물이끼를 쓰는 것처럼 좁혀 말한다",
+     "direction": "지난 새 글: \"공중에서 할 때는 가지에 낸 상처를 물이끼로 감싸고, 마르지 않게 비닐로 한 번 더 싸서 묶습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "공중에서 하는 방식은 가지에 낸 상처를 물이끼나 천처럼 습기를 머금는 것으로 감싼다",
+     "scope": {
+      "who": "가지에 낸 상처 부위",
+      "limit": "공중에서 하는 방식(air layering)에 한정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "감싼 이끼 덩어리 바깥은 비닐 같은 막으로 한 번 더 싸서 가지에 묶어 수분이 빠지지 않게 한다",
+     "scope": {
+      "who": "감싼 부위",
+      "limit": "공중에서 하는 방식"
+     },
+     "certainty": "fact",
+     "causal": "수분이 빠지거나 빗물이 너무 들어오는 것을 막으려고",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Layering_(horticulture)&action=raw",
+     "quote": "The wound is then surrounded with a lump of moisture-retaining medium such as [[sphagnum moss]] or [[cloth]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Layering_(horticulture)&action=raw",
+     "quote": "and then further surrounded by a moisture barrier such as [[plastic]] film tied or taped to the branch"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "취목",
+     "휘묻이",
+     "고취"
+    ],
+    "paraphrase": [
+     "휘어 묻",
+     "땅에 묻어"
+    ],
+    "claims": [
+     "모든 이 번식법이 이끼를 쓴다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11363,
+   "hash": "81bf2461cee419c0",
+   "grade": 4,
+   "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+   "original": {
+    "question": "한국과 일본 등의 산지에서 자라며 고양이를 들뜨게 하는 반응을 일으키는 다래나무과 식물은 무엇일까요?",
+    "answer": "개다래",
+    "also": [
+     "마타타비",
+     "개다래나무",
+     "마따따비"
+    ],
+    "hint": "여름이면 잎 윗면이 반쯤 하얗게 변합니다. 끝이 뾰족한 열매는 8~9월에 적황색으로 익습니다.",
+    "explain": "개다래는 캣닢을 대신하기도 합니다. 캣닢에 반응하지 않던 고양이도 개다래의 열매에 생긴 혹을 말려 만든 가루에는 반응하는 경우가 많습니다."
+   },
+   "answerScope": {
+    "kind": "식물 이름",
+    "mustDistinguish": [
+     "쥐다래 — 같은 다래나무속. 벌레혹 가루를 캣닢 대신 쓰는 것은 이 답 쪽",
+     "캣닢(개박하) — 꿀풀과",
+     "다래 — 사람이 먹는 단 열매"
+    ],
+    "finalAnswers": [
+     "개다래",
+     "마타타비",
+     "개다래나무",
+     "마따따비",
+     "목천료",
+     "천료"
+    ]
+   },
+   "purpose": "고양이 장난감에 든 ‘마타타비’가 어떤 식물인지 알 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 여름이면 잎 윗면이 반쯤 하얗게 변합니다. 끝이 뾰족한 열매는 8~9월에 적황색으로 익습니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "캣닢 대신 쓰기도 함 · 캣닢에 반응 없던 고양이도 열매 혹 가루에는 반응하는 경우가 많음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-겹침",
+     "text": "열매에 생긴 벌레혹을 말려 만든 가루를 고양이에게 캣닢 대신 주기도 하는",
+     "why": "잠근 해설의 몫(캣닢 대신 쓰기)을 그대로 가져가 문제와 해설을 이어 읽으면 같은 말이 겹친다. 벌레혹 가루는 남기되 캣닢 비교는 해설에 둔다",
+     "direction": "지난 새 글: \"한국과 일본 등의 산지에서 자라며 고양이를 들뜨게 하는 식물입니다. 열매에 생긴 벌레혹을 말려 만든 가루를 고양이에게 캣닢 대신 주기도 하는 이 식물은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 식물의 열매에 생긴 벌레혹을 말려 만든 가루는 고양이에게 캣닢 대신 쓰이며, 캣닢에 반응하지 않는 많은 고양이도 이 가루에는 반응한다",
+     "scope": {
+      "who": "이 식물의 열매 혹 가루와 고양이",
+      "limit": "많은 고양이(전부 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여름이면 잎 윗면이 반쯤 하얗게 되는 것이 특징이다",
+     "scope": {
+      "who": "이 식물의 잎",
+      "limit": "여름. 같은 속의 다른 종에도 비슷한 잎이 있을 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "열매는 길이 3cm쯤의 끝이 뾰족한 원기둥 모양이고 8~9월에 적황색으로 익는다",
+     "scope": {
+      "who": "이 식물의 열매",
+      "limit": "정상 열매(벌레혹 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Actinidia_polygama&action=raw",
+     "quote": "many cats that do not react to catnip will respond positively to silver vine powder made from dried fruit [[gall]]s."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EB%8B%A4%EB%9E%98&action=raw",
+     "quote": "여름에 잎 윗면이 반쯤 하얗게 되는 것이 특징이다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EB%8B%A4%EB%9E%98&action=raw",
+     "quote": "열매는 끝이 뾰족한 원기둥 모양의 장과로 길이는 3 cm 정도이며, 8~9월경에 적황색으로 익는다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "개다래",
+     "마타타비",
+     "마따따비",
+     "목천료",
+     "천료",
+     "다래"
+    ],
+    "paraphrase": [
+     "개박하"
+    ],
+    "claims": [
+     "벌레혹이 생기는 곤충 이름",
+     "모든 고양이가 반응한다"
+    ]
+   },
+   "short": [
+    "질문: 가름이 요구한 ‘벌레혹 가루’ 조건이 잠근 해설의 대목과 겹친다 — 해설은 그대로라 같은 사실이 두 번 나온다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12063,
+   "hash": "c67c4982b26e0d8f",
+   "grade": 4,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 퍼즐",
+   "original": {
+    "question": "같은 조각을 13×5 삼각형처럼 다시 모았을 때 한 칸의 빈자리가 생기는 착시 퍼즐은 무엇일까요?",
+    "answer": "사라진 사각형",
+    "also": [
+     "사라지는 정사각형 퍼즐",
+     "사라진 정사각형 퍼즐",
+     "사라진 사각형 퍼즐"
+    ],
+    "hint": "조각의 치수에 2·3·5·8·13처럼 연달아 나오는 피보나치 수가 들어갑니다.",
+    "explain": "사라진 사각형 퍼즐에서는 조각을 처음 놓은 모양도 다시 배열한 모양도 직각삼각형처럼 보입니다. 하지만 두 배치 모두 빗변처럼 보이는 선이 미세하게 꺾여 있습니다. 한 칸이 사라진 것처럼 보이는 건 두 모양을 넓이가 같은 삼각형으로 착각하기 때문입니다."
+   },
+   "answerScope": {
+    "kind": "착시 퍼즐 이름",
+    "mustDistinguish": [
+     "탱그램 · 펜토미노 — 질문의 \"한 칸의 빈자리가 생기는 착시\"로 가른다"
+    ],
+    "finalAnswers": [
+     "사라진 사각형",
+     "사라지는 정사각형 퍼즐",
+     "사라진 정사각형 퍼즐",
+     "사라진 사각형 퍼즐"
+    ]
+   },
+   "purpose": "이 답을 알면 같은 조각인데 한 칸이 비는 그림을 봤을 때 무슨 착시인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "13×5 삼각형처럼 다시 모으면 한 칸이 빔"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "두 배치 모두 빗변이 미세하게 꺾임 · 넓이가 같다고 착각"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "네 조각으로 그린 그림이 있습니다",
+     "why": "조각은 그림을 ‘그리는’ 도구가 아니라 말이 어색하고, ‘그림이 있습니다’만으로는 이 퍼즐의 대표 그림을 말하는지 분명하지 않다. 대표 그림의 조각 색이라고 알 수 있게(색은 그림마다 다를 수 있음).",
+     "direction": "지난 새 글: \"빨강·파랑 직각삼각형 둘에 노랑·초록 조각 둘, 이렇게 네 조각으로 그린 그림이 있습니다. 마틴 가드너의 설명에 따르면 뉴욕의 아마추어 마술사 폴 커리가 만든 퍼즐입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "노랑 · 빨강 · 파랑 · 초록 네 조각으로 그린 그림이 있고, 빨강과 파랑이 직각삼각형이다",
+     "scope": {
+      "who": "위키백과에 실린 대표 그림의 색",
+      "limit": "색은 그림마다 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "마틴 가드너에 따르면 뉴욕의 아마추어 마술사 폴 커리가 1953년에 만들었다",
+     "scope": {
+      "who": "폴 커리",
+      "limit": "가드너의 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Missing_square_puzzle&action=raw",
+     "quote": "The four figures (the yellow, red, blue and green shapes) total"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Missing_square_puzzle&action=raw",
+     "quote": "this particular puzzle was invented by a [[New York City]] amateur magician, [[Paul Curry (magician)|Paul Curry]], in 1953."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "사라",
+     "사각형"
+    ],
+    "paraphrase": [
+     "없어진 칸",
+     "없어지는 네모"
+    ],
+    "claims": [
+     "색이 늘 이 네 가지라는 말"
+    ]
+   },
+   "short": [
+    "hint — 이름이 곧 현상 설명이라 이름으로 가는 직접 단서가 더 없음(보이는 모양과 만든 사람뿐)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11208,
+   "hash": "b5209763470c1dcc",
+   "grade": 4,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "1983년 한 회사가 뉴멕시코주 앨라모고도에서 오락기에 꽂아 쓰는 팩을 대량으로 땅에 묻어 버린 일을 무엇이라고 할까요?",
+    "answer": "아타리 비디오 게임 무덤",
+    "also": [
+     "아타리 비디오 게임 매립",
+     "아타리 게임 매립 사건",
+     "아타리 무덤",
+     "E.T. 게임 매몰 사건"
+    ],
+    "hint": "스필버그의 외계인 영화를 바탕으로 만든 1982년 게임의 남은 재고가 묻혔다는 소문이 돌았습니다. 그 게임은 크게 실패해 최악의 게임으로도 자주 꼽힙니다.",
+    "explain": "아타리 비디오 게임 무덤에 버려진 물건은 아타리 관계자의 설명에 따르면 대부분 작동하지 않는 것이었습니다. 그런데 2014년 발굴에서는 찌그러졌어도 여전히 실행되는 게임팩이 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "게임 업계 사건 이름",
+    "mustDistinguish": [
+     "1983년 북미 게임 시장 붕괴(사건 전체) — 질문의 \"땅에 묻어 버린 일\"로 가른다"
+    ],
+    "finalAnswers": [
+     "아타리 비디오 게임 무덤",
+     "아타리 비디오 게임 매립",
+     "아타리 게임 매립 사건",
+     "아타리 무덤",
+     "E.T. 게임 매몰 사건"
+    ]
+   },
+   "purpose": "이 답을 알면 팔리지 않은 게임을 땅에 묻었다는 유명한 이야기가 사실이었는지 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1983년 한 회사가 앨라모고도에 게임팩을 대량 매립"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 스필버그의 외계인 영화를 바탕으로 만든 1982년 게임의 남은 재고가 묻혔다는 소문이 돌았습니다. 그 게임은 크게 실패해 최악의 게임으로도 자주 꼽힙니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-재료밖",
+     "text": "이때 꺼낸 약 1,300개 가운데",
+     "why": "바로 앞말이 ‘게임과 기기’라 약 1,300개에 기기까지 든 것으로 읽힌다. 재료의 범위는 회수한 게임팩 약 1,300개다. 무엇의 수인지 밝힌다.",
+     "direction": "지난 새 글: \"아타리 비디오 게임 무덤은 처음 보도된 뒤로 진위를 의심받으며 흔히 도시 전설로 치부됐습니다. 2014년 4월 다큐멘터리를 만들며 땅을 파 보니 버려진 게임과 기기가 나왔습니다. 이때 꺼낸 약 1,300개 가운데 일부는 보관하고 나머지는 경매에 부쳤습니다.\" — 검수 지적을 고쳐 다시(재료: F5)",
+     "uses": [
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "묻힌 것은 스필버그 영화를 바탕으로 한 1982년 게임의 남은 재고라는 소문이 돌았고, 그 게임은 크게 실패해 최악의 게임으로도 자주 꼽힌다",
+     "scope": {
+      "who": "그 영화 원작 게임",
+      "limit": "2014년 발굴 전의 소문"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "처음 보도된 뒤로 진위와 규모를 의심받았고 흔히 도시 전설로 치부됐다",
+     "scope": {
+      "who": "이 매립 이야기",
+      "limit": "2014년 발굴 전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "2014년 4월 다큐멘터리를 만들며 땅을 파 버려진 게임과 기기를 확인했다",
+     "scope": {
+      "who": "2014년 발굴",
+      "limit": "2014년 4월 26일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "현장에 있던 개발자 하워드 스콧 워쇼는 그 주말에 파낸 게임팩 가운데 실행되는 것은 없었다고 말했다",
+     "scope": {
+      "who": "2014년에 파낸 게임팩",
+      "limit": "워쇼의 말(발굴 직후)"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "약 1,300개만 파냈고 일부는 보관하고 나머지는 경매에 부쳤다",
+     "scope": {
+      "who": "2014년에 회수한 게임팩",
+      "limit": "약 1,300개"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Atari_video_game_burial&action=raw",
+     "quote": "Before 2014, the goods buried were rumored to be unsold copies of ''[[E.T. the Extra-Terrestrial (video game)|E.T. the Extra-Terrestrial]]'' (1982)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Atari_video_game_burial&action=raw",
+     "quote": "and it was frequently dismissed as an [[urban legend]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Atari_video_game_burial&action=raw",
+     "quote": "On April 26, 2014, the excavation revealed discarded games and hardware."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.wtvr.com/2014/04/27/searchers-find-et-atari-video-games-in-new-mexico-landfill",
+     "quote": "None of the cartridges unearthed over the weekend was playable, Warshaw said."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Atari_video_game_burial&action=raw",
+     "quote": "Only a small fraction, about 1,300 cartridges, were recovered"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아타리",
+     "E.T.",
+     "Atari"
+    ],
+    "paraphrase": [
+     "게임 무덤",
+     "게임 매립"
+    ],
+    "claims": [
+     "2014년에 실행되는 게임팩이 나왔다는 말",
+     "묻힌 것이 모두 그 영화 게임이라는 말",
+     "수백만 개가 묻혔다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4394,
+   "hash": "072befcbe9ef1c19",
+   "grade": 4,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "포켓몬스터를 만든 사람으로, 게임보이 통신 케이블을 따라 벌레가 오가는 모습을 떠올렸다는 게임 제작자는 누구일까요?",
+    "answer": "다지리 사토시",
+    "also": [
+     "타지리 사토시",
+     "사토시 타지리"
+    ],
+    "hint": "어릴 때 다른 아이들이 ‘닥터 버그’라고 불렀습니다.",
+    "explain": "게임 프리크는 원래 그가 쓰고 엮은 게임 동인지의 이름이었습니다."
+   },
+   "answerScope": {
+    "kind": "일본의 게임 제작자(인물)",
+    "mustDistinguish": [
+     "미야모토 시게루 — 그의 스승 격 선배",
+     "스기모리 켄 — 함께 동인지를 만든 그림 담당",
+     "이시하라 쓰네카즈 — 포켓몬 회사 대표"
+    ],
+    "finalAnswers": [
+     "다지리 사토시",
+     "타지리 사토시",
+     "사토시 타지리"
+    ]
+   },
+   "purpose": "포켓몬이 어디서 나왔는지 말할 때 만든 사람과 그의 곤충 채집 취미를 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "포켓몬을 만든 사람 · 통신 케이블로 벌레가 오가는 상상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "게임 프리크는 원래 그가 쓰고 엮은 게임 동인지 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "일본판 포켓몬 애니메이션에서는 한국판의 주인공 ‘지우’가",
+     "why": "‘일본판에서는 한국판의 주인공이’로 이어져 어느 판 이야기인지 엉킨다. 한국판 주인공 지우를 먼저 세우고, 그 인물이 일본판에서는 이 사람과 같은 이름을 쓴다는 순서로.",
+     "direction": "지난 새 글: \"일본판 포켓몬 애니메이션에서는 한국판의 주인공 ‘지우’가 이 사람과 같은 이름을 씁니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일본판 포켓몬 애니메이션의 주인공(한국판 지우)은 이 제작자와 같은 이름을 쓰고, 라이벌의 이름은 시게루다",
+     "scope": {
+      "who": "일본판 애니메이션의 두 인물",
+      "limit": "일본판 이름. 영어판은 Ash와 Gary"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "미야모토 시게루가 개발 과정에서 그를 이끌어 준 선배였다",
+     "scope": {
+      "who": "이 제작자",
+      "limit": "포켓몬 개발 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Satoshi_Tajiri&action=raw",
+     "quote": "the main character is named Satoshi ([[Ash Ketchum]] in the English version), and his rival is Shigeru"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Satoshi_Tajiri&action=raw",
+     "quote": "[[Shigeru Miyamoto]] began to mentor Tajiri"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "다지리",
+     "타지리",
+     "사토시"
+    ],
+    "paraphrase": [
+     "田尻",
+     "Tajiri"
+    ],
+    "claims": [
+     "주인공 이름을 누가 왜 지었는지 까닭을 덧붙이지 않는다"
+    ]
+   },
+   "short": [
+    "F1은 일본 이름을 아는 사람에게는 이름 절반을 떠올리게 하는 강한 단서다(글자는 안 샌다)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12532,
+   "hash": "1551793b875193e5",
+   "grade": 4,
+   "path": "인문·사회 > 동양사 > 인도·동남아",
+   "original": {
+    "question": "1986년 베트남 공산당 대회에서 제안된 것으로 사회주의 틀 안에 혼합 경제를 만들려 한 개혁은 무엇일까요?",
+    "answer": "도이 머이",
+    "also": [
+     "Đổi mới",
+     "도이모이"
+    ],
+    "hint": "개혁 이후 농민의 삶이 달라졌고 농촌은 전반적으로 1980년대보다 풍족해졌습니다.",
+    "explain": "도이 머이 이후에도 토지는 국가 소유로 남았습니다. 다만 토지를 쓸 권리는 팔거나 빌려주거나 상속할 수 있게 됐습니다."
+   },
+   "answerScope": {
+    "kind": "베트남의 경제 개혁 구호·정책",
+    "mustDistinguish": [
+     "중국의 개혁개방 — 1978년 중국",
+     "페레스트로이카 — 소련"
+    ],
+    "finalAnswers": [
+     "도이 머이",
+     "Đổi mới",
+     "도이모이"
+    ]
+   },
+   "purpose": "베트남이 계획 경제에서 시장 쪽으로 돌아선 일을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1986년 베트남 공산당 대회에서 제안 · 사회주의 틀 안의 혼합 경제"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "토지는 국유로 남고 사용권은 팔고 빌려주고 상속"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "벼농사를 지을 까닭이 생겼습니다",
+     "why": "‘까닭이 생겼다’는 유인(incentive)을 옮긴 어색한 말이고 누구에게 생겼는지도 빠졌다. 농민이 벼농사에 힘쓸 이유가 생겼다는 뜻이 드러나게.",
+     "direction": "지난 새 글: \"정부가 농민이 기른 쌀을 팔 수 있게 하자 벼농사를 지을 까닭이 생겼습니다. 이후 베트남은 손꼽히는 쌀 수출국이 됐습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 개혁은 사회주의를 지향하는 시장 경제를 만드는 것을 목표로 내걸었다",
+     "scope": {
+      "who": "베트남의 1986년 말 이후 개혁",
+      "limit": "공식 목표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1986년 정부가 농민이 기른 쌀을 팔 수 있게 하자 벼농사를 지을 유인이 생겼고, 베트남은 손꼽히는 쌀 수출국이 됐다",
+     "scope": {
+      "who": "메콩 삼각주를 비롯한 벼농사",
+      "limit": "이후 수십 년의 결과"
+     },
+     "certainty": "fact",
+     "causal": "쌀을 팔 수 있게 한 것이 농민의 유인이 됐다고 문서가 말함",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=%C4%90%E1%BB%95i_M%E1%BB%9Bi&action=raw",
+     "quote": "with the goal of creating a \"[[socialist-oriented market economy]]\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rice_production_in_Vietnam&action=raw",
+     "quote": "allowed the farmers \"to grow and sell their rice\". Sure enough there was an incentive to the farmers to grow rice in the delta and Vietnam became one of the leading exporters of Rice."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "도이",
+     "머이",
+     "Doi Moi"
+    ],
+    "paraphrase": [
+     "쇄신",
+     "혁신",
+     "새롭게",
+     "새로 바꾸"
+    ],
+    "claims": [
+     "농촌 전부가 풍족해졌다고 쓰지 않는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9265,
+   "hash": "6991fddf4eb65665",
+   "grade": 4,
+   "path": "인문·사회 > 서양사 > 중세 유럽",
+   "original": {
+    "question": "1212년 무렵 프랑스와 독일에서 일어났으나 예루살렘에 이르지 못한 이 종교 원정을 무엇이라고 할까요?",
+    "answer": "소년 십자군",
+    "also": [
+     "어린이 십자군",
+     "아동 십자군",
+     "소년 십자군 운동",
+     "어린이 십자군 운동"
+    ],
+    "hint": "지중해가 갈라져 걸어서 성지에 갈 수 있으리라고 믿었다는 일화가 있습니다.",
+    "explain": "젊은 참가자들이 성지를 향해 길을 나섰다는 이야기가 전해집니다. 이 운동은 교황의 승인을 받은 정식 원정이 아니었습니다. 오늘날 알려진 이야기도 역사적 사건과 전설이 뒤섞였을 가능성이 큽니다."
+   },
+   "answerScope": {
+    "kind": "중세의 원정 운동 이름",
+    "mustDistinguish": [
+     "민중 십자군(1096) · 목동 십자군 — 질문의 1212년으로 가른다"
+    ],
+    "finalAnswers": [
+     "소년 십자군",
+     "어린이 십자군",
+     "아동 십자군",
+     "소년 십자군 운동",
+     "어린이 십자군 운동"
+    ]
+   },
+   "purpose": "이 답을 알면 중세 십자군 열기가 정식 원정 밖의 사람들에게까지 번진 일을 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "지중해가 갈라져 걸어서 갈 수 있으리라 믿었다는 일화"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "젊은 참가자들이 길을 나선 이야기 · 교황 승인 없음 · 사실과 전설의 혼합"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "독일에서도 일어났지만 예루살렘에 이르지 못한",
+     "why": "‘독일에서도 일어났다’와 ‘이르지 못했다’가 ‘~지만’으로 맞설 까닭이 없어 앞뒤가 안 맞는다. 프랑스와 독일에서 일어난 일이고 둘 다 예루살렘에 이르지 못했다는 흐름으로.",
+     "direction": "지난 새 글: \"1212년 무렵 프랑스에서는 열두 살 양치기가 무리를 이끌고 나섰다고 전해집니다. 독일에서도 일어났지만 예루살렘에 이르지 못한 이 종교 원정은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "프랑스 쪽 무리는 클로이의 스테판이라는 열두 살 양치기가 이끌었다고 전한다",
+     "scope": {
+      "who": "1212년 프랑스 쪽 움직임",
+      "limit": "전승이 섞인 이야기 — 나이와 인물은 전하는 내용"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "독일 쪽 무리는 라인란트 출신 양치기 니콜라스가 이끌고 알프스를 넘어 이탈리아로 가려 했다",
+     "scope": {
+      "who": "1212년 독일 쪽 움직임",
+      "limit": "1212년 이른 봄"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Children's_Crusade&action=raw",
+     "quote": "led by a twelve-year-old<ref name=\"Bridge\"/> French shepherd boy named Stephen"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Children's_Crusade&action=raw",
+     "quote": "Nicholas, a shepherd from the [[Rhineland]] in Germany"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "소년",
+     "어린이",
+     "아동",
+     "십자군"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "참가자 전원이 어린이였다",
+     "아이들이 노예로 팔렸다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12777,
+   "hash": "ae0374876c3b947a",
+   "grade": 4,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+   "original": {
+    "question": "국제법에서 여러 주권국이 땅을 구획별로 나누지 않고 동등한 권한으로 함께 다스리기로 한 지역은 무엇일까요?",
+    "answer": "콘도미니엄",
+    "also": [
+     "공동통치령",
+     "공동 통치"
+    ],
+    "hint": "협력을 유지하기 어려워 사례가 드뭅니다.",
+    "explain": "콘도미니엄의 사례로 영국과 프랑스가 다스렸던 뉴헤브리디스가 있습니다. 경찰과 교육과 화폐 제도가 각각 두 벌씩 있었습니다."
+   },
+   "answerScope": {
+    "kind": "국제법의 공동 통치 지역 이름",
+    "mustDistinguish": [
+     "보호령 · 조차지 — 한 나라가 다스린다",
+     "국제 신탁 통치령 — 국제 기구 아래"
+    ],
+    "finalAnswers": [
+     "콘도미니엄",
+     "공동통치령",
+     "공동 통치"
+    ]
+   },
+   "purpose": "이 답을 알면 두 나라가 한 땅을 함께 다스린 역사 사례를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "여러 주권국이 구획을 나누지 않고 동등하게 함께 다스림"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "영국·프랑스의 뉴헤브리디스 · 경찰·교육·화폐 두 벌"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "휴양 숙소를 흔히 부르는 이름도 이 말을 줄인 것입니다",
+     "why": "숙소 설명으로 ‘콘도’가 바로 나오고 ‘이 말을 줄인 것’이라 하니 글자를 이어 붙이면 콘도미니엄이 된다. 풀이를 빼면 남는 단서가 없다.",
+     "direction": "지난 새 글: \"객실에서 밥을 해 먹을 수 있는, 호텔과 비슷한 휴양 숙소를 흔히 부르는 이름도 이 말을 줄인 것입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "같은 말을 줄인 이름은 객실에 취사 시설을 갖춘, 호텔과 비슷한 휴양 숙박 시설을 부를 때 흔히 쓴다",
+     "scope": {
+      "who": "우리나라에서 부르는 휴양 숙박 시설",
+      "limit": "휴양 시설 뜻 — 국제법 용어와는 다른 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%98%EB%8F%84&action=raw",
+     "quote": "'''휴양콘도미니엄''', '''콘도'''({{llang|en|condo}})는 [[숙박]] 시설의 하나이다. [[호텔]]과 달리 객실에 취사 시설이 설치되어 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "콘도",
+     "공동",
+     "condo"
+    ],
+    "paraphrase": [
+     "함께 다스리",
+     "같이 다스리"
+    ],
+    "claims": [
+     "숙박 시설 이름이 국제법 용어에서 갈라졌다는 순서 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11555,
+   "hash": "b227a101e7342845",
+   "grade": 5,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+   "original": {
+    "question": "베네수엘라와 가이아나, 브라질에 걸쳐 있고 평평한 정상 주위를 가파른 절벽이 두른 해발 2,810미터의 산은 무엇일까요?",
+    "answer": "호라이마산",
+    "also": [
+     "로라이마산"
+    ],
+    "hint": "픽사 영화 《업》의 감독과 미술진 열두 명이 2004년 자료 조사를 하러 오른 산입니다. 비행기와 지프, 헬기를 타고 사흘이 걸렸습니다.",
+    "explain": "호라이마산 정상에는 이곳에서만 자라는 생물이 많습니다. 특히 흙에 질산염이 적어 곤충을 잡아먹는 식충식물이 많이 자랍니다."
+   },
+   "answerScope": {
+    "kind": "산 이름",
+    "mustDistinguish": [
+     "아우얀 테푸이(앙헬 폭포가 있는 산) — 질문의 세 나라 국경과 2,810m로 가른다"
+    ],
+    "finalAnswers": [
+     "호라이마산",
+     "로라이마산",
+     "로라이마 테푸이",
+     "로라이마"
+    ]
+   },
+   "purpose": "이 답을 알면 영화·소설 속 절벽 위 고원 세계의 실제 풍경을 떠올릴 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "세 나라 국경 · 절벽을 두른 평평한 정상 · 2,810m"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 픽사 영화 《업》의 감독과 미술진 열두 명이 2004년 자료 조사를 하러 오른 산입니다. 비행기와 지프, 헬기를 타고 사흘이 걸렸습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "코난 도일이 공룡이 살아 있는 세계를 그린 소설 《잃어버린 세계》에 영감을 준 곳",
+     "why": "‘코난 도일이’가 ‘영감을 준’의 주어처럼 읽혀 문장이 깨졌다. ‘코난 도일의 소설’처럼 소설을 꾸미는 말로.",
+     "direction": "지난 새 글: \"호라이마산 정상에는 이곳에서만 자라는 생물이 많고, 질산염이 적은 흙에서 곤충을 잡아먹고 사는 식충식물도 있습니다. 코난 도일이 공룡이 살아 있는 세계를 그린 소설 《잃어버린 세계》에 영감을 준 곳으로도 알려져 있습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "픽사 《업》의 감독과 미술진 열두 명은 2004년 자료 조사를 위해 비행기·지프·헬기를 타고 사흘 걸려 이 산에 올랐다",
+     "scope": {
+      "who": "《업》 제작진(감독 피트 닥터 외 11명)",
+      "limit": "2004년 답사 — 영화 속 지형 전체가 이 산이라는 말은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "significance",
+     "text": "탐험가 숌부르크의 이 산 일대 보고가 코난 도일에게 공룡이 살아 있는 세계를 그린 소설 《잃어버린 세계》를 쓰게 했다고 전한다",
+     "scope": {
+      "who": "코난 도일의 《잃어버린 세계》",
+      "limit": "문서에 따라 영감의 출처를 다르게 꼽기도 함(포셋의 볼리비아 고원 등) — \"영감을 준 곳으로 알려져\" 정도"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "정상에는 토양에 질산염이 부족해 곤충을 잡아먹는 식충식물을 비롯한 고유종이 많다",
+     "scope": {
+      "who": "이 산 정상의 생물",
+      "limit": "정상부"
+     },
+     "certainty": "fact",
+     "causal": "토양에 질산염이 부족한 환경에 식충식물이 산다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Up_(2009_film)&action=raw",
+     "quote": "In 2004, Docter and eleven other Pixar artists spent three days reaching [[Mount Roraima|Monte Roraima]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tepui&action=raw",
+     "quote": "inspired the Scottish author [[Arthur Conan Doyle]] to write his novel"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mount_Roraima&action=raw",
+     "quote": "especially carnivorous plants that capture insects, living in sandstone and leaching soils which lack the nitrates"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "로라이마",
+     "호라이마",
+     "Roraima"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "《업》의 파라다이스 폭포가 이 산에 있다",
+     "소설의 배경이 확실히 이 산이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10561,
+   "hash": "42d7fc4d98fc9f6f",
+   "grade": 5,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+   "original": {
+    "question": "비가 오면 모래언덕 사이마다 민물 석호가 생기는 브라질 북동부 마라냥주의 국립공원은 어디일까요?",
+    "answer": "렌소이스 마라녠시스",
+    "also": [
+     "렌소이스 마라넨시스",
+     "렌소이스 마라냉세스 국립공원",
+     "렌소이스 마라냥스 국립공원",
+     "렌소이스 마라녠시스 국립공원"
+    ],
+    "hint": "상조제만 바로 동쪽에 있습니다.",
+    "explain": "렌소이스 마라녠시스에는 한 해 약 1,200밀리미터의 비가 내립니다. 사막의 기준인 연간 250밀리미터 미만을 훌쩍 넘기 때문에, 모래언덕이 펼쳐져 있어도 엄밀히 말해 사막은 아닙니다."
+   },
+   "answerScope": {
+    "kind": "국립공원 이름",
+    "mustDistinguish": [
+     "자라팡 국립공원(브라질의 모래언덕) — 질문의 마라냥주와 석호로 가른다"
+    ],
+    "finalAnswers": [
+     "렌소이스 마라녠시스",
+     "렌소이스 마라넨시스",
+     "렌소이스 마라냉세스 국립공원",
+     "렌소이스 마라냥스 국립공원",
+     "렌소이스 마라녠시스 국립공원",
+     "렌소이스 마라넨시스 국립공원",
+     "렌소이스 마라냥시스 국립공원",
+     "렌소이스 마라녱시스 국립공원"
+    ]
+   },
+   "purpose": "이 답을 알면 흰 모래언덕 사이 석호 사진이 어디인지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비 뒤 모래언덕 사이 민물 석호 · 브라질 마라냥주 국립공원"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "연 1,200mm 비 · 사막이 아님"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "영화 《어벤져스: 인피니티 워》와 《엔드게임》에서는 보르미르 행성의 풍경으로 쓰였습니다",
+     "why": "앞 문장의 주제가 ‘공원 이름의 앞부분’이라 이름이 풍경으로 쓰인 것처럼 읽힌다. 쓰인 것이 이 공원임을 밝힌다.",
+     "direction": "지난 새 글: \"이 공원 이름의 앞부분은 포르투갈어로 '침대 시트'라는 뜻입니다. 영화 《어벤져스: 인피니티 워》와 《엔드게임》에서는 보르미르 행성의 풍경으로 쓰였습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 공원 이름의 앞부분은 포르투갈어로 \"침대 시트\"라는 뜻이다",
+     "scope": {
+      "who": "공원 이름 첫 낱말",
+      "limit": "직역: 마라냥의 침대 시트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "영화 《어벤져스: 인피니티 워》와 《엔드게임》에서 보르미르 행성의 풍경으로 이 공원이 쓰였다",
+     "scope": {
+      "who": "두 영화의 보르미르 행성",
+      "limit": "2018·2019년 영화의 풍경"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Len%C3%A7%C3%B3is_Maranhenses_National_Park&action=raw",
+     "quote": "literally \"[[Bed sheet]]s of Maranhão\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Len%C3%A7%C3%B3is_Maranhenses_National_Park&action=raw",
+     "quote": "used the park's landscape as the planet of Vormir"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "렌소이스",
+     "마라",
+     "Lençóis"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "하얀 모래라서 그 이름이 붙었다는 까닭(문서는 뜻만 적음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9342,
+   "hash": "ff3ad040177a42c7",
+   "grade": 3,
+   "path": "인문·사회 > 전쟁·군사사 > 냉전 이후",
+   "original": {
+    "question": "1948년 소련이 서베를린으로 들어가는 육로를 차단한 사건은 무엇일까요?",
+    "answer": "베를린 봉쇄",
+    "also": [],
+    "hint": "이 사건은 북대서양 조약기구가 만들어지는 계기 가운데 하나가 됐습니다.",
+    "explain": "육로가 닫히자 미국은 비행기로 식량과 연료를 날랐습니다. 물자를 공중으로 실어 나르는 작전이 11개월 동안 이어진 끝에 1949년 5월 소련이 길을 다시 열었습니다."
+   },
+   "answerScope": {
+    "kind": "냉전 초기 사건의 이름",
+    "mustDistinguish": [
+     "베를린 장벽 — 1961년 동독이 세운 벽",
+     "베를린 공수 작전 — 봉쇄에 맞서 물자를 나른 작전(대응 쪽)"
+    ],
+    "finalAnswers": [
+     "베를린 봉쇄"
+    ]
+   },
+   "purpose": "냉전 초 동서 대립이 어떻게 굳었는지 이해할 때 이 사건을 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1948년 소련이 서베를린으로 가는 육로를 차단한 사건"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "비행기로 식량·연료 수송 11개월 · 1949년 5월 길을 다시 엶"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "서베를린에서 거두면 풀겠다고 제안하기도 했습니다",
+     "why": "‘맞섰습니다’만 있고 앞에서 무엇을 막았는지 말하지 않아 ‘풀겠다’의 목적어가 없다. 무엇을 풀겠다는 것인지 드러나게(정답 낱말은 빼고 길·통행으로).",
+     "direction": "지난 새 글: \"서방이 새 화폐 도이치마르크를 도입하자 소련은 이를 일방적인 결정으로 보고 맞섰습니다. 그 돈을 서베를린에서 거두면 풀겠다고 제안하기도 했습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1948년 6월 서방이 새 화폐 도이치마르크를 도입하자 소련은 이를 일방적 결정으로 보고 서베를린과 서독 사이의 육로를 끊었다",
+     "scope": {
+      "who": "서방 점령 지역의 통화 개혁과 소련의 대응",
+      "limit": "1948년 6월"
+     },
+     "certainty": "fact",
+     "causal": "새 화폐를 일방적 결정으로 보고 대응했다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "소련은 서방이 새 화폐를 서베를린에서 거두면 풀겠다고 제안했다",
+     "scope": {
+      "who": "소련의 제안",
+      "limit": "봉쇄 중"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Berlin_Blockade&action=raw",
+     "quote": "They interpreted the new currency as an unjustified, unilateral decision, and responded by cutting all land links between West Berlin and West Germany."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Berlin_Blockade&action=raw",
+     "quote": "The Soviets offered to drop the blockade if the Western Allies withdrew the newly introduced [[Deutsche Mark]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "봉쇄",
+     "차단",
+     "blockade"
+    ],
+    "paraphrase": [
+     "길을 막은",
+     "가로막"
+    ],
+    "claims": [
+     "화폐만이 유일한 까닭이라고 단정하지 않는다",
+     "공수 작전은 잠근 해설의 몫"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10619,
+   "hash": "948bbd80469b839d",
+   "grade": 5,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "한 인물이 바구니에 구슬을 숨기는 상황을 보여 주고 다른 사람이 사실과 다른 믿음을 가질 수 있음을 아이가 이해하는지 살피는 검사는 무엇일까요?",
+    "answer": "샐리와 앤 검사",
+    "also": [
+     "샐리-앤 검사",
+     "샐리 앤 검사",
+     "샐리-앤 테스트"
+    ],
+    "hint": "발달심리학에서 다른 사람의 생각을 헤아리는 능력을 살피는 데 씁니다.",
+    "explain": "샐리와 앤 검사라는 이름은 1985년에 연구자 사이먼 배런코언, 앨런 레슬리, 유타 프리스가 붙였습니다."
+   },
+   "answerScope": {
+    "kind": "발달심리 검사의 이름",
+    "mustDistinguish": [
+     "스마티스 과제 — 과자 상자에 연필이 든 것을 보여 주는 다른 틀린 믿음 과제",
+     "위머와 페르너의 틀린 믿음 과제 — 이 검사가 바탕으로 삼은 앞선 연구"
+    ],
+    "finalAnswers": [
+     "샐리와 앤 검사",
+     "샐리-앤 검사",
+     "샐리 앤 검사",
+     "샐리-앤 테스트",
+     "샐리-앤 시험"
+    ]
+   },
+   "purpose": "아이가 남의 틀린 믿음을 아는지 살피는 방법을 설명할 때 이 검사를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "바구니에 구슬을 숨기는 상황을 보여 주고 남이 사실과 다른 믿음을 가질 수 있음을 아이가 이해하는지 살피는 검사"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1985년 배런코언 · 레슬리 · 프리스가 이름 붙임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "아이에게 돌아온 첫 인물이 어디를 찾을지 묻습니다",
+     "why": "‘아이에게 돌아온 첫 인물’로 읽힌다. 돌아온 첫 인물이 어디를 찾을지를 아이에게 묻는 순서로.",
+     "direction": "지난 새 글: \"첫 인물이 방을 나간 사이 다른 인물이 구슬을 자기 상자로 옮기고, 아이에게 돌아온 첫 인물이 어디를 찾을지 묻습니다. 검사 이름은 이 역할극에 나오는 두 인형의 이름에서 왔습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "첫 인물이 방을 나간 사이 다른 인물이 구슬을 자기 상자로 옮기고, 아이에게 돌아온 첫 인물이 어디를 찾을지 묻는다",
+     "scope": {
+      "who": "두 인형 역할극",
+      "limit": "검사 절차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "검사 이름은 역할극에 나오는 두 인형 주인공의 이름에서 왔다",
+     "scope": {
+      "who": "검사 이름",
+      "limit": "이 검사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "자폐 아동 연구에 쓰였고 1985년 연구에서 자폐 아동 20명 중 4명만 맞혔다",
+     "scope": {
+      "who": "배런코언 연구",
+      "limit": "한 연구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sally%E2%80%93Anne_test&action=raw",
+     "quote": "While she is away, Anne takes the marble out of Sally's basket and puts it in her own box."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sally%E2%80%93Anne_test&action=raw",
+     "quote": "tested with \"Sally\" and \"Anne\"."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sally%E2%80%93Anne_test&action=raw",
+     "quote": "only four of the 20 autistic children (20%) answered correctly"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "샐리",
+     "Sally",
+     "Anne"
+    ],
+    "paraphrase": [
+     "마음 이론 검사"
+    ],
+    "claims": [
+     "이 검사만으로 자폐를 진단한다고 말하지 않는다",
+     "1985년·연구자 이름은 잠근 해설의 몫"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12764,
+   "hash": "79d671a3dcea323c",
+   "grade": 4,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "아기와 마주 보던 엄마가 반응을 멈추었을 때 아기의 변화를 살핀 발달심리 실험은 무엇일까요?",
+    "answer": "무표정 실험",
+    "also": [
+     "스틸 페이스 실험",
+     "정지 얼굴 실험"
+    ],
+    "hint": "1975년 아동발달연구학회에서 처음 발표됐습니다.",
+    "explain": "무표정 실험에서 아기는 먼저 엄마의 반응을 되찾으려 했습니다. 그 시도가 통하지 않자 얼굴과 몸을 돌렸습니다."
+   },
+   "answerScope": {
+    "kind": "발달심리 실험의 이름",
+    "mustDistinguish": [
+     "낯선 상황 실험 — 엄마가 방을 나갔다 돌아올 때 애착을 보는 실험",
+     "시각 절벽 실험 — 깊이 지각 실험"
+    ],
+    "finalAnswers": [
+     "무표정 실험",
+     "스틸 페이스 실험",
+     "정지 얼굴 실험"
+    ]
+   },
+   "purpose": "아기가 상대의 반응에 얼마나 민감한지 설명할 때 이 실험을 들 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아기와 마주 보던 엄마가 반응을 멈추었을 때 아기의 변화를 살핀 발달심리 실험"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아기가 먼저 반응을 되찾으려 하고, 안 되면 얼굴과 몸을 돌림"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "아기가 금세 가라앉고 경계하는 모습",
+     "why": "‘아기가 가라앉는다’는 옮긴 말투라 무슨 모습인지 잡히지 않는다. 아기의 기분이 가라앉고 경계한다는 뜻이 드러나게.",
+     "direction": "지난 새 글: \"미국 발달심리학자 에드워드 트로닉이 동료들에게 처음 선보인 실험입니다. 트로닉은 반응 없는 엄마와 3분을 보낸 아기가 금세 가라앉고 경계하는 모습을 묘사했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "미국 발달심리학자 에드워드 트로닉이 1975년 학회에서 동료들에게 처음 선보였다",
+     "scope": {
+      "who": "에드워드 트로닉과 동료",
+      "limit": "1975년 아동발달연구학회"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "트로닉은 반응 없는 엄마와 3분을 보낸 아기가 금세 가라앉고 경계하는 모습을 묘사했다",
+     "scope": {
+      "who": "실험 속 아기",
+      "limit": "3분의 상호작용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.scientificamerican.com/blog/thoughtful-animal/ed-tronick-and-the-8220-still-face-experiment-8221/",
+     "quote": "In 1975, Edward Tronick and colleagues first presented"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.gottman.com/blog/the-research-the-still-face-experiment/",
+     "quote": "after three minutes of &#8220;interaction&#8221; with a non-responsive"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "무표정",
+     "표정",
+     "스틸",
+     "페이스",
+     "정지 얼굴",
+     "Still Face"
+    ],
+    "paraphrase": [
+     "굳은 얼굴",
+     "얼굴을 굳",
+     "감정 없는 얼굴",
+     "얼어붙"
+    ],
+    "claims": [
+     "아기에게 평생 상처가 남는다고 말하지 않는다",
+     "아기가 몸을 돌리는 장면은 잠근 해설의 몫"
+    ]
+   },
+   "short": [
+    "힌트: 이름 뜻에 닿는 장면은 막혀 있어 연구자 이름이 주 단서"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11687,
+   "hash": "e3ee24e4e9f4e42e",
+   "grade": 5,
+   "path": "자연과학 > 동물 > 어류·해양 생물",
+   "original": {
+    "question": "바다나 호수의 생물들이 밤에는 물 위쪽으로 올라왔다가 낮에는 다시 깊은 층으로 내려가는 움직임을 무엇이라고 할까요?",
+    "answer": "일주 수직 이동",
+    "also": [
+     "수직 이동",
+     "DVM"
+    ],
+    "hint": "일식 때도 이 움직임이 갑자기 일어날 수 있습니다.",
+    "explain": "제2차 세계대전 중 미 해군은 음파탐지기로 바다를 살피다 또 하나의 밑바닥처럼 보이는 층을 발견했습니다. 적 잠수함이 아니냐는 추측도 나왔지만, 일주 수직 이동을 하는 동물성 플랑크톤 등이 떼를 이뤄 음파를 흩뜨린 결과였습니다."
+   },
+   "answerScope": {
+    "kind": "바다·호수 생물의 움직임을 가리키는 생태 현상",
+    "mustDistinguish": [
+     "심해 산란층 — 움직임이 아니라 음파에 잡히는 생물의 층이다",
+     "계절 회유 — 한 해 주기로 멀리 옮겨 가는 것이다"
+    ],
+    "finalAnswers": [
+     "일주 수직 이동",
+     "DVM",
+     "주야 수직 이동",
+     "일주 수직 운동"
+    ]
+   },
+   "purpose": "바다 생물이 밤에 수면 가까이 모이는 까닭과 바다의 탄소 이동을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "밤에는 물 위쪽으로, 낮에는 깊은 층으로 가는 바다·호수 생물의 움직임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2차 대전 미 해군 음파탐지기에 잡힌 가짜 밑바닥과 동물성 플랑크톤 떼"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "동물성 플랑크톤이 달빛에 때를 맞추고",
+     "why": "무엇의 때를 맞추는지 빠졌다(F2 는 '움직임의 때'). 앞 문장의 '때를 맞춰'까지 같은 말이 겹쳐 뜻이 흐리다",
+     "direction": "지난 새 글: \"생물의 무게로 따지면, 여럿이 때를 맞춰 옮겨 다니는 현상 가운데 세계에서 가장 규모가 큽니다. 해가 보이지 않는 시기에는 동물성 플랑크톤이 달빛에 때를 맞추고, 보름달이 뜨면 더 깊은 물에 머무는 것이 관찰됐습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "생물량으로 따지면 여럿이 때를 맞춰 옮겨 다니는 현상 가운데 세계에서 가장 규모가 크다",
+     "scope": {
+      "who": "바다와 호수의 생물",
+      "limit": "생물량 기준 · 영문 위키"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "해가 보이지 않는 때에는 동물성 플랑크톤이 달빛에 맞춰 움직임의 때를 다시 맞추고, 보름달이면 더 깊은 물에 머무는 것이 관찰됐다",
+     "scope": {
+      "who": "동물성 플랑크톤",
+      "limit": "해가 보이지 않는 시기의 관찰"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 움직임은 깊은 바다의 먹이망과 바다가 탄소를 가두는 과정에 중요하다",
+     "scope": {
+      "who": "깊은 바다 생태계",
+      "limit": "영문 위키의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Diel_vertical_migration&action=raw",
+     "quote": "DVM is the largest synchronous migration in the world."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Diel_vertical_migration&action=raw",
+     "quote": "to resynchronize their migrations with the light of the moon during periods when the sun is not visible, and to stay in deeper waters when the moon is full"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Diel_vertical_migration&action=raw",
+     "quote": "DVM is important to the functioning of [[Marine food web|deep-sea food webs]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "일주",
+     "수직",
+     "이동",
+     "DVM",
+     "주야",
+     "주야 수직 이동"
+    ],
+    "paraphrase": [
+     "하루",
+     "매일",
+     "위아래",
+     "오르내",
+     "밤낮",
+     "diel"
+    ],
+    "claims": [
+     "일식 이야기를 단서로 쓰지 않는다"
+    ]
+   },
+   "short": [
+    "힌트: 이름으로 곧장 가는 길은 이름 글자나 그 뜻풀이뿐이라, 규모와 달빛 장면은 현상을 아는 사람의 기억을 돕는 정도다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12367,
+   "hash": "78491453eba32931",
+   "grade": 5,
+   "path": "인문·사회 > 철학·사상 > 철학 용어·명제",
+   "original": {
+    "question": "어떤 것을 보고 들을 때 당사자에게 실제로 어떤 느낌이 드는지처럼 말로 옮기기 어려운 경험의 성질을 무엇이라고 할까요?",
+    "answer": "감각질",
+    "also": [
+     "퀄리아"
+    ],
+    "hint": "박쥐가 소리로 길을 찾을 때 어떤 경험을 하는지 떠올려 보는 사고실험이 있습니다.",
+    "explain": "감각질에 해당하는 말은 4세기부터 쓰였습니다. 오늘날과 비슷한 뜻으로 쓴 사람은 1929년의 철학자 크라렌스 어빙 루이스였습니다."
+   },
+   "answerScope": {
+    "kind": "심리철학 용어(경험의 주관적 성질)",
+    "mustDistinguish": [
+     "현상적 의식 — 의식 상태 전체를 가리키고 낱낱의 느낌 성질을 이르지 않는다",
+     "감각 자료 — 지각의 대상으로 여겨진 것이다"
+    ],
+    "finalAnswers": [
+     "감각질",
+     "퀄리아"
+    ]
+   },
+   "purpose": "같은 것을 보아도 \"그 느낌\"이 설명되지 않는다는 문제를 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "보고 들을 때 당사자에게 실제로 드는, 말로 옮기기 어려운 경험의 성질"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "박쥐가 소리로 길을 찾을 때의 경험을 떠올리는 사고실험"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "또 다른 사고실험으로",
+     "why": "해설 안에는 앞선 사고실험이 없어 '또 다른'이 가리키는 것이 없다. 뒤 문장은 주어 없이 이어진다",
+     "direction": "지난 새 글: \"색에 관한 물리 지식을 모두 갖춘 과학자 메리가 흑백 방을 나와 빨간색을 처음 본다면, 새로 알게 되는 것이 있을까요? 감각질을 두고 논하는 또 다른 사고실험으로, 답은 철학자마다 다릅니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+     "uses": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "철학에서 quale 이라는 말은 1866년 찰스 샌더스 퍼스가 들여왔다",
+     "scope": {
+      "who": "철학 용어 quale",
+      "limit": "철학에 도입한 해"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1929년 클래런스 어빙 루이스가 qualia 를 오늘날 통하는 뜻으로 처음 썼다",
+     "scope": {
+      "who": "qualia 라는 말의 현대적 쓰임",
+      "limit": "1929년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "라틴어 qualia 라는 낱말 자체는 키케로의 글에도 나온다",
+     "scope": {
+      "who": "라틴어 낱말",
+      "limit": "고대 라틴어 · 오늘날 철학 용어의 뜻과 같다는 말은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "significance",
+     "text": "색에 관한 물리 지식을 모두 갖춘 과학자 메리가 흑백 방을 나와 빨간색을 처음 보면 새로 알게 되는 것이 있는지를 묻는 사고실험이 이 성질을 두고 논해진다",
+     "scope": {
+      "who": "메리의 방 사고실험",
+      "limit": "새로 안다고 보는지는 철학자마다 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qualia&action=raw",
+     "quote": "introduced the term ''quale'' in philosophy in 1866"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qualia&action=raw",
+     "quote": "was the first to use the term \"qualia\" in its generally agreed"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.thelatinlibrary.com/cicero/acad.shtml",
+     "quote": "et illa effici quae appellant qualia"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qualia&action=raw",
+     "quote": "Mary is a brilliant scientist who is, for whatever reason, forced to investigate the world from a black-and-white room"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "감각질",
+     "퀄리아",
+     "quale",
+     "qualia"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "4세기부터 쓰였다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11013,
+   "hash": "df7f7e4479d4d43c",
+   "grade": 5,
+   "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+   "original": {
+    "question": "일반 인쇄물을 읽기 어려운 사람을 위해 읽을 수 있는 형태로 책을 만들도록 저작권의 예외를 허용한 국제 조약은 무엇일까요?",
+    "answer": "마라케시 조약",
+    "also": [
+     "마라케시 VIP 조약",
+     "마라케시 협정"
+    ],
+    "hint": "스페인에서 그렇게 만든 책을 아르헨티나 같은 스페인어권 나라에 합법적으로 보낼 수 없는 문제도 있었습니다.",
+    "explain": "마라케시 조약이 다룬 문제 가운데 하나는 일반 인쇄물을 읽기 어려운 사람에게 책이 턱없이 부족하다는 점이었습니다. 세계맹인연합은 저작권이 있는 저작물의 90% 이상이 이들이 이용할 수 있는 형식으로 제작되지 않았다고 추산했습니다."
+   },
+   "answerScope": {
+    "kind": "저작권 예외를 정한 국제 조약",
+    "mustDistinguish": [
+     "베른 협약 — 저작권 보호의 기본 조약이다",
+     "WIPO 저작권 조약 — 디지털 환경의 저작권 보호를 넓힌다",
+     "유엔 장애인권리협약 — 장애인의 권리 전반을 다룬다"
+    ],
+    "finalAnswers": [
+     "마라케시 조약",
+     "마라케시 VIP 조약",
+     "마라케시 협정"
+    ]
+   },
+   "purpose": "시각장애인 등이 읽을 수 있는 책을 나라 사이에 나눌 수 있게 된 근거를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "일반 인쇄물을 읽기 어려운 사람을 위한 책에 저작권 예외를 허용한 국제 조약"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "읽을 수 있는 책 부족과 저작물 90% 이상이 이용 형식으로 나오지 않았다는 추산"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "2013년 이 조약을 채택한 모로코의 도시",
+     "why": "도시가 조약을 채택한 것처럼 읽힌다. 재료는 '그 도시에서 채택됐다'",
+     "direction": "지난 새 글: \"2013년 이 조약을 채택한 모로코의 도시는 붉은 성벽과 붉은 사암 건물들 때문에 ‘붉은 도시’라는 별명을 얻었습니다. 옛 시가지에는 제마 엘프나 광장과 많은 시장이 있습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "모로코의 이 도시는 붉은 성벽과 붉은 사암 건물들 때문에 붉은 도시라는 별명을 얻었다",
+     "scope": {
+      "who": "조약을 채택한 도시",
+      "limit": "도시의 별명"
+     },
+     "certainty": "fact",
+     "causal": "붉은 성벽과 붉은 사암 건물이 별명을 주었다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 조약은 2013년 6월 모로코의 그 도시에서 채택됐다",
+     "scope": {
+      "who": "이 조약",
+      "limit": "2013년 6월 채택"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이 도시의 옛 시가지에는 제마 엘프나 광장과 많은 시장이 있다",
+     "scope": {
+      "who": "그 도시",
+      "limit": "옛 시가지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marrakesh&action=raw",
+     "quote": "have given the city the nickname of the \"Red City\" or \"Ochre City\"."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marrakesh_VIP_Treaty&action=raw",
+     "quote": "adopted in [[Marrakesh]], [[Morocco]], on 27 June 2013."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marrakesh&action=raw",
+     "quote": "contains the [[Jemaa el-Fnaa]] square"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마라케시",
+     "Marrakesh",
+     "Marrakech"
+    ],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12672,
+   "hash": "9a0674bc516d895d",
+   "grade": 4,
+   "path": "자연과학 > 물리 > 역학·운동",
+   "original": {
+    "question": "물체를 땅과 나란한 방향으로 충분히 빠르게 내보내면 지구 주위를 돌 수 있다는 걸 산꼭대기를 무대로 설명한 사고 실험은 무엇일까요?",
+    "answer": "뉴턴의 대포",
+    "also": [
+     "뉴턴의 대포알"
+    ],
+    "hint": "실험 그림이 실린 책장이 보이저 골든 레코드에 담겼습니다.",
+    "explain": "뉴턴의 대포는 뉴턴이 중력이 행성의 운동을 좌우한다는 생각을 설명하는 데 쓴 사고 실험입니다. 뉴턴이 세상을 떠난 뒤인 1728년에 나온 책에 실렸습니다."
+   },
+   "answerScope": {
+    "kind": "이름 붙은 사고 실험",
+    "mustDistinguish": [
+     "갈릴레이의 사고 실험 — 낙하와 관성을 다룬다",
+     "아인슈타인의 엘리베이터 — 중력과 가속도를 다룬다"
+    ],
+    "finalAnswers": [
+     "뉴턴의 대포",
+     "뉴턴의 대포알",
+     "뉴턴의 포탄"
+    ]
+   },
+   "purpose": "위성이 지구로 떨어지면서도 돌 수 있는 까닭을 설명할 때 그 비유를 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "산꼭대기에서 땅과 나란히 빠르게 내보내면 지구를 돈다는 설명"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "중력이 행성 운동을 좌우한다는 생각을 설명했고 뉴턴 사후 1728년 책에 실림"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "사과가 떨어지는 것을 보고 … 주인공 / 무기가 둥근 탄환을 쏘는데",
+     "why": "'뉴턴'과 '대포'를 둘 다 돌려 말해 이름이 그대로 조립된다. '무기가 탄환을 쏜다'는 문장도 어색하다",
+     "direction": "지난 새 글: \"나무에서 사과가 떨어지는 것을 보고 중력 이론의 영감을 얻었다는 이야기의 주인공이 낸 실험입니다. 실험 그림에서는 무기가 둥근 탄환을 쏘는데, 빠르기가 낮으면 탄환은 금세 땅에 떨어집니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 사고 실험을 낸 과학자는 나무에서 사과가 떨어지는 것을 보고 중력 이론의 영감을 얻었다는 이야기를 자주 했다",
+     "scope": {
+      "who": "이 과학자",
+      "limit": "본인이 들려준 일화 · 사실 여부에는 의문도 있다"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그림 속에서는 아주 높은 산꼭대기의 무기가 둥근 탄환을 수평으로 쏘고, 빠르기가 낮으면 금세 땅에 떨어진다",
+     "scope": {
+      "who": "사고 실험의 그림",
+      "limit": "공기 저항이 없다고 본 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Isaac_Newton&action=raw",
+     "quote": "Newton often told the story that he was inspired to formulate his theory of gravitation by watching the fall of an apple from a tree."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Newton's_cannonball&action=raw",
+     "quote": "A cannon on top of a very high mountain shoots a cannonball horizontally."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "뉴턴",
+     "대포",
+     "포탄",
+     "Newton"
+    ],
+    "paraphrase": [
+     "캐넌",
+     "화포",
+     "cannon"
+    ],
+    "claims": [
+     "사과가 머리에 맞았다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12036,
+   "hash": "0725b6025beb87ad",
+   "grade": 5,
+   "path": "자연과학 > 동물 > 파충류·양서류",
+   "original": {
+    "question": "겉모습이 지렁이를 닮아 땅속에서 살며 피부에 덮인 눈으로 밝고 어두운 정도만 구별하는 양서류 무리는 무엇일까요?",
+    "answer": "무족영원",
+    "also": [
+     "무족영원목",
+     "시실리언",
+     "무족목"
+    ],
+    "hint": "종에 따라 알을 낳기도 하지만 약 75%는 새끼를 낳습니다.",
+    "explain": "무족영원은 머리 양옆의 눈과 콧구멍 사이에 촉수가 하나씩 있습니다. 이 촉수는 화학 물질을 감지합니다. 먹이는 지렁이 같은 땅속의 작은 동물입니다."
+   },
+   "answerScope": {
+    "kind": "양서류의 한 무리(목)",
+    "mustDistinguish": [
+     "영원·도롱뇽 — 꼬리와 다리가 있는 유미목이다",
+     "지렁이도마뱀 — 땅속에 사는 파충류다",
+     "뱀 — 비늘이 있는 파충류다"
+    ],
+    "finalAnswers": [
+     "무족영원",
+     "무족영원목",
+     "시실리언",
+     "무족목",
+     "무족영원류"
+    ]
+   },
+   "purpose": "지렁이나 뱀처럼 보이는 동물 가운데 양서류가 있다는 것을 알고 가릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "지렁이를 닮아 땅속에 살며 피부에 덮인 눈으로 밝기만 가리는 양서류"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 무족영원은 머리 양옆의 눈과 콧구멍 사이에 촉수가 하나씩 있습니다. 이 촉수는 화학 물질을 감지합니다. 먹이는 지렁이 같은 땅속의 작은 동물입니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "영어 이름은",
+     "why": "앞 문장이 '어떤 종' 이야기라 그 종의 영어 이름으로 읽힌다. 무리 전체의 이름인지 가리키는 말이 없다",
+     "direction": "지난 새 글: \"어떤 종의 새끼들은 영양이 많아진 어미의 바깥 피부를 특수한 이빨로 벗겨 먹습니다. 영어 이름은 ‘눈먼’을 뜻하는 라틴어에서 왔습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영어 이름은 눈먼을 뜻하는 라틴어에서 왔으며, 눈이 작거나 없다시피 한 데서 붙었다",
+     "scope": {
+      "who": "영어 이름 caecilian",
+      "limit": "이름의 어원"
+     },
+     "certainty": "fact",
+     "causal": "눈이 작거나 없는 것을 가리켜 붙은 이름이라고 문서가 말한다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "알을 낳는 한 종은 어미의 바깥 피부가 영양이 많게 자라고 새끼들이 특수한 이빨로 벗겨 먹는다",
+     "scope": {
+      "who": "Boulengerula taitana 등 몇 종",
+      "limit": "일부 종 · 모든 종이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "머리 양옆의 눈과 콧구멍 사이에 화학 물질을 감지하는 촉수가 한 쌍 있다",
+     "scope": {
+      "who": "이 무리 전부",
+      "limit": "머리 양옆"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "지렁이 같은 땅속의 작은 동물을 먹고 산다",
+     "scope": {
+      "who": "이 무리",
+      "limit": "먹이의 보기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caecilian&action=raw",
+     "quote": "derives from the Latin word"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caecilian&action=raw",
+     "quote": "which the young peel off with modified teeth"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caecilian&action=raw",
+     "quote": "All caecilians have a pair of unique sensory structures, known as [[tentacle]]s, located on either side of the head between the eyes and nostrils."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Caecilian&action=raw",
+     "quote": "Caecilians feed on small subterranean creatures"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "무족",
+     "영원",
+     "시실리"
+    ],
+    "paraphrase": [
+     "발 없는",
+     "발이 없",
+     "다리 없",
+     "다리가 없",
+     "도롱뇽",
+     "caecilian"
+    ],
+    "claims": [
+     "촉수가 코와 입 사이에 있다",
+     "냄새에만 쓴다"
+    ]
+   },
+   "short": [
+    "힌트: 라틴어 어원은 영어 이름(인정 답 시실리언)으로만 이어진다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12004,
+   "hash": "cfbbcdbe27493fda",
+   "grade": 4,
+   "path": "자연과학 > 동물 > 조류",
+   "original": {
+    "question": "앵무새 중 가장 무겁고 유일하게 날지 못하는 종은 무엇일까요?",
+    "answer": "카카포",
+    "also": [
+     "올빼미앵무",
+     "kākāpō"
+    ],
+    "hint": "리무나무 열매가 풍성한 해에 짝짓기를 해 번식 간격은 보통 2~4년입니다.",
+    "explain": "카카포 수컷은 땅에 사발처럼 오목한 구덩이를 팝니다. 그 구덩이는 짝을 부르는 낮은 소리를 키워 주는 증폭기 역할을 합니다."
+   },
+   "answerScope": {
+    "kind": "새의 종 이름",
+    "mustDistinguish": [
+     "키위 — 날지 못하는 뉴질랜드 새이지만 앵무가 아니다",
+     "케아 — 뉴질랜드의 날 수 있는 앵무다",
+     "타카헤 — 날지 못하는 뜸부깃과의 새다"
+    ],
+    "finalAnswers": [
+     "카카포",
+     "올빼미앵무",
+     "kākāpō"
+    ]
+   },
+   "purpose": "날지 못하는 뉴질랜드 앵무를 알아보고 보전 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "앵무 중 가장 무겁고 유일하게 날지 못하는 종"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "수컷이 땅에 사발 같은 구덩이를 파 낮은 소리를 키우는 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "마오리어 이름은 ‘앵무’를 뜻하는 말과 ‘밤’을 뜻하는 말을 합친 것",
+     "why": "정답(kākāpō)의 이름을 뜻 그대로 풀어 옮겼다",
+     "direction": "지난 새 글: \"퀴퀴하면서도 달콤한 독특한 냄새가 나는데, 이 냄새가 천적에게 위치를 알리는 일이 잦습니다. 마오리어 이름은 ‘앵무’를 뜻하는 말과 ‘밤’을 뜻하는 말을 합친 것입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "퀴퀴하면서 달콤한 독특한 냄새가 나고, 그 냄새가 천적에게 위치를 알리는 일이 잦다",
+     "scope": {
+      "who": "이 새",
+      "limit": "영문 위키의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "마오리어 이름은 앵무를 뜻하는 말과 밤을 뜻하는 말을 합친 것이다",
+     "scope": {
+      "who": "마오리어 이름",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=K%C4%81k%C4%81p%C5%8D&action=raw",
+     "quote": "One of the most striking characteristics of the kākāpō is its distinct musty-sweet odour."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=K%C4%81k%C4%81p%C5%8D&action=raw",
+     "quote": "(\"parrot\") + {{lang|mi|pō}} (\"night\")"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카카",
+     "올빼미",
+     "kaka",
+     "kākā"
+    ],
+    "paraphrase": [
+     "owl",
+     "부엉이"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12696,
+   "hash": "026f94c175d991aa",
+   "grade": 4,
+   "path": "자연과학 > 생물학 > 생태계",
+   "original": {
+    "question": "연안의 바위에서 해조류가 사라지고 흰 석회조류가 달라붙어 바위가 희게 보이는 현상은 무엇일까요?",
+    "answer": "갯녹음",
+    "also": [
+     "바다 사막화",
+     "백화현상",
+     "백화"
+    ],
+    "hint": "상공에서 찍은 사진으로도 알아볼 수 있습니다.",
+    "explain": "갯녹음은 동해에서 성게를 먹는 동물이 줄었을 때도 발생할 수 있습니다. 천적이 줄어 성게가 늘고 해조류를 먹어 치우기 때문입니다."
+   },
+   "answerScope": {
+    "kind": "바닷속 암반에서 해조류가 사라지고 희게 변하는 현상의 이름",
+    "mustDistinguish": [
+     "적조 — 플랑크톤이 늘어 바닷물 빛깔이 변하는 것이다",
+     "산호 백화 — 산호가 공생 조류를 잃어 희게 되는 것이다"
+    ],
+    "finalAnswers": [
+     "갯녹음",
+     "바다 사막화",
+     "백화현상",
+     "백화",
+     "갯녹음 현상"
+    ]
+   },
+   "purpose": "연안 바다숲이 사라지는 문제와 되살리는 노력을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "연안 바위에서 해조류가 사라지고 흰 석회조류가 붙어 바위가 희게 보이는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "동해에서 성게 천적이 줄면 성게가 늘어 생길 수 있다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "연구가 한반도 해안에서 시급하다고 알려졌습니다",
+     "why": "'시급하다고 알려졌다'는 무엇이 알려졌는지 흐린 번역 투라 단서 문장으로 어색하다",
+     "direction": "지난 새 글: \"한반도 해안에서는 이 현상에 맞서 바닷속 숲을 되살리는 연구가 시급하다고 알려졌습니다. 한국은 5월 10일을 바닷속에 해조류와 해초를 심는 바다식목일로 기념합니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한국은 바닷속에 해조류와 해초를 심는 날인 바다식목일을 5월 10일로 기념한다",
+     "scope": {
+      "who": "한국의 기념일",
+      "limit": "2013년부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 현상에 맞서 바닷속 숲을 되살리는 연구가 한반도 해안에서 시급하다고 알려졌다",
+     "scope": {
+      "who": "한반도 연안",
+      "limit": "국문 위키의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "해조류가 사라지고 성게와 석회조류가 우세해진 곳은 바닷말 숲이 있을 때보다 전복이 적다",
+     "scope": {
+      "who": "성게가 차지한 바위밭",
+      "limit": "바닷말 숲과 견준 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%8B%A4%EC%8B%9D%EB%AA%A9%EC%9D%BC&action=raw",
+     "quote": "이듬해인 2013년 제1회 바다식목일을 시작으로 해마다 5월 10일에 바다식목일을 기념하고 있다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%AF%EB%85%B9%EC%9D%8C&action=raw",
+     "quote": "갯녹음 현상으로부터 [[해중림]](海中林)을 복원하는 연구"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sea_urchin&action=raw",
+     "quote": "Compared to urchin barrens, kelp forests deliver more [[ecosystem services]], such as [[biodiversity]], [[species richness]], [[abalone]] abundance"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "갯녹음",
+     "갯",
+     "녹음",
+     "백화",
+     "사막",
+     "백화현상"
+    ],
+    "paraphrase": [
+     "하얗게 변",
+     "희게 변",
+     "황무지",
+     "불모"
+    ],
+    "claims": [
+     "바다식목일이 이 현상만을 위한 날이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12489,
+   "hash": "2802f9777efbbbc9",
+   "grade": 5,
+   "path": "자연과학 > 지구과학·기상 > 기후 변화",
+   "original": {
+    "question": "온실가스 농도나 지구에 도달하는 햇빛의 양이 달라졌을 때 지구 대기의 에너지 수지가 얼마나 바뀌는지 나타내는 양은 무엇일까요?",
+    "answer": "복사강제력",
+    "also": [
+     "기후강제력",
+     "복사 강제"
+    ],
+    "hint": "지구에서는 대류권계면과 성층권 꼭대기에서 이 값을 평가합니다.",
+    "explain": "복사강제력은 제곱미터당 와트로 표시하며 지구 표면 전체의 평균값으로 나타내기도 합니다. 사람이 배출한 여러 온실가스가 지구를 데우는 효과가 시간이 지나며 얼마나 커지는지 비교하는 데 쓸 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "기후 과학의 양(지표)",
+    "mustDistinguish": [
+     "기후 민감도 — 같은 교란에 기온이 얼마나 오르는지를 말한다",
+     "지구 온난화 지수 — 기체 1kg의 효과를 이산화탄소와 견준 비율이다"
+    ],
+    "finalAnswers": [
+     "복사강제력",
+     "기후강제력",
+     "복사 강제",
+     "방사강제력"
+    ]
+   },
+   "purpose": "기후 보고서에서 어떤 요인이 지구를 데우고 식히는지 읽을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "온실가스 농도나 햇빛 양이 달라질 때 대기 에너지 수지가 얼마나 바뀌는지 나타내는 양"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "제곱미터당 와트 단위와 지구 평균, 여러 온실가스의 가열 효과가 시간에 따라 커지는 것을 비교"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "기후 평가 그림에서 … 주황색, … 파란색으로 그려집니다",
+     "why": "한 그림의 색 설명을 기후 평가 그림 전반의 규칙처럼 말했다. 뒤 문장은 같은 색 이야기를 되풀이한다",
+     "direction": "지난 새 글: \"요인별 막대를 늘어놓은 기후 평가 그림에서 이 값이 플러스인 요인은 주황색, 마이너스인 요인은 파란색으로 그려집니다. 주황색 막대는 기온을 올리는 쪽, 파란색 막대는 내리는 쪽입니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "기후 평가 그림에서 주황색 막대의 요인은 값이 양이라 온도를 올리고, 파란색 막대의 요인은 값이 음이라 온도를 내린다",
+     "scope": {
+      "who": "기후 평가 그림의 요인 막대",
+      "limit": "위키 그림 설명"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 양의 값이면 온도 상승, 음의 값이면 온도 감소로 이어진다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "IPCC는 1750년 대비 2019년의 온난화가 에어로졸 증가의 냉각으로 일부 줄었다고 정리했다",
+     "scope": {
+      "who": "인간이 바꾼 대기",
+      "limit": "1750→2019 · IPCC 요약"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B5%EC%82%AC%EA%B0%95%EC%A0%9C%EB%A0%A5&action=raw",
+     "quote": "주황색 막대로 표시된 매개변수는 온도 상승(양의 복사강제력으로 인해)으로 이어지는 반면"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Radiative_forcing&action=raw",
+     "quote": "partly reduced by cooling due to increased aerosol concentrations"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "복사",
+     "강제",
+     "방사"
+    ],
+    "paraphrase": [
+     "밀어붙",
+     "밀어내는 힘",
+     "내리누르"
+    ],
+    "claims": [
+     "값 하나로 기온 상승 폭이 정해진다고 쓰지 않는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12695,
+   "hash": "7681dd4571155ffa",
+   "grade": 5,
+   "path": "자연과학 > 생물학 > 생태계",
+   "original": {
+    "question": "세대마다 자신이 처음 본 자연을 정상으로 받아들여 오랜 세월에 걸친 생태계 변화를 알아차리지 못하는 현상은 무엇일까요?",
+    "answer": "기준선 이동 증후군",
+    "also": [
+     "기준점 이동 증후군",
+     "기준선 이동",
+     "이동하는 기준선 증후군",
+     "기준 이동 증후군"
+    ],
+    "hint": "조경가 이언 맥하그가 1969년에 낸 선언서에 이 생각의 뿌리가 있습니다.",
+    "explain": "기준선 이동 증후군은 어장이 얼마나 고갈됐는지 살펴볼 때 문제가 됩니다. 전문가들도 손대기 전 어장의 상태 대신 자신이 일을 시작했을 때의 상태를 비교에 썼다는 지적이 있습니다."
+   },
+   "answerScope": {
+    "kind": "세대에 걸쳐 기준이 옮겨 가는 인식 현상",
+    "mustDistinguish": [
+     "환경 세대 기억상실 — 비슷한 말이지만 이 카드의 인정 답이 아니다",
+     "끓는 물 개구리 — 한 개체가 천천한 변화를 놓치는 비유다"
+    ],
+    "finalAnswers": [
+     "기준선 이동 증후군",
+     "기준점 이동 증후군",
+     "기준선 이동",
+     "이동하는 기준선 증후군",
+     "기준 이동 증후군"
+    ]
+   },
+   "purpose": "사람들이 자연이 줄어든 것을 왜 심각하게 느끼지 못하는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "세대마다 처음 본 자연을 정상으로 여겨 오랜 생태계 변화를 못 알아챔"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "어장 고갈 평가에서 전문가가 일을 시작한 때의 상태를 비교점으로 삼은 지적"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "미국야생동물연맹의 글은 … 따랐다고 말합니다",
+     "why": "'글은 ~라고 말합니다'는 번역 투의 전언 틀이라 장면이 바로 잡히지 않는다",
+     "direction": "지난 새 글: \"미국야생동물연맹의 글은 예전에는 차로 먼 길을 다녀오면 앞유리에 붙은 죽은 벌레를 닦는 일이 으레 따랐다고 말합니다. 독일의 자연보호구역에서는 날벌레가 27년 동안 75퍼센트 넘게 줄었다는 연구도 나왔습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "수십 년 전에는 장거리 자동차 여행 뒤 앞유리의 죽은 벌레를 닦는 일이 으레 따랐다",
+     "scope": {
+      "who": "자동차 여행자의 경험",
+      "limit": "미국 야생동물연맹 글의 사례"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2017년 독일 연구는 보호구역의 날벌레가 27년 동안 75퍼센트 넘게 줄었다고 보고했다",
+     "scope": {
+      "who": "독일 자연보호구역의 날벌레",
+      "limit": "1989년 이후 27년 · 한 연구"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://blog.nwf.org/2025/06/the-new-normal-is-already-a-loss-how-shifting-baselines-skew-our-view-of-nature/",
+     "quote": "cleaning the dead bugs off the windshield was central to any road trip"
+    },
+    {
+     "id": "S2",
+     "url": "https://blog.nwf.org/2025/06/the-new-normal-is-already-a-loss-how-shifting-baselines-skew-our-view-of-nature/",
+     "quote": "Flying insects in nature reserves had plunged by more than 75 percent over 27 years"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "기준",
+     "이동",
+     "증후군"
+    ],
+    "paraphrase": [
+     "잣대가 옮",
+     "눈금이 옮",
+     "출발점이 밀",
+     "새로운 정상",
+     "뉴 노멀"
+    ],
+    "claims": [
+     "맥하그에 뿌리가 있다고 쓰지 않는다(한 곳뿐)",
+     "앞유리 벌레 감소를 어느 한 원인 때문이라 쓰지 않는다"
+    ]
+   },
+   "short": [
+    "힌트: 장면은 현상의 보기이고 이름 글자로 곧장 가는 길은 아니다(이름 뜻풀이밖에 없다)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1073,
+   "hash": "1a62aa5ce8aea606",
+   "grade": 4,
+   "path": "한국 > 한국 대중음악 > 트로트·포크",
+   "original": {
+    "question": "한대수의 1974년 첫 음반 《멀고 먼 길》에 실린 노래로, 목마른 사람이 물을 청하는 제목의 곡은 무엇일까요?",
+    "answer": "물 좀 주소",
+    "also": [],
+    "hint": "‘행복의 나라로’와 함께 한국 포크 록의 새 장을 열었다고 평가받는 노래입니다.",
+    "explain": "군사정권은 〈물 좀 주소〉가 물고문을 떠올리게 한다는 이유로 금지곡으로 묶었습니다. 1975년에 나온 2집 《고무신》도 체제 전복을 꾀하는 곡들이라는 이유로 전량 수거 명령을 받았습니다."
+   },
+   "answerScope": {
+    "kind": "한대수의 노래 제목",
+    "mustDistinguish": [
+     "행복의 나라로 — 같은 음반의 다른 대표곡",
+     "고무신 — 이듬해 2집"
+    ],
+    "finalAnswers": [
+     "물 좀 주소"
+    ]
+   },
+   "purpose": "유신 시절 금지곡이 어떤 까닭으로 지정됐는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1974년 첫 음반 《멀고 먼 길》, 목마른 사람이 물을 청하는 제목"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 군사정권은 〈물 좀 주소〉가 물고문을 떠올리게 한다는 이유로 금지곡으로 묶었습니다. 1975년에 나온 2집 《고무신》도 체제 전복을 꾀하는 곡들이라는 이유로 전량 수거 명령을 받았습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-원래흠",
+     "text": "첫 음반을 틀면 맨 먼저 흘러나오는",
+     "why": "곡 순서는 제목을 떠올릴 길이 되지 않아 원문보다 낫지 않다",
+     "direction": "지난 새 글: \"한대수의 첫 음반을 틀면 맨 먼저 흘러나오는 노래입니다.\" — 검수 지적을 고쳐 다시(재료: )",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 노래는 첫 음반 《멀고 먼 길》의 첫 번째 곡이다",
+     "scope": {
+      "who": "음반 《멀고 먼 길》",
+      "limit": "1974년 음반의 곡 목록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "군사정권은 이 곡에 물고문을 연상시킨다는 이유로 금지곡 낙인을 찍었다",
+     "scope": {
+      "who": "이 곡",
+      "limit": "1집 발표 뒤"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 물고문을 연상시킨다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이듬해 나온 2집 《고무신》은 체제 전복을 꾀하는 곡들이라는 이유로 전량 수거 명령을 받았다",
+     "scope": {
+      "who": "2집 음반",
+      "limit": "1975년"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 체제 전복을 꾀하는 곡들",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%80%EA%B3%A0_%EB%A8%BC_%EA%B8%B8&action=raw",
+     "quote": "| 제목1 = '''물 좀 주소!'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://v.daum.net/v/20190719145017850",
+     "quote": "‘물 좀 주소’에 물고문을 연상시킨다는 이유로 금지곡 낙인을 찍었다"
+    },
+    {
+     "id": "S3",
+     "url": "https://v.daum.net/v/20190719145017850",
+     "quote": "체제 전복을 꾀하는 곡들이라는 이유로 앨범을 전량 수거하라는 명령을 내렸다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "물 좀",
+     "주소"
+    ],
+    "paraphrase": [
+     "목마르",
+     "갈증",
+     "마실 것을 청",
+     "한 모금"
+    ],
+    "claims": [
+     "이 곡이 체제 전복을 이유로 금지됐다고 쓰지 않는다",
+     "희망가 금지는 영문 위키 한 곳뿐이라 쓰지 않는다"
+    ]
+   },
+   "short": [
+    "힌트: 제목으로 곧장 가는 새 단서를 못 찾음(첫 곡이라는 자리뿐) — 원문을 두는 편이 나을 수 있다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10560,
+   "hash": "cc8af9fbeadc8249",
+   "grade": 4,
+   "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+   "original": {
+    "question": "백지영이 2009년 드라마 「아이리스」 첫 시즌을 위해 부른 주제곡은 무엇일까요?",
+    "answer": "잊지 말아요",
+    "also": [],
+    "hint": "엠넷의 ‘당신을 감동시킨 OST’ 투표에서 4위에 오른 곡입니다.",
+    "explain": "작곡가 김도훈이 쓴 「잊지 말아요」는 크게 히트하며 드라마의 성공을 이끌었다는 평가를 받습니다. 백지영을 ‘OST의 여왕’ 자리에 올린 곡으로도 꼽힙니다."
+   },
+   "answerScope": {
+    "kind": "백지영의 드라마 주제곡 제목",
+    "mustDistinguish": [
+     "총 맞은 것처럼 — 드라마 주제곡이 아닌 2008년 발라드",
+     "그 여자 — 「시크릿 가든」 주제곡"
+    ],
+    "finalAnswers": [
+     "잊지 말아요"
+    ]
+   },
+   "purpose": "드라마 주제곡의 성공이 가수의 이미지에 준 영향을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "백지영이 2009년 「아이리스」 첫 시즌을 위해 부른 주제곡"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 작곡가 김도훈이 쓴 「잊지 말아요」는 크게 히트하며 드라마의 성공을 이끌었다는 평가를 받습니다. 백지영을 ‘OST의 여왕’ 자리에 올린 곡으로도 꼽힙니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-원래흠",
+     "text": "「아이리스 2」에서는 가수 소향이 이 곡을 다시 불렀습니다",
+     "why": "후속작 재가창도 제목으로 이어지지 않는 뒷이야기라 원문보다 낫지 않다",
+     "direction": "지난 새 글: \"2013년 후속작 「아이리스 2」에서는 가수 소향이 이 곡을 다시 불렀습니다.\" — 검수 지적을 고쳐 다시(재료: )",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "「아이리스 2」에서는 소향이 이 곡을 다시 불렀다",
+     "scope": {
+      "who": "후속작 「아이리스 2」",
+      "limit": "2013년 드라마"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "작곡가 김도훈이 쓴 이 곡은 크게 히트해 드라마의 성공을 이끌었다",
+     "scope": {
+      "who": "이 곡과 드라마 「아이리스」",
+      "limit": "2009년"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "이 곡은 백지영을 OST의 여왕으로 올린 곡으로 꼽힌다",
+     "scope": {
+      "who": "백지영",
+      "limit": "위키의 평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%8F%84%ED%9B%88_(%EC%9E%91%EA%B3%A1%EA%B0%80)&action=raw",
+     "quote": "[[소향]]이 〈잊지 말아요〉를 리메이크를 했다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%8F%84%ED%9B%88_(%EC%9E%91%EA%B3%A1%EA%B0%80)&action=raw",
+     "quote": "이 곡이 공전의 히트를 기록하면서, 드라마의 성공을 견인했다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%8F%84%ED%9B%88_(%EC%9E%91%EA%B3%A1%EA%B0%80)&action=raw",
+     "quote": "백지영을 OST의 여왕으로 올린 곡이기도 하다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "잊지",
+     "말아"
+    ],
+    "paraphrase": [
+     "기억해 줘",
+     "잊어선 안",
+     "지우지 마"
+    ],
+    "claims": [
+     "엠넷 투표 4위(한 곳뿐)",
+     "다비치의 부담 발언(한 곳뿐)",
+     "가사를 인용하지 않는다"
+    ]
+   },
+   "short": [
+    "힌트: 제목 뜻을 옮기지 않고 제목으로 곧장 가는 길을 못 찾음 — 리메이크는 약한 단서"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1068,
+   "hash": "2de62b68e2ad2feb",
+   "grade": 4,
+   "path": "한국 > 한국 대중음악 > 트로트·포크",
+   "original": {
+    "question": "송창식과 윤형주가 1968년 결성해 번안곡 '하얀 손수건'을 부른 포크 듀오는 무엇일까요?",
+    "answer": "트윈폴리오",
+    "also": [],
+    "hint": "'웨딩 케익'과 '축제의 노래'를 불렀습니다.",
+    "explain": "활동 기간은 짧았지만 한국 포크의 출발점으로 꼽힙니다."
+   },
+   "answerScope": {
+    "kind": "1960년대 후반 포크 듀오",
+    "mustDistinguish": [
+     "쎄시봉 — 두 사람이 활동을 시작한 음악감상실 이름",
+     "해바라기 — 1970년대 이후의 다른 포크 듀오"
+    ],
+    "finalAnswers": [
+     "트윈폴리오",
+     "튄폴리오"
+    ]
+   },
+   "purpose": "세시봉 세대의 통기타 음악이 어디서 시작됐는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "송창식·윤형주가 1968년 결성, 번안곡 하얀 손수건"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "짧은 활동에도 한국 포크의 출발점"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "2011년 무렵에는 MBC 「놀러와」 출연으로 ‘세시봉 열풍’이 일었습니다",
+     "why": "누가 출연했는지 주어가 없어 앞 문장의 두 사람(듀오)이 함께 나온 것으로 읽힌다. 재료는 '송창식·윤형주 등'",
+     "direction": "지난 새 글: \"1967년 말 무교동의 음악감상실 세시봉에서 세 사람으로 출발했다가 이듬해 초 둘이 됐습니다. 2011년 무렵에는 MBC 「놀러와」 출연으로 ‘세시봉 열풍’이 일었습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "무교동의 음악감상실 세시봉에서 1967년 말 3인조로 결성됐다가 1968년 초 2인조가 됐다",
+     "scope": {
+      "who": "윤형주·이익균·송창식",
+      "limit": "1967~1968년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2011~2012년 MBC 「놀러와」 출연으로 세시봉 열풍이 일었다",
+     "scope": {
+      "who": "송창식·윤형주 등",
+      "limit": "2011~2012년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0072888",
+     "quote": "무교동의 음악감상실 세시봉(C'est Si Bon)에서 1967년 말"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0072888",
+     "quote": "이른바 ‘세시봉 열풍’을 일으켰다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "트윈",
+     "폴리오",
+     "튄"
+    ],
+    "paraphrase": [
+     "쌍둥이",
+     "두 장의 악보"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11496,
+   "hash": "6ea4925bbc6e7e61",
+   "grade": 4,
+   "path": "한국 > 한국 음식 > 밥·국·찌개",
+   "original": {
+    "question": "차게 식힌 닭 육수를 식초와 겨자로 간하고 잘게 찢은 닭고기를 넣어 먹는 전통 음식은 무엇일까요?",
+    "answer": "초계탕",
+    "also": [
+     "초교탕"
+    ],
+    "hint": "함경도와 평안도에서는 추운 겨울에 먹던 별미였지만 요즘은 여름 보양식으로 먹습니다.",
+    "explain": "초계탕은 옛 궁중 연회에도 올랐습니다. 정조가 어머니 혜경궁 홍씨의 회갑잔치를 치른 일을 적은 《원행을묘정리의궤》에도 이 음식이 나옵니다."
+   },
+   "answerScope": {
+    "kind": "음식 이름",
+    "mustDistinguish": [
+     "초계국수 — 국수가 주인 요리",
+     "평양냉면 — 육수·면 요리, 식초·겨자 간 닭 냉국인지로 가름",
+     "임자수탕 — 깨를 간 닭 냉국"
+    ],
+    "finalAnswers": [
+     "초계탕",
+     "초교탕"
+    ]
+   },
+   "purpose": "여름 닭 냉국을 먹을 때 어떤 음식인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "차게 식힌 닭 육수, 식초·겨자 간, 찢은 닭고기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "옛 궁중 연회와 《원행을묘정리의궤》 기록"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-원래흠",
+     "text": "겨울 별미였지만 요즘은 여름 보양식으로",
+     "why": "흠으로 짚힌 원문 문장이 그대로이고 메밀국수는 이웃 음식에도 맞아 원문보다 낫지 않다",
+     "direction": "지난 새 글: \"육수에 메밀국수를 함께 말아 먹기도 합니다. 함경도와 평안도에서는 겨울 별미였지만 요즘은 여름 보양식으로 먹습니다.\" — 검수 지적을 고쳐 다시(재료: )",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "메밀국수를 삶아 육수에 함께 말아 먹기도 한다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "곁들이는 방식 · 필수는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "볶은 오이·석이·표고와 달걀을 고명으로 얹는다",
+     "scope": {
+      "who": "뼈째 토막 낸 닭으로 끓이는 조리법",
+      "limit": "문헌의 한 조리법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "함경도·평안도에서는 겨울 별미였고 요즘은 여름 보양식으로 먹는다",
+     "scope": {
+      "who": "함경도·평안도 지방",
+      "limit": "옛 겨울 / 요즘 여름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068503",
+     "quote": "여기에 메밀국수를 삶아서 육수에 함께 말아 먹을 수도 있다"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068503",
+     "quote": "오이 · 석이(石耳) · 표고 등의 볶은 것과 달걀로 고명을 만들어 얹고"
+    },
+    {
+     "id": "S3",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068503",
+     "quote": "추운 겨울에 먹던 별미로서 요즘에는 여름보양식으로 즐겨 먹는다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "초계",
+     "초교"
+    ],
+    "paraphrase": [
+     "식초와 겨자의 첫 글자",
+     "닭 식초 국"
+    ],
+    "claims": [
+     "이름의 계가 겨자를 뜻한다"
+    ]
+   },
+   "short": [
+    "hint: 이름으로 바로 이어지는 새 길은 못 찾음 — 원문보다 낫지 않으면 원문 유지"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11151,
+   "hash": "7677b0b195e2df9e",
+   "grade": 5,
+   "path": "한국 > 한국 음식 > 밥·국·찌개",
+   "original": {
+    "question": "옛날에 뚜껑 없는 전용 그릇에 담아 올리는 찌개를 무엇이라고 불렀을까요?",
+    "answer": "조치",
+    "also": [
+     "좃치"
+    ],
+    "hint": "맑게 끓일 때는 간장이나 젓국을 쓰고 된장이나 고추장을 풀 때는 쌀뜨물을 썼습니다.",
+    "explain": "조치라는 이름은 1797년 《원행을묘정리의궤》에도 나오는데, 이때는 볶음과 탕, 찜 등도 조치에 들었습니다. 19세기 조리서 《시의전서》에는 천엽과 골, 생선으로 만든 조치가 실려 있습니다."
+   },
+   "answerScope": {
+    "kind": "옛 상차림에서 찌개를 부르던 이름",
+    "mustDistinguish": [
+     "감정 — 고추장 국물 음식",
+     "지짐이 — 국물 많은 조림류",
+     "전골 — 상에서 끓이는 음식"
+    ],
+    "finalAnswers": [
+     "조치",
+     "좃치"
+    ]
+   },
+   "purpose": "옛 반상 차림 설명에서 찌개 자리를 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뚜껑 없는 전용 그릇에 담아 올리는 찌개의 옛 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 조치라는 이름은 1797년 《원행을묘정리의궤》에도 나오는데, 이때는 볶음과 탕, 찜 등도 조치에 들었습니다. 19세기 조리서 《시의전서》에는 천엽과 골, 생선으로 만든 조치가 실려 있습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "궁중말로 알려져 있지만 문헌 근거는 확실하지 않습니다",
+     "why": "무엇이 궁중말인지 주어가 없고 앞 문장의 두 가지 찌개를 가리키는 것처럼 읽힌다. 근거 확실성 이야기는 단서가 되지 않는다",
+     "direction": "지난 새 글: \"임금의 수라상에는 젓국으로 만든 것과 토장으로 만든 것, 두 가지를 올렸습니다. 궁중말로 알려져 있지만 문헌 근거는 확실하지 않습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "임금의 수라상에는 젓국으로 한 것과 토장으로 한 것 두 가지를 올렸다",
+     "scope": {
+      "who": "조선 수라상",
+      "limit": "원반 차림"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "찌개를 가리키는 궁중말로 알려져 있지만 문헌 근거는 확실하지 않다",
+     "scope": {
+      "who": "이 이름",
+      "limit": "통설"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1797년 《원행을묘정리의궤》에도 이 이름이 나온다. 다만 당시에는 볶음·초·탕·찜 등도 이 분류에 들었다",
+     "scope": {
+      "who": "1797년 의궤의 쓰임",
+      "limit": "지금의 찌개보다 넓은 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "《시의전서》에는 천엽·골·생선으로 만든 종류가 소개돼 있다",
+     "scope": {
+      "who": "《시의전서》",
+      "limit": "19세기 조리서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%98%EB%9D%BC%EC%83%81&action=raw",
+     "quote": "젓국 조치와 토장 조치 2가지를 준비하였으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068437",
+     "quote": "찌개의 궁중용어라고 알려져 있는데 문헌 근거는 확실하지 않다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B0%8C%EA%B0%9C&action=raw",
+     "quote": "1797년의 《[[원행을묘정리의궤]]》에도 조치라는 명칭이 등장하지만"
+    },
+    {
+     "id": "S4",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068437",
+     "quote": "‘쳔엽좃치, 골좃치, 생선좃치’가 소개되어 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "조치",
+     "좃치"
+    ],
+    "paraphrase": [
+     "조칫보",
+     "손을 써 대책을 세움"
+    ],
+    "claims": [
+     "《시의전서》에 처음 등장",
+     "궁중말임이 확실하다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11700,
+   "hash": "9ac6babf04c6c019",
+   "grade": 4,
+   "path": "한국 > 한국 음식 > 과자",
+   "original": {
+    "question": "동글납작한 빨간 바탕을 흰색과 노란색 등 여러 빛깔로 꾸민 전통 사탕은 무엇일까요?",
+    "answer": "옥춘당",
+    "also": [
+     "옥춘"
+    ],
+    "hint": "치자나 박하 같은 재료로 색을 입혔습니다.",
+    "explain": "옥춘당은 제사나 환갑잔치처럼 큰상을 차릴 때 올렸습니다. 1795년 궁중 기록에는 잔칫상에 약 18센티미터 높이로 쌓아 올린 옥춘당이 나옵니다."
+   },
+   "answerScope": {
+    "kind": "전통 사탕 이름",
+    "mustDistinguish": [
+     "팔보당 — 작고 꽃 모양의 한 가지 색 사탕",
+     "알사탕 일반 — 여러 빛깔 꾸밈과 제사상으로 가름"
+    ],
+    "finalAnswers": [
+     "옥춘당",
+     "옥춘",
+     "옥춘사탕"
+    ]
+   },
+   "purpose": "제사·잔칫상에서 이 사탕을 알아보고 부를 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "동글납작한 빨간 바탕에 흰색·노란색 꾸밈의 전통 사탕"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "제사·환갑 큰상에 올림, 1795년 궁중 기록의 높이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "제삿날 할아버지가 상에 올린 이 사탕을 할머니 입에 넣어 주는",
+     "why": "누가 상에 올리고 누가 넣어 주는지 얽힌다. 재료는 '상에 올라간 이 사탕을 할아버지가 할머니 입에 넣어 주던' 장면이다",
+     "direction": "지난 새 글: \"고정순 작가의 그림책에는 제삿날 할아버지가 상에 올린 이 사탕을 할머니 입에 넣어 주는 장면이 나옵니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "고정순의 그림책에는 제삿날이면 할아버지가 상에 올라간 이 사탕을 할머니 입에 넣어 주던 장면이 나온다",
+     "scope": {
+      "who": "고정순 작가의 그림책 속 할아버지·할머니",
+      "limit": "작품 속 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://gimssine.com/products/9788955826999",
+     "quote": "제삿날이면, 할아버지는 제사상에 올라간 제일 예쁜 옥춘당을 하나 집어 할머니의 입에 쏙 넣어 주곤 했습니다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "옥춘",
+     "색구슬"
+    ],
+    "paraphrase": [
+     "구슬 옥",
+     "봄 사탕"
+    ],
+    "claims": [
+     "바람개비 무늬가 표준 모양이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13166,
+   "hash": "4299044bd8714519",
+   "grade": 5,
+   "path": "한국 > 한국 지리 > 행정구역·도시",
+   "original": {
+    "question": "수도권에서 인구와 산업이 지나치게 몰렸거나 그럴 우려가 있어 이전이나 정비가 필요하다고 분류한 지역은 무엇일까요?",
+    "answer": "과밀억제권역",
+    "also": [
+     "수도권 과밀억제권역"
+    ],
+    "hint": "서울은 전체가 여기에 들어갑니다. 의정부와 구리, 수원, 성남도 함께 묶입니다.",
+    "explain": "과밀억제권역에서 인구를 끌어모으는 시설을 옮기려는 사람은 이전할 땅을 우선 분양받을 수도 있습니다. 수도권정비계획법에 따르면 국가나 지방자치단체, 공공기관은 성장관리권역에 조성한 땅을 이런 용도로 우선 분양할 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "수도권정비계획법의 권역 이름",
+    "mustDistinguish": [
+     "성장관리권역 — 옮겨 오는 인구·산업을 받는 곳",
+     "자연보전권역 — 한강 수계 등 자연환경을 지키는 곳"
+    ],
+    "finalAnswers": [
+     "과밀억제권역",
+     "수도권 과밀억제권역"
+    ]
+   },
+   "purpose": "이 답을 알면 왜 서울에 대학·공공 청사 같은 시설을 새로 늘리기 어려운지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "인구·산업이 지나치게 몰렸거나 그럴 우려 · 이전이나 정비 필요"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 서울은 전체가 여기에 들어갑니다. 의정부와 구리, 수원, 성남도 함께 묶입니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "이 가운데 정해진 지역에",
+     "why": "'이 가운데'가 앞 문장의 시설들을 가리키는 것처럼 읽혀 지역과 맞지 않는다. 권역 안의 정해진 지역이라는 뜻이 흐려진다",
+     "direction": "지난 새 글: \"과밀억제권역에서는 대통령령으로 정한 학교와 공공 청사, 연수 시설 등을 새로 짓거나 늘리는 일이 원칙적으로 제한됩니다. 이 가운데 정해진 지역에 업무용·판매용 건물 등을 지으려면 과밀부담금도 내야 합니다. 이곳에서 옮겨 가는 인구와 산업을 계획적으로 받는 곳은 성장관리권역입니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "서울특별시와 의정부·구리·수원·성남 등이 이 권역에 들어간다",
+     "scope": {
+      "who": "수도권정비계획법 시행령 별표 1의 범위",
+      "limit": "서울은 전역 · 인천과 남양주·시흥은 일부 · 범위는 시행령으로 바뀔 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "이 권역에서는 대통령령으로 정한 학교·공공 청사·연수 시설 등의 신설이나 증설을 허가할 수 없는 것이 원칙이다",
+     "scope": {
+      "who": "법 제7조의 인구집중유발시설",
+      "limit": "대통령령으로 정하는 시설 · 예외 규정이 있을 수 있어 \"원칙적으로 · 제한\"으로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "권역 안의 정해진 지역에서 업무용·판매용 건축물 등을 지으려면 과밀부담금을 내야 한다",
+     "scope": {
+      "who": "법 제12조",
+      "limit": "전 지역이 아니라 대통령령으로 정하는 지역 · 정해진 건축물"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "significance",
+     "text": "성장관리권역은 이 권역에서 옮겨 오는 인구와 산업을 계획적으로 받는 곳이다",
+     "scope": {
+      "who": "법 제6조의 성장관리권역 정의",
+      "limit": "법의 정의 그대로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%BC%EB%B0%80%EC%96%B5%EC%A0%9C%EA%B6%8C%EC%97%AD&action=raw",
+     "quote": "* 서울특별시"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikisource.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EC%88%98%EB%8F%84%EA%B6%8C%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%EB%B2%95",
+     "quote": "대통령령 으로 정하는 학교, 공공 청사, 연수 시설, 그 밖의 인구집중유발시설의 신설 또는 증설(용도변경을 포함하며"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikisource.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EC%88%98%EB%8F%84%EA%B6%8C%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%EB%B2%95",
+     "quote": "업무용 건축물, 판매용 건축물, 공공 청사, 그 밖에 대통령령 으로 정하는 건축물을 건축"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikisource.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EC%88%98%EB%8F%84%EA%B6%8C%EC%A0%95%EB%B9%84%EA%B3%84%ED%9A%8D%EB%B2%95",
+     "quote": "성장관리권역: 과밀억제권역으로부터 이전하는 인구와 산업을 계획적으로 유치하고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "과밀",
+     "억제"
+    ],
+    "paraphrase": [
+     "너무 빽빽",
+     "몰림을 누"
+    ],
+    "claims": [
+     "서울 전역에 과밀부담금이 붙는다는 단정",
+     "이 권역에서는 모든 건축이 금지된다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
