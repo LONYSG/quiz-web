@@ -35,7 +35,7 @@ export const withLounge = (api: Api, brain: BotBrain, mode: BotMode): BotBrain =
   ...brain,
   lounge: (info) => {
     const v = info.voice ?? 'A';
-    return openLounge(api, mode === 'liar' ? { ...info, P: LIAR_PROMPT[v], playful: v === 'B', card: { kind: `liar.${v}`, label: '라이어 주문' } } : { ...info, P: PROMPT, playful: false, card: { kind: 'draw', label: '주문 풀기' } });
+    return openLounge(api, mode === 'liar' ? { ...info, P: LIAR_PROMPT[v], playful: v !== 'A', card: { kind: `liar.${v}`, label: '라이어 주문' } } : { ...info, P: PROMPT, playful: false, card: { kind: 'draw', label: '주문 풀기' } });
   },
 });
 function openLounge(api: Api, o: Info): BotMind {

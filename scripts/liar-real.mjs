@@ -53,8 +53,10 @@ export const liarStore = (R) => ({ sets: readdirSync(TOPICS).filter((f) => /^lia
 
 /** API 를 감싸 건넨 글 · 받은 글 · 토큰을 같이 본다(내용은 바꾸지 않는다) */
 export function watchApi(api, onCall) {
-  const real = api.client.messages.stream.bind(api.client.messages);
-  api.client.messages.stream = (body, o) => {
+  // ★ R187 — 생각 세기를 바꾼 대화는 beta 길로 간다
+  for (const at of [api.client.messages, api.client.beta?.messages].filter(Boolean)) {
+  const real = at.stream.bind(at);
+  at.stream = (body, o) => {
     const t0 = Date.now(), s = real(body, o), c = body.messages.at(-1).content;
     const base = { model: body.model, at: t0, system: body.system[0].text, given: typeof c === 'string' ? c : c.map((x) => x.text ?? '(그림)').join('\n') };
     let use = {};
@@ -63,6 +65,7 @@ export function watchApi(api, onCall) {
     for (const e of ['abort', 'error']) s.on(e, () => onCall({ ...base, ms: Date.now() - t0, end: e, use, got: '' }));
     return s;
   };
+  }
   return api;
 }
 

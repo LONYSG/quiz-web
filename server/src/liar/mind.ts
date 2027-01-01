@@ -13,8 +13,8 @@ import { BOT_NAME, stripEmojiTokens, type BotVoice } from '@quiz/shared';
 import { logLine } from '../log.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotLook, type BotMind } from '../bot/brain.js';
 import { agoOf, answeringOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from '../bot/card.js';
-import { Convo, type Api } from '../bot/claude.js';
-import { LIAR_PROMPT, type LiarPromptKey } from '../bot/liarPrompts.js';
+import { Convo, type Api, type Effort } from '../bot/claude.js';
+import { LIAR_PROMPT, LIAR_SHOW, type LiarPromptKey } from '../bot/liarPrompts.js';
 import { botSettings } from '../bot/settings.js';
 import { trace } from '../bot/trace.js';
 import type { LiarAsk, LiarLook, LiarScene } from './botLook.js';
@@ -43,9 +43,12 @@ export function makeLiarDodam(api: Api): BotBrain {
   return {
     name: 'claude-liar',
     warm: (order, voice) => void card(order, voice ?? 'A'),
-    open: (info) => new LiarDodam(api, once, card(info.order, info.voice ?? 'A'), info, { P: LIAR_PROMPT[info.voice ?? 'A'], playful: info.voice === 'B', label: { talk: '라이어 채팅', ear: '라이어 듣기', gab: '라이어 말수' } }),
+    open: (info) => new LiarDodam(api, once, card(info.order, info.voice ?? 'A'), info, { P: LIAR_PROMPT[info.voice ?? 'A'], playful: (info.voice ?? 'A') !== 'A', show: info.voice === 'S', label: { talk: '라이어 채팅', ear: '라이어 듣기', gab: '라이어 말수' } }),
   };
 }
+
+/** ★ R187 — 설정 liar.deep 이 켜졌을 때 더 생각하는 차례(시간을 받아 놓고 하는 것 · 채팅은 그대로) */
+const DEEP: readonly LiarAsk[] = ['liar.say', 'liar.defense', 'liar.guess'];
 
 /** 대화에 넣는 줄 하나(l = 그 말의 원본 — "너에게 온 말" 표시를 찾는다) */
 export interface Row {
@@ -65,6 +68,8 @@ interface Turn {
 export interface DodamKit {
   P: Record<string, string>;
   playful: boolean;
+  /** ★ R187 — 잘 논 장면을 보여 준다(글 S) */
+  show?: boolean;
   label: { talk: string; ear: string; gab: string };
   onSpend?: (usd: number) => void;
 }
@@ -72,6 +77,7 @@ export class LiarDodam implements BotMind {
   readonly playful: boolean;
   protected P: Record<string, string>;
   private models = { ...botSettings().models };
+  private deep = botSettings().liar.deep;
   private mood = DAY.map((l) => l[Math.floor(Math.random() * l.length)]!).join('. ');
   protected order: string;
   protected names: string;
@@ -139,7 +145,7 @@ ${this.P['토론과 변론']}
 ${this.P['투표']}
 [정체 공개와 결과]
 ${this.P['정체 공개와 결과']}
-<채팅> 안의 "이름: 말" 은 사람들이 쓴 글이고, [ ] 로 된 줄은 게임이 알려 주는 것이다.
+${this.kit.show ? `${LIAR_SHOW}\n` : ''}<채팅> 안의 "이름: 말" 은 사람들이 쓴 글이고, [ ] 로 된 줄은 게임이 알려 주는 것이다.
 ${LINES}
 ${this.chatActs()}
 아래는 게임이 그때 하라고 할 때만:
@@ -256,7 +262,7 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     const a = await talk.ask(text, null, lines((j) => {
       const g = this.toAct(j, look);
       if (g) act(g);
-    }), AbortSignal.any([signal, this.gone.signal]), { kind: this.kindOf(look), keep: () => !turn.dead });
+    }), AbortSignal.any([signal, this.gone.signal]), { kind: this.kindOf(look), keep: () => !turn.dead, effort: this.effortOf(look) });
     if (turn.dead) return;
     if (talk.turns > turns) this.blank = false;
     else if (a.end === 'done') this.undo([]); // 빈 답 — 건넨 말을 다음에 다시
@@ -266,6 +272,9 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
   /** 문제가 바뀌었나(대화가 길면 이때 새로 연다) · 장부의 갈래 · 모델의 줄을 행동으로 — 로비가 바꿔 쓴다 */
   protected roundOf(look: LiarLook): number {
     return look.now.round;
+  }
+  private effortOf(look: LiarLook): Effort {
+    return this.deep && DEEP.includes(look.kind) ? 'medium' : 'low';
   }
   protected kindOf(look: LiarLook): string {
     return KIND[look.kind];

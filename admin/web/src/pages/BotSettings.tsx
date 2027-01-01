@@ -171,6 +171,16 @@ export function BotSettings() {
               ))}
             </Seg>
           </div>
+          <div className="qa-field">
+            <span>설명 · 변론 · 마지막 추측을 더 생각하고 말하기</span>
+            <Seg label="더 생각하기">
+              {[true, false].map((k) => (
+                <button key={String(k)} type="button" className={v.liar.deep === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={v.liar.deep === k} onClick={() => set({ liar: { ...v.liar, deep: k } })} data-qa-bot-liar-deep={k}>
+                  {k ? '켜기' : '끄기'}
+                </button>
+              ))}
+            </Seg>
+          </div>
         </div>
       </Sec>
       <Sec title="같이 쓰는 것" box={false}>

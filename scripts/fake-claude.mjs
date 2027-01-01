@@ -14,7 +14,7 @@ export async function fakeClaude(answer, port = 0) {
     let s = '';
     for await (const d of req) s += d;
     const body = JSON.parse(s || '{}');
-    const n = calls.push({ url: req.url, key: req.headers['x-api-key'], auth: req.headers.authorization, body });
+    const n = calls.push({ url: req.url, key: req.headers['x-api-key'], auth: req.headers.authorization, beta: req.headers['anthropic-beta'], body });
     const a = (await answer(body, n)) ?? { lines: [{ t: 'none' }] };
     if (a.status) {
       res.writeHead(a.status, { 'content-type': 'application/json', ...(a.headers ?? {}) });

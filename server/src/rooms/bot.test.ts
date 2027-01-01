@@ -268,7 +268,7 @@ describe('막힘 · 주문 · 값', () => {
 // ★★★ R183 — 라이어 방: 여는 범위 · 값 · 머리가 방식마다 따로
 describe('라이어', () => {
   const liarRoom = () => { const r = room(3); r.settings.mode = 'liar'; return r; };
-  const open = (draw: any, liar: any) => set.setBotSettingsForTest({ open: draw, ownerId: '1', liar: { open: liar, price: 9, priceUnit: 'question', orderPrice: 2, voice: 'A' } });
+  const open = (draw: any, liar: any) => set.setBotSettingsForTest({ open: draw, ownerId: '1', liar: { open: liar, price: 9, priceUnit: 'question', orderPrice: 2, voice: 'A', deep: false } });
   it.each([
     ['friends', 'off', null, 'mode'],
     ['off', 'friends', 'mode', null],

@@ -4,6 +4,7 @@
 //     SDK 가 다른 자격(ANTHROPIC_API_KEY · 로그인 파일)이나 다른 주소(ANTHROPIC_BASE_URL)를 스스로 찾지 못하게 둘 다 분명히 넘긴다.
 //   ★ 부를 때마다 장부 한 줄(money.spend) — 끊긴 요청도(어림). 못 부른 것(429 · 5xx)은 값이 없다.
 //   ★ 다시 부르기는 아무것도 못 받았을 때 짧게 한 번(SDK 의 자동 다시 부르기는 끈다 — 오래 기다리면 이미 지난 말이 된다).
+//   ★ R187 — 생각 세기(effort)는 늘 low 로 부르고, 한 차례만 올릴 때는 대화에 세기만 적은 system 줄을 끼운다(맨 위 값을 바꾸면 캐시가 깨진다 · 베타). 그 줄도 대화의 앞이라 빼거나 옮기지 않는다.
 //   ★ 대화(Convo)는 앞을 고치지 않는다(최신 모델은 앞이 바뀌면 400 · 캐시도 깨진다). 끝까지 받은 답만 붙이고, 못 받은 차례는 없던 일로 한다.
 // =============================================================================
 
@@ -11,6 +12,11 @@ import Anthropic from '@anthropic-ai/sdk';
 import { logLine } from '../log.js';
 import { BotFault, BotStop } from './brain.js';
 import { healed, holdMoney, note, spend, usdOf, type ShutWhy, type Tokens } from './money.js';
+
+type Msg = Anthropic.Beta.BetaMessageParam;
+export type Effort = 'low' | 'medium';
+const BASE: Effort = 'low';
+const EFFORT_BETA = 'mid-conversation-output-config-2026-07-01';
 
 export interface Api {
   client: Anthropic;
@@ -22,7 +28,7 @@ export interface Ask {
   gameId: string | null;
   model: string;
   system: string;
-  messages: Anthropic.MessageParam[];
+  messages: Msg[];
   maxTokens: number;
   /** 글이 오는 대로(줄 단위) */
   onLine: (line: string) => void;
@@ -35,7 +41,7 @@ export interface Ask {
 export interface Answer {
   /** done = 끝까지 받음 · cut = 길이에 잘림 · refusal = 거절 · abort = 우리가 끊음 */
   end: 'done' | 'cut' | 'refusal' | 'abort';
-  content: Anthropic.ContentBlock[];
+  content: Anthropic.Beta.BetaContentBlock[];
   /** 넣은 것 전부(캐시 포함) */
   size: number;
   /** ★ R181 — 이번 부름의 토큰과 달러(장부에 적은 것과 같다 · 끊겼으면 0) */
@@ -51,7 +57,7 @@ const RETRY_MS = 500;
 const HOLD_OUT = 1_500;
 /** 넣는 것의 어림 — 한 글자 한 토큰 · 그림 한 장 500 · 이어지는 대화의 앞은 캐시에서 읽는다 */
 function sizeOf(q: Ask): Tokens {
-  const n = (m: Anthropic.MessageParam) => (typeof m.content === 'string' ? m.content.length : m.content.reduce((k, b) => k + (b.type === 'text' ? b.text.length : 500), 0));
+  const n = (m: Msg) => (typeof m.content === 'string' ? m.content.length : (m.content ?? []).reduce((k, b) => k + (b.type === 'text' ? b.text.length : 500), 0));
   const all = q.system.length + q.messages.reduce((k, m) => k + n(m), 0), last = q.messages.length > 1 ? n(q.messages.at(-1)!) : all;
   return { input: 0, output: Math.min(q.maxTokens, HOLD_OUT), write: last, read: all - last };
 }
@@ -87,17 +93,16 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
       use.output = Math.max(use.output, text.length, began ? Math.ceil(((Date.now() - began) / 1000) * OUT_PER_SEC) : 0);
     };
     try {
-      const stream = api.client.messages.stream(
-        {
-          model: q.model,
-          max_tokens: q.maxTokens,
-          output_config: { effort: 'low' },
-          system: [{ type: 'text', text: q.system, cache_control: { type: 'ephemeral' } }],
-          messages: q.messages,
-          ...(q.grow ? { cache_control: { type: 'ephemeral' as const } } : {}),
-        },
-        { signal: q.signal, maxRetries: 0 },
-      );
+      const body = {
+        model: q.model,
+        max_tokens: q.maxTokens,
+        output_config: { effort: BASE },
+        system: [{ type: 'text' as const, text: q.system, cache_control: { type: 'ephemeral' as const } }],
+      };
+      const tail = q.grow ? { cache_control: { type: 'ephemeral' as const } } : {};
+      const opt = { signal: q.signal, maxRetries: 0 };
+      // 세기를 바꾼 적이 없는 대화는 지금까지와 똑같이 부른다
+      const stream = q.messages.some((m) => m.role === 'system') ? api.client.beta.messages.stream({ ...body, messages: q.messages, ...tail, betas: [EFFORT_BETA] }, opt) : api.client.messages.stream({ ...body, messages: q.messages as Anthropic.MessageParam[], ...tail }, opt);
       for await (const e of stream) {
         if (e.type === 'message_start') {
           began = Date.now();
@@ -126,14 +131,14 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
       if (buf.trim() && end !== 'refusal') q.onLine(buf.trim());
       const usd = book(end === 'done' ? null : end, false);
       healed();
-      return { end, content: m.content, size: use.input + use.write + use.read, tokens: use, usd };
+      return { end, content: m.content as Anthropic.Beta.BetaContentBlock[], size: use.input + use.write + use.read, tokens: use, usd };
     } catch (err) {
       if (began) {
         if (!done) guess();
         book(q.signal.aborted ? 'abort' : `끊김 ${classify(err).tag}`, !done);
       } else if (q.signal.aborted && Date.now() - t0 > 300) {
         // 첫 답이 오기 전에 우리가 끊었다 — 넣은 값은 나갔다고 본다(글자 수로 · 그림 한 장 500)
-        use.input = q.system.length + q.messages.reduce((n, m) => n + (typeof m.content === 'string' ? m.content.length : m.content.reduce((k, b) => k + (b.type === 'text' ? b.text.length : 500), 0)), 0);
+        use.input = q.system.length + q.messages.reduce((n, m) => n + (typeof m.content === 'string' ? m.content.length : (m.content ?? []).reduce((k, b) => k + (b.type === 'text' ? b.text.length : 500), 0)), 0);
         if (q.messages.length > 1) {
           use.read = use.input;
           use.input = 0;
@@ -162,7 +167,7 @@ export async function ask(api: Api, q: Ask): Promise<Answer> {
 
 /** 뒤에만 붙는 대화 하나 — 한 번에 하나씩 */
 export class Convo {
-  private messages: Anthropic.MessageParam[] = [];
+  private messages: Msg[] = [];
   private chain: Promise<unknown> = Promise.resolve();
   size = 0;
   constructor(
@@ -176,27 +181,28 @@ export class Convo {
     this.size = 0;
   }
   /** ★ R184 — 지금 자리 · 거기로 되돌리기(맨 뒤에 붙인 차례만 떼는 데 쓴다 — 앞은 그대로라 캐시가 산다) */
-  mark(): { messages: Anthropic.MessageParam[]; size: number } {
+  mark(): { messages: Msg[]; size: number } {
     return { messages: this.messages, size: this.size };
   }
-  back(m: { messages: Anthropic.MessageParam[]; size: number }): void {
+  back(m: { messages: Msg[]; size: number }): void {
     this.messages = m.messages;
     this.size = m.size;
   }
   get turns(): number {
-    return this.messages.length / 2;
+    return this.messages.filter((m) => m.role === 'assistant').length;
   }
-  ask(text: string, img: Buffer | null, onLine: (line: string) => void, signal: AbortSignal, o: { /** 장부의 갈래(없으면 대화의 것) */ kind?: string; /** 답을 대화에 붙여도 되나 */ keep?: () => boolean } = {}): Promise<Answer> {
+  ask(text: string, img: Buffer | null, onLine: (line: string) => void, signal: AbortSignal, o: { /** 장부의 갈래(없으면 대화의 것) */ kind?: string; /** 답을 대화에 붙여도 되나 */ keep?: () => boolean; /** ★ R187 — 이 차례의 생각 세기(없으면 low) */ effort?: Effort } = {}): Promise<Answer> {
     const run = async (): Promise<Answer> => {
       if (signal.aborted) return CUT_OFF;
-      const user: Anthropic.MessageParam = {
+      const user: Msg = {
         role: 'user',
         content: [...(img ? [{ type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: img.toString('base64') } }] : []), { type: 'text' as const, text }],
       };
-      const from = this.messages;
-      const a = await ask(this.api, { ...this.base, ...(o.kind ? { kind: o.kind } : {}), system: this.system, messages: [...from, user], onLine, signal, grow: true });
+      const from = this.messages, effort = o.effort ?? BASE, was = from.findLast((m) => m.role === 'system')?.output_config?.effort ?? BASE;
+      const next: Msg[] = [...from, ...(effort === was ? [] : [{ role: 'system' as const, content: [], output_config: { effort } }]), user];
+      const a = await ask(this.api, { ...this.base, ...(o.kind ? { kind: o.kind } : {}), system: this.system, messages: next, onLine, signal, grow: true });
       if ((a.end === 'done' || a.end === 'cut') && from === this.messages && (o.keep?.() ?? true) && a.content.some((b) => b.type === 'text' && b.text.trim())) {
-        this.messages = [...from, user, { role: 'assistant', content: a.content }];
+        this.messages = [...next, { role: 'assistant', content: a.content }];
         this.size = a.size;
       }
       return a;
