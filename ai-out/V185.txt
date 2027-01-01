@@ -1,7 +1,7 @@
 VERIFY V185 — 재검수 묶음 022 (판 r4 · 다시 쓰기 gpt · 실 DB 쓰기 없음)
 
 ★ 이어 하기 쪽지 (늘 맨 위에 새로 적는다)
-- (01-02 새벽) 가름·close·재료·gpt 다시 쓰기 11 끝 · merge review 끝 · 검수 1차(out/review-NN-1) 도는 중 → lint → merge review2 → 2차(Sonnet) → retry. ★ closure 때 #10367 "책 수천 권 약탈" 문서 확인.
+- (01-02 새벽) 검수 1차 끝 · 2차(out/review-NN-2) 도는 중 → lint → merge retry → 되돌림(gpt) → retry-review(2). ★ closure 때 #10367 해설 고칠 것: 「책 수천 권 약탈」 틀림 — wiki 외규장각: 5,000권 이상 소실 · 의궤 포함 340권 약탈 → 「의궤를 비롯한 책 수백 권」.
 - 지금(사용 한도로 멈춤): 가림·판정 32·나무위키·pair·사실 전담 11·반례 1·확인 줄 16 전부 끝. 다음 = node merge.mjs --set batch-022 arb → Opus role-arbiter → close → 6~10(RUN.md). 다시 쓰기는 gpt --account 1(계정 2 고장). slots 에 남은 batch-022 also-06 은 next batch-022 로 비운다. 커밋은 git commit -- <내 경로>.
 - 앞: 01-01 시작 · 가림 1차(b-01-1~09-1). 출력 data/pipeline/audit/recheck/batch-022/out/
 - 차례: recheck/RUN.md 1→11 · 자리 잡기 node slots.mjs (data/pipeline/audit/recheck 에서)
