@@ -1,9 +1,16 @@
 VERIFY3 V187 — 재검수 묶음 024 → 025 (판 r4 · 다시 쓰기 gpt · 실 DB 쓰기 없음)
 
+★★ 한도에 걸려 멈춤(여기부터 읽는다)
+- 024: 가림 · 판정 · 합치기 · 반례 · 사실 · 인정 답 끝. 가름 arb-01~03 끝 · 04~07 은 띄워 둠(out/arb-NN.json 이 있고 done 이면 끝) · 08~13 안 띄움 → 다 되면 node merge.mjs --set batch-024 close (RUN 6~).
+- 025: 가림 · 판정 입력 끝. 판정 j-025-01 · 02 (A·B) 끝 · 03-A·B 띄워 둠 · 04~17 안 띄움.
+- 멈춘 뒤 저장된 out/ 파일은 커밋부터 한다.
+
 ★ 이어 하기 쪽지 (늘 맨 위에 새로 적는다)
 - 지시 ai-out/briefs/verify3.md · Verify3 창 · 작업 파일 tmp/recheck/v187/
 - 에이전트 동시 6 (내 줄만 센다 — SLOTS_FILE=tmp/recheck/v187/slots.json). 가림=Haiku · 판정=Sonnet · 가름=Opus · 검수=Sonnet. 다시 쓰기=gpt astra.
 - G193 쉼 80장 ↔ 024 · 025: 겹침 0장.
-- 지금: 024 가림 1차(b-01-1~09-1) 시작. 출력 data/pipeline/audit/recheck/batch-024/out/
+- 024: 가림 · 판정 · 합치기(제보 답 3건 후보에 넣음) · 반례 · 사실 12 · 인정 답 16 끝. 지금: 가름 in/arb-01~13(Opus) → out/arb-NN.json. 다 되면 RUN 6(merge.mjs --set batch-024 close → 재료 Sonnet).
+- 025: 가림 · 판정 입력 끝. 판정 j-025-01~17 × A·B(Sonnet) 끼워 돌리는 중 → batch-025/out/j-025-NN-A·-B.json (없는 것만).
+- 도구가 본 흠(보고에): 에이전트 몇이 tmp/recheck/pages 저장본을 직접 읽음(자기가 연 문서) · 검색 결과에 섞인 지시문은 따르지 않음.
 - 제보(12-23 · 024/025 카드 4건: #1244 #10694 #9696 #12538 "이 답도 인정") = tmp/recheck/v187/reports.json → 인정 답 단계 후보(kind report)에 더한다. 잣대는 그대로.
 - 나무위키 제목 열기는 G194 가 뒤에서 도는 중 — 아직이면 그 단계만 뒤로.
