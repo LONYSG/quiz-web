@@ -1,0 +1,2997 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-04",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 9948,
+   "hash": "29592021dfc1bd6d",
+   "grade": 1,
+   "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+   "original": {
+    "question": "쌀을 넣으면 자동으로 끓이거나 쪄서 밥을 짓는 가전제품은 무엇일까요?",
+    "answer": "전기밥솥",
+    "also": [
+     "밥솥",
+     "라이스 쿠커"
+    ],
+    "hint": "냄비 하나를 다른 냄비 안에 넣어 간접 가열하고 물의 증발로 시간을 잰 모형도 있었습니다.",
+    "explain": "초기의 전기밥솥 실험에서는 밥이 다 되어도 전원이 저절로 꺼지지 않았습니다. 자동식이 출시되고 몇 해가 지나자 일본 가정의 절반쯤이 쓰게 됐고 도시바는 한 달에 20만 대 넘게 팔기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "가전제품(조리 기구)",
+    "mustDistinguish": [
+     "압력솥 — 압력으로 익히는 솥, 전기로 저절로 밥을 짓는다는 말이 없다",
+     "가마솥 — 불에 올려 손으로 불을 살핀다"
+    ],
+    "finalAnswers": [
+     "전기밥솥",
+     "밥솥",
+     "라이스 쿠커",
+     "전기솥"
+    ]
+   },
+   "purpose": "이 답을 알면 버튼만 눌러 두면 밥이 알아서 되고 따뜻하게 유지되는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "쌀을 넣으면 저절로 끓이거나 쪄서 밥을 짓는 가전이라는 정의"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "초기 실험은 전원이 안 꺼졌고, 자동식이 나온 뒤 일본에 빠르게 퍼졌다(도시바 월 20만 대)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "초기 모형의 구조는 답을 모르는 사람에게 이어지지 않는 옛이야기",
+     "direction": "옛 모형 대신 지금 쓰는 장면으로: 다 되면 저절로 따뜻하게 두는 기능(F1)과 뚜껑 위로 김이 빠지는 모습(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 제품은 취사가 끝나면 자동으로 보온을 시작한다",
+     "scope": {
+      "who": "전기로 밥을 짓는 제품",
+      "limit": "일반 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "시간이 지나면 뚜껑 위의 증기배출구로 김을 빼고 3~5분 뜸을 들인다",
+     "scope": {
+      "who": "전기로 밥을 짓는 제품",
+      "limit": "일반 설명 · 제품마다 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "쌀과 물을 넣고 버튼 몇 개를 누르면 자동으로 밥을 해 준다",
+     "scope": {
+      "who": "전기로 밥을 짓는 제품",
+      "limit": "일반 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A5%EC%86%A5&action=raw",
+     "quote": "취사가 끝나면 자동으로 보온을 시작하며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A5%EC%86%A5&action=raw",
+     "quote": "시간이 지나면 솥뚜껑 위에 있는 증기배출구에서 증기를 빼고 3~5분간 뜸을 들인다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A5%EC%86%A5&action=raw",
+     "quote": "쌀과 물을 넣고 몇 개의 버튼을 누르면 자동적으로 밥을 해 준다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "밥솥",
+     "전기솥",
+     "전기",
+     "솥",
+     "쿠커",
+     "밥"
+    ],
+    "paraphrase": [
+     "쌀로 식사를 지어 주는 전기 냄비",
+     "취사 버튼을 누르는 주방 가전(질문을 다시 말함)"
+    ],
+    "claims": [
+     "초기 모형 이야기를 힌트에 다시 쓰기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8933,
+   "hash": "de83c30fe92b521f",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "닌텐도가 2001년에 게임큐브용으로 출시한 실시간 전략 퍼즐 게임은 무엇일까요?",
+    "answer": "피크민",
+    "also": [
+     "Pikmin"
+    ],
+    "hint": "미야모토 시게루가 만들고 제작을 맡은 시리즈의 첫 작품입니다.",
+    "explain": "개발팀은 작은 생물을 한 마리씩 셀 때 일본어로 ‘잇피키’라고 불렀습니다. 그 말에서 떼어 낸 ‘Piki’가 ‘Picky’라는 표기를 거쳐 최종 이름으로 이어졌습니다."
+   },
+   "answerScope": {
+    "kind": "비디오 게임 작품(시리즈 첫 작품)",
+    "mustDistinguish": [
+     "「레밍스」 — 작은 무리를 부리지만 2001년 게임큐브작이 아니다",
+     "속편 「피크민 2」 — 질문의 2001년 첫 작품과 다르다"
+    ],
+    "finalAnswers": [
+     "피크민",
+     "Pikmin"
+    ]
+   },
+   "purpose": "이 답을 알면 작은 생물 무리를 부리는 게임 장면을 볼 때 어떤 작품인지 알아볼 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "이름의 유래(잇피키 → Piki → Picky)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "",
+     "why": "출시 연도·기기·장르만 있고 이 게임 하면 떠오르는 장면이 없음 / 모자란 단서: 작은 식물 같은 생물 떼를 던지고 부려 우주선 부품을 모으는 특징",
+     "direction": "장면을 앞세운다: 불시착한 조종사가 여러 색의 작은 생물을 부려 우주선 부품을 모은다(F1·F2). 닌텐도·게임큐브·2001년은 가를 말로 남겨도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "미야모토가 만든 시리즈 첫 작품은 여러 닌텐도 게임에 맞는 이력",
+     "direction": "제작자 이력 대신 질문과 다른 장면: 밤이 되기 전에 무리를 거두어야 한다(F4) 또는 색마다 다른 재주(F3)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "우주 조종사 올리마가 낯선 행성에 불시착해, 그곳 생물을 부려 흩어진 우주선 부품을 찾고 30일 안에 탈출해야 한다",
+     "scope": {
+      "who": "첫 작품의 주인공",
+      "limit": "첫 작품의 이야기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "식물과 동물이 섞인 듯한 여러 색의 생물이 기꺼이 지시를 따라 부품을 되찾게 돕는다",
+     "scope": {
+      "who": "첫 작품의 생물",
+      "limit": "첫 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "노란색 개체는 다른 두 색보다 더 높이 던질 수 있고 폭발물을 들 수 있다",
+     "scope": {
+      "who": "첫 작품의 노란 생물",
+      "limit": "첫 작품의 세 색 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "밤이 되기 전에 되도록 많은 무리를 거점으로 데려와야 밤의 포식자를 피해 떠날 수 있다",
+     "scope": {
+      "who": "첫 작품의 하루 진행",
+      "limit": "첫 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pikmin_(video_game)&action=raw",
+     "quote": "an alien pilot, [[Captain Olimar]], who crash lands on a mysterious planet"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pikmin_(video_game)&action=raw",
+     "quote": "multi-colored plant-animal [[Hybrid (biology)|hybrids]] that willingly follow his orders and help him recover the parts"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pikmin_(video_game)&action=raw",
+     "quote": "Yellow Pikmin can be thrown higher than the other two and can carry"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pikmin_(video_game)&action=raw",
+     "quote": "so that they can flee the planet's nocturnal predators"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "피크민",
+     "Pikmin",
+     "Piki",
+     "픽민"
+    ],
+    "paraphrase": [
+     "picky·피키에서 온 이름이라는 말"
+    ],
+    "claims": [
+     "미야모토가 감독했다는 말(제작자다)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7436,
+   "hash": "0498e5e61cabaf2a",
+   "grade": 3,
+   "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+   "original": {
+    "question": "날 소고기를 얇게 저며 레몬과 올리브유 등을 곁들이는 요리로, 베네치아 화가에게서 이름을 딴 것은 무엇일까요?",
+    "answer": "카르파초",
+    "also": [
+     "카르파치오",
+     "까르파초",
+     "까르파치오"
+    ],
+    "hint": "1950년 해리스 바의 주세페 치프리아니가 아말리아 나니 모체니고 백작 부인을 위해 처음 만들었습니다.",
+    "explain": "이름을 딴 화가는 붉은색과 흰색 색조로 알려져 있습니다. 이후 요리 이름의 뜻은 다른 날고기나 생선을 얇게 저민 요리로 넓어졌습니다."
+   },
+   "answerScope": {
+    "kind": "요리 이름",
+    "mustDistinguish": [
+     "육회 — 한국식 양념 · 화가에게서 딴 이름이 아니다",
+     "타르타르 — 다져서 낸다"
+    ],
+    "finalAnswers": [
+     "카르파초",
+     "카르파치오",
+     "까르파초",
+     "까르파치오",
+     "카르파쵸"
+    ]
+   },
+   "purpose": "이 답을 알면 식당 전채에서 얇게 저민 날것 접시를 볼 때 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "날 소고기를 얇게 저며 레몬·올리브유를 곁들이며 베네치아 화가에게서 이름을 땄다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "화가의 붉은색·흰색 색조, 뜻이 생선 등으로 넓어짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "만든 해·사람·손님 이야기는 답을 모르는 사람에게 이어지지 않음",
+     "direction": "창안 이야기 대신 상 위의 모습: 전채로 내는 차가운 접시에 치즈 조각을 얹는다(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "1950년 치프리아니가 백작 부인을 위해",
+     "why": "맞는 사실: 카르파초 전시회가 열린 1963년에 만들었다",
+     "direction": "1950년·인물 이야기를 통째로 뺀다. 상 위의 모습으로 바꾼다(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이탈리아식으로 말하면 차가운 접시이며, 원래 조리법에는 파르미자노 조각이나 다른 재료를 얹고 마요네즈와 크림으로 만든 소스를 곁들인다",
+     "scope": {
+      "who": "원조 조리법",
+      "limit": "원래 조리법 · 요즘 변형은 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "보통 전채로 내는 이탈리아 요리다",
+     "scope": {
+      "who": "이 요리",
+      "limit": "보통의 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1963년 베네치아 두칼레 궁의 화가 전시회를 계기로 만들어졌다고 사전이 적는다",
+     "scope": {
+      "who": "요리의 유래",
+      "limit": "트레카니 사전의 설명 · 영문 위키는 1950년"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "해리스 바의 주인이 의사에게서 익힌 고기를 금지당한 백작 부인 친구를 위해 만들었다고 한다",
+     "scope": {
+      "who": "유래담",
+      "limit": "이탈리아 위키의 서술"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://it.wikipedia.org/w/index.php?title=Carpaccio_(gastronomia)&action=raw",
+     "quote": "condite con [[Olio di oliva|olio]], [[Sale da cucina|sale]] e [[pepe]], che possono essere servite con scaglie di [[Parmigiano Reggiano|parmigiano]] o altri ingredienti"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%B4%EB%A5%B4%ED%8C%8C%EC%B4%88&action=raw",
+     "quote": "[[이탈리아 요리|이탈리아]]의 [[전채]] 요리이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.treccani.it/vocabolario/carpaccio/",
+     "quote": "ideato in occasione di una mostra a lui dedicata nel 1963 nel Palazzo Ducale di Venezia"
+    },
+    {
+     "id": "S4",
+     "url": "https://it.wikipedia.org/w/index.php?title=Carpaccio_(gastronomia)&action=raw",
+     "quote": "quando seppe che i medici le avevano vietato la carne cotta"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카르파초",
+     "카르파치오",
+     "까르파초",
+     "까르파치오",
+     "카르파쵸",
+     "Carpaccio",
+     "카르파"
+    ],
+    "paraphrase": [
+     "날고기를 얇게 저민 요리(질문을 다시 말함)",
+     "화가 이름이 붙었다는 말(질문의 몫)"
+    ],
+    "claims": [
+     "1950년에 처음 만들었다",
+     "화가 전시회가 1950년이었다"
+    ]
+   },
+   "short": [
+    "창안 연도는 1950(영문 위키)·1963(트레카니·이탈리아 위키)으로 갈린다 — 가름 결과 1963 쪽이 근거가 탄탄하다. 힌트에 연도·창안 인물은 넣지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5345,
+   "hash": "15e227e889089a13",
+   "grade": 3,
+   "path": "생활·상식 > 의복·패션 > 의류 명칭",
+   "original": {
+    "question": "비 오는 날 신는 고무 장화로, 워털루에서 프랑스 황제를 꺾은 영국 공작의 이름이 붙은 신발은 무엇일까요?",
+    "answer": "웰링턴 부츠",
+    "also": [],
+    "hint": "오늘날 헌터 부트의 전신 회사는 제1차 세계대전 때 참호용 장화를 납품했습니다.",
+    "explain": "웰링턴 부츠의 출발은 공작이 런던 구두장이에게 고쳐 달라고 한 정장용 헤센 부츠였습니다. 공작의 이름이 붙은 이 부츠는 오늘날엔 빗속에서 신는 고무 장화로 알려져 있습니다."
+   },
+   "answerScope": {
+    "kind": "신발 이름",
+    "mustDistinguish": [
+     "헤센 부츠 — 이 신발의 바탕이 된 가죽 군화",
+     "레인부츠 — 일반명이라 공작 이름이 붙지 않는다"
+    ],
+    "finalAnswers": [
+     "웰링턴 부츠"
+    ]
+   },
+   "purpose": "이 답을 알면 비 오는 날이나 진흙길에서 신는 긴 장화의 이름을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비 오는 날 신는 고무 장화, 워털루에서 나폴레옹을 꺾은 공작 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "헤센 부츠를 고쳐 달라 한 정장용 가죽 부츠에서 출발"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "회사의 전신이 납품한 이력은 공작 이름으로 이어지지 않음",
+     "direction": "회사 이력 대신 신는 장면: 진흙 밭일·정원·야외에서 발이 젖지 않게 신는 목 긴 신발(F1·F3)",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "오늘날의 것은 고무나 PVC로 만든 방수 장화이고 농사일과 야외 활동에서 널리 신는다",
+     "scope": {
+      "who": "현대의 이 장화",
+      "limit": "현대 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "고무를 쓰게 되자 완전 방수라 공장과 산업 현장에서 가죽을 대신하는 보호 신발이 되었다",
+     "scope": {
+      "who": "고무 장화",
+      "limit": "영국·산업 현장"
+     },
+     "certainty": "fact",
+     "causal": "문서: 값싸고 만들기 쉽고 완전 방수라서",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "프랑스에서는 나막신을 신던 농민에게 방수 고무 장화가 바로 성공을 거뒀다",
+     "scope": {
+      "who": "19세기 프랑스 농민",
+      "limit": "프랑스 · 1850년대 이후"
+     },
+     "certainty": "fact",
+     "causal": "문서: 농부가 마른 깨끗한 발로 돌아올 수 있었기 때문",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wellington_boot&action=raw",
+     "quote": "waterproof rubber boots ubiquitously worn today in a range of [[agricultural]] and outdoors pursuits"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wellington_boot&action=raw",
+     "quote": "lent itself immediately to being the preferred protective material to leather in all forms of industry"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wellington_boot&action=raw",
+     "quote": "the introduction of the wholly waterproof, Wellington-type rubber boot became an instant success"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "웰링턴",
+     "웰링",
+     "Wellington",
+     "웰리",
+     "welly",
+     "웰즐리"
+    ],
+    "paraphrase": [
+     "워털루 승리 공작의 이름(질문의 몫)",
+     "Duke"
+    ],
+    "claims": [
+     "공작이 고무 장화를 신었다"
+    ]
+   },
+   "short": [
+    "공작 이름 밖의 직접 단서는 모양·재질·쓰임뿐 — 재질(고무)은 질문에 이미 있다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8947,
+   "hash": "3d5b31987ad076cd",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "시노비 늑대가 주군을 구하려다 아시나의 운명을 둘러싼 갈등에 휘말리는 액션 게임은 무엇일까요?",
+    "answer": "세키로: 섀도우 다이 트와이스",
+    "also": [
+     "Sekiro: Shadows Die Twice",
+     "세키로",
+     "세키로: 섀도즈 다이 트와이스"
+    ],
+    "hint": "일본 전국시대를 바탕으로 한 가상의 세계에 불교 신화와 철학에서 온 요소가 들어 있습니다.",
+    "explain": "같은 개발사의 《다크 소울》을 해 본 사람도 이 게임에서 같은 방식으로 인물을 키울 수는 없습니다. 캐릭터를 새로 만들 수 없고, 다양한 능력치를 따로 올리는 방식도 빠졌습니다."
+   },
+   "answerScope": {
+    "kind": "비디오 게임 작품",
+    "mustDistinguish": [
+     "「고스트 오브 쓰시마」 — 일본 무사 배경이나 쓰시마 · 의수가 없다",
+     "「인왕」 — 다른 회사의 전국시대 액션",
+     "「다크 소울」 — 같은 회사의 다른 작품"
+    ],
+    "finalAnswers": [
+     "세키로: 섀도우 다이 트와이스",
+     "Sekiro: Shadows Die Twice",
+     "세키로",
+     "세키로: 섀도즈 다이 트와이스"
+    ]
+   },
+   "purpose": "이 답을 알면 외팔 닌자가 의수로 싸우는 액션 게임 이야기를 할 때 작품을 떠올릴 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "다크 소울과 달리 캐릭터 생성·능력치 배분이 없다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "",
+     "why": "늑대·아시나는 해 본 사람만 아는 안쪽 이름이고 남는 말이 어느 액션 게임에나 맞음 / 모자란 단서: 외팔 의수, 죽었다 되살아나는 장치, 칼 튕겨내기, 만든 회사 같은 대표 특징",
+     "direction": "안쪽 이름 대신 대표 특징: 프롬소프트웨어가 만든, 외팔에 의수를 단 닌자의 전국시대 액션(F1·F2·F5)",
+     "uses": [
+      "F1",
+      "F2",
+      "F5"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "전국시대 배경의 액션 게임은 여럿이고 \"시노비\"는 질문에 이미 있음",
+     "direction": "배경 설명 대신 수상이나 갈고리 이동 같은 가를 장면(F3·F4)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2019년 프롬소프트웨어가 만든 액션 어드벤처 게임이다",
+     "scope": {
+      "who": "이 작품",
+      "limit": "발매 2019년 3월"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "주인공은 조각가라 불리는 사람에게 구해져 의수를 받는다",
+     "scope": {
+      "who": "주인공 늑대",
+      "limit": "이야기 초반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "의수에 달린 특수 능력과 갈고리 같은 도구로 싸우고 이동한다",
+     "scope": {
+      "who": "주인공",
+      "limit": "게임 진행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "2019년 더 게임 어워드에서 올해의 게임으로 뽑혔다",
+     "scope": {
+      "who": "이 작품",
+      "limit": "2019년 시상식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "배경은 전국시대 말기의 일본 북쪽 지방이다",
+     "scope": {
+      "who": "이 작품의 무대",
+      "limit": "가상의 세계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%ED%82%A4%EB%A1%9C%3A_%EC%84%80%EB%8F%84%EC%A6%88_%EB%8B%A4%EC%9D%B4_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4&action=raw",
+     "quote": "[[프롬소프트웨어]]가 제작하고 [[액티비전]]이 배급한 액션 어드벤처 게임이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sekiro%3A_Shadows_Die_Twice&action=raw",
+     "quote": "Wolf is saved by a man called the Sculptor, who gifts him a [[Prosthesis|prosthetic]] arm."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sekiro%3A_Shadows_Die_Twice&action=raw",
+     "quote": "use various tools to assist with combat and exploration, such as a [[grappling hook]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%ED%82%A4%EB%A1%9C%3A_%EC%84%80%EB%8F%84%EC%A6%88_%EB%8B%A4%EC%9D%B4_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4&action=raw",
+     "quote": "2019년 게임어워드에서 올해의 게임으로 선정되었다"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%ED%82%A4%EB%A1%9C%3A_%EC%84%80%EB%8F%84%EC%A6%88_%EB%8B%A4%EC%9D%B4_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4&action=raw",
+     "quote": "[[센고쿠 시대]] 말기의 북쪽의 나라를 배경으로 하고 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "세키로",
+     "Sekiro",
+     "Shadows",
+     "섀도우",
+     "섀도즈",
+     "트와이스",
+     "두 번 죽"
+    ],
+    "paraphrase": [
+     "그림자는 두 번 죽는다는 부제의 풀이",
+     "외팔 늑대라는 뜻의 일본말 풀이"
+    ],
+    "claims": [
+     "죽었다 되살아나는 장치(대목 없음)",
+     "캐릭터 생성 가능"
+    ]
+   },
+   "short": [
+    "되살아나는 장치와 칼 튕겨내기는 문서 대목을 확보하지 못했다 — 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4893,
+   "hash": "d171679636167574",
+   "grade": 3,
+   "path": "생활·상식 > 의복·패션 > 복식사",
+   "original": {
+    "question": "최고급 천을 숙련된 재봉사가 공들여 손바느질하는 고급 의상으로, 프랑스 법이 명칭을 보호하는 것은 무엇일까요?",
+    "answer": "오트 쿠튀르",
+    "also": [
+     "오뜨 꾸뛰르",
+     "오뜨쿠튀르"
+    ],
+    "hint": "찰스 프레더릭 워스가 이 분야의 아버지로 불립니다.",
+    "explain": "파리 조합의 회원은 상근 직원 15명 이상을 둔 작업실이 있어야 합니다. 해마다 두 번 낮옷과 밤옷을 아우르는 독창적 디자인 50벌 이상을 선보여야 합니다."
+   },
+   "answerScope": {
+    "kind": "고급 맞춤복을 가리키는 패션 용어",
+    "mustDistinguish": [
+     "프레타포르테 — 고급 기성복(맞춤이 아니다)",
+     "오트 퀴진 — 고급 요리"
+    ],
+    "finalAnswers": [
+     "오트 쿠튀르",
+     "오뜨 꾸뛰르",
+     "오뜨쿠튀르"
+    ]
+   },
+   "purpose": "이 답을 알면 파리 패션 소식에서 손님 몸에 맞춰 짓는 최고급 맞춤복이 기성복과 무엇이 다른지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "숙련된 재봉사가 손바느질하는 고급 의상, 프랑스 법이 명칭 보호"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "워스라는 사람을 모르면 답으로 이어지지 않음",
+     "direction": "인물 이름 대신 손님 쪽 장면: 옷걸이에서 고르지 않고 몸에 맞춰 가봉해 가며 한 사람만을 위해 짓는다(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "해마다 두 번 낮옷·밤옷 50벌 이상",
+     "why": "맞는 사실: 50벌 이상은 처음 정한 기준이고 1992년에 절반인 25벌가량으로 줄었다",
+     "direction": "15명 작업실(F3)을 두고, 벌 수는 “처음에는 50벌이었고 1992년에 절반으로 줄었다”로(F4) — 지금 기준처럼 쓰지 않는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "연 두 번 50벌 이상",
+     "why": "맞는 사실: 50벌 이상은 처음 정한 기준이고 1992년에 절반인 25벌가량으로 줄었다",
+     "direction": "15명 작업실(F3)을 두고, 벌 수는 “처음에는 50벌이었고 1992년에 절반으로 줄었다”로(F4) — 지금 기준처럼 쓰지 않는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "개인 고객의 주문을 받아 한 번 이상 가봉하며 맞춰 만든다",
+     "scope": {
+      "who": "이 분야의 의상",
+      "limit": "조합 회원 요건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "매장에서 사는 옷이 아니라 개인 고객을 위해 주문 제작하는 옷이다",
+     "scope": {
+      "who": "이 분야의 의상",
+      "limit": "일반 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "파리 조합의 회원은 상근 직원 15명 이상의 작업실을 두어야 한다",
+     "scope": {
+      "who": "조합 회원사",
+      "limit": "파리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "해마다 두 번 50벌 이상이라는 기준은 처음 정한 옛 기준이고 1992년에 절반으로 줄었으며 2001년에 다시 바뀌었다",
+     "scope": {
+      "who": "회원사의 발표 의무",
+      "limit": "1992년 · 2001년 개정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Haute_couture&action=raw",
+     "quote": "design made-to-order for private clients, with one or more fittings"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.thefashionlaw.com/haute-couture-by-the-numbers/",
+     "quote": "made-to-order clothes for private clients"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Haute_couture&action=raw",
+     "quote": "that employs at least fifteen staff members full-time"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.thefashionlaw.com/haute-couture-by-the-numbers/",
+     "quote": "In 1992, [this number] was cut in half"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오트",
+     "쿠튀르",
+     "꾸뛰르",
+     "Haute",
+     "couture"
+    ],
+    "paraphrase": [
+     "고급 바느질 · 높은 재봉이라는 프랑스어 뜻풀이(힌트에서)",
+     "프레타포르테의 반대말이라는 통째 설명"
+    ],
+    "claims": [
+     "지금도 해마다 두 번 50벌 이상",
+     "최신 벌 수 숫자"
+    ]
+   },
+   "short": [
+    "현재의 정확한 벌 수 기준은 2001년 이후 다시 바뀌었다는 것까지만 확인 — 지금 기준 숫자는 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1643,
+   "hash": "cb1b3fb2ec21366f",
+   "grade": 2,
+   "path": "생활·상식 > 의복·패션 > 복식사",
+   "original": {
+    "question": "시간이 흐를수록 길이가 짧아져 조선 말기에 절정에 이른 한복의 윗옷은 무엇일까요?",
+    "answer": "저고리",
+    "also": [],
+    "hint": "조선 시대에는 앞섶을 오른쪽으로 여미는 방식이 굳어졌습니다.",
+    "explain": "이 옷을 가리키는 말은 고려 말 충렬왕 무렵에 나타난 것으로 짐작됩니다."
+   },
+   "answerScope": {
+    "kind": "한복의 옷 이름",
+    "mustDistinguish": [
+     "두루마기 — 길게 덮는 겉옷",
+     "마고자 — 저고리 위에 덧입는 옷",
+     "적삼 — 홑으로 지은 윗옷"
+    ],
+    "finalAnswers": [
+     "저고리"
+    ]
+   },
+   "purpose": "이 답을 알면 한복 차림에서 치마나 바지 위에 입는 짧은 윗옷을 가리켜 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "시간이 흐를수록 짧아져 조선 말기에 절정인 한복 윗옷"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름이 충렬왕 무렵 나타난 것으로 짐작됨"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "오른쪽 여밈은 두루마기 등 다른 한복 겉옷에도 맞음",
+     "direction": "여밈 방향 대신 눈에 보이는 꾸밈 둘: 목둘레의 하얀 동정과 고름에 달던 노리개(F1·F2). 치마·바지 위에 입는다는 장면도 쓸 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "깃 위에는 동정이라는 좁고 하얀 헝겊을 덧대어 꾸민다",
+     "scope": {
+      "who": "한복의 이 옷",
+      "limit": "일반 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여자들은 이 옷의 고름이나 치마허리에 노리개를 달아 몸치장을 했다",
+     "scope": {
+      "who": "한복을 입은 여자",
+      "limit": "전통 차림"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "남녀 모두가 입는 한복의 윗옷이다",
+     "scope": {
+      "who": "남녀",
+      "limit": "한복"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "길·소매·섶·깃·동정·고름·끝동 따위로 이루어진다",
+     "scope": {
+      "who": "이 옷의 구조",
+      "limit": "일반 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%8F%99%EC%A0%95",
+     "quote": "한복의 저고리 깃 위에 조붓하게 덧대어 꾸미는 하얀 헝겊 오리."
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%85%B8%EB%A6%AC%EA%B0%9C",
+     "quote": "여자들이 몸치장으로 한복 저고리의 고름이나 치마허리 따위에 다는 물건"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%80%EA%B3%A0%EB%A6%AC&action=raw",
+     "quote": "남녀 모두가 입는다"
+    },
+    {
+     "id": "S4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A0%80%EA%B3%A0%EB%A6%AC",
+     "quote": "길, 소매, 섶, 깃, 동정, 고름, 끝동, 회장 따위가 갖추어져 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "저고리",
+     "적고리",
+     "져구리"
+    ],
+    "paraphrase": [
+     "한복의 윗옷이라는 말(질문의 몫)",
+     "배냇저고리를 드는 예"
+    ],
+    "claims": [
+     "고름이 이 옷에만 있다(두루마기에도 있다)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11373,
+   "hash": "fcd7de7a714b92c3",
+   "grade": 4,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "게임 「월드 오브 워크래프트」의 한 전투에서 걸리는 상태 이상이 프로그래밍 실수로 아제로스 전역에 퍼진 사건은 무엇일까요?",
+    "answer": "타락한 피 사건",
+    "also": [
+     "월드 오브 워크래프트 역병 사건",
+     "WoW 역병 사건",
+     "코럽티드 블러드",
+     "오염된 피 사건",
+     "Corrupted Blood"
+    ],
+    "hint": "역학자들은 가상 공간에서 감염 확산에 실제 사람들이 어떻게 대응하는지 볼 수 있다는 점에 주목했습니다.",
+    "explain": "타락한 피 사건 때 플레이어가 감염된 동료 동물을 거둬들였다가 사람들이 많은 지역에서 다시 부르자 감염 효과도 함께 옮겨 갔습니다. 블리자드는 일주일 동안 해결책을 찾지 못해 서버를 초기화했습니다."
+   },
+   "answerScope": {
+    "kind": "게임 속 사건 이름",
+    "mustDistinguish": [
+     "게임 이름(월드 오브 워크래프트) — 질문에 이미 있다",
+     "학카르(우두머리 이름) — 사건 이름이 아니다"
+    ],
+    "finalAnswers": [
+     "오염된 피 사건",
+     "월드 오브 워크래프트 역병 사건",
+     "WoW 역병 사건",
+     "코럽티드 블러드",
+     "Corrupted Blood",
+     "월드 오브 워크래프트 팬데믹",
+     "타락한 피 사건"
+    ]
+   },
+   "purpose": "이 답을 알면 게임 속 감염이 퍼진 일을 현실의 전염병 확산과 견줘 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전투에서 걸리는 상태 이상이 프로그래밍 실수로 아제로스 전역에 퍼진 사건"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "동물 동료가 감염을 옮김, 블리자드의 서버 초기화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "역학자의 관심은 사건 이름을 떠올리게 하지 않는다",
+     "direction": "학자의 관심 대신 눈에 보인 장면: 도시 거리에 캐릭터들의 해골이 널렸다(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "감염으로 죽은 캐릭터들의 해골과 시체가 게임 속 도시 곳곳에 널렸다",
+     "scope": {
+      "who": "플레이어 캐릭터",
+      "limit": "2005년 사건 당시 아제로스의 인구 밀집지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "한 플레이어는 거리가 죽은 이들의 뼈로 말 그대로 하얗게 덮였다고 전했다",
+     "scope": {
+      "who": "한 플레이어의 증언",
+      "limit": "한 사람의 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "줄구룹의 우두머리 영혼약탈자 학카르가 거는 상태 이상이 시작이었다",
+     "scope": {
+      "who": "공격대 참가자",
+      "limit": "2005년 9월 13일~10월 8일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corrupted_Blood_incident&action=raw",
+     "quote": "The in-game environment soon filled with the skeletons and corpses of player characters who had succumbed to the infection"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corrupted_Blood_incident&action=raw",
+     "quote": "\"streets literally white with the bones of the dead\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corrupted_Blood_incident&action=raw",
+     "quote": "would cast a [[debuff]] on players called \"Corrupted Blood\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "타락",
+     "오염",
+     "피",
+     "역병",
+     "팬데믹",
+     "Blood",
+     "Corrupted",
+     "코럽티드",
+     "오염된 피 사건",
+     "타락한 피 사건"
+    ],
+    "paraphrase": [
+     "썩거나 더럽혀진 혈액이라는 뜻풀이",
+     "가상 세계의 대유행병 사건"
+    ],
+    "claims": [
+     "서버 초기화가 일주일 만이라는 말(해설의 몫)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2589,
+   "hash": "d236a0c1fc376f8a",
+   "grade": 1,
+   "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+   "original": {
+    "question": "음식을 씹을 때 느끼는 아삭함이나 쫄깃함처럼, 입안에서 느껴지는 음식의 질감을 무엇이라고 할까요?",
+    "answer": "식감",
+    "also": [],
+    "hint": "‘꼬들꼬들하다’도 이 느낌을 나타내는 표현입니다.",
+    "explain": "아삭한 식감은 채소를 익힐 때도 살릴 수 있습니다. 채소를 끓는 물에 잠깐 데치면 아삭함과 향을 살리면서도 한결 부드러워지죠."
+   },
+   "answerScope": {
+    "kind": "음식의 감각을 가리키는 낱말",
+    "mustDistinguish": [
+     "풍미 — 맛과 향",
+     "미각 — 혀가 느끼는 맛"
+    ],
+    "finalAnswers": [
+     "식감"
+    ]
+   },
+   "purpose": "이 답을 알면 음식을 평할 때 맛·향과 따로 씹는 느낌을 가리켜 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "씹을 때 아삭함·쫄깃함처럼 입안에서 느껴지는 질감"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "채소를 데치면 아삭함을 살리며 부드러워짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문의 \"아삭함·쫄깃함\"에 같은 꼴의 보기 하나를 더한 것",
+     "direction": "표현 보기를 더하지 말고 다른 장면: 해파리나 곤약은 맛이 옅어도 이것 때문에 먹는다(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "해파리는 맛은 거의 없지만 요리에 씹는 느낌을 더하려고 쓴다",
+     "scope": {
+      "who": "식용 해파리",
+      "limit": "요리 재료"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "곤약은 맛보다 씹는 느낌 때문에 더 값을 친다",
+     "scope": {
+      "who": "곤약",
+      "limit": "문서의 평가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "음식을 먹거나 씹을 때 입안에서 느껴지는 느낌을 뜻한다",
+     "scope": {
+      "who": "이 낱말",
+      "limit": "사전 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jellyfish_as_food&action=raw",
+     "quote": "They do not have much flavor and may be used to add texture"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Amorphophallus_konjac&action=raw",
+     "quote": "It is valued more for its [[Mouthfeel|texture]] than flavor."
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8B%9D%EA%B0%90",
+     "quote": "음식을 먹거나 씹을 때 입안에서 느껴지는 느낌."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "식감",
+     "감촉",
+     "질감"
+    ],
+    "paraphrase": [
+     "입안에서 느껴지는 느낌이라는 사전 뜻",
+     "씹는 맛(뜻을 그대로 줌)",
+     "텍스처"
+    ],
+    "claims": [
+     "해파리·곤약에 맛이 전혀 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10068,
+   "hash": "8a8f8185b51456aa",
+   "grade": 2,
+   "path": "생활·상식 > 의복·패션 > 액세서리·소재",
+   "original": {
+    "question": "스코틀랜드의 전통 복식인 킬트에 수백 년 동안 쓰인 격자무늬 직물은 무엇일까요?",
+    "answer": "타탄",
+    "also": [
+     "타탄체크",
+     "플래드",
+     "타탄 무늬"
+    ],
+    "hint": "원래는 양털로 짰습니다.",
+    "explain": "타탄이 쓰인 하일랜드 전통 복장은 한때 스코틀랜드 하일랜드 경계선 이북의 남성과 소년에게 금지됐습니다. 붉은 타탄은 전장에서 피가 눈에 띄지 않도록 만든 것이라는 이야기도 전해집니다."
+   },
+   "answerScope": {
+    "kind": "무늬 직물 이름",
+    "mustDistinguish": [
+     "트위드 — 거친 모직",
+     "깅엄 — 두 색 작은 바둑판 무늬",
+     "체크 — 일반 무늬 이름"
+    ],
+    "finalAnswers": [
+     "타탄",
+     "타탄체크",
+     "플래드",
+     "타탄 무늬",
+     "타르탄"
+    ]
+   },
+   "purpose": "이 답을 알면 스코틀랜드 옷의 줄무늬 격자를 볼 때 이름과 씨족의 상징이라는 뜻을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "킬트에 수백 년 쓰인 격자무늬 직물"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "하일랜드 복장 금지, 붉은 무늬 전설"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "양털로 짠 천은 트위드·플란넬 등에도 맞음",
+     "direction": "재질 대신 쓰임: 색 배열로 어느 씨족인지 나타내는 상징(F1) — 19세기에 자리 잡았다는 울타리를 지킨다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "본디 스코틀랜드 씨족의 상징으로 여겨진다",
+     "scope": {
+      "who": "이 직물",
+      "limit": "씨족별 무늬가 자리 잡은 것은 19세기 초반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "특정 씨족을 위한 무늬가 만들어진 것은 19세기 초반이 되어서였다",
+     "scope": {
+      "who": "씨족 무늬",
+      "limit": "19세기 초반 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "무늬 한 벌을 세트(sett)라 부르며 색실의 줄 순서가 가로세로로 반복된다",
+     "scope": {
+      "who": "이 직물의 무늬",
+      "limit": "일반 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EB%A5%B4%ED%83%84&action=raw",
+     "quote": "본디 [[스코틀랜드]] 씨족(clan)의 상징이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EB%A5%B4%ED%83%84&action=raw",
+     "quote": "씨족을 위한 패턴이 만들어진 것은 19세기 초반이 되어서였다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tartan&action=raw",
+     "quote": "The pattern of a particular tartan is called its ''sett''."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "타탄",
+     "타르탄",
+     "플래드",
+     "tartan",
+     "plaid"
+    ],
+    "paraphrase": [
+     "격자무늬 천(질문의 몫)",
+     "스코틀랜드 체크"
+    ],
+    "claims": [
+     "붉은 색이 피를 감추려 만든 것이 사실이다",
+     "씨족 무늬가 아주 옛날부터 있었다"
+    ]
+   },
+   "short": [
+    "씨족별 무늬는 19세기에 굳은 것이라 오래된 씨족 표식처럼 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 2897,
+   "hash": "fdf65712a51a8727",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "신일숙의 만화를 바탕으로 엔씨소프트가 1998년 출시했으며 공성전이 중심인 온라인 게임은 무엇일까요?",
+    "answer": "리니지",
+    "also": [
+     "리니지1"
+    ],
+    "hint": "군주·기사·요정·마법사 같은 직업을 고릅니다.",
+    "explain": "《리니지》는 1998년 한국과 미국에서 출시됐습니다. 처음 나온 지 19년이 지난 2017년에는 모바일 이식판 《리니지M》이 한국에 출시되면서 휴대전화로도 즐길 수 있게 됐습니다."
+   },
+   "answerScope": {
+    "kind": "온라인 게임 이름",
+    "mustDistinguish": [
+     "「바람의 나라」 — 다른 만화 원작의 온라인 게임",
+     "「리니지2」·「리니지M」 — 뒤에 나온 후속·이식작"
+    ],
+    "finalAnswers": [
+     "리니지",
+     "리니지1",
+     "Lineage"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 온라인 게임의 초기 흥행과 성을 두고 싸우는 놀이를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "신일숙 만화 원작, 엔씨 1998년, 공성전 중심 온라인 게임"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "군주·기사·요정·마법사 직업"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "1998년 한국·미국 출시",
+     "why": "맞는 사실: 1998년에 출시된 곳은 한국이다. 미국에서는 2001년에 유료 서비스를 시작했다",
+     "direction": "“1998년 한국에서 나오고 2001년 북미에 서비스했다”로 고치거나, 공성전의 세금(F1)·동시 접속 기록(F3)으로. 해설에서는 이름을 써도 되는지 원문을 따른다",
+     "uses": [
+      "F1",
+      "F3",
+      "F4"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "《리니지》는 1998년 한국과 미국에서 출시됐습니다.",
+     "why": "맞는 사실: 1998년에 출시된 곳은 한국이다. 미국에서는 2001년에 유료 서비스를 시작했다",
+     "direction": "“1998년 한국에서 나오고 2001년 북미에 서비스했다”로 고치거나, 공성전의 세금(F1)·동시 접속 기록(F3)으로. 해설에서는 이름을 써도 되는지 원문을 따른다",
+     "uses": [
+      "F1",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "성을 차지한 쪽이 주변 도시의 세율을 정하고 가게에서 팔린 물건에 세금을 걷는다",
+     "scope": {
+      "who": "성주 혈맹",
+      "limit": "게임 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "혈맹에 들어야 공성전이나 혈맹끼리의 전쟁에 참가할 수 있다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "게임 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "국내 최초로 동시 접속자 10만 명을 넘었고, 이어 30만 명을 넘었다",
+     "scope": {
+      "who": "이 게임",
+      "limit": "연혁 기록 · 30만은 세계 최초라고 적힘"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "북미에는 2001년에 서비스를 시작했다",
+     "scope": {
+      "who": "북미판",
+      "limit": "1998년 출시는 한국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "2017년 6월 모바일 게임 리니지M이 출시됐다",
+     "scope": {
+      "who": "후속 모바일판",
+      "limit": "한국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lineage_(video_game)&action=raw",
+     "quote": "castle owners to set tax rates in neighboring cities and collect taxes on items purchased in stores within those cities"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lineage_(video_game)&action=raw",
+     "quote": "players become eligible to engage in castle sieges or wars between bloodpledges"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%94%EC%94%A8&action=raw",
+     "quote": "리니지, 국내 최초 동시 접속자 수 10만 돌파"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.worthplaying.com/article/2001/10/30/news/1100-ncsoft-launches-north-american-version-of-lineage-the-blood-pledge/",
+     "quote": "announces the launch of Lineage: The Blood Pledge"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EB%8B%88%EC%A7%80M&action=raw",
+     "quote": "2017년 6월 21일에 출시한 모바일"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "리니지",
+     "Lineage",
+     "린저씨"
+    ],
+    "paraphrase": [
+     "혈통·가계라는 뜻의 영어 낱말"
+    ],
+    "claims": [
+     "1998년에 미국에서도 출시했다",
+     "원작 만화를 다시 소개하기(질문의 몫)",
+     "리니지M이 이 게임을 그대로 옮긴 것이라는 단정 밖의 설명"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4093,
+   "hash": "d85ac49aea932150",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "《메이플스토리》에서 엘나스 광산 깊은 곳에 있으며, 팔 여덟 개를 가진 거대한 석상 보스는 무엇일까요?",
+    "answer": "자쿰",
+    "also": [],
+    "hint": "나무에 봉인되어 있던 정령이 타락해 마을 사람들을 부렸다는 설정입니다.",
+    "explain": "이름과 함께 적는 Zaqqum은 이슬람에서 지옥 한가운데 뿌리내린 저주받은 나무를 가리킵니다."
+   },
+   "answerScope": {
+    "kind": "게임 속 보스 이름",
+    "mustDistinguish": [
+     "혼테일 — 머리가 여럿인 용 보스",
+     "피아누스 — 물속 보스"
+    ],
+    "finalAnswers": [
+     "자쿰"
+    ]
+   },
+   "purpose": "이 답을 알면 그 보스를 부르는 방법과 이름의 바탕을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "엘나스 광산 깊은 곳, 팔 여덟 개의 거대한 석상 보스"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "설정 이야기는 배경까지 아는 사람만 아는 것이라 답을 새로 떠올리게 하지 못한다",
+     "direction": "배경 설정 대신 잡으러 갈 때의 행동: 제단에 불의 눈을 던져 불러낸다(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "해설 전체가 Zaqqum 나무 이야기뿐이고 자쿰이 어떤 보스인지, 이름이 거기서 왔다는 연결도 없다",
+     "direction": "먼저 이 보스가 제단에서 불러 싸우는 상대임을 말하고(F1), 이름이 지옥 나무 Zaqqum을 바탕으로 했다고 이어 준다(F2). 해설에서는 이름을 써도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "이름과 함께 적는 Zaqqum은",
+     "why": "누구의 이름인지, 왜 함께 적는지 알 수 없는 어색한 문장. 자쿰이라는 이름의 바탕이라는 관계를 문장으로 세워야 함",
+     "direction": "“자쿰이라는 이름은 …에서 따왔다고 알려져 있다”처럼 관계를 세운다(F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제단에 ‘불의 눈’(Eye of Fire)이라는 아이템을 떨어뜨려 불러낸다",
+     "scope": {
+      "who": "보스를 잡으려는 플레이어",
+      "limit": "난이도에 따라 아이템이 조금 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이름의 바탕은 쿠란에서 지옥 밑바닥에서 솟아난다는 나무 Zaqqum이다",
+     "scope": {
+      "who": "보스 이름",
+      "limit": "메이플스토리 위키의 설명"
+     },
+     "certainty": "claim",
+     "causal": "문서가 말한 까닭: 이 보스가 그 나무를 바탕으로 했다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "지옥의 사람들은 그 나무의 열매를 먹는 벌을 받는다고 한다",
+     "scope": {
+      "who": "Zaqqum 나무",
+      "limit": "이슬람 전승의 서술"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://maplestorywiki.net/w/Zakum",
+     "quote": "you will have to summon Zakum by dropping the Eye of Fire Chunk (Easy) / Eye of Fire (Normal and Chaos) item you receive onto the altar in the center of the map."
+    },
+    {
+     "id": "S2",
+     "url": "https://maplestorywiki.net/w/Zakum",
+     "quote": "Zakum is based on Zaqqum , which is a tree that \"springs out of the bottom of Hell\" in the Quran."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zaqqum&action=raw",
+     "quote": "The inhabitants of hell are forced to eat the tree's fruits"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "자쿰",
+     "Zakum",
+     "Zaqqum",
+     "자꿈"
+    ],
+    "paraphrase": [
+     "자쿰의 투구처럼 이름이 든 아이템",
+     "지옥 나무 이름을 힌트에서 발음으로 주기"
+    ],
+    "claims": [
+     "개발사가 공식으로 밝힌 이름 유래",
+     "봉인된 정령 설정을 확정 사실로"
+    ]
+   },
+   "short": [
+    "팔을 먼저 부수는 단계 같은 전투 절차는 대목을 확보하지 못했다 — 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8939,
+   "hash": "12222fd4913854d8",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "리스폰이 개발한 《타이탄폴》과 같은 세계를 무대로 2019년에 출시한 배틀로열 영웅 슈팅 게임은 무엇일까요?",
+    "answer": "에이펙스 레전드",
+    "also": [
+     "Apex Legends",
+     "에이펙스",
+     "에펙",
+     "Apex 레전드"
+    ],
+    "hint": "출시 전에는 리스폰이 《타이탄폴》 세 번째 작품을 만들고 있다는 추측이 있었습니다.",
+    "explain": "프로젝트는 출시 때까지 비밀에 부쳐졌고, 게임은 사전 홍보나 공식 발표 없이 공개됐습니다. 그런데 출시 첫 주가 끝날 무렵에는 이미 수천만 명이 플레이한 것으로 알려져 있습니다."
+   },
+   "answerScope": {
+    "kind": "게임 작품 이름",
+    "mustDistinguish": [
+     "「타이탄폴」 — 같은 세계의 앞선 FPS",
+     "「포트나이트」·「배틀그라운드」 — 타이탄폴 세계가 아니다"
+    ],
+    "finalAnswers": [
+     "에이펙스 레전드",
+     "Apex Legends",
+     "에이펙스",
+     "에펙",
+     "Apex 레전드"
+    ]
+   },
+   "purpose": "이 답을 알면 세 명이 팀을 이뤄 개성 있는 캐릭터를 고르는 배틀로열을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "타이탄폴 세계의 2019년 배틀로열 영웅 슈팅"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "사전 홍보 없이 공개, 첫 주에 수천만 명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "타이탄폴과 같은 세계라는 말은 질문에 이미 있고, 출시 전 소문은 이름을 떠올리게 하지 않는다",
+     "direction": "소문 대신 플레이 장면: 세 명이 한 조, 말 대신 핑을 찍어 알린다(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "세 명이 한 분대가 되어 저마다 다른 능력을 가진 캐릭터를 골라 싸운다",
+     "scope": {
+      "who": "기본 배틀로열 모드",
+      "limit": "다른 모드는 인원이 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "말하지 않고도 가야 할 곳·무기 위치·적을 분대에 찍어 알리는 핑 시스템이 있다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "게임 기능"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "분대 한 명이 점프마스터가 되어 비행선에서 뛰어내릴 때와 내릴 곳을 고른다",
+     "scope": {
+      "who": "분대",
+      "limit": "경기 시작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apex_Legends&action=raw",
+     "quote": "battle royale game]] featuring squads of three players using [[Player character|pre-made characters]] with distinctive abilities"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apex_Legends&action=raw",
+     "quote": "allows players to use their [[game controller]] to communicate to their squad certain directions, weapon locations, enemies"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apex_Legends&action=raw",
+     "quote": "One player in each squad is the [[jumpmaster]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "에이펙스",
+     "Apex",
+     "레전드",
+     "Legends",
+     "에펙"
+    ],
+    "paraphrase": [
+     "정점·꼭대기라는 뜻의 풀이",
+     "전설들이라 부르는 캐릭터"
+    ],
+    "claims": [
+     "출시 전 타이탄폴 3 추측을 다시 쓰기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8843,
+   "hash": "2d64290c6cad0d6a",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "펜타비전이 개발한 음악 게임 시리즈로 온라인판뿐 아니라 플레이스테이션 포터블로도 출시된 것은 무엇일까요?",
+    "answer": "디제이맥스",
+    "also": [
+     "DJMAX",
+     "디맥"
+    ],
+    "hint": "한국에서는 2008년에 온라인 서비스가 모두 끝났습니다.",
+    "explain": "플레이스테이션 포터블로 나온 첫 작품은 2006년 4월 국내에서 6만 장이 팔렸습니다. 2007년에 나온 두 번째 작품도 발매 한 달이 채 되기 전에 판매량 5만 장을 기록했습니다."
+   },
+   "answerScope": {
+    "kind": "음악 게임 시리즈 이름",
+    "mustDistinguish": [
+     "「이지투디제이(EZ2DJ)」 — 다른 회사의 건반 음악 게임",
+     "「비트매니아」 — 코나미",
+     "「리듬스타」 — 휴대전화 음악 게임"
+    ],
+    "finalAnswers": [
+     "디제이맥스",
+     "DJMAX",
+     "디맥"
+    ]
+   },
+   "purpose": "이 답을 알면 내려오는 노트를 맞춰 누르는 국산 음악 게임을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "펜타비전의 음악 게임 시리즈, 온라인과 PSP"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "PSP 첫 작품 6만 장, 2편 한 달 5만 장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "종료 연도는 답을 모르는 사람을 이름으로 데려가지 않는다",
+     "direction": "종료 연도 대신 플레이 장면: 내려오는 노트를 박자에 맞춰 누르고, 버튼 수를 4개에서 8개까지 고른다(F1·F3). F2의 게이지 이름은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "화면에서 음악에 맞춰 내려오는 노트를 때맞춰 누르면 빠진 악기 소리가 채워지고 점수를 얻는다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "시리즈의 기본 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "곡 중에 콤보를 쌓아 게이지를 채우면 ‘피버’를 발동한다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "시리즈 기본 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "누르는 버튼 수를 4개부터 8개까지 모드로 고른다(포터블 2)",
+     "scope": {
+      "who": "PSP판 2편",
+      "limit": "4B~8B"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=DJMax&action=raw",
+     "quote": "Hitting the correct notes fills in the missing instrument sounds from the melody and gives player points."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=DJMax&action=raw",
+     "quote": "If the player keeps hitting the notes at correct timing, the player also receives Combo points that fill the DJ Fever Gauge."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=DJMAX_Portable_2&action=raw",
+     "quote": "FREESTYLE 모드 속에서 버튼을 통해 4~8B TUNES를 변경"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "디제이맥스",
+     "DJMAX",
+     "DJMax",
+     "디맥",
+     "디제이",
+     "DJ",
+     "맥스",
+     "Max"
+    ],
+    "paraphrase": [
+     "원반을 돌려 음악을 트는 사람의 최대치",
+     "리스펙트라는 후속작 이름"
+    ],
+    "claims": [
+     "“DJ 피버”를 힌트에 그대로 쓰기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11078,
+   "hash": "d532269b60be9271",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "닌텐도가 만든 휴대용 전자오락기 시리즈로 1980년에 첫 작품 ‘볼’을 내놓은 것은 무엇일까요?",
+    "answer": "게임 앤 워치",
+    "also": [
+     "게임 & 워치",
+     "Game & Watch"
+    ],
+    "hint": "좁은 공간에서도 조작할 수 있도록 납작한 네 방향 조작 장치를 썼습니다.",
+    "explain": "닌텐도의 개발자 군페이 요코이는 지루해하던 회사원이 신용카드 크기의 계산기 버튼을 만지작거리는 모습을 보았습니다. 게임 앤 워치는 전자오락 하나와 디지털시계를 함께 갖췄고, 전 세계에서 4,340만 대가 팔렸습니다."
+   },
+   "answerScope": {
+    "kind": "휴대용 게임기 시리즈 이름",
+    "mustDistinguish": [
+     "게임보이 — 카트리지를 갈아 끼우는 뒤의 기기",
+     "다마고치 — 닌텐도 제품이 아니다"
+    ],
+    "finalAnswers": [
+     "게임 앤 워치",
+     "게임 & 워치",
+     "Game & Watch"
+    ]
+   },
+   "purpose": "이 답을 알면 게임보이 이전 닌텐도의 휴대용 액정 게임기를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "닌텐도 휴대용 전자오락기 시리즈, 1980년 첫 작품 볼"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "십자 조작 장치는 닌텐도의 여러 게임기에 두루 맞아 이 시리즈로 좁혀지지 않는다",
+     "direction": "방향 버튼 대신 이 시리즈의 모양: 정해진 자리의 액정 그림, 게임 하나뿐인 기기(F1) 또는 접는 두 화면(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "닌텐도의 개발자 군페이 요코이는",
+     "why": "일본 이름을 서양 순서로 쓴 번역 투(요코이 군페이). 이어지는 문장도 회사원을 본 뒤 무엇을 했는지 없이 끊김",
+     "direction": "이름은 “요코이 군페이”로. 회사원을 본 뒤 작은 액정 게임기를 떠올렸다고 전해진다까지 문장을 잇고(F3), 판매량(F5)을 붙인다",
+     "uses": [
+      "F3",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "계산기처럼 칸이 정해진 액정(세그먼트 LCD) 화면을 쓰고 한 대에 게임이 하나였다",
+     "scope": {
+      "who": "시리즈의 기기",
+      "limit": "초기 설계 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "위아래로 접는 두 화면 모델이 있었고 이 접는 설계는 뒤에 닌텐도 DS에 영감을 주었다",
+     "scope": {
+      "who": "멀티 스크린 모델",
+      "limit": "1982년 이후 일부 모델"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "요코이 군페이가 신칸센에서 심심한 회사원이 액정 계산기 버튼을 누르며 노는 것을 본 데서 착안했다고 한다",
+     "scope": {
+      "who": "개발자 요코이",
+      "limit": "전해지는 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "동키콩 판에 쓴 십자 모양 방향 버튼은 닌텐도의 상징적인 조작 장치가 되었다",
+     "scope": {
+      "who": "1982년 동키콩 모델",
+      "limit": "시라이 이치로 설계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "전 세계에서 4,340만 대가 팔렸다",
+     "scope": {
+      "who": "시리즈 전체",
+      "limit": "누적"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Game_%26_Watch&action=raw",
+     "quote": "to create a smaller device with sharper, clearer graphics, though limited to a single game"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Game_%26_Watch&action=raw",
+     "quote": "The [[clamshell design]] of the Multi Screen Series would later inspire the [[Game Boy Advance SP]], [[Nintendo DS]], and [[Nintendo 3DS]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gunpei_Yokoi&action=raw",
+     "quote": "Yokoi supposedly saw a bored businessman playing with an [[LCD]] [[calculator]] by pressing the buttons."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=D-pad&action=raw",
+     "quote": "was developed by Ichiro Shirai and first used the [[Donkey Kong (Game & Watch)|1982 Game & Watch handheld adaptation]]"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Game_%26_Watch&action=raw",
+     "quote": "selling a total of 43.4 million units globally"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "게임 앤 워치",
+     "게임 & 워치",
+     "Game",
+     "Watch",
+     "워치",
+     "시계",
+     "손목"
+    ],
+    "paraphrase": [
+     "게임하면서 시간도 보는 기계",
+     "Mr. Game & Watch 캐릭터"
+    ],
+    "claims": [
+     "요코이의 목격담을 확정 사실로",
+     "신용카드 크기 계산기(원문 표현의 근거 못 찾음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8946,
+   "hash": "5e65ea1467c96c30",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "폴란드의 작가 안제이 사프콥스키의 판타지 소설을 잇는 게임 가운데 게롤트의 선택에 따라 36가지 결말이 가능한 작품은 무엇일까요?",
+    "answer": "더 위쳐 3: 와일드 헌트",
+    "also": [
+     "위쳐 3",
+     "더 위쳐 3",
+     "위처 3",
+     "더 위처 3"
+    ],
+    "hint": "강철검은 주로 인간을, 은검은 주로 괴물을 상대할 때 씁니다.",
+    "explain": "슬라브 민간 전승을 바탕으로 한 세계에서 게롤트가 내리는 선택은 주변 인물들의 삶에도 남습니다. 어떤 결정을 내리느냐에 따라 세계의 상태가 달라지고, 이야기의 마지막도 여러 갈래로 바뀝니다."
+   },
+   "answerScope": {
+    "kind": "비디오 게임 작품(시리즈 3편)",
+    "mustDistinguish": [
+     "「위쳐 2: 왕들의 암살자」 — 앞 작품",
+     "「위쳐」 1편"
+    ],
+    "finalAnswers": [
+     "더 위쳐 3: 와일드 헌트",
+     "위쳐 3",
+     "더 위쳐 3",
+     "위처 3",
+     "더 위처 3",
+     "The Witcher 3"
+    ]
+   },
+   "purpose": "이 답을 알면 사라진 양녀를 쫓는 오픈월드 롤플레잉과 그 안의 카드 놀이를 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사프콥스키 소설을 잇는 게임 중 게롤트의 선택에 36가지 결말"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "두 검은 시리즈 공통이라 3편을 가려 주지 않는다",
+     "direction": "두 검 대신 3편만의 장면: 양녀 시리를 찾아 나선다(F1) 또는 작중 카드 놀이가 따로 게임이 됐다(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "두 검의 쓰임은 1·2편에도 같아 3편을 가려 주지 않고, 시리즈를 모르면 이어지지 않는다",
+     "direction": "두 검 설명을 버리고 F1의 줄거리로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "",
+     "why": "선택에 따라 결말이 갈린다는 질문의 말을 풀어 되풀이한다",
+     "direction": "결말 되풀이 대신 카드 놀이 이야기(F2·F4) — 힌트에 쓴 재료와 겹치지 않게",
+     "uses": [
+      "F2",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "게롤트는 유령 같은 기마 무리에게 쫓기는 양녀 시리를 찾아다닌다",
+     "scope": {
+      "who": "주인공 게롤트",
+      "limit": "3편의 이야기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 작품 속 카드 놀이 ‘궨트’가 인기를 끌어 따로 하나의 게임으로 나왔다",
+     "scope": {
+      "who": "작중 미니게임",
+      "limit": "별도 작품 「Gwent」"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "시리는 양녀이며 어린 시절 위처 훈련을 받고 마법을 배웠다",
+     "scope": {
+      "who": "시리",
+      "limit": "3편 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "작중 카드 놀이는 원작 소설에도 나오는 이름이다",
+     "scope": {
+      "who": "궨트",
+      "limit": "소설과 게임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Witcher_3%3A_Wild_Hunt&action=raw",
+     "quote": "search for his adopted daughter, [[Ciri]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gwent%3A_The_Witcher_Card_Game&action=raw",
+     "quote": "Gwent was a popular minigame"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Witcher_3%3A_Wild_Hunt&action=raw",
+     "quote": "she was trained as a witcher while Yennefer taught her magic"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gwent%3A_The_Witcher_Card_Game&action=raw",
+     "quote": "name is derived from the card game of the same name featured in [[Andrzej Sapkowski]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "위쳐",
+     "위처",
+     "Witcher",
+     "와일드 헌트",
+     "Wild Hunt",
+     "와일드",
+     "헌트"
+    ],
+    "paraphrase": [
+     "거친 사냥이라는 뜻",
+     "괴물 사냥꾼 3편"
+    ],
+    "claims": [
+     "궨트 성공 때문에 본편이 팔렸다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4089,
+   "hash": "d06f0a53ffc0eb4a",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "CCR이 만든 게임으로, 탱크를 골라 차례마다 각도와 힘을 맞춰 포탄을 쏘는 턴제 슈팅 게임은 무엇일까요?",
+    "answer": "포트리스",
+    "also": [
+     "포트리스 2",
+     "Fortress"
+    ],
+    "hint": "1999년 나온 한국 온라인 게임으로, 여러 게임 대회의 종목이 됐습니다.",
+    "explain": "포탄의 탄도는 캐릭터가 선 지형뿐 아니라 회오리, 바람의 방향과 세기에 따라서도 달라집니다."
+   },
+   "answerScope": {
+    "kind": "게임 이름",
+    "mustDistinguish": [
+     "「웜즈」 — 벌레가 쏘는 비슷한 방식",
+     "「건바운드」 — 다른 한국 포격 게임"
+    ],
+    "finalAnswers": [
+     "포트리스",
+     "포트리스 2",
+     "Fortress"
+    ]
+   },
+   "purpose": "이 답을 알면 각도와 힘을 재어 번갈아 쏘는 탱크 게임을 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "CCR, 탱크 각도·힘 조절 턴제 슈팅"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지형·회오리·바람이 탄도를 바꿈"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "연도와 대회 채택은 당시 다른 한국 게임에도 맞는 일반 이력",
+     "direction": "연도·대회 대신 이 게임의 장면: ‘랜덤’을 고르면 드물게 숨은 슈퍼탱크가 나온다(F1). 바람은 해설 몫이라 F3은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "캐릭터가 13종류이고 ‘랜덤’을 고르면 낮은 확률로 숨은 슈퍼탱크가 나온다",
+     "scope": {
+      "who": "탱크 캐릭터",
+      "limit": "포트리스 2"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "최대 8명이 개인전이나 팀전으로 겨룬다",
+     "scope": {
+      "who": "참가자",
+      "limit": "포트리스 2"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "바람의 방향을 반대로 바꾸는 아이템이 있다",
+     "scope": {
+      "who": "아이템",
+      "limit": "포트리스 2"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%AC%ED%8A%B8%EB%A6%AC%EC%8A%A4_2&action=raw",
+     "quote": "총 13종류의 캐릭터(탱크)가 존재하며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%AC%ED%8A%B8%EB%A6%AC%EC%8A%A4_2&action=raw",
+     "quote": "최대 8명까지 게임에 참여할 수 있고 개인전과 팀전이 가능하다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%AC%ED%8A%B8%EB%A6%AC%EC%8A%A4_2&action=raw",
+     "quote": "바람의 방향을 반대로 바꿔준다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "포트리스",
+     "Fortress",
+     "요새"
+    ],
+    "paraphrase": [
+     "성채·진지라는 뜻"
+    ],
+    "claims": [
+     "웜즈를 베꼈다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8944,
+   "hash": "1c3a6ed7f098036d",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "몰든하워 형제가 세운 캐나다 스튜디오의 게임으로 1930년대 애니메이션을 떠올리게 하는 작품은 무엇일까요?",
+    "answer": "컵헤드",
+    "also": [
+     "Cuphead"
+    ],
+    "hint": "조작 화면은 초당 60프레임이지만 캐릭터 애니메이션은 초당 24프레임으로 움직입니다.",
+    "explain": "채드 몰든하워는 캐릭터의 움직임을 손으로 그리고 배경은 수채화로 칠했습니다. 그 후 포토샵으로 색을 입혀 옛 미국 애니메이션에서 받은 인상을 게임 화면에 옮겼습니다."
+   },
+   "answerScope": {
+    "kind": "게임 작품 이름",
+    "mustDistinguish": [
+     "「벤디 앤드 더 잉크 머신」 — 옛 만화풍 공포 게임",
+     "「머그맨」 — 주인공의 동생 이름"
+    ],
+    "finalAnswers": [
+     "컵헤드",
+     "Cuphead"
+    ]
+   },
+   "purpose": "이 답을 알면 옛 만화처럼 보이는 보스전 게임을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "몰든하워 형제의 캐나다 스튜디오, 1930년대 애니메이션풍"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "손 그림과 수채화 배경, 포토샵 채색"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "24프레임은 영화 일반의 표준이라 답을 모르는 사람을 이름으로 데려가지 않는다",
+     "direction": "프레임 수 대신 줄거리: 카지노에서 져 악마의 빚 수금을 맡는다(F1). 재즈 음악(F2)도 덧붙일 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "도박에서 진 주인공 형제가 악마와 거래해, 빚을 갚지 못한 이들의 영혼 계약서를 거둬 온다",
+     "scope": {
+      "who": "주인공 형제",
+      "limit": "이야기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "음악은 재즈와 빅밴드 연주자들이 연주한 51곡이다",
+     "scope": {
+      "who": "사운드트랙",
+      "limit": "작곡 Kristofer Maddigan"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cuphead&action=raw",
+     "quote": "as they make a [[deal with the Devil]] to pay casino losses by repossessing the souls of runaway debtors"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cuphead&action=raw",
+     "quote": "consists of fifty-one tracks performed by [[jazz]] and [[big band]] musicians"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "컵헤드",
+     "Cuphead",
+     "컵",
+     "머그",
+     "헤드",
+     "머리"
+    ],
+    "paraphrase": [
+     "잔 모양 머리를 한 주인공",
+     "마시는 그릇 얼굴"
+    ],
+    "claims": [
+     "60프레임 이야기를 힌트에 다시 쓰기"
+    ]
+   },
+   "short": [
+    "주인공 머리 모양은 이름을 그대로 드러내 힌트에 못 쓴다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8838,
+   "hash": "375377cf4b18c6aa",
+   "grade": 1,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "나이앤틱이 개발한 게임 가운데 실제 위치를 이용해 스마트폰에서 증강현실로 몬스터를 만나는 게임은 무엇일까요?",
+    "answer": "포켓몬 GO",
+    "also": [
+     "포켓몬고",
+     "Pokémon GO",
+     "Pokemon GO"
+    ],
+    "hint": "2016년 구글의 전 세계 검색어 순위에서 1위를 차지했습니다.",
+    "explain": "스마트폰으로 실제 장소에서 몬스터를 만난다는 발상은 2014년의 지도 프로젝트에서 나왔습니다. 닌텐도와 포켓몬 컴퍼니의 관계자들이 구글과 함께 진행한 지도 챌린지가 게임 구상으로 이어졌습니다."
+   },
+   "answerScope": {
+    "kind": "모바일 증강현실 게임 이름",
+    "mustDistinguish": [
+     "「몬스터 헌터 나우」(2023) — 나이앤틱의 위치 기반 몬스터 사냥 게임",
+     "「인그레스」 — 나이앤틱의 앞선 게임(몬스터를 만나지 않음)"
+    ],
+    "finalAnswers": [
+     "포켓몬 GO",
+     "포켓몬고",
+     "Pokémon GO",
+     "Pokemon GO"
+    ]
+   },
+   "purpose": "이 답을 알면 길을 걸으며 화면 속 생물을 잡는 2016년 유행을 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "2016년 구글 전 세계 검색어 1위"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2014년 지도 프로젝트에서 발상"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "2016년에 나왔다는 것, 또는 몬스터를 공을 던져 잡아 모은다는 것을 넣어 2023년의 몬스터 헌터 나우를 막는다",
+     "direction": "“2016년에 나온” 또는 “공을 던져 몬스터를 잡아 모으는”을 넣어 2023년 사냥 게임을 막는다(F1·F2). 힌트의 2016년 검색 순위와 겹치지 않게 공 던지기 쪽을 권한다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2016년 7월에 처음 출시됐다",
+     "scope": {
+      "who": "이 게임",
+      "limit": "첫 출시 2016년 7월 6일(호주·북미 등) · 지역마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "플레이어는 화면에서 공을 위로 튕기듯 던져 몬스터를 잡는다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "기본 포획 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "몬스터 헌터 나우는 2023년 9월에 나온 나이앤틱의 증강현실 모바일 게임이다",
+     "scope": {
+      "who": "가를 이웃",
+      "limit": "2023년 9월 14일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pok%C3%A9mon_Go&action=raw",
+     "quote": "|NA/AUS|July 6, 2016"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pok%C3%A9mon_Go&action=raw",
+     "quote": "they throw a Poké Ball toward the Pokémon by flicking it upward on the screen"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Monster_Hunter_Now&action=raw",
+     "quote": "It was released worldwide on September 14, 2023"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "포켓몬",
+     "Pokémon",
+     "Pokemon",
+     "포켓",
+     "GO",
+     "몬스터볼",
+     "피카츄"
+    ],
+    "paraphrase": [
+     "주머니 속 괴물",
+     "가자라는 뜻"
+    ],
+    "claims": [
+     "나이앤틱의 위치 기반 몬스터 게임이 하나뿐이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11376,
+   "hash": "e492f1804ce4f059",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "추리 게임 「마스터마인드」에서 영감을 받은 웹 기반 영어 단어 게임으로 2022년 전 세계 구글에서 가장 많이 검색된 낱말은 무엇일까요?",
+    "answer": "워들",
+    "also": [
+     "Wordle"
+    ],
+    "hint": "공유 기능이 추가된 뒤 2021년 12월 말 트위터에서 빠르게 퍼졌습니다.",
+    "explain": "워들이라는 이름은 게임을 개발한 웨일스의 소프트웨어 엔지니어 조시 워들의 성을 가지고 만든 말장난입니다."
+   },
+   "answerScope": {
+    "kind": "웹 단어 게임 이름",
+    "mustDistinguish": [
+     "그날의 정답 단어 — 게임 이름이 아니다",
+     "「마스터마인드」 — 영감을 준 보드게임"
+    ],
+    "finalAnswers": [
+     "워들",
+     "Wordle"
+    ]
+   },
+   "purpose": "이 답을 알면 색 칸으로 글자를 맞히는 하루 한 문제 단어 게임을 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "이름은 개발자 조시 워들의 성으로 만든 말장난"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q5",
+     "text": "",
+     "why": "게임을 설명해 놓고 \"가장 많이 검색된 낱말은\"으로 물어, 그날의 정답 단어를 묻는지 게임 이름을 묻는지 흐림 / 모자란 단서: 묻는 것이 게임임을 분명히 하는 말",
+     "direction": "“…단어 게임의 이름은 무엇일까요?”로 묻는 대상을 못 박는다(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "사실",
+     "text": "2022년 구글 최다 검색어 워들",
+     "why": "맞는 사실: 워들은 2022년 구글 전 세계 급상승 검색어 1위다(검색량이 가장 많은 낱말이라는 순위가 아니다)",
+     "direction": "검색 순위를 남기면 “2022년 구글 급상승 검색어 1위”로만 쓴다(F4)",
+     "uses": [
+      "F4"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "사실",
+     "text": "2022년 구글 전 세계 최다 검색어",
+     "why": "맞는 사실: 워들은 2022년 구글 전 세계 급상승 검색어 1위다(검색량이 가장 많은 낱말이라는 순위가 아니다)",
+     "direction": "검색 순위를 남기면 “2022년 구글 급상승 검색어 1위”로만 쓴다(F4)",
+     "uses": [
+      "F4"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "퍼진 시기와 경로만 말해 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "퍼진 시기 대신 눈에 보이는 규칙: 색칸 단서, 하루 한 문제(F2·F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "다섯 글자 영어 낱말을 여섯 번 안에 맞히는 웹 게임이다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "원판 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "색칠된 타일이 맞는 글자와 자리를 알려 준다",
+     "scope": {
+      "who": "플레이어",
+      "limit": "게임 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "하루에 한 문제가 나오고 모두가 같은 낱말을 푼다",
+     "scope": {
+      "who": "모든 플레이어",
+      "limit": "원판 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "2022년 구글 전 세계 급상승 검색어 1위였다",
+     "scope": {
+      "who": "검색 순위",
+      "limit": "급상승 검색어 순위 · 검색량 1위가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wordle&action=raw",
+     "quote": "players have six attempts to guess a five-letter word"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wordle&action=raw",
+     "quote": "receiving feedback through coloured tiles that indicate correct letters and their placement"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wordle&action=raw",
+     "quote": "A single puzzle is released daily, with all players attempting to solve the same word."
+    },
+    {
+     "id": "S4",
+     "url": "https://blog.google/products/search/year-in-search-2022-see-the-top-trending-searches-of-the-year/",
+     "quote": "was the top trending search globally"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "워들",
+     "Wordle",
+     "Wardle",
+     "워드",
+     "word"
+    ],
+    "paraphrase": [
+     "개발자 성을 이용한 말장난",
+     "낱말이라는 영어 단어의 변형"
+    ],
+    "claims": [
+     "2022년에 가장 많이 검색된 낱말"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
