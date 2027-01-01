@@ -1,0 +1,2891 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-02",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 10751,
+   "hash": "405f05fd5f0dc15d",
+   "grade": 5,
+   "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+   "original": {
+    "question": "위벽의 벽세포가 만드는 물질로 소장에서 비타민 B12를 흡수하는 데 필요한 당단백질은 무엇일까요?",
+    "answer": "내인성 인자",
+    "also": [
+     "내적 인자",
+     "내인자",
+     "CBLIF",
+     "내재 인자",
+     "내인 인자"
+    ],
+    "hint": "이 물질이 필요한 곳은 소장의 가장 뒤쪽 부분입니다.",
+    "explain": "내인성 인자는 우리 몸의 항체가 이 단백질이나 이를 만드는 위벽 세포를 공격할 때 부족해질 수 있습니다. 사람에게서 이 단백질의 설계도를 담은 유전자는 CBLIF입니다."
+   },
+   "answerScope": {
+    "kind": "위에서 분비되는 단백질의 이름",
+    "mustDistinguish": [
+     "위산 · 펩신 — 위에서 나오지만 B12 흡수를 돕는 단백질이 아니다",
+     "트랜스코발라민 — 흡수된 뒤 피 속에서 B12를 나르는 단백질"
+    ],
+    "finalAnswers": [
+     "내인성 인자",
+     "내적 인자",
+     "내인자",
+     "CBLIF",
+     "내재 인자",
+     "내인 인자"
+    ]
+   },
+   "purpose": "이 답을 알면 위 수술이나 위 질환 뒤에 왜 비타민 B12가 모자랄 수 있는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "위벽 벽세포가 만듦 · 소장에서 B12 흡수에 필요 · 당단백질"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "항체가 이 단백질이나 위벽 세포를 공격하면 부족 · 유전자 CBLIF"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이 물질이 필요한 곳은 소장의 가장 뒤쪽 부분입니다.",
+     "why": "흡수 자리는 이름으로 이어지지 않는다",
+     "direction": "모자랄 때 생기는 병(F1)과 위를 잘라 낸 뒤의 일(F2)처럼 겪는 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 단백질이 없으면 비타민 B12가 모자라 생기는 빈혈인 악성 빈혈이 나타난다",
+     "scope": {
+      "who": "이 단백질이 부족한 사람",
+      "limit": "악성 빈혈의 원인에 대한 설명"
+     },
+     "certainty": "fact",
+     "causal": "이 단백질이 없으면 소장 끝에서 B12를 흡수할 수 없다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "위를 잘라 내는 수술 뒤에도 B12 흡수가 나빠질 수 있다",
+     "scope": {
+      "who": "위 절제나 위 우회 수술을 받은 사람",
+      "limit": "그럴 수 있다(모두는 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "악성 빈혈은 비타민 B12 주사로 치료할 수 있다",
+     "scope": {
+      "who": "악성 빈혈 환자",
+      "limit": "치료 방법의 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pernicious_anemia&action=raw",
+     "quote": "that results from lack of [[intrinsic factor]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pernicious_anemia&action=raw",
+     "quote": "Impaired B<sub>12</sub> absorption can also occur following gastric removal ([[gastrectomy]]) or gastric bypass surgery."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pernicious_anemia&action=raw",
+     "quote": "Pernicious anemia can be treated with injections of vitamin B<sub>12</sub>."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "내인",
+     "내적",
+     "내재",
+     "CBLIF",
+     "intrinsic"
+    ],
+    "paraphrase": [
+     "안에서 생기는",
+     "몸 안의 요소",
+     "내부 요인",
+     "외부 요인",
+     "외인자"
+    ],
+    "claims": [
+     "악성 빈혈이 위 절제 때문에만 생긴다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12960,
+   "hash": "0b9850141a5eb7f0",
+   "grade": 5,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "의식을 잃은 사람이 드문드문 헐떡여 정상적으로 숨 쉬는 것으로 오인하기 쉽지만 가슴압박이 필요한 상태를 알리는 비정상적인 숨은 무엇일까요?",
+    "answer": "심정지 호흡",
+    "also": [
+     "임종 호흡",
+     "아고날 호흡",
+     "심장정지 호흡",
+     "아고날 브리딩"
+    ],
+    "hint": "병원 밖에서 쓰러진 환자에게 이 숨이 나타나 뇌간 활동이 남아 있으면 신경학적 결과가 더 좋은 경향이 있었습니다.",
+    "explain": "심정지 호흡은 영어로 agonal breathing 또는 agonal respiration이라 부릅니다. agonal은 몸부림을 뜻하는 agony에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "심장이 멎었을 때 보이는 비정상 호흡의 이름",
+    "mustDistinguish": [
+     "과호흡 — 빠르고 깊게 쉬는 상태",
+     "수면무호흡 — 잠잘 때 숨이 멎는 상태",
+     "심정지 — 숨이 아니라 심장이 멎은 상태"
+    ],
+    "finalAnswers": [
+     "심정지 호흡",
+     "임종 호흡",
+     "아고날 호흡",
+     "심장정지 호흡",
+     "아고날 브리딩"
+    ]
+   },
+   "purpose": "이 답을 알면 쓰러진 사람이 헐떡일 때 숨 쉰다고 여기지 않고 가슴압박을 시작해야 함을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "의식 없는 사람의 드문드문한 헐떡임 · 정상 호흡으로 오인 · 가슴압박이 필요한 신호"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "병원 밖에서 쓰러진 환자에게 이 숨이 나타나 뇌간 활동이 남아 있으면 신경학적 결과가 더 좋은 경향이 있었습니다.",
+     "why": "예후 연구 결과는 이름으로 이어지지 않는다",
+     "direction": "귀에 들리는 소리(F1)로 장면을 그리게",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "심정지 호흡은 영어로 agonal breathing 또는 agonal respiration이라 부릅니다. agonal은 몸부림을 뜻하는 agony에서 왔습니다.",
+     "why": "어원만 있고 해야 할 일이 없다",
+     "direction": "발견했을 때 신고하고 가슴을 누르는 일(F3)과 금방 사라진다는 점(F2)으로",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 숨은 끙끙거리거나 헐떡이거나 코를 고는 것처럼 들릴 수 있다",
+     "scope": {
+      "who": "심장이 멎은 사람",
+      "limit": "처음 몇 분"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이런 숨은 2~3분이면 사라지므로 보이면 심폐소생술을 미루지 말아야 한다",
+     "scope": {
+      "who": "심장이 멎은 사람",
+      "limit": "워싱턴대 CPR 안내"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "호흡이 없거나 헐떡이는 비정상 호흡을 보이면 심정지로 보고 곧바로 응급 대응(신고)을 시작한다",
+     "scope": {
+      "who": "쓰러진 사람을 본 사람",
+      "limit": "심폐소생술 절차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "병원 밖 심정지의 약 40%에서 이런 숨이 나타난다",
+     "scope": {
+      "who": "병원 밖 심정지",
+      "limit": "영문 위키가 든 수치"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://depts.washington.edu/learncpr/breath.html",
+     "quote": "grunting, gasping or snoring."
+    },
+    {
+     "id": "S2",
+     "url": "https://depts.washington.edu/learncpr/breath.html",
+     "quote": "It disappears in 2-3 minutes."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%AC%ED%8F%90%EC%86%8C%EC%83%9D%EC%88%A0&action=raw",
+     "quote": "만약 대상자가 호흡이 없거나 헐떡거리는 등 비정상적인 호흡을 보이면 심정지 상태로 보고 즉시 응급 대응 체계를 활성화한다."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Agonal_respiration&action=raw",
+     "quote": "Agonal respiration occurs in 40% of cardiac arrests experienced outside a hospital environment."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "심정지",
+     "심장정지",
+     "임종",
+     "아고날",
+     "agonal"
+    ],
+    "paraphrase": [
+     "죽음 직전의 숨",
+     "마지막 숨",
+     "죽어 가는 숨",
+     "심장이 멎을 때의 숨"
+    ],
+    "claims": [
+     "이 숨이 있으면 반드시 살아난다는 말",
+     "40%를 모든 심정지의 비율로 넓히는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9431,
+   "hash": "672f3b1bacd7a44f",
+   "grade": 5,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "1815년에 영국의 화학자가 발명한 탄광용 안전등 가운데 불꽃을 촘촘한 철망으로 감싼 것은 무엇일까요?",
+    "answer": "데이비등",
+    "also": [
+     "데이비 램프",
+     "데이비 안전등"
+    ],
+    "hint": "메탄이 있는 곳에서도 폭발 위험을 줄이도록 만든 등입니다.",
+    "explain": "조지 스티븐슨도 공기는 드나들고 불꽃은 통과하지 않는 안전등을 고안했습니다. 데이비가 왕립학회에 설계를 발표하기 전에 스티븐슨은 탄광에서 자기 안전등을 시연했습니다. 데이비와 지지자들은 스티븐슨이 이 방법을 독자적으로 고안했다는 설명을 받아들이지 않았습니다."
+   },
+   "answerScope": {
+    "kind": "탄광용 안전등의 이름(발명가 이름이 붙음)",
+    "mustDistinguish": [
+     "조디 램프(스티븐슨의 안전등) — 구멍 뚫은 판과 유리 통, 만든 사람이 다르다",
+     "전기 안전모등 — 불꽃이 없다"
+    ],
+    "finalAnswers": [
+     "데이비등",
+     "데이비 램프",
+     "데이비 안전등"
+    ]
+   },
+   "purpose": "이 답을 알면 옛 탄광에서 불꽃을 켜 두고도 폭발을 줄일 수 있었던 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1815년 영국 화학자 발명 · 탄광용 안전등 · 불꽃을 촘촘한 철망으로 감쌈"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "메탄이 있는 곳에서도 폭발 위험을 줄이도록 만든 등입니다.",
+     "why": "질문의 안전등을 다시 말한 것",
+     "direction": "만든 화학자를 떠올리게 하는 다른 업적(F1)이나 웃음 가스 일화(F2)로. 발명가 이름은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "조지 스티븐슨도 공기는 드나들고 불꽃은 통과하지 않는 안전등을 고안했습니다. 데이비가 왕립학회에 설계를 발표하기 전에 스티븐슨은 탄광에서 자기 안전등을 시연했습니다. 데이비와 지지자들은 스티븐슨이 이 방법을 독자적으로 고안했다는 설명을 받아들이지 않았습니다.",
+     "why": "다툼 이야기만 길고 원리가 없다",
+     "direction": "철망이 불을 막는 까닭(F3 · F4)을 중심으로, 자리가 남으면 불꽃 색(F5)",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 등을 만든 화학자는 전기를 써서 칼륨과 나트륨을 처음 분리해 냈다",
+     "scope": {
+      "who": "이 등의 발명가",
+      "limit": "1807년의 두 원소"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 발명가는 들이마시면 웃음이 나는 아산화질소를 실험하고 웃음 가스라는 별명을 붙였다",
+     "scope": {
+      "who": "이 등의 발명가",
+      "limit": "1799년 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "철망은 공기는 드나들게 하지만 구멍이 너무 작아 불꽃이 바깥의 가스까지 번지지 못한다",
+     "scope": {
+      "who": "이 안전등의 철망",
+      "limit": "메탄이 있는 탄광"
+     },
+     "certainty": "fact",
+     "causal": "구멍이 너무 가늘어 불꽃이 통과하지 못한다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "가는 틈을 지나는 불꽃은 열을 빼앗겨 식으면서 꺼진다",
+     "scope": {
+      "who": "화염 방지 장치의 원리",
+      "limit": "좁은 통로를 여럿 둔 장치 일반"
+     },
+     "certainty": "fact",
+     "causal": "넓은 표면이 열을 빼앗아 불꽃을 식힌다",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "가연성 가스가 있으면 등의 불꽃이 더 높아지고 푸른빛을 띠어 가스를 알아챌 수 있었다",
+     "scope": {
+      "who": "이 안전등",
+      "limit": "가연성 가스 혼합물이 있을 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Humphry_Davy&action=raw",
+     "quote": "He is also remembered for isolating, by using electricity, several [[chemical element|elements]] for the first time: [[potassium]] and [[sodium]] in 1807"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Humphry_Davy&action=raw",
+     "quote": "He nicknamed it \"laughing gas\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Davy_lamp&action=raw",
+     "quote": "the holes are too fine to allow a flame to propagate through them and ignite any firedamp outside the mesh."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flame_arrester&action=raw",
+     "quote": "quenching]] the flame on the high surface area provided by an array of small passages through which the flame must pass."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Davy_lamp&action=raw",
+     "quote": "If flammable gas mixtures were present, the flame of the Davy lamp burned higher with a blue tinge."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "데이비",
+     "Davy",
+     "험프리"
+    ],
+    "paraphrase": [
+     "발명가의 이름을 딴"
+    ],
+    "claims": [
+     "폭발을 완전히 없앴다는 말",
+     "스티븐슨과의 우선권을 단정하는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 989,
+   "hash": "89d52c222cad5e75",
+   "grade": 4,
+   "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+   "original": {
+    "question": "1951년 미국 여성 헨리에타 랙스의 자궁경부암 종양에서 얻어, 다른 사람의 세포와 달리 실험실에서 아주 오래 살아남은 세포주는 무엇일까요?",
+    "answer": "헬라 세포",
+    "also": [
+     "헬라",
+     "헬라 세포주",
+     "힐라 세포"
+    ],
+    "hint": "환자에게 알리거나 동의를 받지 않고 떼어 냈다는 연구 윤리 문제가 있습니다.",
+    "explain": "환자의 사생활을 보호하기 위해 존스홉킨스는 NIH 및 랙스 가족과 함께 유전체 접근을 정하는 위원회를 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "실험실 인간 세포주의 이름",
+    "mustDistinguish": [
+     "줄기세포 — 여러 세포로 분화하는 세포의 종류",
+     "CHO 세포 — 햄스터 난소에서 온 세포주",
+     "HEK293 — 사람 태아 신장에서 온 세포주"
+    ],
+    "finalAnswers": [
+     "헬라 세포",
+     "헬라",
+     "헬라 세포주",
+     "힐라 세포",
+     "HeLa"
+    ]
+   },
+   "purpose": "이 답을 알면 백신 · 암 연구에 쓰이는 사람 세포와 그 윤리 문제를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1951년 헨리에타 랙스의 자궁경부암 종양 · 실험실에서 아주 오래 산 세포주"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "환자에게 알리거나 동의를 받지 않고 떼어 냈다는 연구 윤리 문제가 있습니다.",
+     "why": "동의 문제는 이름으로 이어지지 않는다",
+     "direction": "소아마비 백신 시험에 쓰인 일(F1)처럼 널리 알려진 쓰임으로. 환자의 성과 이름에서 따온 말이라는 식의 단서는 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "환자의 사생활을 보호하기 위해 존스홉킨스는 NIH 및 랙스 가족과 함께 유전체 접근을 정하는 위원회를 만들었습니다.",
+     "why": "어디에 쓰였는지가 없다",
+     "direction": "힌트의 백신 말고 다른 쓰임(F2 · F3)으로. 위원회 이야기는 자리가 남을 때만",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1950년대에 조너스 소크가 첫 소아마비 백신을 시험하는 데 이 세포를 썼다",
+     "scope": {
+      "who": "이 세포주",
+      "limit": "소크 백신 시험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 세포는 암 · 에이즈 · 방사선과 독성 물질의 영향 · 유전자 지도 연구에 계속 쓰였다",
+     "scope": {
+      "who": "이 세포주",
+      "limit": "인용된 연구 분야"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1980년대 하랄트 추어하우젠은 이 세포에서 HPV-18을 찾았고, HPV와 자궁경부암을 이은 연구는 노벨상을 받았다",
+     "scope": {
+      "who": "추어하우젠의 연구",
+      "limit": "1980년대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "1960년대에는 우주 비행이 세포에 주는 영향을 보려고 초기 위성에 실려 보내졌다",
+     "scope": {
+      "who": "이 세포",
+      "limit": "1960년대 위성 임무 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=HeLa&action=raw",
+     "quote": "HeLa cells were used by [[Jonas Salk]] to test the first [[polio vaccine]] in the 1950s."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=HeLa&action=raw",
+     "quote": "continually been used for research into cancer, AIDS, the effects of radiation and toxic substances, gene mapping"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=HeLa&action=raw",
+     "quote": "His work in linking HPV with cervical cancer won him a Nobel Prize."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=HeLa&action=raw",
+     "quote": "In the 1960s, HeLa cells were sent on one of the early satellite missions"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "헬라",
+     "HeLa",
+     "힐라"
+    ],
+    "paraphrase": [
+     "환자 이름의 앞 글자",
+     "이름을 줄인"
+    ],
+    "claims": [
+     "세포를 떼어 낸 일이 당시 법을 어겼다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10755,
+   "hash": "f52efba7490bc828",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "철도에서 선로를 구간으로 나누고 평소에는 한 구간에 열차 한 대만 들어가게 하는 방식은 무엇일까요?",
+    "answer": "폐색",
+    "also": [
+     "폐색 구간",
+     "블록 시스템",
+     "폐색 방식",
+     "폐색식"
+    ],
+    "hint": "열차는 레일을 벗어나 피할 수 없어서 충돌에 특히 취약합니다.",
+    "explain": "폐색은 1850~60년대에 한 구간을 열차 한 대에 할당하는 절대 폐색 방식으로 차츰 쓰이기 시작했습니다. 이동 폐색 방식에서는 컴퓨터가 열차의 움직임을 따라 안전 구역을 계산합니다."
+   },
+   "answerScope": {
+    "kind": "철도 안전 운행 방식의 이름",
+    "mustDistinguish": [
+     "통표 — 이 방식에서 쓰기도 하는 증표 물건",
+     "신호 · 자동열차정지장치 — 방식이 아니라 장치",
+     "시간간격법 — 거리 대신 시간 간격으로 띄우는 운행"
+    ],
+    "finalAnswers": [
+     "폐색",
+     "블록 시스템",
+     "폐색 방식",
+     "폐색식"
+    ]
+   },
+   "purpose": "이 답을 알면 열차가 앞차와 부딪치지 않게 신호가 어떻게 길을 내주는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "선로를 구간으로 나눔 · 한 구간에 한 대"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1850~60년대부터 절대 방식 · 이동 방식은 컴퓨터가 안전 구역 계산"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "열차는 레일을 벗어나 피할 수 없어서 충돌에 특히 취약합니다.",
+     "why": "충돌에 약하다는 말은 여러 장치에 맞는다",
+     "direction": "앞차가 빠져나가기 전에는 뒤차 앞 신호가 빨간불인 장면(F1) 또는 신호원들의 연락(F2)으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "앞 열차가 그 구간에 있으면 구간 양쪽 역의 출발 신호기나 구간 신호기는 정지를 보인다",
+     "scope": {
+      "who": "연동식 신호를 쓰는 구간",
+      "limit": "역 사이 한 구간을 다루는 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "옛 수동 방식에서는 이웃 신호소의 신호원끼리 종 신호 등으로 연락해 열차 사이를 벌렸다",
+     "scope": {
+      "who": "신호원이 손으로 다루는 구간",
+      "limit": "영국식 수동 신호"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%90%EC%83%89&action=raw",
+     "quote": "설치한 출발신호기 또는 폐색신호기는 폐색구간에 열차가 있을 때에는 정지신호를 현시해야 하고"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Signalling_block_system&action=raw",
+     "quote": "Authority to occupy a block is conveyed to trains by the use of wayside signals manually controlled by human operators following various procedures to communicate with other block stations to ensure separation of trains."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "폐색",
+     "블록",
+     "block"
+    ],
+    "paraphrase": [
+     "막아서 닫",
+     "길을 막는",
+     "구획"
+    ],
+    "claims": [
+     "사고가 절대 나지 않는다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2081,
+   "hash": "995f89e465b2d1d6",
+   "grade": 4,
+   "path": "문화·예술 > 건축 > 건축가",
+   "original": {
+    "question": "건물이나 물건의 겉모양과 구조가 주로 쓰임과 목적에 맞아야 한다는 근대 건축의 표어는 무엇일까요?",
+    "answer": "형태는 기능을 따른다",
+    "also": [
+     "형태는 기능에 따른다",
+     "형태는 기능을 따라간다",
+     "형태는 기능을 따르다",
+     "형태가 기능을 따른다",
+     "형태는 항상 기능을 따른다",
+     "형태는 기능을 따라야 한다"
+    ],
+    "hint": "루이스 설리번이 1896년 고층 사무 건물에 관한 글에서 만든 말입니다.",
+    "explain": "설리번의 조수였던 프랭크 로이드 라이트는 이를 ‘형태와 기능은 하나다’라는 생각으로 넓혔습니다."
+   },
+   "answerScope": {
+    "kind": "건축 · 디자인의 표어 문장",
+    "mustDistinguish": [
+     "적을수록 좋다(Less is more) — 단순함을 말하는 다른 표어",
+     "장식과 범죄 — 아돌프 로스의 강연 제목",
+     "형태와 기능은 하나다 — 라이트가 넓힌 말"
+    ],
+    "finalAnswers": [
+     "형태는 기능을 따른다",
+     "형태는 기능에 따른다",
+     "형태는 기능을 따라간다",
+     "형태는 기능을 따르다",
+     "형태가 기능을 따른다",
+     "형태는 항상 기능을 따른다",
+     "형태는 기능을 따라야 한다"
+    ]
+   },
+   "purpose": "이 답을 알면 근대 건축과 제품 디자인이 왜 장식을 덜고 쓰임을 앞세웠는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "겉모양과 구조는 쓰임과 목적에 맞아야 한다는 근대 건축 표어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "조수 라이트가 형태와 기능은 하나라는 생각으로 넓힘"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "루이스 설리번이 1896년 고층 사무 건물에 관한 글에서 만든 말입니다.",
+     "why": "인물 · 연도 · 글은 문장으로 데려가지 않는다",
+     "direction": "글쓴이가 자연의 예를 든 장면(F1)이나 장식을 덜라는 뜻으로 읽힌 일(F2)로. 낱말 둘을 그대로 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "설리번은 날아가는 독수리와 활짝 핀 사과꽃 같은 자연을 예로 들며 이 말을 법칙이라 했다",
+     "scope": {
+      "who": "1896년 설리번의 글",
+      "limit": "글 속의 비유"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이 말은 뒤에 장식은 현대 건물에 필요 없다는 뜻으로 받아들여졌다",
+     "scope": {
+      "who": "후대의 해석",
+      "limit": "설리번 본인의 건물에는 장식이 있었다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Form_follows_function&action=raw",
+     "quote": "Whether it be the sweeping eagle in his flight, or the open apple-blossom"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Form_follows_function&action=raw",
+     "quote": "The credo was taken to imply that decorative elements, which architects call \"ornament\", were superfluous in modern buildings."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "형태",
+     "기능"
+    ],
+    "paraphrase": [
+     "모양은 쓰임",
+     "생김새는 쓸모",
+     "쓰임이 모양을 정"
+    ],
+    "claims": [
+     "설리번이 장식을 전혀 쓰지 않았다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12631,
+   "hash": "871074e85ad776ef",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "선로가 하나인 철도에서 정해진 구간에 열차가 들어가도 된다는 증표로 쓰인 물건은 무엇일까요?",
+    "answer": "통표",
+    "also": [
+     "타블렛"
+    ],
+    "hint": "구간마다 원형이나 사각형처럼 서로 다른 모양을 썼습니다.",
+    "explain": "통표는 작은 경우 고리 달린 가죽 주머니에 넣었습니다. 지나가는 기관차에서 팔을 고리에 끼워 주고받을 수 있었죠."
+   },
+   "answerScope": {
+    "kind": "철도에서 쓰는 증표 물건의 이름",
+    "mustDistinguish": [
+     "승차권 — 손님이 갖는 표",
+     "폐색 — 물건이 아니라 운행 방식",
+     "신호기 — 선로 옆 설비"
+    ],
+    "finalAnswers": [
+     "통표",
+     "타블렛",
+     "패찰"
+    ]
+   },
+   "purpose": "이 답을 알면 선로가 하나인 구간에서 마주 오는 열차가 부딪치지 않게 한 원리를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "단선 철도 · 구간에 들어가도 된다는 증표 물건"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고리 달린 가죽 주머니 · 지나가며 팔에 끼워 주고받음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "구간마다 원형이나 사각형처럼 서로 다른 모양을 썼습니다.",
+     "why": "모양 차이는 아는 사람에게만 이어진다",
+     "direction": "구간에 하나뿐이라 그것을 쥔 열차만 달리는 이어달리기 바통 같은 장면(F1)이나 두 역이 합의해야 나오는 장치(F2)로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "구간마다 이 물건은 하나만 꺼내 쓸 수 있어, 손에 쥔 열차만 그 구간에 들어갔다",
+     "scope": {
+      "who": "단선 구간",
+      "limit": "물건 하나 원칙의 기본 방식(변형 방식 있음)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "양쪽 역의 기계가 전기로 서로 잠겨 있어, 두 역이 합의해야 한 개가 빠져나왔다",
+     "scope": {
+      "who": "전기 방식을 쓴 단선 구간",
+      "limit": "국내 문서가 설명한 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Token_(railway_signalling)&action=raw",
+     "quote": "having a single physical object, known as a \"token\", available for the single track section, and ruling that a driver may enter the single line section only if in physical possession of that object."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%90%EC%83%89&action=raw",
+     "quote": "단선 운행 폐색 구간의 양쪽 역에서 서로 전기적으로 쇄정된"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "통표",
+     "타블렛",
+     "태블릿",
+     "패찰",
+     "토큰"
+    ],
+    "paraphrase": [
+     "통행 표",
+     "지나가도 된다는 표"
+    ],
+    "claims": [
+     "모든 단선 철도가 지금도 쓴다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10081,
+   "hash": "76d1bb9253437cc4",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "두 도로가 위아래로 교차하며 네 모퉁이의 고리 모양 연결로로 방향을 바꾸는 교차로는 무엇일까요?",
+    "answer": "클로버형 입체교차로",
+    "also": [
+     "클로버형 교차로",
+     "클로버형",
+     "클로버 인터체인지",
+     "클로버리프",
+     "클로버잎 교차로",
+     "클로버형 인터체인지",
+     "클로버형 IC",
+     "클로버 입체교차로"
+    ],
+    "hint": "차량 통행량이 적고 차선이 엇갈리는 일이 드문 시골 지역에 주로 쓰이는 설계입니다.",
+    "explain": "미국에서 처음 지은 클로버형 입체교차로는 우드브리지에 있었습니다."
+   },
+   "answerScope": {
+    "kind": "입체교차로의 모양별 이름",
+    "mustDistinguish": [
+     "다이아몬드형 — 연결로가 마름모, 교차 지점에 신호가 생길 수 있음",
+     "트럼펫형 — 세 갈래 분기점",
+     "회전교차로 — 높낮이가 갈리지 않음"
+    ],
+    "finalAnswers": [
+     "클로버형 입체교차로",
+     "클로버형 교차로",
+     "클로버형",
+     "클로버 인터체인지",
+     "클로버리프",
+     "클로버잎 교차로",
+     "클로버형 인터체인지",
+     "클로버형 IC",
+     "클로버 입체교차로"
+    ]
+   },
+   "purpose": "이 답을 알면 고속도로 분기점에서 왜 왼쪽으로 가려고 오른쪽으로 크게 도는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "위아래로 교차 · 네 모퉁이 고리 모양 연결로"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "차량 통행량이 적고 차선이 엇갈리는 일이 드문 시골 지역에 주로 쓰이는 설계입니다.",
+     "why": "시골용이라는 말은 모양이나 이름으로 이어지지 않는다",
+     "direction": "왼쪽으로 가려고 오른쪽으로 270도 도는 운전 장면(F1)으로. 식물 이름이나 잎 비유는 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "미국에서 처음 지은 클로버형 입체교차로는 우드브리지에 있었습니다.",
+     "why": "지명만 있어 새로 얻는 것이 없다",
+     "direction": "이름이 온 모양(F2)과 신호 없이 교차하는 이점(F3), 엇갈림이라는 약점(F4) 가운데 둘",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "우측통행에서 왼쪽으로 가려면 먼저 다리를 지난 뒤 오른쪽으로 빠져 270도를 돌아 나간다",
+     "scope": {
+      "who": "이 교차로를 달리는 차",
+      "limit": "우측통행 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "위에서 내려다보거나 지도로 보면 네잎 토끼풀을 닮아 이런 이름이 붙었다",
+     "scope": {
+      "who": "이 교차로의 모양",
+      "limit": "세 잎을 닮은 경우도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "목적은 두 큰길이 신호등에 멈추지 않고 교차하게 하는 것이다",
+     "scope": {
+      "who": "이 교차로",
+      "limit": "설계 목적"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "들어오는 차와 나가는 차가 서로 엇갈리는 것이 통행량의 한계가 된다",
+     "scope": {
+      "who": "이 교차로",
+      "limit": "차가 많을 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cloverleaf_interchange&action=raw",
+     "quote": "then exit right onto a one-way three-quarter loop ramp (270°) and merge onto the intersecting road."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cloverleaf_interchange&action=raw",
+     "quote": "resemble the [[leaf|leaves]] of a [[four-leaf clover]] or less often a 3-leaf clover."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cloverleaf_interchange&action=raw",
+     "quote": "The objective of a cloverleaf is to allow two highways to cross without the need for any traffic to be stopped by traffic lights."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cloverleaf_interchange&action=raw",
+     "quote": "The limiting factor in the capacity of a cloverleaf interchange is [[traffic weaving]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "클로버",
+     "clover"
+    ],
+    "paraphrase": [
+     "네잎",
+     "토끼풀",
+     "행운의 풀",
+     "세잎",
+     "행운의 잎"
+    ],
+    "claims": [
+     "지금도 가장 많이 짓는 방식이라는 말",
+     "우드브리지가 세계 최초인지 미국 최초인지 단정하는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4247,
+   "hash": "119157b4d32b8b41",
+   "grade": 4,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "프랭크 로이드 라이트가 폭포 위에 집을 앉혀, 자연과 함께 사는 유기적 건축의 예로 꼽히는 주말 별장은 무엇일까요?",
+    "answer": "낙수장",
+    "also": [
+     "폴링워터",
+     "Fallingwater"
+    ],
+    "hint": "건축주는 폭포 하류에서 폭포를 바라보는 집을 기대했지만, 라이트의 생각은 달랐습니다.",
+    "explain": "카우프만 가족을 위해 지었고 1937년부터 쓰기 시작했습니다. 1963년 아들이 집과 땅을 보존회에 기증한다고 밝혔습니다."
+   },
+   "answerScope": {
+    "kind": "유명 주택 건축물의 이름",
+    "mustDistinguish": [
+     "탤리에신 — 라이트의 자택 겸 작업실",
+     "로비 하우스 — 시카고의 초원 양식 주택",
+     "구겐하임 미술관 — 뉴욕의 라이트 미술관"
+    ],
+    "finalAnswers": [
+     "낙수장",
+     "폴링워터",
+     "Fallingwater"
+    ]
+   },
+   "purpose": "이 답을 알면 건물이 자연 지형 위에 어떻게 녹아들 수 있는지 라이트의 유기적 건축 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "라이트가 폭포 위에 앉힌 집 · 유기적 건축 · 주말 별장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "건축주는 폭포 하류에서 폭포를 바라보는 집을 기대했지만, 라이트의 생각은 달랐습니다.",
+     "why": "건축주의 기대는 이름으로 이어지지 않는다",
+     "direction": "기둥 없이 튀어나온 테라스(F1)의 눈에 보이는 모습, 곁들이면 개울 위치(F2). 이름의 뜻을 옮기지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "카우프만 가족을 위해 지었고 1937년부터 쓰기 시작했습니다. 1963년 아들이 집과 땅을 보존회에 기증한다고 밝혔습니다.",
+     "why": "연도와 기증뿐",
+     "direction": "세계유산 등재(F3)로 의의를, 자리가 남으면 구조 보수(F4)를",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "굴뚝을 중심으로 받치는 기둥 없이 튀어나온 테라스들이 층층이 뻗어 있다",
+     "scope": {
+      "who": "이 집의 테라스",
+      "limit": "외관"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "미국 펜실베이니아의 베어 런이라는 개울에 걸쳐 지었다",
+     "scope": {
+      "who": "이 집",
+      "limit": "위치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "라이트의 20세기 건축 여덟 곳을 묶은 유네스코 세계유산 가운데 하나다(2019년 등재)",
+     "scope": {
+      "who": "이 집",
+      "limit": "세계유산 묶음 등재"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "지은 뒤 콘크리트 균열과 테라스 처짐 같은 구조 문제가 생겨 1990년대 말~2000년대 초에 크게 고쳤다",
+     "scope": {
+      "who": "이 집",
+      "limit": "보수 공사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fallingwater&action=raw",
+     "quote": "extending outward from a chimney without support at the opposite end."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fallingwater&action=raw",
+     "quote": "it is built partly over a waterfall on the [[Bear Run]] stream."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fallingwater&action=raw",
+     "quote": "it is one of eight buildings in \"[[The 20th-Century Architecture of Frank Lloyd Wright]]\", a [[World Heritage Site]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fallingwater&action=raw",
+     "quote": "The house was renovated in the late 1990s and early 2000s to remedy severe structural defects, including sagging terraces and poor drainage."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "낙수",
+     "폴링",
+     "Fallingwater",
+     "falling"
+    ],
+    "paraphrase": [
+     "떨어지는 물",
+     "물이 떨어지",
+     "폭포의 집",
+     "흘러내리는 물"
+    ],
+    "claims": [
+     "폭포가 집 안을 지난다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9453,
+   "hash": "7a3994689d2787eb",
+   "grade": 4,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "1851년 만국 박람회를 위해 런던 하이드 파크에 주철과 판유리를 조립해 지은 건물은 무엇일까요?",
+    "answer": "수정궁",
+    "also": [
+     "크리스털 팰리스",
+     "수정 궁전",
+     "크리스탈 궁전"
+    ],
+    "hint": "수십만 장의 판유리를 써서 전시물을 자연광으로 비출 수 있었습니다.",
+    "explain": "박람회가 끝나자 건물은 런던 남쪽 시든햄 근처로 옮겨졌습니다. 그곳에 다시 세운 건물은 1936년 화재로 사라졌습니다."
+   },
+   "answerScope": {
+    "kind": "19세기 박람회 건물의 이름",
+    "mustDistinguish": [
+     "에펠탑 — 1889년 파리 박람회 철탑",
+     "그랑 팔레 — 파리의 유리 지붕 전시관"
+    ],
+    "finalAnswers": [
+     "수정궁",
+     "크리스털 팰리스",
+     "수정 궁전",
+     "크리스탈 궁전",
+     "크리스탈 팰리스"
+    ]
+   },
+   "purpose": "이 답을 알면 철과 유리로 큰 공간을 조립해 짓는 근대 건축의 출발을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1851년 만국 박람회 · 런던 하이드 파크 · 주철과 판유리 조립 건물"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "시든햄 근처로 옮겨 다시 지음 · 1936년 화재로 사라짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "수십만 장의 판유리를 써서 전시물을 자연광으로 비출 수 있었습니다.",
+     "why": "판유리 건물을 자연광으로 풀어 되풀이",
+     "direction": "정원사 출신 설계자(F1)와 같은 이름의 런던 축구팀(F2)으로. 팀 이름은 적지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "설계자 조지프 팩스턴은 원래 공작 저택의 수석 정원사로 이름난 사람이었다",
+     "scope": {
+      "who": "설계자",
+      "limit": "1850년 무렵"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "런던 남부의 프리미어리그 축구팀은 이 건물 터에서 1905년 프로팀으로 출발했고 이름도 같다",
+     "scope": {
+      "who": "런던 남부의 한 축구 클럽",
+      "limit": "1905년 창단(옮겨 지은 건물 터)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "커다란 수련을 키우려고 지은 온실이 이 설계로 곧장 이어졌다",
+     "scope": {
+      "who": "팩스턴의 설계",
+      "limit": "챗스워스의 수련 온실"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Crystal_Palace&action=raw",
+     "quote": "Paxton was chiefly known for his celebrated career as the head gardener for the [[William Cavendish, 6th Duke of Devonshire|Duke of Devonshire]] at [[Chatsworth House]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Crystal_Palace_F.C.&action=raw",
+     "quote": "The club was established as a professional outfit in 1905 at the [[The Crystal Palace|Crystal Palace]] exhibition building"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Crystal_Palace&action=raw",
+     "quote": "The lily and its house led directly to Paxton's design for the Crystal Palace."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "수정",
+     "크리스털",
+     "크리스탈",
+     "crystal",
+     "palace"
+    ],
+    "paraphrase": [
+     "투명한 보석",
+     "맑은 광물",
+     "유리 궁"
+    ],
+    "claims": [
+     "잡지 펀치가 이름을 붙였다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 689,
+   "hash": "8654978d3ff86dcf",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "중앙아메리카 운하의 옛 갑문을 통과할 수 있는 최대 선박 규격으로, 배의 폭을 약 32m로 제한한 규격은 무엇일까요?",
+    "answer": "파나맥스",
+    "also": [
+     "파나막스급",
+     "파나막스",
+     "파나마 막스",
+     "파나맥스급"
+    ],
+    "hint": "갑문에 물을 채우거나 빼서 배를 올리고 내리므로 배의 설계도 그 크기에 맞춰야 합니다.",
+    "explain": "이 규격과 구별해, 운하 확장 뒤의 더 큰 선박 규격을 '네오파나막스'라고 부르기도 합니다."
+   },
+   "answerScope": {
+    "kind": "운하 통과 선박 규격의 이름",
+    "mustDistinguish": [
+     "수에즈맥스 — 수에즈 운하 기준",
+     "케이프사이즈 — 두 운하를 못 지나 곶을 도는 큰 배",
+     "네오파나막스 — 확장 갑문 기준"
+    ],
+    "finalAnswers": [
+     "파나맥스",
+     "파나막스급",
+     "파나막스",
+     "파나마 막스",
+     "파나맥스급"
+    ]
+   },
+   "purpose": "이 답을 알면 화물선 크기를 말할 때 왜 운하의 갑문이 기준이 되는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "중앙아메리카 운하 옛 갑문 최대 규격 · 폭 약 32m"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "확장 뒤의 더 큰 규격은 네오 규격"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "갑문에 물을 채우거나 빼서 배를 올리고 내리므로 배의 설계도 그 크기에 맞춰야 합니다.",
+     "why": "통과 규격을 풀어 되풀이",
+     "direction": "아슬아슬하게 빠져나간 미국 전함 장면(F1)으로. 나라 이름과 다른 운하의 규격 이름은 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2차 대전의 미국 아이오와급 전함은 이 갑문을 지난 가장 넓은 배들에 들어, 벽과의 여유가 15cm(6인치)도 안 됐다",
+     "scope": {
+      "who": "아이오와급(과 사우스다코타급) 전함",
+      "limit": "옛 갑문 통과"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이보다 큰 배는 케이프사이즈 등으로 부르기도 한다",
+     "scope": {
+      "who": "옛 갑문 크기를 넘는 배",
+      "limit": "부르는 말의 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Panamax&action=raw",
+     "quote": "battleships, which have a maximum beam of {{cvt|108|ft|2|in|order=flip}}, leaving less than {{cvt|6|in|cm|order=flip}} margin of error between the ships and the walls of the locks."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Panamax&action=raw",
+     "quote": "Ships that do not fall within the Panamax-sizes may be called"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "파나",
+     "Panamax",
+     "Panama",
+     "맥스",
+     "막스"
+    ],
+    "paraphrase": [
+     "운하를 가진 나라",
+     "나라 이름에 최대",
+     "수에즈맥스처럼"
+    ],
+    "claims": [
+     "전함이 이 규격의 기준이었다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9639,
+   "hash": "adb3c28fc57b658e",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "차도와 보도를 가르는 턱이나 차선 표시와 신호등을 줄여 보행자와 운전자 사이의 구분을 완화하는 도시 설계는 무엇일까요?",
+    "answer": "셰어드 스페이스",
+    "also": [
+     "공유 공간",
+     "쉐어드 스페이스"
+    ],
+    "hint": "네덜란드 프리슬란트에서 교통 기술자 한스 몬더만이 이 방식을 개척했습니다.",
+    "explain": "셰어드 스페이스에서는 누가 먼저 지나갈지 분명하지 않을 때 서로 눈을 맞추고 속도를 줄인다는 설명이 나옵니다. 네덜란드 드라흐턴의 한 교차로에서는 신호등을 없앤 뒤 사고가 크게 줄었다고 합니다."
+   },
+   "answerScope": {
+    "kind": "도로 설계 방식의 이름",
+    "mustDistinguish": [
+     "보행자 전용 거리 — 차를 아예 막는다",
+     "보차분리 — 반대로 나누는 설계",
+     "스쿨존 · 교통 정온화 — 속도를 낮추는 장치를 더하는 방식"
+    ],
+    "finalAnswers": [
+     "셰어드 스페이스",
+     "공유 공간",
+     "쉐어드 스페이스"
+    ]
+   },
+   "purpose": "이 답을 알면 신호와 경계를 일부러 덜어 속도를 낮추려는 거리 설계를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "턱 · 차선 표시 · 신호등을 줄여 보행자와 운전자의 구분을 완화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "네덜란드 프리슬란트에서 교통 기술자 한스 몬더만이 이 방식을 개척했습니다.",
+     "why": "개척자와 지방 이름은 이어지지 않는다",
+     "direction": "광장에서 표지 대신 분수 · 벤치가 놓인 모습(F1)이나 경계 없이 다시 깐 길(F2)로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "셰어드 스페이스에서는 누가 먼저 지나갈지 분명하지 않을 때 서로 눈을 맞추고 속도를 줄인다는 설명이 나옵니다. 네덜란드 드라흐턴의 한 교차로에서는 신호등을 없앤 뒤 사고가 크게 줄었다고 합니다.",
+     "why": "어디의 설명인지 없는 번역 투",
+     "direction": "노리는 효과는 주장임을 밝혀(F3) 쓰고, 반대 목소리(F4)나 드라흐턴 평가(F5) 하나를. 눈 맞춤 이야기는 이 재료에 없다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "스웨덴 노르셰핑의 한 광장은 건널목과 교통 표지를 없앤 자리에 분수와 벤치를 놓았다",
+     "scope": {
+      "who": "노르셰핑 스크발레르토리에트 광장",
+      "limit": "한 광장"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "런던 세븐 다이얼스는 찻길과 인도의 경계를 없애 다시 포장해 사람들이 길을 자연스럽게 건너다니게 했다",
+     "scope": {
+      "who": "런던 세븐 다이얼스",
+      "limit": "한 지점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "누가 먼저인지 분명치 않게 만들면 운전자가 속도를 줄인다는 것이 몬더만 등의 주장이다",
+     "scope": {
+      "who": "몬더만과 지지자들",
+      "limit": "설계 이론"
+     },
+     "certainty": "claim",
+     "causal": "불확실해서 운전자가 속도를 줄인다는 주장",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "시각 · 청각 장애인 단체들은 차와 사람의 분리가 사라지는 것을 반대해 왔다",
+     "scope": {
+      "who": "장애인 단체",
+      "limit": "여러 단체"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "드라흐턴 라베이플레인 평가에서는 기록된 사고가 줄었지만 자전거 · 자동차 이용자의 안전 체감은 조금 떨어졌다",
+     "scope": {
+      "who": "드라흐턴의 한 교차 광장(신호를 회전교차 · 건널목으로 바꿈)",
+      "limit": "그곳의 평가 보고"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "traffic signs were replaced with a spacious fountain, benches, and other street furniture"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "the road surface has been re-laid to remove the distinction between the roadway and the footway and [[Curb (road)|kerbs]] have been lowered to encourage people to wander across the street."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "by creating a greater sense of uncertainty and making it unclear who has priority, drivers will reduce their speed"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "Shared space is often opposed by organisations representing the interests of [[Blindness|blind]]"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shared_space&action=raw",
+     "quote": "The evaluation states that there has been a reduction in recorded accidents, but cyclist and motorist perceptions of traffic safety have slightly declined."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "셰어드",
+     "쉐어드",
+     "공유",
+     "shared"
+    ],
+    "paraphrase": [
+     "함께 쓰는",
+     "나눠 쓰는",
+     "같이 쓰는 길"
+    ],
+    "claims": [
+     "드라흐턴에서 사고가 크게 줄었다는 강한 말",
+     "눈을 맞춘다는 설명(이번에 확인 못 함)",
+     "어디서나 안전해진다는 말"
+    ]
+   },
+   "short": [
+    "힌트: 이름의 뜻(함께 씀)을 비키면 이름으로 가는 길이 좁다 — 장면 단서뿐"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10548,
+   "hash": "e461366d5589c4be",
+   "grade": 4,
+   "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+   "original": {
+    "question": "의사가 배를 눌렀다가 손을 뗄 때 통증이 나타나는 진찰 소견은 무엇일까요?",
+    "answer": "반발통",
+    "also": [
+     "반발 압통",
+     "반동 압통",
+     "반동통",
+     "리바운드 압통"
+    ],
+    "hint": "복막에 염증이 있을 가능성을 보여 주는 징후입니다.",
+    "explain": "반발통은 이 징후에 이름이 남은 독일 외과의사 야코프 모리츠 블룸베르크를 따라 블룸베르크 징후라고도 부릅니다."
+   },
+   "answerScope": {
+    "kind": "배 진찰 소견(징후)의 이름",
+    "mustDistinguish": [
+     "압통 — 누를 때 아픔",
+     "근성 방어 — 배 근육이 딱딱해짐",
+     "머피 징후 — 담낭염을 보는 다른 진찰"
+    ],
+    "finalAnswers": [
+     "반발통",
+     "반발 압통",
+     "반동 압통",
+     "반동통",
+     "리바운드 압통",
+     "블룸베르그 징후",
+     "반동성 압통"
+    ]
+   },
+   "purpose": "이 답을 알면 맹장염 같은 배 통증 진찰에서 의사가 왜 눌렀다가 확 떼는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "배를 눌렀다 뗄 때 통증이 나타나는 진찰 소견"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "복막에 염증이 있을 가능성을 보여 주는 징후입니다.",
+     "why": "복막염 소견은 여럿",
+     "direction": "맹장염을 의심할 때 아랫배를 살피는 장면(F1)으로. 농구 용어나 영어 낱말로 잇지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E1",
+     "text": "반발통은 이 징후에 이름이 남은 독일 외과의사 야코프 모리츠 블룸베르크를 따라 블룸베르크 징후라고도 부릅니다.",
+     "why": "이름 풀이만 있고 원리가 없다",
+     "direction": "뗄 때 왜 아픈지(F3)를 중심으로, 덧붙이면 음성이어도 배제 못 한다는 한계(F4)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "맹장염(충수염)처럼 배 속 막에 염증이 의심될 때 살피는 소견이다",
+     "scope": {
+      "who": "복막에 염증을 일으키는 병",
+      "limit": "충수염 등"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "배벽을 천천히 눌렀다가 갑자기 뗄 때 아프면 양성이다",
+     "scope": {
+      "who": "진찰 방법",
+      "limit": "일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "배 안쪽 벽을 덮는 복막이 늘어나거나 움직이며 자극받는다는 신호다",
+     "scope": {
+      "who": "벽 쪽 복막",
+      "limit": "복막염"
+     },
+     "certainty": "fact",
+     "causal": "복막이 늘어나거나 움직이며 자극받아 아프다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2022년 한 연구에서는 양성이면 급성 충수염 가능성이 높아졌지만 음성이라고 아니라고 할 수는 없었다",
+     "scope": {
+      "who": "급성 충수염",
+      "limit": "2022년 한 연구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blumberg's_sign&action=raw",
+     "quote": "diseases like [[appendicitis]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blumberg's_sign&action=raw",
+     "quote": "The [[abdominal wall]] is compressed slowly and then rapidly released."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blumberg's_sign&action=raw",
+     "quote": "The sign indicates aggravation of the [[Peritoneum#Layers|parietal peritoneum]] by stretching or moving."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blumberg's_sign&action=raw",
+     "quote": "a negative sign did not rule out the diagnosis."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "반발",
+     "반동",
+     "리바운드",
+     "블룸베르",
+     "rebound"
+    ],
+    "paraphrase": [
+     "튕겨",
+     "되튀",
+     "반대로 일어나는"
+    ],
+    "claims": [
+     "이 소견만으로 확진한다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12390,
+   "hash": "4e7ca68d1ac558c9",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "속도가 붙으면 아래 달린 구조물에 받는 힘으로 몸통을 물 위로 들어 올려 저항을 줄이는 선박은 무엇일까요?",
+    "answer": "수중익선",
+    "also": [
+     "하이드로포일",
+     "수중 날개배",
+     "하이드로 포일선",
+     "수중익정"
+    ],
+    "hint": "1919년에 시속 114km의 수상 세계 기록을 세워 약 20년간 유지한 사례가 있습니다.",
+    "explain": "수중익선은 제작과 정비가 복잡해 널리 보급되는 데 한계가 있었습니다."
+   },
+   "answerScope": {
+    "kind": "물 위로 선체를 띄우는 배의 종류 이름",
+    "mustDistinguish": [
+     "호버크라프트 — 공기 쿠션으로 뜬다",
+     "쌍동선 — 선체가 둘",
+     "위그선(WIG) — 수면 가까이 나는 배"
+    ],
+    "finalAnswers": [
+     "수중익선",
+     "하이드로포일",
+     "수중 날개배",
+     "하이드로 포일선",
+     "수중익정"
+    ]
+   },
+   "purpose": "이 답을 알면 어떤 여객선이 선체를 물 밖으로 띄워 빨리 달리는 원리를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "속도가 붙으면 아래 구조물이 받는 힘으로 몸통을 들어 저항을 줄임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "제작 · 정비가 복잡해 보급에 한계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1919년에 시속 114km의 수상 세계 기록을 세워 약 20년간 유지한 사례가 있습니다.",
+     "why": "\"약 20년 유지\"는 틀린 사실(실제로는 약 1년 만에 깨짐)이고 연도 · 기록은 이름으로 이어지지 않는다",
+     "direction": "부산–후쿠오카를 잇던 쾌속 여객선(F1)으로. 기록 이야기는 버린다. 배 이름(상표)은 적지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "부산과 일본 후쿠오카(하카타)를 약 3시간에 잇던 고속 여객선에 이런 배가 쓰였다",
+     "scope": {
+      "who": "JR 규슈 고속선이 운항한 부산–하카타 항로",
+      "limit": "과거형으로(이후 선종이 바뀌었을 수 있음)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "배 밑의 구조물은 비행기가 뜨는 것과 같은 양력을 물속에서 낸다",
+     "scope": {
+      "who": "이 배의 물속 구조물",
+      "limit": "원리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "전화를 발명한 알렉산더 그레이엄 벨의 HD-4가 1919년 시속 약 114km의 수상 속도 기록을 세웠고, 약 1년 뒤 깨졌다",
+     "scope": {
+      "who": "벨의 HD-4",
+      "limit": "1919~1920년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%8B%80_(%EA%B3%A0%EC%86%8D%EC%84%A0)&action=raw",
+     "quote": "후쿠오카시]]의 [[하카타항]]을 약 3시간에 연결해주고 있으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hydrofoil&action=raw",
+     "quote": "It is similar in appearance and purpose to [[aerofoil]]s used by airplanes."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=HD-4&action=raw",
+     "quote": "that stood for almost a year until being beaten by [[Gar Wood]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "수중익",
+     "하이드로",
+     "hydrofoil",
+     "비틀",
+     "제트포일"
+    ],
+    "paraphrase": [
+     "물속 날개",
+     "날개",
+     "물밑 날개"
+    ],
+    "claims": [
+     "20년 기록 유지",
+     "지금도 이 항로가 이 배로 다닌다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3400,
+   "hash": "acd5d839dc0e99e6",
+   "grade": 4,
+   "path": "문화·예술 > 건축 > 건축가",
+   "original": {
+    "question": "잠실의 서울올림픽주경기장을 설계하고, 올림픽 체조·사이클·수영 경기장도 설계한 건축가는 누구일까요?",
+    "answer": "김수근",
+    "also": [],
+    "hint": "1966년 한국 최초의 종합 예술지인 월간 《공간》을 펴냈습니다.",
+    "explain": "고문과 공포의 상징이 된 남영동 대공분실도 설계했습니다. 제자들은 그가 용도를 모르고 설계했을 것이라고 감쌌습니다."
+   },
+   "answerScope": {
+    "kind": "한국 현대 건축가",
+    "mustDistinguish": [
+     "김중업 — 프랑스 대사관을 설계한 같은 세대 건축가",
+     "류춘수 — 서울월드컵경기장 설계",
+     "승효상 — 김수근에게서 배운 다음 세대"
+    ],
+    "finalAnswers": [
+     "김수근"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 현대 건축을 연 세대와 서울의 여러 건물 이야기를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "잠실 올림픽주경기장과 체조 · 사이클 · 수영 경기장 설계"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "1966년 월간 《공간》 발행"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "고문과 공포의 상징이 된 남영동 대공분실도 설계했습니다. 제자들은 그가 용도를 모르고 설계했을 것이라고 감쌌습니다.",
+     "why": "한 건물 논란만 있고 건축가로서의 무게가 없다",
+     "direction": "1세대라는 평가(F1)를 앞에 두고 공간사옥의 문화 공간(F2)을 잇는다. 타임의 비유(F3)는 골라 쓴다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "significance",
+     "text": "김중업과 함께 한국 현대 건축 1세대로 한국 건축사에 큰 영향을 끼쳤다고 평가받는다",
+     "scope": {
+      "who": "김수근",
+      "limit": "평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1971년 자신의 설계사무소 공간사옥을 짓고 그 안의 소극장을 전위극 · 무용 · 전통 연희 무대로 열었다",
+     "scope": {
+      "who": "공간사옥의 소극장",
+      "limit": "1971년 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1977년 미국 잡지 타임은 문화 후원 때문에 그를 르네상스의 후원가 로렌초 데 메디치에 비유했다",
+     "scope": {
+      "who": "타임의 비유",
+      "limit": "1977년"
+     },
+     "certainty": "fact",
+     "causal": "다방면에 걸친 문화 후원이 비유의 까닭",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%EA%B7%BC_(%EA%B1%B4%EC%B6%95%EA%B0%80)&action=raw",
+     "quote": "[[김중업]]과 함께 대한민국 현대 건축 1세대로, 한국건축사에서 중대한 영향을 끼친 것으로 평가받는다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%EA%B7%BC_(%EA%B1%B4%EC%B6%95%EA%B0%80)&action=raw",
+     "quote": "1971년 자신의 설계사무소인 \"[[공간사옥]]\"을 건립하였고"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%EA%B7%BC_(%EA%B1%B4%EC%B6%95%EA%B0%80)&action=raw",
+     "quote": "르네상스 시대의 예술 후원가인 [[메디치가|로렌초 데 메디치]]에 비유되기도 하였다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "김수근"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "설계 용도를 알았다 · 몰랐다를 단정하는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12645,
+   "hash": "49146bf03533908f",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "차로를 늘렸는데 달리는 차도 늘어 새 도로가 다시 차는 데 작용하는 여러 효과를 묶어 부르는 말은 무엇일까요?",
+    "answer": "유발 수요",
+    "also": [
+     "유도 수요",
+     "유발 교통",
+     "유발 교통량",
+     "유발교통수요"
+    ],
+    "hint": "1930년에도 세인트루이스의 전차 회사 임원이 길을 넓혀도 정체가 커질 수 있다고 말했습니다.",
+    "explain": "유발 수요를 다룬 2004년 종합 분석에서는 차로 길이가 10% 늘었을 때 주행거리가 곧바로 4% 늘고 몇 년 안에 10%까지 늘었습니다."
+   },
+   "answerScope": {
+    "kind": "교통 · 경제 현상의 이름",
+    "mustDistinguish": [
+     "잠재 수요 — 길이 막혀 미뤄 두었던 이동(이 현상의 한 부분)",
+     "병목 현상 — 좁아지는 곳에서 막힘",
+     "브라에스 역설 — 길을 하나 더 내면 전체가 느려질 수 있다는 다른 이론"
+    ],
+    "finalAnswers": [
+     "유발 수요",
+     "유도 수요",
+     "유발 교통",
+     "유발 교통량",
+     "유발교통수요"
+    ]
+   },
+   "purpose": "이 답을 알면 도로를 넓혀도 정체가 잘 안 풀리는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "차로를 늘리자 차도 늘어 다시 막히게 하는 여러 효과를 묶는 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2004년 종합 분석: 차로 10% 늘면 주행거리 곧 4%, 몇 년 안에 10%"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "1930년에도 세인트루이스의 전차 회사 임원이 길을 넓혀도 정체가 커질 수 있다고 말했습니다.",
+     "why": "질문 상황을 다시 말함",
+     "direction": "허리띠와 비만의 비유(F1)로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "교통 공학자들 사이에는 차로를 늘려 정체를 고치려는 것은 허리띠를 풀어 비만을 고치려는 것과 같다는 말이 있다",
+     "scope": {
+      "who": "일부 교통 공학자의 격언",
+      "limit": "비유"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "길을 넓혀 이동의 비용이 줄면 더 많이 다니게 되고, 거꾸로 길을 줄이면 덜 다니게 된다",
+     "scope": {
+      "who": "도로 이용",
+      "limit": "경제학 설명"
+     },
+     "certainty": "fact",
+     "causal": "이동 비용이 줄어 더 다닌다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Induced_demand&action=raw",
+     "quote": "An aphorism among some traffic engineers is \"Trying to cure traffic congestion by adding more capacity is like trying to cure obesity by loosening your belt.\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Induced_demand&action=raw",
+     "quote": "Just as increasing road capacity reduces the cost of travel and thus increases demand, the reverse is also observed"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "유발",
+     "유도",
+     "수요"
+    ],
+    "paraphrase": [
+     "불러일으킨 필요",
+     "끌어낸 교통량",
+     "새로 생겨난 차량"
+    ],
+    "claims": [
+     "이 격언의 말한 이를 특정 인물로 적는 것"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9736,
+   "hash": "3bb74e970654a6a2",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "바퀴 달린 화물을 굴려서 싣고 내릴 수 있도록 만든 배를 무엇이라고 할까요?",
+    "answer": "로로선",
+    "also": [
+     "로로 선박",
+     "롤온 롤오프 선박",
+     "롤온 롤오프선",
+     "Ro-Ro선",
+     "Ro-Ro 선박"
+    ],
+    "hint": "초기 철도 연락선에서도 이 방식으로 화물을 날랐습니다.",
+    "explain": "토머스 부치가 구상한 초기 철도 연락선은 철도 화물을 나르는 배였습니다. 이 배에서처럼 바퀴가 달린 화물을 굴려 싣는 방식은 1940년대 후반에서 1950년대 초반에 상선에도 적용됐습니다."
+   },
+   "answerScope": {
+    "kind": "화물을 싣는 방식으로 나눈 배의 종류 이름",
+    "mustDistinguish": [
+     "컨테이너선 — 크레인으로 상자를 들어 싣는다",
+     "벌크선 — 낱알 · 광석을 쏟아 싣는다",
+     "자동차 운반선 — 이 방식 배의 한 갈래"
+    ],
+    "finalAnswers": [
+     "로로선",
+     "로로 선박",
+     "롤온 롤오프 선박",
+     "롤온 롤오프선",
+     "Ro-Ro선",
+     "Ro-Ro 선박"
+    ]
+   },
+   "purpose": "이 답을 알면 차를 몰고 타는 배와 크레인으로 싣는 배가 어떻게 다른지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "바퀴 달린 화물을 굴려 싣고 내리는 배"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "초기 철도 연락선에서도 이 방식으로 화물을 날랐습니다.",
+     "why": "연혁은 이름으로 이어지지 않는다",
+     "direction": "새 자동차 수출 운반선(F1)과 주차장 같은 속(F2)으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "토머스 부치가 구상한 초기 철도 연락선은 철도 화물을 나르는 배였습니다. 이 배에서처럼 바퀴가 달린 화물을 굴려 싣는 방식은 1940년대 후반에서 1950년대 초반에 상선에도 적용됐습니다.",
+     "why": "되풀이와 연혁뿐, 이름 뜻이 없다",
+     "direction": "영어 이름의 뜻(F3)과 크레인 배와의 대비(F4)로",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "수출하는 새 자동차를 실어 나르는 큰 자동차 전용 운반선이 이 배의 대표 갈래다",
+     "scope": {
+      "who": "자동차를 배로 나를 때",
+      "limit": "대형 운반선(PCC · PCTC)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "속은 여러 층짜리 주차장처럼 생겼고 비탈진 발판을 거쳐 차가 드나든다",
+     "scope": {
+      "who": "이 배의 화물칸",
+      "limit": "전형적 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "영어 이름은 굴려서 타고(roll-on) 굴려서 내린다(roll-off)는 뜻이다",
+     "scope": {
+      "who": "이름",
+      "limit": "영어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "이와 달리 크레인으로 들어 올려 싣고 내리는 배는 LoLo(lift-on/lift-off) 선이라 한다",
+     "scope": {
+      "who": "크레인 하역선",
+      "limit": "대비"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roll-on%2Froll-off&action=raw",
+     "quote": "New automobiles that are transported by ship are often moved on a large type of RORO called a pure car carrier (PCC) or pure car/truck carrier (PCTC)."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roll-on%2Froll-off&action=raw",
+     "quote": "typically have a [[multistorey carpark]]-like"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roll-on%2Froll-off&action=raw",
+     "quote": "'''Roll-on/roll-off''' ('''RORO''' or '''ro-ro''')"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roll-on%2Froll-off&action=raw",
+     "quote": "This is in contrast to [[lift-on/lift-off]] (LoLo) vessels, which rely on [[crane (machine)|crane]]s to load and unload cargo."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "로로",
+     "롤온",
+     "롤오프",
+     "Ro-Ro",
+     "roll"
+    ],
+    "paraphrase": [
+     "굴러 타고 굴러 내",
+     "타고 내리기 반복"
+    ],
+    "claims": [
+     "자동차만 싣는 배라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9620,
+   "hash": "a9dfbad87815f3d3",
+   "grade": 5,
+   "path": "문화·예술 > 건축 > 건축 양식",
+   "original": {
+    "question": "오래된 건물에서 떼어 낸 돌을 새 건물의 구조나 장식으로 다시 쓴 것을 무엇이라고 할까요?",
+    "answer": "스폴리아",
+    "also": [
+     "스폴리움"
+    ],
+    "hint": "대표 사례로 로마의 콘스탄티누스 개선문에 들어간 부조가 꼽힙니다.",
+    "explain": "스폴리아는 새 돌을 깎는 수고를 줄이는 데 도움이 됐습니다. 옛 대리석 기둥이 충분하면 굳이 새로 만들 필요가 없었죠. 다만 돌을 다시 쓸 때 새긴 표시에는 다른 뜻이 있었을 수도 있습니다. 역사학자 클라이브 포스는 일부 돌에 새긴 십자가를 이전 종교 의식에 쓰인 돌에서 영적인 존재를 쫓으려던 표시로 풀이했습니다."
+   },
+   "answerScope": {
+    "kind": "옛 건물 재료를 다시 쓴 것을 이르는 건축 · 고고학 용어",
+    "mustDistinguish": [
+     "리모델링 — 건물을 고쳐 쓰는 일",
+     "업사이클링 — 버려진 물건의 가치를 높여 재활용",
+     "복원 — 원래 모습으로 되돌림"
+    ],
+    "finalAnswers": [
+     "스폴리아",
+     "스폴리움"
+    ]
+   },
+   "purpose": "이 답을 알면 로마 유적에 시대가 다른 조각이 섞인 까닭을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오래된 건물의 돌을 새 건물의 구조나 장식으로 다시 씀"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "대표 사례 콘스탄티누스 개선문의 부조"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E6",
+     "text": "스폴리아는 새 돌을 깎는 수고를 줄이는 데 도움이 됐습니다. 옛 대리석 ",
+     "why": "길고 십자가 풀이가 정답 설명보다 앞선다",
+     "direction": "4문장 안으로: 말의 뜻(F1)과 개선문 조각이 어느 황제 때 것인지(F2), 자리가 남으면 해석(F3). 십자가 이야기는 뺀다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "라틴어로 '전리품(spoils)'이라는 뜻의 말이다",
+     "scope": {
+      "who": "이 용어",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "콘스탄티누스 개선문의 조각 상당수는 트라야누스 · 하드리아누스 · 마르쿠스 아우렐리우스 시대의 기념물에서 떼어 왔고 황제의 얼굴은 콘스탄티누스로 바꿨다",
+     "scope": {
+      "who": "콘스탄티누스 개선문",
+      "limit": "상당수의 부조 · 조각상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "옛 왕조의 건축 조각을 다시 쓰는 일은 승리의 과시나 지난 영광을 되살린다는 뜻으로 읽히기도 한다",
+     "scope": {
+      "who": "해석",
+      "limit": "그렇게 읽을 수 있다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spolia&action=raw",
+     "quote": "([[Latin]] for 'spoils'"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arch_of_Constantine&action=raw",
+     "quote": "much of the sculptural decoration consists of reliefs and statues removed from earlier triumphal monuments"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spolia&action=raw",
+     "quote": "Ideological readings might describe the re-use of art and architectural elements from former empires or dynasties as triumphant"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스폴리",
+     "spolia"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 재사용이 전리품 과시였다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8870,
+   "hash": "fd391ac36de989b2",
+   "grade": 4,
+   "path": "문화·예술 > 세계 영화 > 유럽·아시아 영화",
+   "original": {
+    "question": "13만 유로의 제작비로 찍은 저예산 영화로 ‘Falling Slowly’가 나오는 작품은 무엇일까요?",
+    "answer": "원스",
+    "also": [
+     "Once"
+    ],
+    "hint": "우리나라에서도 관객 22만 5천 명을 모았습니다.",
+    "explain": "13만 유로로 찍은 작품이었지만 평론가들이 완성도를 높이 평가했습니다. 관객의 반응도 한 나라에 그치지 않아 세계적으로 흥행했습니다."
+   },
+   "answerScope": {
+    "kind": "음악 영화의 제목",
+    "mustDistinguish": [
+     "비긴 어게인 — 존 카니의 다른 음악 영화",
+     "싱 스트리트 — 같은 감독의 학생 밴드 영화",
+     "라라랜드 — 할리우드 뮤지컬 영화"
+    ],
+    "finalAnswers": [
+     "원스",
+     "Once"
+    ]
+   },
+   "purpose": "이 답을 알면 Falling Slowly 가 어느 영화의 노래인지와 그 작품의 무대까지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "13만 유로 저예산 · Falling Slowly 가 나오는 영화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "우리나라에서도 관객 22만 5천 명을 모았습니다.",
+     "why": "국내 관객 수는 제목으로 이어지지 않는다",
+     "direction": "더블린 거리의 남자(F1)와 말을 거는 체코 출신 여성(F2)의 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "13만 유로로 찍은 작품이었지만 평론가들이 완성도를 높이 평가했습니다. 관객의 반응도 한 나라에 그치지 않아 세계적으로 흥행했습니다.",
+     "why": "제작비 되풀이와 흔한 평가",
+     "direction": "직접 만든 노래(F3)와 아카데미상(F4) 또는 뮤지컬(F5)로",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "더블린 거리에서 기타를 치며 노래하는 남자가 주인공이다",
+     "scope": {
+      "who": "남자 주인공",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "체코에서 온, 꽃과 잡지를 파는 젊은 여성이 남자의 노래에 끌려 말을 건다",
+     "scope": {
+      "who": "여자 주인공",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "두 주연 글렌 핸사드와 마르케타 이글로바가 영화 속 곡을 직접 만들고 불렀다",
+     "scope": {
+      "who": "두 주연",
+      "limit": "영화 속 곡"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "Falling Slowly 는 2008년 아카데미 주제가상을 받았다",
+     "scope": {
+      "who": "곡",
+      "limit": "제80회 아카데미상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "뮤지컬로도 만들어져 2012년 토니상에서 최우수 뮤지컬을 포함해 8개 부문을 받았다",
+     "scope": {
+      "who": "뮤지컬판",
+      "limit": "브로드웨이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Once_(film)&action=raw",
+     "quote": "performs with his guitar on [[Grafton Street]], Dublin"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Once_(film)&action=raw",
+     "quote": "a 19-year-old [[Czechs|Czech]] magazine and flower seller (Girl) talks to him about his songs."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%8A%A4_(%EC%98%81%ED%99%94)&action=raw",
+     "quote": "실제로 영화내의 모든 곡을 글렌과 마르케타가 만들고 불렀다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%8A%A4_(%EC%98%81%ED%99%94)&action=raw",
+     "quote": "이후 2008년 [[제80회 아카데미상]]에서"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Once_(musical)&action=raw",
+     "quote": "won eight including [[Tony Award for Best Musical|Best Musical]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "원스",
+     "Once"
+    ],
+    "paraphrase": [
+     "한 번",
+     "단 한 차례",
+     "딱 한번"
+    ],
+    "claims": [
+     "뮤지컬 성과를 영화의 수상으로 적는 것",
+     "그래미 수상(후보만 확인)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 875,
+   "hash": "707fdd11bb9e5107",
+   "grade": 4,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "오혜성과 엄지가 등장하며 영화와 드라마로도 만들어진 이현세의 만화는 무엇일까요?",
+    "answer": "공포의 외인구단",
+    "also": [],
+    "hint": "영화판에서는 최재성이 남자 주인공을, 안성기가 야구 감독을 연기했습니다.",
+    "explain": "이장호 감독은 만화 같은 장면을 살리려고 촬영 중 두 차례 일본을 오가며 특수효과를 협의했습니다."
+   },
+   "answerScope": {
+    "kind": "한국 만화의 제목",
+    "mustDistinguish": [
+     "지옥의 링 — 이현세의 권투 만화",
+     "까치의 양지 등 다른 까치 주인공 작품",
+     "아마게돈 — 이현세의 SF 만화"
+    ],
+    "finalAnswers": [
+     "공포의 외인구단"
+    ]
+   },
+   "purpose": "이 답을 알면 1980년대 한국에서 만화가 어른 독자까지 사로잡은 흐름을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오혜성과 엄지 · 영화 · 드라마로 만든 이현세 만화"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "영화판 최재성 · 안성기(야구 감독)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "이장호 감독은 만화 같은 장면을 살리려고 촬영 중 두 차례 일본을 오가며 특수효과를 협의했습니다.",
+     "why": "촬영 일화만 있고 어떤 작품인지 없다",
+     "direction": "줄거리(F1)와 만화가 끼친 영향(F3), 시대 배경(F2) 가운데 둘",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "사회의 비주류 · 실패자로 찍힌 선수들이 지옥훈련을 거쳐 일류들의 콧대를 꺾는 야구 이야기다",
+     "scope": {
+      "who": "작품 줄거리",
+      "limit": "원작과 영화를 함께 소개한 기사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "프로야구가 출범한 이듬해인 1983년 무렵 크게 히트한 야구 만화다",
+     "scope": {
+      "who": "작품",
+      "limit": "1982년 출범의 이듬해"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "어린이 공간처럼 여겨지던 만화 대본소에 어른들을 끌어들였고 본격 성인 극화의 시대를 열었다는 평가를 받는다",
+     "scope": {
+      "who": "작품의 영향",
+      "limit": "전자신문의 평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.khan.co.kr/article/202403241958025",
+     "quote": "하나같이 사회의 비주류, 실패자로 낙인찍힌 이들이 지옥훈련을 거쳐 일류들의 콧대를 납작하게 만드는 이야기에 남녀노소가 열광했다."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.khan.co.kr/article/202403241958025",
+     "quote": "1982년 프로야구가 출범한 이듬해 크게 히트한 야구만화가 있었다."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.etnews.com/200906110092",
+     "quote": "대본소에 어른들을 끌어들였고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "외인구단",
+     "공포의"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "관객 수 · 판매 부수 수치"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
