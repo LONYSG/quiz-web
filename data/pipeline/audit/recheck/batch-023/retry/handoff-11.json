@@ -1,0 +1,2428 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-11",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 13674,
+   "hash": "8df524bccdf91a9b",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "공기가 새는 틈을 줄이고 단열을 강화해 난방에 드는 에너지를 크게 줄이는 주택 유형은 무엇일까요?",
+    "answer": "패시브 하우스",
+    "also": [],
+    "hint": "친환경 주택을 소개할 때 ‘액티브’ 방식과 짝을 이뤄 나오는 말입니다.",
+    "explain": "패시브 하우스의 단열재와 삼중 유리창은 보온병과 비슷한 역할을 합니다. 환기할 때도 안팎의 공기가 열을 주고받게 해 온도 차를 줄이면 열이 덜 빠져나가죠."
+   },
+   "answerScope": {
+    "kind": "에너지를 아끼는 주택 유형 이름",
+    "mustDistinguish": [
+     "액티브 하우스 — 태양광 등으로 에너지를 만든다",
+     "제로 에너지 주택 — 쓰는 만큼 만든다는 수지 개념",
+     "저에너지 주택 — 범위가 넓은 일반 명칭"
+    ],
+    "finalAnswers": [
+     "패시브 하우스",
+     "패시브 주택"
+    ]
+   },
+   "purpose": "이 답을 알면 난방을 거의 하지 않고도 따뜻한 집의 설계 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "단열재·삼중 유리 = 보온병 · 환기 때 안팎 공기가 열을 주고받음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "북반구에서는 햇볕을 듬뿍 받도록 주로 남향으로 짓고",
+     "why": "무엇을 짓는지 없어, 북반구의 집은 다 남향으로 짓는다는 말로 읽힌다",
+     "direction": "지난 새 글: \"북반구에서는 햇볕을 듬뿍 받도록 주로 남향으로 짓고 남쪽 벽에 창을 많이 냅니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-말투",
+     "text": "한국어 위키백과에 따르면",
+     "why": "퀴즈 질문에 출처 이름을 넣어 말해 진행자의 물음으로 읽히지 않는다",
+     "direction": "지난 새 글: \"한국어 위키백과에 따르면 이 집은 난방비를 일반 주택의 10% 수준까지 줄일 수 있습니다. 1991년 독일 다름슈타트에 첫 주거용 건물이 들어선 이 주택 유형은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F4)",
+     "uses": [
+      "F1",
+      "F4"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "이 집은 난방비를",
+     "why": "첫 문장의 '이 집'이 가리키는 앞말이 없다. 뒤에서야 '주택 유형'이 나온다",
+     "direction": "지난 새 글: \"한국어 위키백과에 따르면 이 집은 난방비를 일반 주택의 10% 수준까지 줄일 수 있습니다. 1991년 독일 다름슈타트에 첫 주거용 건물이 들어선 이 주택 유형은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F4)",
+     "uses": [
+      "F1",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1991년 독일 다름슈타트에 이 유형의 첫 주거용 건물이 지어졌다",
+     "scope": {
+      "who": "주거용 첫 사례",
+      "limit": "1990~1991년 다름슈타트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "환기할 때 버려지는 공기의 열을 회수하는 장치가 대표 기술이다",
+     "scope": {
+      "who": "이 주택의 환기",
+      "limit": "대표 기술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "햇빛을 많이 받도록 주로 남향으로 짓고 남쪽에 창을 많이 낸다",
+     "scope": {
+      "who": "이 주택의 설계",
+      "limit": "주로 · 북반구 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "난방비를 일반 주택의 10% 수준으로 줄일 수 있다고 한다",
+     "scope": {
+      "who": "이 주택",
+      "limit": "가능한 수준"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "1991년 [[다름슈타트]]에 최초의 주거용 패시브 하우스가 지어진다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "환기기술 중 대표적인 것이 폐열 회수형 환기장치라는 것이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "태양빛을 많이 받기 위해 주로 남향으로 지어지는데, 집의 남쪽에는 크고 작은 창을 많이 내며"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "난방비용을 일반주택의 10% 수준으로 줄일 수 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "패시브",
+     "액티브"
+    ],
+    "paraphrase": [
+     "수동형",
+     "소극적",
+     "수동적"
+    ],
+    "claims": [
+     "난방 장치가 전혀 필요 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9249,
+   "hash": "8505bc62de716720",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "높은 온도가 필요한 것으로 알려진 원자핵의 결합이 실내 온도 부근에서도 일어날 수 있다는 가설을 무엇이라고 할까요?",
+    "answer": "상온 핵융합",
+    "also": [
+     "냉핵융합",
+     "저온 핵융합",
+     "냉융합"
+    ],
+    "hint": "1989년 유타대학교의 두 전기화학자가 설명하기 어려운 열이 났다고 발표하며 주목받았습니다.",
+    "explain": "발표가 나오자 값싸고 풍부한 에너지를 얻을 수 있다는 기대가 일었습니다. 후속 실험에서도 당시의 결과를 재현하지 못한 사례가 보고됐습니다."
+   },
+   "answerScope": {
+    "kind": "핵반응에 관한 가설 이름",
+    "mustDistinguish": [
+     "핵융합(일반·고온) — 태양·수소폭탄의 반응",
+     "뮤온 촉매 핵융합 — 원래 이 말을 쓰던 다른 뜻"
+    ],
+    "finalAnswers": [
+     "상온 핵융합",
+     "냉핵융합",
+     "저온 핵융합",
+     "냉융합",
+     "콜드 퓨전"
+    ]
+   },
+   "purpose": "이 답을 알면 1989년의 큰 소동처럼 재현되지 않은 과학 발표를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "높은 온도가 필요하다던 원자핵 결합이 실내 온도 부근에서도 가능하다는 가설"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "값싼 에너지 기대 · 재현 실패 사례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "1989년에는 … 전기분해하는 실험을 했습니다.",
+     "why": "누가 한 실험인지, 이 가설과 어떻게 이어지는지 없다. 주어 없이 붕 뜬다",
+     "direction": "지난 새 글: \"1989년에는 책상 위에 놓을 만큼 작은 장치에서 팔라듐 전극으로 중수를 전기분해하는 실험을 했습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1989년의 실험은 팔라듐 전극 표면에서 중수를 전기분해하는 작은 탁상 장치였다",
+     "scope": {
+      "who": "플라이슈만·폰스의 실험",
+      "limit": "1989년 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cold_fusion&action=raw",
+     "quote": "The small tabletop experiment involved [[electrolysis]] of heavy water on the surface of a [[palladium]] (Pd) electrode."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "상온",
+     "핵융합",
+     "냉융합",
+     "콜드 퓨전",
+     "저온"
+    ],
+    "paraphrase": [
+     "차가운 융합",
+     "실내 온도"
+    ],
+    "claims": [
+     "실제로 에너지를 얻었다",
+     "가설이 증명됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6271,
+   "hash": "040e98ccf9033b9a",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "음식을 금속 용기에 담아 오래 두고 먹을 수 있게 만든 저장 식품은 무엇일까요?",
+    "answer": "통조림",
+    "also": [
+     "캔"
+    ],
+    "hint": "앞서 상금을 받은 아페르의 방식은 병에 담는 것이었습니다.",
+    "explain": "전용 따개는 1855년 로버트 예이츠가 고안했습니다. 1850년대에 훨씬 얇은 깡통이 나온 뒤에야 전용 따개가 실용화됐습니다."
+   },
+   "answerScope": {
+    "kind": "금속 용기에 담아 보존하는 식품 이름",
+    "mustDistinguish": [
+     "병조림 — 유리병에 담는다",
+     "레토르트 식품 — 봉지에 담아 가열"
+    ],
+    "finalAnswers": [
+     "통조림"
+    ]
+   },
+   "purpose": "이 답을 알면 금속 용기 식품이 방부 처리 없이도 오래가는 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 음식을 금속 용기에 담아 오래 두고 먹을 수 있게 만든 저장 식품은 무엇일까요?"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "양철 깡통 … 깡통째로",
+     "why": "'깡통'은 인정 답 '캔'을 우리말로 그대로 옮긴 말이다",
+     "direction": "지난 새 글: \"양철 깡통의 입구를 빈틈없이 막은 뒤 깡통째로 가열합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-겹침",
+     "text": "입구를 빈틈없이 막은 뒤 깡통째로 가열합니다",
+     "why": "질문의 금속 용기를 되풀이하고, 해설의 밀봉·가열을 먼저 말해 버린다",
+     "direction": "지난 새 글: \"양철 깡통의 입구를 빈틈없이 막은 뒤 깡통째로 가열합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "통조림을 밀봉하면",
+     "why": "통조림은 이미 밀봉한 식품이라 말이 어긋난다. 식품을 용기에 담아 밀봉한다는 뜻이 되게 해야 한다",
+     "direction": "지난 새 글: \"통조림을 밀봉하면 바깥 공기와 미생물이 들어오지 못하고, 열을 가하면 안에 있던 미생물도 죽습니다. 살균이 불완전하면 드물게 보툴리누스균이 남아 중독을 일으킬 수 있습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "양철 같은 용기에 식품을 채워 밀봉하고 가열 살균해 상하지 않게 한 저장 식품이다",
+     "scope": {
+      "who": "이 식품",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2차 세계대전 때 미국 등 연합군 식량의 2/3가량이 이것으로 공급됐다고 한다",
+     "scope": {
+      "who": "연합군",
+      "limit": "\"라고 한다\"로 적힌 수치"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "밀봉이 바깥 공기와 미생물을 막고 가열 살균이 안의 미생물을 없애 오래 두고 먹을 수 있다",
+     "scope": {
+      "who": "이 식품",
+      "limit": "원리"
+     },
+     "certainty": "fact",
+     "causal": "밀봉과 가열살균으로 변패를 막아 장기 저장이 가능",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "살균이 완전하지 않으면 보툴리누스균이 남아 중독이 생기기도 한다",
+     "scope": {
+      "who": "일부 제품",
+      "limit": "드문 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "[[양철]]등으로 만든 용기에 식품을 채우고 밀봉한 후 가열살균을 하여 식품의 변패를 막도록 한 저장식품의 하나이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "연합군 식량의 2/3 정도가 통조림으로 공급되었다고 한다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "가열살균으로 내용물에 포함되어 있는 미생물을 살균함으로써 식품의 변패를 막아 장기 저장이 가능하도록 한 제품이다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "살균이 완벽하지 않아 혐기성 세균인 [[보툴리누스균]]이 남아 있어서"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "통조림",
+     "조림",
+     "캔"
+    ],
+    "paraphrase": [
+     "병이 아닌 조림"
+    ],
+    "claims": [
+     "방부제를 전혀 넣지 않는다",
+     "군 식량의 2/3이 사실로 확정됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4565,
+   "hash": "4494e47f8c50885d",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "오염된 물로 옮으며 쌀뜨물 같은 설사를 일으키는 병으로, 1854년 존 스노가 런던의 공용 펌프를 발병 원인으로 지목한 병은 무엇일까요?",
+    "answer": "콜레라",
+    "also": [
+     "호열자"
+    ],
+    "hint": "환자 분포를 점으로 찍은 지도가 역학의 출발점으로 여겨집니다.",
+    "explain": "문제의 우물은 오물 구덩이에서 약 0.9m 떨어져 있었습니다. 다른 곳에서 이 병에 걸린 아기의 기저귀를 빤 물이 그 구덩이로 흘러들었습니다."
+   },
+   "answerScope": {
+    "kind": "감염병 이름",
+    "mustDistinguish": [
+     "장티푸스 — 고열",
+     "이질 — 피 섞인 설사"
+    ],
+    "finalAnswers": [
+     "콜레라",
+     "호열자",
+     "호역",
+     "호열랄"
+    ]
+   },
+   "purpose": "이 답을 알면 깨끗한 물과 수분 보충이 왜 중요한지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오염된 물 · 쌀뜨물 같은 설사 · 1854년 존 스노와 런던 펌프"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "우물과 오물 구덩이 0.9m · 아기 기저귀 빤 물"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "몇 시간 만에 심한 탈수 증상이 나타날 수 있습니다. 보통은 …",
+     "why": "이 병에 걸려 설사가 심할 때라는 말도, 둘째 문장이 치료라는 말도 없어 누가 왜 마시는지 분명하지 않다",
+     "direction": "지난 새 글: \"몇 시간 만에 심한 탈수 증상이 나타날 수 있습니다. 보통은 약간 달고 짠 용액을 마셔 수분과 전해질을 보충합니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "설사가 심하면 몇 시간 안에 심한 탈수와 전해질 불균형에 이를 수 있다",
+     "scope": {
+      "who": "중증 환자",
+      "limit": "심한 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주된 치료는 약간 달고 짠 용액(경구 수분 보충염)으로 빠진 물과 전해질을 채우는 것이다",
+     "scope": {
+      "who": "환자 치료",
+      "limit": "주된 치료 · 중증은 정맥 수액"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cholera&action=raw",
+     "quote": "leads within hours to severe [[dehydration]] and [[electrolyte imbalance]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cholera&action=raw",
+     "quote": "replacement of fluids and electrolytes by using slightly sweet and salty solutions"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "콜레라",
+     "호열자",
+     "호역",
+     "호열랄"
+    ],
+    "paraphrase": [
+     "호랑이",
+     "범 역병"
+    ],
+    "claims": [
+     "설탕 소금물만으로 모두 낫는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7557,
+   "hash": "60273cd3558b84e9",
+   "grade": 1,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "🦈👶🎵👪 — 이모지가 나타내는 동요의 제목은 무엇일까요?",
+    "answer": "아기상어",
+    "also": [
+     "핑크퐁 아기상어",
+     "상어가족",
+     "핑크퐁"
+    ],
+    "hint": "2016년 전 세계 어린이가 따라 춘 율동 동요",
+    "explain": "이모지: 상어 · 아기 · 노래 · 가족"
+   },
+   "answerScope": {
+    "kind": "어린이 동요(노래 제목)",
+    "mustDistinguish": [
+     "핑크퐁 — 만든 곳의 캐릭터·브랜드 이름이지 노래가 아니다",
+     "다른 동물 동요 — 이모지의 상어·아기·가족으로 가른다"
+    ],
+    "finalAnswers": [
+     "아기상어",
+     "핑크퐁 아기상어",
+     "상어가족"
+    ]
+   },
+   "purpose": "이 답을 알면 아이들과 함께 부르는 율동 동요가 어떻게 세계로 퍼졌는지 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 🦈👶🎵👪 — 이모지가 나타내는 동요의 제목은 무엇일까요?"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이 해설은 \"이모지: 상어 · 아기 · 노래 · 가족\" — 이 정보를 새 글이 가져가지 않는다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "2017년 인도네시아에서 아시아 각지로 퍼졌고",
+     "why": "F3은 2017년 인도네시아에서 바이럴 영상이 됐다는 것까지다. 거기서 아시아 각지로 퍼졌다는 말은 재료에 없다.",
+     "direction": "지난 새 글: \"손동작을 곁들여 부르는 노래로, 핑크퐁이 2016년에 공개한 영상이 유명합니다. 2017년 인도네시아에서 아시아 각지로 퍼졌고, 2018년 8월부터는 서구에서도 유행했습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "손동작 율동이 따르는 어린이 동요이며, 핑크퐁(한국 회사)이 2016년 6월에 낸 버전으로 유명해졌다",
+     "scope": {
+      "who": "핑크퐁 버전",
+      "limit": "원곡은 20세기 후반까지 거슬러 감"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "율동은 손동작으로 이뤄진다",
+     "scope": {
+      "who": "이 노래의 춤",
+      "limit": "일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "2017년 인도네시아에서 바이럴 영상이 됐다",
+     "scope": {
+      "who": "핑크퐁 버전의 유행",
+      "limit": "2017년 인도네시아"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "서구에서의 바이럴은 2018년 8월에 시작됐다",
+     "scope": {
+      "who": "서구권",
+      "limit": "2018년 8월부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "2019년 1월 빌보드 핫100에 32위로 들어갔다",
+     "scope": {
+      "who": "이 버전",
+      "limit": "2019년 1월 7일 주"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+     "quote": "became popular when [[Pinkfong]], a South Korean entertainment company, released a version of the song on June 17, 2016"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+     "quote": "is a [[children's song]] and YouTube music video associated with a dance involving hand movements"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+     "quote": "It became a viral video in Indonesia in 2017,"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+     "quote": "The song began to go viral in the Western world in August 2018."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+     "quote": "\"Baby Shark\" broke into the ''Billboard'' Hot 100 at number 32 during the week of January 7, 2019."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "상어",
+     "샤크",
+     "shark",
+     "뚜루루"
+    ],
+    "paraphrase": [
+     "바다 속 포식자 새끼",
+     "어린 바다 포식자"
+    ],
+    "claims": [
+     "2016년에 전 세계가 따라 췄다",
+     "핑크퐁이 원곡을 작곡했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8243,
+   "hash": "afe4aadc26346348",
+   "grade": 2,
+   "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+   "original": {
+    "question": "🐰🥕🕳️🦆 — 이모지가 나타내는 서양 애니메이션은?",
+    "answer": "벅스 바니",
+    "also": [
+     "Bugs Bunny",
+     "루니 툰",
+     "루니 툰즈"
+    ],
+    "hint": "1940년 워너 브라더스 만화, 'What's up, Doc' 토끼",
+    "explain": "이모지: 토끼 · 당근 · 굴 · 앙숙 오리 대피"
+   },
+   "answerScope": {
+    "kind": "애니메이션 캐릭터",
+    "mustDistinguish": [
+     "대피 덕 — 이모지의 오리 쪽 상대 캐릭터이지 토끼가 아니다",
+     "루니 툰 — 작품 시리즈 이름이지 캐릭터가 아니다"
+    ],
+    "finalAnswers": [
+     "벅스 버니",
+     "Bugs Bunny",
+     "벅스 바니"
+    ]
+   },
+   "purpose": "이 답을 알면 워너 브라더스 애니메이션의 대표 캐릭터를 알아볼 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "이 힌트는 \"1940년 워너 브라더스 만화, 'What's up, Doc' 토끼\" — 이 정보를 새 글이 가져가지 않는다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이 해설은 \"이모지: 토끼 · 당근 · 굴 · 앙숙 오리 대피\" — 이 정보를 새 글이 가져가지 않는다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "맨 앞의 동물을 본뜬 회색 애니메이션 캐릭터",
+     "why": "이모지 배열 위치를 가리키는 어색한 말투이고, 나머지 이모지가 나타내는 것이 무엇인지 묻는 틀이 사라졌다. \"이모지가 나타내는 애니메이션 캐릭터\"처럼 네 이모지 전체로 물어야 한다.",
+     "direction": "지난 새 글: \"🐰🥕🕳️🦆 — 맨 앞의 동물을 본뜬 회색 애니메이션 캐릭터는 누구일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1940년대에 워너 계열 제작사가 만든 애니메이션 캐릭터다",
+     "scope": {
+      "who": "이 캐릭터",
+      "limit": "원문 기준: 1940년대 제작. 공식 첫 등장은 1940년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "회색 토끼를 의인화했고 무사태평하고 건방진 성격이다",
+     "scope": {
+      "who": "이 캐릭터",
+      "limit": "설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%85%EC%8A%A4_%EB%B2%84%EB%8B%88&action=raw",
+     "quote": "1940년대에 제작한 [[애니메이션]] [[캐릭터]]이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%85%EC%8A%A4_%EB%B2%84%EB%8B%88&action=raw",
+     "quote": "벅스는 회색 [[토끼]]를 [[의인화]]하였으며 무사태평하고 건방진 성격을 부여 받았다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "버니",
+     "바니",
+     "bunny",
+     "bugs"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "텔레비전 전용 캐릭터다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13194,
+   "hash": "59abec142ecfeb7f",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "《스타워즈》에서 제다이가 휘두르는 빛나는 무기는 무엇일까요?",
+    "answer": "라이트세이버",
+    "also": [
+     "광선검"
+    ],
+    "hint": "제다이는 주로 파란색과 초록색을 쓰고 시스는 빨간색을 씁니다.",
+    "explain": "라이트세이버의 웅웅거리는 소리는 낡은 영사기 모터에서 나왔습니다. 미국의 음향 디자이너 벤 버트는 여기에 더할 지직거리는 소리를 찾다가 우연히 텔레비전이 마이크에 일으키는 잡음을 듣고 두 소리를 섞었습니다."
+   },
+   "answerScope": {
+    "kind": "영화 속 무기 이름",
+    "mustDistinguish": [
+     "블래스터 — 총형 무기",
+     "다크세이버 — 같은 계열의 특정 검 한 자루"
+    ],
+    "finalAnswers": [
+     "라이트세이버",
+     "광선검",
+     "광검"
+    ]
+   },
+   "purpose": "이 답을 알면 스타워즈의 대표 소품이 작품에서 어떻게 쓰이는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이 질문은 \"《스타워즈》에서 제다이가 휘두르는 빛나는 무기는 무엇일까요?\" — 이 칸의 장면·조건(무엇을 묻는지)을 새 글이 가져가지 않는다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이 해설은 \"라이트세이버의 웅웅거리는 소리는 낡은 영사기 모터에서 나왔습니다. 미국의 음향 디자이너 벤 버트는 여기에 더할 지직거리는 소리를 찾다가 우연히 텔레비전이 마이크에 일으키는 잡음을 듣고 두 소리를 섞었습니다.\" — 이 정보를 새 글이 가져가지 않는다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "금속 손잡이에서 길이 1미터쯤 되는 날이 뻗어 나옵니다.",
+     "why": "F1은 전형적인 모습에 한한 말인데 \"보통\"이 빠져 모든 것이 그 길이인 것처럼 읽힌다.",
+     "direction": "지난 새 글: \"금속 손잡이에서 길이 1미터쯤 되는 날이 뻗어 나옵니다. 제다이는 날아오는 블래스터 탄을 이 날로 튕겨 쏜 상대에게 되돌려 보낼 수 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "전형적으로 금속 손잡이에서 약 1미터(3피트)의 빛나는 날이 뻗어 나온다",
+     "scope": {
+      "who": "작품 속 전형",
+      "limit": "전형적인 모습"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "날아오는 블래스터 탄을 튕겨내 쏜 적에게 되돌릴 수 있다",
+     "scope": {
+      "who": "제다이 반사 신경을 가진 사용자",
+      "limit": "작품 속 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "손잡이는 쓰는 사람이 직접 만들어 모양이 저마다 다르다",
+     "scope": {
+      "who": "작품 속 설정",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "쓰는 이가 만들기 때문에 모양이 저마다 다르다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "금속 손잡이에서 날이 뻗는 에너지 검이다",
+     "scope": {
+      "who": "이 무기",
+      "limit": "작품 속"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lightsaber&action=raw",
+     "quote": "A typical lightsaber is shown as a luminous laser sword about {{convert|3|ft}} in length emitted from a metal [[hilt]] around {{convert|10.5|in|cm}} in length."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lightsaber&action=raw",
+     "quote": "Lightsabers can deflect [[Blaster (Star Wars)|blaster bolts]], allowing a wielder with Jedi reflexes to turn an enemy's own gunfire against them."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lightsaber&action=raw",
+     "quote": "A lightsaber's hilt is built by its wielder and is, therefore, unique in design."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EC%9D%B4%ED%8A%B8%EC%84%B8%EC%9D%B4%EB%B2%84&action=raw",
+     "quote": "금속 [[칼자루]]에서 길이가 약 {{단위 변환|3|ft}}인 발광 레이저 검으로 나타난다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "광선",
+     "광검",
+     "세이버",
+     "saber",
+     "라이트"
+    ],
+    "paraphrase": [
+     "빛의 검",
+     "빛나는 칼"
+    ],
+    "claims": [
+     "현실에 존재하는 무기다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9021,
+   "hash": "08643d03ab45cc65",
+   "grade": 1,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "종이로 만들어 한 번 쓰고 버리도록 한 음료 용기는 무엇일까요?",
+    "answer": "종이컵",
+    "also": [],
+    "hint": "이것 두 개를 실 양끝에 하나씩 매고 팽팽하게 당기면 장난감 전화기가 됩니다. 한쪽에 대고 말하면 실을 타고 간 진동이 반대쪽 바닥을 울립니다.",
+    "explain": "20세기 초에는 학교 수도꼭지나 기차의 물통 곁에 여러 사람이 함께 쓰는 잔이 있었습니다. 보스턴의 발명가 로런스 루엘런은 공유한 잔으로 세균이 퍼질까 걱정했습니다. 그가 1907년에 만든 일회용 컵 제품은 처음에 ‘헬스 컵’으로 불렸습니다."
+   },
+   "answerScope": {
+    "kind": "일회용 음료 용기",
+    "mustDistinguish": [
+     "플라스틱 컵 — 섬유 판이 아니라 통째 플라스틱"
+    ],
+    "finalAnswers": [
+     "종이컵"
+    ]
+   },
+   "purpose": "이 일회용 용기가 왜 재활용이 까다로운지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 이것 두 개를 실 양끝에 하나씩 매고 팽팽하게 당기면 장난감 전화기가 됩니다. 한쪽에 대고 말하면 실을 타고 간 진동이 반대쪽 바닥을 울립니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "20세기 초 공용 잔과 루엘런의 세균 걱정, 1907년 헬스 컵"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "음료가 스며들지 않게 안쪽에 플라스틱 막을 입히는 경우가 많습니다.",
+     "why": "첫 문장에 무엇의 안쪽인지(주어·대상)가 없어, 뒤 문장의 \"일회용 잔\"에 이르기까지 가리키는 말이 없다",
+     "direction": "지난 새 글: \"음료가 스며들지 않게 안쪽에 플라스틱 막을 입히는 경우가 많습니다. 재활용하려면 이 막에서 섬유를 분리해야 하는 일회용 잔은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "안쪽에 플라스틱이나 왁스 막을 입혀 음료가 새거나 스며들지 않게 한다",
+     "scope": {
+      "who": "이 용기",
+      "limit": "흔히 — 모든 제품은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "재활용하려면 섬유를 플라스틱 막에서 떼어 내야 해 까다롭다",
+     "scope": {
+      "who": "막을 입힌 것",
+      "limit": "막 입힌 제품"
+     },
+     "certainty": "fact",
+     "causal": "문서: 막에서 섬유를 분리해야 해서 회수가 더 복잡하다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "깡통이나 이런 컵 두 개를 팽팽한 실 양끝에 매면 말을 전하는 장난감 전화가 된다",
+     "scope": {
+      "who": "이 컵 두 개",
+      "limit": "실이 팽팽해야 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "한쪽에 대고 말하면 바닥이 떨림막이 되어 소리가 실을 타고 다른 쪽 바닥을 울린다",
+     "scope": {
+      "who": "실 전화",
+      "limit": "실이 팽팽할 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paper_cup&action=raw",
+     "quote": "to prevent liquid from leaking out or soaking through the paper."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paper_cup&action=raw",
+     "quote": "paper fibers must be separated from plastic or polymer coatings during processing"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tin-can_telephone&action=raw",
+     "quote": "s or similarly shaped items attached to either end of a taut string or wire."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tin-can_telephone&action=raw",
+     "quote": "its bottom acts as a [[Diaphragm (mechanical device)|diaphragm]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "종이"
+    ],
+    "paraphrase": [
+     "펄프로 만든 컵",
+     "지컵"
+    ],
+    "claims": [
+     "모든 컵에 플라스틱 막이 있다는 말",
+     "속삭임도 반드시 들린다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2774,
+   "hash": "ab4b0eb8a7fc3110",
+   "grade": 2,
+   "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+   "original": {
+    "question": "물 부족과 수질 오염의 심각성을 알리려고 유엔이 정한 3월 22일의 국제 기념일은 무엇일까요?",
+    "answer": "세계 물의 날",
+    "also": [
+     "물의 날"
+    ],
+    "hint": "이날 국내에서는 하천을 청소하는 행사가 열리고, 여러 나라에서는 절약 캠페인이 펼쳐집니다.",
+    "explain": "이 날에는 해마다 주제를 정해 물 문제를 알립니다. 기후 변화처럼 물과 맞물린 문제도 함께 다뤄 왔습니다."
+   },
+   "answerScope": {
+    "kind": "유엔 국제 기념일",
+    "mustDistinguish": [
+     "세계 환경의 날(6월 5일)",
+     "세계 기상의 날(3월 23일)",
+     "세계 산림의 날(3월 21일)"
+    ],
+    "finalAnswers": [
+     "세계 물의 날",
+     "물의 날"
+    ]
+   },
+   "purpose": "3월 말의 절약 캠페인 뉴스를 볼 때 어떤 기념일인지 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 이날 국내에서는 하천을 청소하는 행사가 열리고, 여러 나라에서는 절약 캠페인이 펼쳐집니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "해마다 주제를 정해 알림 · 기후 변화 같은 맞물린 문제도 다룸"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-답샘",
+     "text": "식수 부족과 수질 오염",
+     "why": "‘식수(마실 물)’·‘수질(물의 질)’이 정답의 ‘물’을 뜻 그대로 말해, 답 글자를 빼라던 원래 흠이 남는다. 풀이만 읽어도 ‘물의 날’이 된다",
+     "direction": "지난 새 글: \"식수 부족과 수질 오염의 심각성을 알리기 위해 유엔이 3월 22일로 정한 국제 기념일은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "유엔이 정한 3월 22일 기념일로 안전하게 마실 자원의 부족과 수질 문제를 알린다",
+     "scope": {
+      "who": "전 세계",
+      "limit": "1993년부터 매년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "한국에서는 이날 지자체·단체들이 도심과 하천 정화 작업과 캠페인을 벌인다",
+     "scope": {
+      "who": "대한민국 지자체 · 관련 단체",
+      "limit": "환경부 기념식 1995년부터. 행사 내용은 해마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "유엔 프로그램에 따라 여러 나라가 아껴 쓰기 캠페인과 학생 홍보를 한다",
+     "scope": {
+      "who": "유엔 가입국",
+      "limit": "권고에 따른 활동. 나라마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EA%B3%84_%EB%AC%BC%EC%9D%98_%EB%82%A0&action=raw",
+     "quote": "전 세계적으로 먹는 물이 부족해지자, 물의 소중함을 되새기고 경각심을 일깨우기 위하여"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EA%B3%84_%EB%AC%BC%EC%9D%98_%EB%82%A0&action=raw",
+     "quote": "각 지자체, 관련단체, 업체들도 도심과 하천정화 작업을 비롯하여 다양한 캠페인과 행사를 진행하고 있다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EA%B3%84_%EB%AC%BC%EC%9D%98_%EB%82%A0&action=raw",
+     "quote": "물 절약 캠페인, 하천 정화운동, 학생을 대상으로 한 홍보 등을 하고 있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "수자원",
+     "water",
+     "H2O"
+    ],
+    "paraphrase": [
+     "H2O",
+     "수돗물",
+     "생수"
+    ],
+    "claims": []
+   },
+   "short": [
+    "힌트 재료가 행사 풍경 한 축 — 질문이 바뀐 뒤 \"강\"과 겹치지 않게 써야 함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6896,
+   "hash": "2c91f2091e5f72bd",
+   "grade": 2,
+   "path": "생활·상식 > 술·음료 > 전통주",
+   "original": {
+    "question": "일제강점기에는 자기가 마실 술이라도 양조 면허 없이 빚으면 조선총독부의 단속을 받았습니다. 당시 이런 술을 통틀어 부르던 말은 무엇일까요?",
+    "answer": "밀주",
+    "also": [
+     "밀조주"
+    ],
+    "hint": "당시 집에서 빚던 가양주도 이 단속의 대상이 됐습니다.",
+    "explain": "1916년 주세령은 양조업자에게 면허와 높은 세율을 적용했습니다. 무거운 세금 아래 가양주 제조 면허자는 1918년 37만여 곳에서 1932년 한 곳으로 줄었습니다."
+   },
+   "answerScope": {
+    "kind": "허가 없이 몰래 빚은 술을 부르는 말",
+    "mustDistinguish": [
+     "가양주 — 집에서 빚는 술(면허가 있으면 합법)",
+     "막걸리 — 술 종류 이름"
+    ],
+    "finalAnswers": [
+     "밀주",
+     "밀조주"
+    ]
+   },
+   "purpose": "옛 신문의 단속 기사를 볼 때 무엇을 단속했는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 일제강점기에는 자기가 마실 술이라도 양조 면허 없이 빚으면 조선총독부의 단속을 받았습니다. 당시 이런 술을 통틀어 부르던 말은 무엇일까요?"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1916년 주세령 면허·높은 세율 · 가양주 면허자 37만여 → 1곳"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-뜻풀이",
+     "text": "사람들이 몰래 술을 빚었고",
+     "why": "‘몰래 빚은 술’은 정답 ‘밀주(密酒)’의 글자 뜻을 그대로 옮긴 말이라 힌트가 답이 된다",
+     "direction": "지난 새 글: \"허가받은 양조장이 없는 마을에서는 사람들이 몰래 술을 빚었고, 세무 직원들이 마을을 돌며 감시했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-겹침",
+     "text": "허가받은 양조장이 없는 마을 … 세무 직원들이 마을을 돌며 감시",
+     "why": "질문의 ‘면허 없이 빚으면 단속’을 다시 말해 새 단서가 거의 없다",
+     "direction": "지난 새 글: \"허가받은 양조장이 없는 마을에서는 사람들이 몰래 술을 빚었고, 세무 직원들이 마을을 돌며 감시했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "주세령은 면허 없이 자가소비용으로 만든 술을 이렇게 불러 엄하게 단속했다",
+     "scope": {
+      "who": "일제강점기 조선총독부",
+      "limit": "1916년 주세령 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "허가 양조장이 없는 마을에서는 계속 몰래 빚었고 세무 직원이 마을을 돌며 감시했다",
+     "scope": {
+      "who": "일제강점기 마을",
+      "limit": "양조장은 인구 많은 곳에만 있었음"
+     },
+     "certainty": "fact",
+     "causal": "양조장이 인구 많은 지역에만 있었기 때문",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "영어에서는 들키지 않으려 밤에, 달빛 아래 증류했다는 데서 ‘달빛술(moonshine)’이라 부른다",
+     "scope": {
+      "who": "영어권(특히 미국 금주법 때)",
+      "limit": "이름의 유래"
+     },
+     "certainty": "fact",
+     "causal": "들키지 않으려 밤에 증류한 전통에서 이름이 나왔다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0079977",
+     "quote": "밀주단속은 1916년 주세령 선포에 따라 술 양조 면허 없이 자가소비용으로 만든 술을 밀주로 규정하고 엄격히 단속하던 법적 규제이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0079977",
+     "quote": "양조장이 없는 마을에서는 밀주를 계속 만들게 되고 세무 직원들이 마을에 밀주를 감시하러 다녔다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Moonshine&action=raw",
+     "quote": "The name was derived from a tradition of distilling the [[alcohol (drug)|alcohol]] at night, usually when the moon was out, to avoid detection."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "밀주",
+     "밀조",
+     "密"
+    ],
+    "paraphrase": [
+     "비밀 술"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3776,
+   "hash": "3d79a3f5d30914ca",
+   "grade": 3,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+   "original": {
+    "question": "역도에서 바벨을 먼저 어깨까지 끌어올린 뒤 머리 위로 들어 올리는 두 단계의 종목은 무엇일까요?",
+    "answer": "용상",
+    "also": [],
+    "hint": "장미란은 2008년 베이징 올림픽에서 이 종목 186kg을 포함해 합계 326kg으로 우승했습니다.",
+    "explain": "예전에는 '추상'도 있었지만, 바른 자세를 판정하기 어려워 1972년 이후 없어졌습니다."
+   },
+   "answerScope": {
+    "kind": "역도의 경기 종목",
+    "mustDistinguish": [
+     "인상 — 한 동작으로 머리 위까지",
+     "추상 — 폐지된 종목"
+    ],
+    "finalAnswers": [
+     "용상",
+     "클린 앤 저크"
+    ]
+   },
+   "purpose": "이 답을 알면 올림픽 역도 중계에서 두 종목의 차이를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "어깨까지 먼저, 그다음 머리 위로 — 두 단계"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "추상이 판정 문제로 1972년 이후 폐지"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "선수들은 흔히 두 발을 앞뒤로 벌리며 바벨을 받습니다.",
+     "why": "재료는 ‘머리 위로 올릴 때’ 다리를 벌린다고 한정하는데 그 때를 빼서, 이 종목에서 바벨을 받을 때 전반(어깨까지 끌어올릴 때 포함)에 발을 앞뒤로 벌리는 것으로 읽힌다",
+     "direction": "지난 새 글: \"올림픽 역도에서 인상 경기를 마치고 잠시 쉬면 이 종목이 이어집니다. 선수들은 흔히 두 발을 앞뒤로 벌리며 바벨을 받습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "역도 대회에서는 한 동작으로 드는 인상을 먼저 하고, 잠깐 쉰 뒤 이 종목을 한다",
+     "scope": {
+      "who": "국제 역도 경기",
+      "limit": "현행 올림픽 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "장미란은 2008년 베이징에서 인상 140kg, 이 종목 186kg을 들었다",
+     "scope": {
+      "who": "장미란의 그 대회 기록",
+      "limit": "한 선수 한 대회"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "머리 위로 올릴 때는 흔히 다리를 앞뒤로 벌리며 바를 받는다",
+     "scope": {
+      "who": "가장 흔한 방식을 쓰는 선수",
+      "limit": "전부는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Olympic_weightlifting&action=raw",
+     "quote": "During competition, the snatch event takes place first, followed by a short intermission, and then the clean and jerk event."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Weightlifting_at_the_2008_Summer_Olympics_%E2%80%93_Women's_%2B75_kg&action=raw",
+     "quote": "{{flagIOCathlete|[[Jang Mi-ran]]|KOR|2008 Summer}} || A || 116.75 || 130 || 136 || 140 || 140 || 175 || 183 || 186 || 186 || '''326'''"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Clean_and_jerk&action=raw",
+     "quote": "Clean and jerk is most commonly performed with a squat clean and a split jerk."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "용상",
+     "클린",
+     "저크",
+     "jerk",
+     "clean"
+    ],
+    "paraphrase": [
+     "끌어 올려 밀어 올리",
+     "들어 올려 솟구"
+    ],
+    "claims": [
+     "모든 선수가 이 종목에서 인상보다 많이 든다는 일반화는 확인 문장 없음"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9600,
+   "hash": "4472acda15980d43",
+   "grade": 1,
+   "path": "인문·사회 > 사회 제도 > 교육 제도",
+   "original": {
+    "question": "미국 학교에서 한 학년이 끝나고 다음 학년이 시작될 때까지 더운 계절에 길게 쉬는 기간은 무엇일까요?",
+    "answer": "여름방학",
+    "also": [
+     "하계 방학"
+    ],
+    "hint": "여러 나라에서 이때가 되면 아이들이 야외에서 자고 지내는 캠프가 열립니다.",
+    "explain": "미국의 여름방학은 흔히 아이들이 농장 일을 돕던 모습과 연결됩니다. 하지만 농촌에서는 오히려 여름에 일손이 덜 필요해 그때 학교에 다니는 아이들도 많았습니다. 역사학자 골드는 농사철이 방학을 정한 게 아니라고 봤습니다. 도시에서는 더위를 피해 떠나는 사람들이 있어 학교가 쉬기에도 알맞은 때였습니다."
+   },
+   "answerScope": {
+    "kind": "학교의 긴 방학",
+    "mustDistinguish": [
+     "겨울방학 — 추운 계절",
+     "봄방학 — 짧은 방학"
+    ],
+    "finalAnswers": [
+     "여름방학",
+     "하계 방학",
+     "하기 방학"
+    ]
+   },
+   "purpose": "이 답을 알면 여름에 학교가 길게 쉬게 된 배경을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "미국 학교 · 학년 사이 더운 계절의 긴 휴식"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 여러 나라에서 이때가 되면 아이들이 야외에서 자고 지내는 캠프가 열립니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-원래흠",
+     "text": "19세기 미국 농촌에서는 농장에 일손이 덜 필요한 여름에 학교에 다니는 아이가 많았습니다.",
+     "why": "농사 때문이 아니라는 말만 남고 도시의 더위 피난이 빠져, 왜 여름에 길게 쉬게 됐는지에 답이 없다. 끝 문장만 읽으면 여름에는 학교에 다녔다는 말로 끝난다",
+     "direction": "지난 새 글: \"역사학자 골드는 미국의 여름방학 시기를 농사철에 맞춰 정한 것은 아니라고 봤습니다. 19세기 미국 농촌에서는 농장에 일손이 덜 필요한 여름에 학교에 다니는 아이가 많았습니다.\" — 검수 지적을 고쳐 다시(재료: F4 F5 F3)",
+     "uses": [
+      "F4",
+      "F5",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "많은 나라에서 이 기간에 아이들이 지도를 받으며 야외에서 자고 지내는 캠프가 열린다",
+     "scope": {
+      "who": "캠프에 가는 아이들",
+      "limit": "일부 아이들. 당일형도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 긴 휴식 동안 학업이 뒤로 밀리는 현상이 연구로 알려져 있고, 저소득층 아이에게 더 크다",
+     "scope": {
+      "who": "학생들",
+      "limit": "평균 결과"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "옛 미국 농촌에서는 농장 일손이 덜 필요한 여름에 학교에 다니는 아이가 많았다",
+     "scope": {
+      "who": "농촌 아이들",
+      "limit": "19세기 미국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "도시에서는 부유층, 나중에는 중산층이 더위를 피해 떠나 그 달에 학교를 쉬는 것이 자연스러웠다",
+     "scope": {
+      "who": "도시 사람들",
+      "limit": "냉방이 없던 시절 미국 도시"
+     },
+     "certainty": "claim",
+     "causal": "문서: 더위를 피해 떠나므로 쉬기에 알맞았다",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "역사학자 골드는 농사 주기가 이 방학을 정한 것은 아니라고 말한다",
+     "scope": {
+      "who": "골드의 견해",
+      "limit": "한 역사학자"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Summer_camp&action=raw",
+     "quote": "is a supervised overnight program for [[child]]ren conducted during the [[summer vacation]] from school in many countries"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.pbs.org/newshour/education/debunking-myth-summer-vacation",
+     "quote": "Long summer breaks have been shown to cause children, especially lower-income children, to lose ground academically."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.pbs.org/newshour/education/debunking-myth-summer-vacation",
+     "quote": "Historically, many attended school in the summer when there was comparatively less need for them on the farm."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.pbs.org/newshour/education/debunking-myth-summer-vacation",
+     "quote": "Wealthy and eventually middle-class urbanites also usually made plans to flee the city's heat, making those months the logical time in cities to suspend school."
+    },
+    {
+     "id": "S5",
+     "url": "https://www.pbs.org/newshour/education/debunking-myth-summer-vacation",
+     "quote": "the cycles of farming had nothing to do with it, Gold said"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "여름방학",
+     "여름 방학",
+     "하계",
+     "하기",
+     "여름",
+     "방학"
+    ],
+    "paraphrase": [
+     "더울 때 쉬는"
+    ],
+    "claims": [
+     "농사 때문에 여름에 쉬게 됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10569,
+   "hash": "9b234053a6fa22ce",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+   "original": {
+    "question": "나쁜 일이 자신에게 닥칠 가능성을 실제보다 낮게 보는 심리적 경향은 무엇일까요?",
+    "answer": "낙관 편향",
+    "also": [
+     "낙관주의 편향",
+     "비현실적 낙관주의"
+    ],
+    "hint": "반대로 자신에게 나쁜 일이 생길 가능성을 부풀려 생각하는 심리 현상도 있습니다.",
+    "explain": "낙관 편향은 없애기가 매우 어렵지만 나쁜 일을 직접 겪으면 편향이 줄어든다는 연구 결과가 있습니다."
+   },
+   "answerScope": {
+    "kind": "심리 편향 이름",
+    "mustDistinguish": [
+     "통제 착각 — 운까지 내가 조종한다고 봄",
+     "비관 편향 — 반대 방향"
+    ],
+    "finalAnswers": [
+     "낙관 편향",
+     "낙관주의 편향",
+     "비현실적 낙관주의",
+     "낙관적 편향"
+    ]
+   },
+   "purpose": "이 답을 알면 왜 사람이 위험 대비를 미루는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "나쁜 일이 닥칠 가능성을 실제보다 낮게 봄"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "없애기 어렵고 직접 겪으면 줄어든다는 연구"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "‘내가 운전하면 사고가 나도 난 안 다칠 거야’ … 좋은 일이 내게 생길 가능성은 실제보다 높게 봅니다.",
+     "why": "카드 글에 ‘내·나’를 쓰지 않는다. 특히 따옴표 밖의 ‘내게’는 해설하는 사람 자신처럼 읽히고, ‘높게 봅니다’의 주어도 잡히지 않는다(본인·자기로)",
+     "direction": "지난 새 글: \"‘내가 운전하면 사고가 나도 난 안 다칠 거야’라고 생각하는 게 한 예입니다. 반대로 좋은 일이 내게 생길 가능성은 실제보다 높게 봅니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "자기가 운전할 때는 교통사고로 다치지 않을 것이라 여기기 쉽다",
+     "scope": {
+      "who": "운전자",
+      "limit": "공중보건·안전 맥락의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "좋은 일의 가능성은 높게 잡는다",
+     "scope": {
+      "who": "사람들 일반",
+      "limit": "경향. 나쁜 일을 낮게 보는 쪽이 대체로 더 강함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Optimism_bias&action=raw",
+     "quote": "people are more likely to think that they will not be harmed in a car accident if they are driving the vehicle"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Optimism_bias&action=raw",
+     "quote": "is the tendency of an individual to overestimate the [[optimism|likelihood of positive events]] and underestimate that of negative events"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "낙관",
+     "편향",
+     "낙천"
+    ],
+    "paraphrase": [
+     "긍정적으로 치우친",
+     "밝게만 보는"
+    ],
+    "claims": [
+     "흡연자는 폐암 위험을 낮게 본다(이번 문서에서 확인 못 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12704,
+   "hash": "dc910f1839eb4718",
+   "grade": 2,
+   "path": "자연과학 > 화학·원소 > 화합물·분자",
+   "original": {
+    "question": "감자 같은 가지속 식물이 곤충에게 먹히지 않도록 방어하는 데 쓰는 독성 성분은 무엇일까요?",
+    "answer": "솔라닌",
+    "also": [],
+    "hint": "감자에 싹이 트면 이 성분이 늘어날 수 있습니다. 감자를 삶아도 이 성분은 약 1.2%밖에 줄지 않았다는 결과가 있습니다.",
+    "explain": "솔라닌은 식물의 잎이나 덩이줄기가 빛을 받으면 더 많이 만들어집니다. 감자가 빛을 받아 띠는 초록색 자체는 이 물질이 아닌 엽록소의 색입니다."
+   },
+   "answerScope": {
+    "kind": "식물 독성 물질 이름",
+    "mustDistinguish": [
+     "차코닌 — 감자에 함께 든 비슷한 배당체 알칼로이드",
+     "아미그달린 — 매실 · 살구씨의 독"
+    ],
+    "finalAnswers": [
+     "솔라닌"
+    ]
+   },
+   "purpose": "이 답을 알면 싹 난 감자를 손질하는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 감자에 싹이 트면 이 성분이 늘어날 수 있습니다. 감자를 삶아도 이 성분은 약 1.2%밖에 줄지 않았다는 결과가 있습니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "빛을 받으면 늘어남 · 초록색은 엽록소"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림",
+     "text": "",
+     "why": "원문으로 돌아갈 수 없는 칸인데 새 글이 더 낫지 않았음",
+     "direction": "지난 새 글: \"감자에 든 독성 성분 가운데 1820년 까마중 열매에서 처음 분리된 물질은 무엇일까요?\" — 다시",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "question",
+     "text": "1820년 까마중 열매에서 처음 분리됐다",
+     "scope": {
+      "who": "이 물질",
+      "limit": "첫 분리 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "감자는 싹이 트면 이 물질을 더 많이 만들 수 있다",
+     "scope": {
+      "who": "감자",
+      "limit": "싹트기는 늘리는 요인의 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "감자를 삶아도 이 물질은 1.2%밖에 줄지 않았다",
+     "scope": {
+      "who": "삶은 감자",
+      "limit": "문서에 실린 한 결과 수치"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+     "quote": "Solanine was first isolated in 1820 from the [[Berry (botany)|berries]] of the European black nightshade"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+     "quote": "can stimulate increased solanine biosynthesis include mechanical damage, improper storage conditions, improper food processing, and [[sprouting]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+     "quote": "reduces the α-chaconine and α-solanine levels by only 3.5% and 1.2% respectively"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "솔라",
+     "Solan"
+    ],
+    "paraphrase": [
+     "가지속에서 딴 이름"
+    ],
+    "claims": [
+     "삶으면 없어진다",
+     "차코닌은 1820년에 까마중에서 분리됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7251,
+   "hash": "35d8ddf9d7b382e1",
+   "grade": 2,
+   "path": "자연과학 > 지구과학·기상 > 기후 변화",
+   "original": {
+    "question": "화석 연료를 태울 때 나오는 배출량에 세금을 매겨 온실가스를 줄이려는 제도를 무엇이라고 할까요?",
+    "answer": "탄소세",
+    "also": [
+     "온실가스세",
+     "탄소 배출세"
+    ],
+    "hint": "배출권을 사고파는 거래제와 함께 꼽히는 대표적인 제도입니다. 거둔 돈을 국민에게 배당금으로 돌려주는 방식도 있습니다.",
+    "explain": "덴마크는 2024년 합의에서 2030년부터 소·양·돼지가 내뿜는 온실가스에 세금을 매기기로 했습니다. 가축의 온실가스에 과세하기로 한 세계 첫 나라입니다."
+   },
+   "answerScope": {
+    "kind": "세금(제도)의 이름",
+    "mustDistinguish": [
+     "배출권 거래제 — 배출량 총량을 정해 사고판다",
+     "환경세 — 더 넓은 상위 갈래",
+     "탄소국경조정 — 수입품에 매기는 제도"
+    ],
+    "finalAnswers": [
+     "탄소세",
+     "온실가스세",
+     "탄소 배출세"
+    ]
+   },
+   "purpose": "기후 뉴스에서 세금 방식과 배출권 거래 방식의 차이를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "화석 연료 배출량에 세금을 매겨 온실가스를 줄이는 제도"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 배출권을 사고파는 거래제와 함께 꼽히는 대표적인 제도입니다. 거둔 돈을 국민에게 배당금으로 돌려주는 방식도 있습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림",
+     "text": "",
+     "why": "원문으로 돌아갈 수 없는 칸인데 새 글이 더 낫지 않았음",
+     "direction": "지난 새 글: \"덴마크는 2024년 세계 최초로 가축이 내뿜는 온실가스에 세금을 매기기로 합의했습니다. 2030년부터 소와 돼지에만 적용할 예정입니다.\" — 다시",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "배출권을 사고파는 거래제와 함께 이 일의 대표적인 두 방법으로 꼽힌다",
+     "scope": {
+      "who": "탄소에 값을 매기는 방법",
+      "limit": "문서의 비교"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "거둔 돈을 국민에게 배당금으로 돌려주는 설계도 있다",
+     "scope": {
+      "who": "일부 제안·제도",
+      "limit": "모든 나라가 그런 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "핀란드는 1990년 1월 화석 연료의 함량을 기준으로 한 이 제도를 들여왔다",
+     "scope": {
+      "who": "핀란드",
+      "limit": "1990년 1월. 세계 첫 사례라고 하는 자료가 있으나 여기서는 연도만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "덴마크는 2024년 합의에 따라 2030년부터 가축의 온실가스에 세금을 매기기로 했고, 세계 첫 나라다",
+     "scope": {
+      "who": "덴마크",
+      "limit": "2024년 합의, 2030년 시행 예정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "과세 대상은 돼지와 소뿐이다",
+     "scope": {
+      "who": "덴마크의 가축 과세",
+      "limit": "2024년 11월 이행 합의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "context",
+     "text": "덴마크의 시행 시작 해는 2030년이다",
+     "scope": {
+      "who": "덴마크의 가축 과세",
+      "limit": "발표 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%84%EC%86%8C%EC%84%B8&action=raw",
+     "quote": "탄소세에 대한 두 가지 일반적인 경제적 대안으로는 탄소 배출권과 보조금이 포함된 거래 가능한 배출권이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbon_tax&action=raw",
+     "quote": "Such a policy initiative becomes a [[carbon dividend|carbon fee and dividend]], rather than a plain tax."
+    },
+    {
+     "id": "S3",
+     "url": "https://sdgs.un.org/partnerships/carbon-tax-co2-tax",
+     "quote": "Finland introduced a carbon tax (or CO2 tax) based on the carbon content of fossil fuels in January 1990"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.cbsnews.com/news/denmark-flatulent-livestock-tax-climate-change/",
+     "quote": "the first country in the world to do so"
+    },
+    {
+     "id": "S5",
+     "url": "https://www.mfat.govt.nz/en/trade/mfat-market-reports/a-green-denmark-first-country-to-tax-agricultural-emissions-november-2024",
+     "quote": "The tax will apply only to pork and bovine animals."
+    },
+    {
+     "id": "S6",
+     "url": "http://v.daum.net/v/20240629073053882",
+     "quote": "덴마크 정부가 2030년부터 세계 최초로 가축에 대한 탄소세를 부과한다고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "탄소",
+     "온실가스세",
+     "배출세"
+    ],
+    "paraphrase": [
+     "이산화탄소에 매기는 세금",
+     "온실가스에 값을 물리는"
+    ],
+    "claims": [
+     "양도 과세 대상",
+     "핀란드가 유럽이 아닌 세계 최초라고 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10925,
+   "hash": "f67b4b04dd5d5407",
+   "grade": 3,
+   "path": "한국 > 한국 방송·예능 > 라디오 방송",
+   "original": {
+    "question": "거친 말이나 돌발 사고가 그대로 전파를 타지 않도록 실시간 화면과 소리를 일부러 몇 초 늦게 내보내는 방식은 무엇일까요?",
+    "answer": "방송 지연",
+    "also": [
+     "생방송 지연 장치",
+     "7초 지연",
+     "욕설 지연",
+     "방송 지연 장치"
+    ],
+    "hint": "체스 대회 중계에서는 부정행위를 막으려고 쓰기도 합니다.",
+    "explain": "보스턴 WMEX에서 토크쇼를 진행한 제리 윌리엄스가 1950년대 후반에 테이프로 생방송을 늦췄다는 이야기가 있습니다. 최초의 디지털 생방송 지연 장치는 이븐타이드가 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "방송 기술(방식)의 이름",
+    "mustDistinguish": [
+     "녹화 방송 — 미리 찍어 나중에 낸다",
+     "시간대 지연 편성 — 몇 시간 늦춘다",
+     "검열 삐 소리 — 지연한 틈에 덮는 수단"
+    ],
+    "finalAnswers": [
+     "방송 지연",
+     "7초 지연",
+     "욕설 지연",
+     "지연 방송",
+     "방송 딜레이",
+     "지연 송출",
+     "딜레이 방송"
+    ]
+   },
+   "purpose": "생방송에서 돌발 상황이 어떻게 걸러지는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "거친 말·돌발 사고가 안 나가게 실시간 화면·소리를 몇 초 늦춤"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1950년대 테이프로 늦춘 이야기 · 첫 디지털 장치는 이븐타이드"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "라디오 방송 장치의 커다란 ‘DUMP’ 버튼을 누르면",
+     "why": "어떤 장치인지 가리키는 말이 없어, 라디오 방송 장치라면 다 이 버튼이 있다는 말로 읽힌다. 재료는 이 방식에 쓰는 장치에 한한 이야기이고, 질문의 방식과의 이음도 빠졌다",
+     "direction": "지난 새 글: \"라디오 방송 장치의 커다란 ‘DUMP’ 버튼을 누르면 내보내고 싶지 않은 대목이 잘려 나갔습니다. 문제가 된 말 대신 ‘삐’ 소리를 넣을 수도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "장치에는 큰 \"DUMP\" 버튼이 있어 누르면 원치 않는 대목이 잘려 나갔다",
+     "scope": {
+      "who": "라디오 방송의 이 장치",
+      "limit": "영문 문서가 말하는 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "문제가 된 말 자리에는 삐 소리 같은 다른 소리를 넣을 수도 있다",
+     "scope": {
+      "who": "이 방식",
+      "limit": "지금 알려진 내용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Broadcast_delay&action=raw",
+     "quote": "had a large \"DUMP\"/\"DELAY DUMP\" button that would bring the delay to zero, thus removing unwanted segments"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A9%EC%86%A1_%EC%A7%80%EC%97%B0&action=raw",
+     "quote": "[[소음 검열|삐 소리 또는 다른 대체 음향]]을 삽입할 수 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지연",
+     "딜레이"
+    ],
+    "paraphrase": [
+     "몇 초 늦게 내보내는",
+     "늦춰 송출"
+    ],
+    "claims": [
+     "모든 생방송이 이 장치를 쓴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1726,
+   "hash": "05a86ae3f31c78a1",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "흰 눈썹을 지닌 마량이 다섯 형제 중 가장 뛰어났다는 데서, 여럿 가운데 으뜸을 가리키게 된 말은 무엇일까요?",
+    "answer": "백미",
+    "also": [],
+    "hint": "여러 작품을 놓고 ‘이 작품이 단연 압권이다’라고 할 때 ‘압권’ 대신 쓸 수 있는 말입니다.",
+    "explain": "고사의 주인공 마량은 222년 이릉 대전에서 패하며 36세에 전사했습니다."
+   },
+   "answerScope": {
+    "kind": "고사에서 나온 낱말",
+    "mustDistinguish": [
+     "압권 — 여러 작품 가운데 제일(과거 답안에서 나온 말)",
+     "군계일학 — 닭 무리의 학",
+     "출중 — 고사 없는 말"
+    ],
+    "finalAnswers": [
+     "백미"
+    ]
+   },
+   "purpose": "작품 평에서 가장 뛰어난 대목을 가리키는 말의 유래를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흰 눈썹 마량이 다섯 형제 중 가장 뛰어남 · 여럿 가운데 으뜸"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 여러 작품을 놓고 ‘이 작품이 단연 압권이다’라고 할 때 ‘압권’ 대신 쓸 수 있는 말입니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "‘마씨네 다섯 상 가운데 흰 눈썹이 가장 낫다’",
+     "why": "‘다섯 상’이 무엇인지 앞뒤에 말이 없어 처음 보는 사람은 뜻을 알 수 없다. 형제를 가리킨다는 것이 드러나야 한다(‘상’의 글자 풀이는 덧붙이지 않는다)",
+     "direction": "지난 새 글: \"《삼국지》에 따르면 마량의 고향에는 ‘마씨네 다섯 상 가운데 흰 눈썹이 가장 낫다’는 속담이 돌았습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "'압권'은 여러 책이나 작품 가운데 제일 잘된 것을 이르는 말로, 쓰임이 가깝다",
+     "scope": {
+      "who": "압권",
+      "limit": "책·작품에 쓰는 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "마량의 고향에는 '마씨네 다섯 상 가운데 흰 눈썹이 가장 낫다'는 말이 돌았다",
+     "scope": {
+      "who": "마량 형제",
+      "limit": "《삼국지》 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%95%95%EA%B6%8C",
+     "quote": "여러 책이나 작품 가운데 제일 잘된 책이나 작품"
+    },
+    {
+     "id": "S2",
+     "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B739",
+     "quote": "鄉里為之諺曰：「馬氏五常，白眉最良。」"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "백미"
+    ],
+    "paraphrase": [
+     "흰 쌀",
+     "흰 눈썹"
+    ],
+    "claims": [
+     "형제 다섯의 자를 모두 나열",
+     "'오상'의 상이 무엇인지 풀이(확인 문서 없음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4502,
+   "hash": "59e1479b5af8d6d2",
+   "grade": 4,
+   "path": "한국 > 한국어·한글 > 높임말·어법",
+   "original": {
+    "question": "‘자당’이 남의 어머니를 높이는 말이라면, 남의 아버지를 높여 이르는 세 글자 말은 무엇일까요?",
+    "answer": "춘부장",
+    "also": [
+     "노대인",
+     "존대인"
+    ],
+    "hint": "8천 년을 봄, 8천 년을 가을로 삼는다는 장수의 나무 대춘과 한자를 공유합니다.",
+    "explain": "표준국어대사전은 ‘노대인’, ‘부군’, ‘영존’, ‘존대인’ 등을 같은 뜻의 말로 싣습니다."
+   },
+   "answerScope": {
+    "kind": "남의 아버지를 높이는 말",
+    "mustDistinguish": [
+     "가친 · 엄친 — 자기 아버지를 남에게 이르는 말",
+     "선대인 — 돌아가신 남의 아버지",
+     "춘당 — 같은 뜻의 두 글자 말이라 질문의 세 글자와 다름"
+    ],
+    "finalAnswers": [
+     "춘부장",
+     "노대인",
+     "존대인"
+    ]
+   },
+   "purpose": "이 답을 알면 친구 아버지의 안부를 높임말로 묻는 말을 알아듣고 쓸 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "‘자당’(남의 어머니)과 짝을 이루는, 남의 아버지를 높이는 세 글자 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "표준국어대사전이 같은 뜻으로 싣는 ‘노대인’ · ‘부군’ · ‘영존’ · ‘존대인’"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "한 신문 칼럼에 따르면",
+     "why": "힌트에 출처를 대는 말이 앞서 붙어 기사 말투가 되고, 답을 떠올리는 데 아무것도 보태지 않는다. 유래설이라는 것은 문장 끝의 ‘~고 합니다’로 밝히면 된다",
+     "direction": "지난 새 글: \"한 신문 칼럼에 따르면 아버지의 장수를 비는 이 말은 《장자》에 나오는 전설의 나무에서 유래했습니다. 중국 문학에서는 편지로 친구 부모님의 안녕을 빌 때 아버지를 참죽나무에, 어머니를 원추리에 빗대기도 합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "남의 아버지가 장수하기를 바라는 뜻에서 부르는 존칭으로, 『장자』에 나오는 오래 사는 전설의 나무에서 유래했다고 한다",
+     "scope": {
+      "who": "이 존칭",
+      "limit": "신문 칼럼이 전하는 유래설"
+     },
+     "certainty": "claim",
+     "causal": "장수를 바라는 뜻에서(칼럼의 설명)",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "중국 문학에서는 편지로 친구의 부모에게 안녕을 빌 때 아버지를 참죽나무, 어머니를 원추리에 빗대 둘이 튼튼하고 즐겁기를 바란다고 쓰기도 한다",
+     "scope": {
+      "who": "중국 문학의 편지 표현",
+      "limit": "한국 편지 관습이라고 말할 수 없음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.imaeil.com/page/view/2023051107042690758",
+     "quote": "남의 아버지를 장수하라는 의미에서 부르는 존칭인 춘부장(椿府丈)이라는 말이 여기서 유래됐다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Toona_sinensis&action=raw",
+     "quote": "expressing best wishes to a friend's father and mother in a letter"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "춘",
+     "대춘",
+     "춘당",
+     "춘부",
+     "춘장",
+     "椿",
+     "대인"
+    ],
+    "paraphrase": [
+     "봄 춘",
+     "봄을 뜻하는",
+     "8천 년을 봄",
+     "집안의 어른"
+    ],
+    "claims": [
+     "한국에서 편지에 참죽나무와 원추리를 써 안부를 물었다는 말",
+     "참죽나무가 실제로 수천 년 산다는 말"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
