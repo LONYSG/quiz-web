@@ -1,0 +1,2430 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 4567,
+   "hash": "d0136c3264d973fa",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+   "original": {
+    "question": "건강검진 때 가슴·손목·발목에 전극을 붙이고 누워 받으며, 파형을 P·Q·R·S·T로 표시하는 검사는 무엇일까요?",
+    "answer": "심전도",
+    "also": [
+     "심전도 검사",
+     "ECG",
+     "EKG"
+    ],
+    "hint": "에인트호번이 실용적인 기계를 만들었고, 이 업적으로 1924년 노벨 생리의학상을 받았습니다.",
+    "explain": "발명자는 1901년부터 현 검류계의 시제품을 잇달아 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "몸의 상태를 재는 의료 검사 이름",
+    "mustDistinguish": [
+     "뇌파 검사 — 재는 곳이 머리",
+     "근전도 검사 — 근육을 잰다",
+     "심장 초음파 — 전극·파형 글자가 아니라 초음파 영상"
+    ],
+    "finalAnswers": [
+     "심전도",
+     "심전도 검사",
+     "ECG",
+     "EKG",
+     "심장 전기도"
+    ]
+   },
+   "purpose": "이 답을 알면 검진표나 병원 화면의 파형을 보고 무엇을 살피는 검사인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "건강검진 · 가슴·손목·발목 전극 · 누워 받기 · P·Q·R·S·T 파형"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "에인트호번과 노벨상 이력",
+     "why": "답을 모르는 사람에게 이어지지 않는다",
+     "direction": "중환자나 전신마취를 받는 환자를 이 검사로 쉬지 않고 지켜보는 장면(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "검류계 시제품",
+     "why": "검사가 무엇을 알려 주는지 없다",
+     "direction": "리듬 이상과 심근 손상 부위를 알려 준다는 쓰임(F2·F3). 필요하면 한계 한 줄(F4)",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "중환자나 전신마취를 받는 환자에게는 이 검사를 계속 이어서 지켜보는 방식을 쓴다",
+     "scope": {
+      "who": "중환자 · 전신마취 환자 등",
+      "limit": "연속 감시로 쓸 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 검사는 비정상적인 박동 리듬을 재고 진단하는 데 가장 좋은 방법으로 꼽힌다",
+     "scope": {
+      "who": "이 검사",
+      "limit": "리듬 이상 진단"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "심근경색이 있을 때 심근의 어느 부분이 손상됐는지 알아낼 수 있다",
+     "scope": {
+      "who": "심근경색 환자",
+      "limit": "손상 부위 확인"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "이 검사로 심장이 수축하는 힘까지 알 수는 없다",
+     "scope": {
+      "who": "이 검사",
+      "limit": "한계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Electrocardiography&action=raw",
+     "quote": "Continuous monitoring is used for critically ill patients, patients undergoing general anesthesia"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%AC%EC%A0%84%EB%8F%84&action=raw",
+     "quote": "심장의 비정상적인 리듬을 측정하고 진단하는 가장 좋은 방법이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%AC%EC%A0%84%EB%8F%84&action=raw",
+     "quote": "심근의 특정 부분이 손상되어있음을 알아낼 수 있다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%AC%EC%A0%84%EB%8F%84&action=raw",
+     "quote": "심장의 수축능력을 알아낼 수는 없다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "심전도",
+     "심전",
+     "ECG",
+     "EKG",
+     "심장 전기도"
+    ],
+    "paraphrase": [
+     "심장의 전기",
+     "심장 전기"
+    ],
+    "claims": [
+     "심장의 힘(수축력)을 잰다",
+     "에인트호번이 심전도를 처음 발견했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 574,
+   "hash": "9431d9cc073f6225",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 환경 협약·오염",
+   "original": {
+    "question": "물새 서식지를 비롯한 중요한 습지를 보호하는 국제 협약으로, 1971년 이란의 도시에서 체결된 협약은 무엇일까요?",
+    "answer": "람사르 협약",
+    "also": [
+     "람사르 조약",
+     "람사 협약",
+     "람사 조약"
+    ],
+    "hint": "한국은 1997년 가입했고, 대암산 용늪을 첫 습지로 등록했습니다.",
+    "explain": "협약 가입 때에는 습지를 한 곳 이상 목록에 올려야 합니다. 한국에서는 2008년 창원에서 제10차 당사국 총회가 열렸습니다."
+   },
+   "answerScope": {
+    "kind": "습지 보전 국제 협약 이름",
+    "mustDistinguish": [
+     "생물다양성 협약 — 습지에 한정하지 않음",
+     "CITES(워싱턴 협약) — 멸종위기종 거래"
+    ],
+    "finalAnswers": [
+     "람사르 협약",
+     "람사르 조약",
+     "람사 협약",
+     "람사 조약",
+     "습지 협약",
+     "물새 서식지로서 국제적으로 중요한 습지에 관한 협약"
+    ]
+   },
+   "purpose": "이 답을 알면 우포늪 같은 습지가 국제적으로 보호 대상이 된 까닭을 찾아볼 때 어느 협약인지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "물새 서식지 · 중요 습지 보호 · 1971년 이란의 도시에서 체결"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "가입 때 습지 1곳 이상 등재 · 2008년 창원 제10차 총회"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1997년 가입 · 용늪",
+     "why": "이름을 이미 아는 사람만 잇는다",
+     "direction": "용늪보다 널리 알려진 창녕 우포늪이 이 협약 목록에 올라 있다는 장면(F1). 원문보다 낫지 않으면 원문 유지",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "경남 창녕의 우포늪은 한국에서 두 번째로 이 협약 목록에 등록된 습지다",
+     "scope": {
+      "who": "우포늪",
+      "limit": "한국의 등록 차례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9E%8C%EC%82%AC%EB%A5%B4_%ED%98%91%EC%95%BD&action=raw",
+     "quote": "두 번째 등록 습지로 [[경남]] [[창녕군]] [[우포늪]]이 등재되어있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "람사르",
+     "람사",
+     "습지 협약",
+     "습지협약"
+    ],
+    "paraphrase": [
+     "물새 협약"
+    ],
+    "claims": [
+     "우포늪이 한국 첫 등록 습지다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12656,
+   "hash": "8619db627d9ef4a6",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "빛을 받으면 주변의 화학 반응을 더 빠르게 일으키는 물질은 무엇일까요?",
+    "answer": "광촉매",
+    "also": [],
+    "hint": "물 처리나 유기 오염물 분해에 쓰입니다.",
+    "explain": "광촉매로 쓰이는 이산화 타이타늄은 스스로 깨끗해지는 유리에 들어갑니다."
+   },
+   "answerScope": {
+    "kind": "빛으로 반응을 빠르게 하는 물질의 이름",
+    "mustDistinguish": [
+     "광증감제 등 다른 빛 반응 물질 — 질문의 \"물질\"과 힌트로 가름",
+     "효소 — 빛이 필요 없다"
+    ],
+    "finalAnswers": [
+     "광촉매",
+     "광촉매제"
+    ]
+   },
+   "purpose": "이 답을 알면 빛을 쬐면 오염 물질을 분해하는 타일·유리·도로 포장의 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "빛을 받으면 주변 화학 반응을 더 빠르게 일으키는 물질"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이산화 타이타늄 · 스스로 깨끗해지는 유리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "물 처리·오염물 분해",
+     "why": "오존·활성탄에도 맞는다",
+     "direction": "햇빛을 받는 도로 콘크리트에 섞어 대기 오염 성분을 줄이는 쓰임(F2)과, 일을 하고도 닳지 않고 원래대로 돌아오는 성질(F1). 질문의 \"빛\"을 되풀이하지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 물질은 반응 상대와 거듭 작용한 뒤 한 차례가 끝날 때마다 스스로 원래대로 돌아온다",
+     "scope": {
+      "who": "빛을 받아 들뜬 상태의 이 물질",
+      "limit": "정의에 든 성질"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "콘크리트에 섞어 햇빛 아래 대기 오염 물질(질소산화물)을 분해하게 한 시험이 코펜하겐·발렌시아 등에서 있었고 1년 동안 NOx가 5~20% 줄었다",
+     "scope": {
+      "who": "변형 이산화 타이타늄을 섞은 콘크리트",
+      "limit": "유럽 Light2CAT 사업의 결과"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Photocatalysis&action=raw",
+     "quote": "regenerates itself after each cycle of such interactions"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EC%B4%89%EB%A7%A4&action=raw",
+     "quote": "이 \"자가 세척\" 콘크리트는 1년 동안 NOx를 5-20% 감소시켰다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "광촉매",
+     "촉매"
+    ],
+    "paraphrase": [
+     "빛 반응을 돕는"
+    ],
+    "claims": [
+     "어디에 발라도 NOx가 5~20% 준다",
+     "영원히 닳지 않는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9434,
+   "hash": "8c20f43308d5be41",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "판테온의 돔과 오래된 수로를 짓는 데 쓰여 지금껏 내구성을 보여 주는 고대의 건축 재료는 무엇일까요?",
+    "answer": "로마 콘크리트",
+    "also": [
+     "로마 시멘트",
+     "로만 콘크리트",
+     "로마식 콘크리트"
+    ],
+    "hint": "포촐라나를 넣어 바닷물에도 현대의 일반 배합보다 더 잘 견딥니다.",
+    "explain": "재료에 섞인 석회 덩어리는 한때 배합이 고르지 못한 흔적으로 여겼습니다. 2023년 연구에서는 물이 갈라진 틈으로 들어와 석회와 만나면 새 탄산칼슘 결정이 생겨 틈을 다시 막을 수 있다고 설명했습니다."
+   },
+   "answerScope": {
+    "kind": "고대 건축 재료 이름",
+    "mustDistinguish": [
+     "현대 포틀랜드 시멘트 콘크리트",
+     "석회 모르타르 — 골재·화산재 없는 접착재"
+    ],
+    "finalAnswers": [
+     "로마 콘크리트",
+     "로마 시멘트",
+     "로만 콘크리트",
+     "로마식 콘크리트"
+    ]
+   },
+   "purpose": "이 답을 알면 고대 건축물이 오래 남은 까닭을 이야기할 때 어떤 재료인지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "판테온의 돔 · 오래된 수로 · 지금껏 내구성을 보이는 고대 재료"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "석회 덩어리 · 2023년 연구 · 틈을 다시 막는 탄산칼슘"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "포촐라나 · 바닷물에 견딤",
+     "why": "아는 사람만 잇는다",
+     "direction": "원형 경기장 콜로세움의 밑바탕에 들어갔다는 눈에 보이는 단서(F1). 둘째 단서로 바닷속 항구 공사(F2). 원문보다 낫지 않으면 원문 유지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "콜로세움의 기초와 통로 천장에도 이 재료가 쓰였다",
+     "scope": {
+      "who": "콜로세움",
+      "limit": "기초 · 통로 아치 · 2차 벽돌벽"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "유대 지방 카이사레아의 항구는 이 재료를 바닷속에 대규모로 쓴 사례다",
+     "scope": {
+      "who": "카이사레아 항구",
+      "limit": "기원전 22~15년 공사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Colosseum&action=raw",
+     "quote": "[[Roman concrete]] (foundations, corridors vaults and secondary brick walls)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roman_concrete&action=raw",
+     "quote": "an example of underwater Roman concrete technology on a large scale"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "로마",
+     "로만",
+     "콘크리트",
+     "시멘트"
+    ],
+    "paraphrase": [
+     "고대 제국의 회반죽"
+    ],
+    "claims": [
+     "바닷물 속에서 반드시 더 강해진다",
+     "콜로세움 전체가 이 재료다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 195,
+   "hash": "bb47409207d7751f",
+   "grade": 1,
+   "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+   "original": {
+    "question": "부족하면 괴혈병이 생기는 비타민은 무엇일까요?",
+    "answer": "비타민 C",
+    "also": [
+     "비타민씨",
+     "아스코르브산",
+     "아스코르빈산"
+    ],
+    "hint": "물에 녹는 성질을 지닌 영양소입니다.",
+    "explain": "비타민 C의 화학명은 아스코르브산입니다."
+   },
+   "answerScope": {
+    "kind": "비타민 이름",
+    "mustDistinguish": [
+     "비타민 B군 — 결핍병이 각기병 등",
+     "비타민 D — 결핍병이 구루병"
+    ],
+    "finalAnswers": [
+     "비타민 C",
+     "비타민씨",
+     "아스코르브산",
+     "아스코르빈산",
+     "아스코브산"
+    ]
+   },
+   "purpose": "이 답을 알면 과일·채소를 챙겨 먹는 까닭과 괴혈병의 관계를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "부족하면 괴혈병"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "화학명 아스코르브산"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "물에 녹는 성질",
+     "why": "B군에도 맞는다",
+     "direction": "귤·레몬·딸기처럼 새콤한 과일로 챙긴다는 장면(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "감귤류를 비롯한 과일과 베리류, 채소에 들어 있다",
+     "scope": {
+      "who": "이 비타민",
+      "limit": "식품 속 분포"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "딸기·오렌지·레몬이 이 성분을 담은 식품으로 꼽힌다",
+     "scope": {
+      "who": "딸기 · 오렌지 · 레몬",
+      "limit": "식품 함량표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "조리할 때 열에 대부분 파괴되는 일이 있다",
+     "scope": {
+      "who": "동물성 식품에 든 이 비타민",
+      "limit": "조리 중"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%83%80%EB%AF%BC_C&action=raw",
+     "quote": "[[감귤류]] 및 기타 과일, 베리류, 채소에서 발견되는 수용성 [[비타민]]이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%83%80%EB%AF%BC_C&action=raw",
+     "quote": "|[[오렌지]], [[레몬]] || 53"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%83%80%EB%AF%BC_C&action=raw",
+     "quote": "존재하는 비타민 C는 조리 중 열에 의해 대부분 파괴된다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비타민",
+     "아스코"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 음식에서 조리하면 대부분 파괴된다",
+     "감기를 낫게 한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11386,
+   "hash": "8f7b59f04ce91a65",
+   "grade": 2,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "전력이 흐르는 망에 양방향 통신과 분산된 지능형 장치를 더해 발전과 소비를 관리하는 체계를 무엇이라고 할까요?",
+    "answer": "스마트 그리드",
+    "also": [
+     "지능형 전력망"
+    ],
+    "hint": "전력 수요가 몰리면 급하지 않은 가정용 기기를 제어하고 수요가 줄면 작동을 되돌릴 수도 있습니다.",
+    "explain": "스마트 그리드는 전력망을 더 유연하게 운영해 날씨에 따라 발전량이 바뀌는 태양광과 풍력의 비중을 높일 수 있게 합니다."
+   },
+   "answerScope": {
+    "kind": "전기를 관리하는 체계 이름",
+    "mustDistinguish": [
+     "마이크로그리드 — 한 지역에서 자립하는 작은 전력 체계",
+     "HVDC — 송전 방식"
+    ],
+    "finalAnswers": [
+     "스마트 그리드",
+     "지능형 전력망",
+     "스마트 전력망"
+    ]
+   },
+   "purpose": "이 답을 알면 전기 요금과 사용 시간을 주고받는 새 계량·관리 방식을 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "수요가 몰리면 급하지 않은 가정용 기기를 제어하고 줄면 되돌림"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "유연한 운영 · 태양광·풍력 비중 확대"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "전력이 흐르는 망 · 지능형 장치",
+     "why": "질문 조각으로 인정 답이 조립된다",
+     "direction": "\"전기를 만드는 쪽과 쓰는 쪽이 정보를 주고받으며 사용량과 공급을 맞춘다\"는 장면으로(F1). 시간대 요금은 덧붙일 수 있다(F2). 인정 답을 이루는 낱말 조각은 쓰지 않고, 힌트에 있는 장면은 가져가지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "전기와 정보가 양쪽으로 오가며 전기를 보내는 과정을 개선할 수 있다",
+     "scope": {
+      "who": "이 체계",
+      "limit": "개선 가능성을 말한 것"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "예전에는 계량 기술의 한계로 붐비는 시간의 비싼 값을 평균 내 모든 소비자에게 똑같이 물렸다",
+     "scope": {
+      "who": "계량 기술의 한계가 있던 때의 소비자",
+      "limit": "요금 매기는 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Smart_grid&action=raw",
+     "quote": "Two-way flows of electricity and information could improve the delivery network."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Smart_grid&action=raw",
+     "quote": "Technological limitations on metering no longer force peak power prices to be averaged out and passed on to all consumers equally."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스마트",
+     "그리드",
+     "전력망",
+     "지능형"
+    ],
+    "paraphrase": [
+     "똑똑한 전기망",
+     "똑똑한 전력"
+    ],
+    "claims": [
+     "모든 가정의 요금이 이미 시간마다 달라진다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1788,
+   "hash": "b32ea1d9ee7739fe",
+   "grade": 1,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "감염병이 여러 대륙에 걸쳐 전 세계로 퍼지는 대유행을 무엇이라고 할까요?",
+    "answer": "팬데믹",
+    "also": [
+     "세계적 대유행",
+     "범유행",
+     "세계적 유행"
+    ],
+    "hint": "WHO가 2020년 3월 코로나19의 확산 상황을 이 말로 규정했습니다.",
+    "explain": "고대 그리스어로 '모두'를 뜻하는 pan-과 '사람들'을 뜻하는 demos에서 온 말입니다."
+   },
+   "answerScope": {
+    "kind": "감염병 확산 단계를 가리키는 말",
+    "mustDistinguish": [
+     "에피데믹 — 특정 지역의 유행",
+     "엔데믹 — 한 지역에 계속 머무는 풍토병"
+    ],
+    "finalAnswers": [
+     "팬데믹",
+     "세계적 대유행",
+     "범유행",
+     "세계적 유행",
+     "판데믹",
+     "팬더믹"
+    ]
+   },
+   "purpose": "이 답을 알면 뉴스에서 감염병이 어느 단계로 번졌다고 하는지 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "WHO가 2020년 3월 코로나19를 규정"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고대 그리스어 pan-(모두)·demos(사람들)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "전 세계로 퍼지는 대유행",
+     "why": "질문 조각으로 인정 답이 만들어진다",
+     "direction": "\"감염병이 국경과 대륙을 넘어 번진 상태를 영어에서 온 말로\" 묻고(F1), 1918년 스페인 독감을 보기로(F2). 지구 전체를 뜻하는 말과 \"돌다·번지다\"의 한자어 명사는 쓰지 않는다. 힌트에 나온 기관·감염병 사례는 가져가지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "감염병이 갑자기 늘면서 여러 대륙 같은 넓은 지역에 퍼져 많은 사람에게 영향을 주는 상태를 가리킨다",
+     "scope": {
+      "who": "감염병",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "1918년 스페인 독감이 이 말로 불린 사례다",
+     "scope": {
+      "who": "1918~20년 인플루엔자",
+      "limit": "역사 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "감기처럼 많은 사람이 앓아도 한 지역에 늘 있는 병은 이 말에 넣지 않고 풍토병(엔데믹)이라 한다",
+     "scope": {
+      "who": "감기 같은 병",
+      "limit": "분류 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pandemic&action=raw",
+     "quote": "spreads across a large region, for instance multiple [[continent]]s or worldwide"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pandemic&action=raw",
+     "quote": "including the 1918 [[Influenza A virus subtype H1N1|H1N1 influenza A]] pandemic"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%94%EC%9C%A0%ED%96%89&action=raw",
+     "quote": "다만 [[감기]]와 같이 많은 사람들이 인정한 광범위적 발병 질환은 일단은 범유행병에 해당하지 않으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "팬데믹",
+     "판데믹",
+     "팬더믹",
+     "대유행",
+     "범유행",
+     "세계적"
+    ],
+    "paraphrase": [
+     "전 세계적 전염",
+     "지구촌 유행"
+    ],
+    "claims": [
+     "WHO가 팬데믹을 공식 선언하는 절차가 있다",
+     "흑사병 당시에도 이 말을 썼다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13674,
+   "hash": "8df524bccdf91a9b",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "공기가 새는 틈을 줄이고 단열을 강화해 난방에 드는 에너지를 크게 줄이는 주택 유형은 무엇일까요?",
+    "answer": "패시브 하우스",
+    "also": [],
+    "hint": "친환경 주택을 소개할 때 ‘액티브’ 방식과 짝을 이뤄 나오는 말입니다.",
+    "explain": "패시브 하우스의 단열재와 삼중 유리창은 보온병과 비슷한 역할을 합니다. 환기할 때도 안팎의 공기가 열을 주고받게 해 온도 차를 줄이면 열이 덜 빠져나가죠."
+   },
+   "answerScope": {
+    "kind": "에너지를 아끼는 주택 유형 이름",
+    "mustDistinguish": [
+     "액티브 하우스 — 태양광 등으로 에너지를 만든다",
+     "제로 에너지 주택 — 쓰는 만큼 만든다는 수지 개념",
+     "저에너지 주택 — 범위가 넓은 일반 명칭"
+    ],
+    "finalAnswers": [
+     "패시브 하우스",
+     "패시브 주택"
+    ]
+   },
+   "purpose": "이 답을 알면 난방을 거의 하지 않고도 따뜻한 집의 설계 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "단열재·삼중 유리 = 보온병 · 환기 때 안팎 공기가 열을 주고받음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "난방 에너지를 줄이는 주택",
+     "why": "다른 절약 주택에도 맞는다",
+     "direction": "1991년 다름슈타트의 첫 주거용 사례(F1)를 넣어 범위를 좁힌다. 열을 되찾는 방식(F2)은 잠근 해설이 이미 말하므로 되도록 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "액티브와 짝",
+     "why": "반대말로 답의 첫 낱말이 만들어진다",
+     "direction": "햇빛을 한껏 들이도록 남쪽에 창을 많이 내는 설계 장면(F3). 필요하면 난방비 수준(F4). 반대말 놀이 금지",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1991년 독일 다름슈타트에 이 유형의 첫 주거용 건물이 지어졌다",
+     "scope": {
+      "who": "주거용 첫 사례",
+      "limit": "1990~1991년 다름슈타트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "환기할 때 버려지는 공기의 열을 회수하는 장치가 대표 기술이다",
+     "scope": {
+      "who": "이 주택의 환기",
+      "limit": "대표 기술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "햇빛을 많이 받도록 주로 남향으로 짓고 남쪽에 창을 많이 낸다",
+     "scope": {
+      "who": "이 주택의 설계",
+      "limit": "주로 · 북반구 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "난방비를 일반 주택의 10% 수준으로 줄일 수 있다고 한다",
+     "scope": {
+      "who": "이 주택",
+      "limit": "가능한 수준"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "1991년 [[다름슈타트]]에 최초의 주거용 패시브 하우스가 지어진다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "환기기술 중 대표적인 것이 폐열 회수형 환기장치라는 것이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "태양빛을 많이 받기 위해 주로 남향으로 지어지는데, 집의 남쪽에는 크고 작은 창을 많이 내며"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+     "quote": "난방비용을 일반주택의 10% 수준으로 줄일 수 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "패시브",
+     "액티브"
+    ],
+    "paraphrase": [
+     "수동형",
+     "소극적",
+     "수동적"
+    ],
+    "claims": [
+     "난방 장치가 전혀 필요 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9249,
+   "hash": "8505bc62de716720",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "높은 온도가 필요한 것으로 알려진 원자핵의 결합이 실내 온도 부근에서도 일어날 수 있다는 가설을 무엇이라고 할까요?",
+    "answer": "상온 핵융합",
+    "also": [
+     "냉핵융합",
+     "저온 핵융합",
+     "냉융합"
+    ],
+    "hint": "1989년 유타대학교의 두 전기화학자가 설명하기 어려운 열이 났다고 발표하며 주목받았습니다.",
+    "explain": "발표가 나오자 값싸고 풍부한 에너지를 얻을 수 있다는 기대가 일었습니다. 후속 실험에서도 당시의 결과를 재현하지 못한 사례가 보고됐습니다."
+   },
+   "answerScope": {
+    "kind": "핵반응에 관한 가설 이름",
+    "mustDistinguish": [
+     "핵융합(일반·고온) — 태양·수소폭탄의 반응",
+     "뮤온 촉매 핵융합 — 원래 이 말을 쓰던 다른 뜻"
+    ],
+    "finalAnswers": [
+     "상온 핵융합",
+     "냉핵융합",
+     "저온 핵융합",
+     "냉융합",
+     "콜드 퓨전"
+    ]
+   },
+   "purpose": "이 답을 알면 1989년의 큰 소동처럼 재현되지 않은 과학 발표를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "높은 온도가 필요하다던 원자핵 결합이 실내 온도 부근에서도 가능하다는 가설"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "값싼 에너지 기대 · 재현 실패 사례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1989년 발표 경위",
+     "why": "이름으로 이어지지 않는다",
+     "direction": "책상 위에 놓일 만한 작은 장치에서 팔라듐 전극을 담그고 중수를 전기분해한 실험의 모양(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1989년의 실험은 팔라듐 전극 표면에서 중수를 전기분해하는 작은 탁상 장치였다",
+     "scope": {
+      "who": "플라이슈만·폰스의 실험",
+      "limit": "1989년 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cold_fusion&action=raw",
+     "quote": "The small tabletop experiment involved [[electrolysis]] of heavy water on the surface of a [[palladium]] (Pd) electrode."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "상온",
+     "핵융합",
+     "냉융합",
+     "콜드 퓨전",
+     "저온"
+    ],
+    "paraphrase": [
+     "차가운 융합",
+     "실내 온도"
+    ],
+    "claims": [
+     "실제로 에너지를 얻었다",
+     "가설이 증명됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3260,
+   "hash": "47b5e24e36c97d9d",
+   "grade": 1,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "고속도로 요금소에서 멈추지 않고 지나가며, 차량 단말기의 무선 통신으로 통행료를 내는 우리나라 시스템은 무엇일까요?",
+    "answer": "하이패스",
+    "also": [
+     "Hi-Pass"
+    ],
+    "hint": "차 앞쪽에 붙인 작은 단말기에 전자카드를 꽂아 씁니다.",
+    "explain": "2000년 성남·청계·판교 요금소의 여섯 차로에서 시범 운영을 시작했고, 2007년 전국 고속도로 요금소로 전면 개통됐습니다."
+   },
+   "answerScope": {
+    "kind": "우리나라 통행료 자동 결제 시스템 이름",
+    "mustDistinguish": [
+     "스마트톨링 — 번호판 인식 등 단말기 없이 내는 방식",
+     "ETC — 일반 명칭(일본 등)"
+    ],
+    "finalAnswers": [
+     "하이패스",
+     "Hi-Pass"
+    ]
+   },
+   "purpose": "이 답을 알면 고속도로에서 멈추지 않고 요금을 내는 차로를 구분해 이용할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "요금소 무정차 · 차량 단말기 무선 통신 · 우리나라"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2000년 3개 요금소 6차로 시범 · 2007년 전국 전면 개통"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "차량 단말기 · 전자카드",
+     "why": "질문 되풀이",
+     "direction": "요금 처리 내역과 남은 돈을 안내해 주는 장면(F1), 전용 차로를 서행해 빠져나가는 모습(F2). 원문보다 낫지 않으면 원문 유지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "단말기에는 화면과 스피커가 있어 카드의 잔액과 요금 처리 내역을 알려 준다",
+     "scope": {
+      "who": "일반적인 단말기",
+      "limit": "일부 저가 기기는 음성만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "전용 차로를 지날 때는 시속 30km 이하를 지켜야 한다",
+     "scope": {
+      "who": "전용 차로 통행 차량",
+      "limit": "단차로 요금소 기준 · 다차로는 제한속도가 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%9D%B4%ED%8C%A8%EC%8A%A4&action=raw",
+     "quote": "[[스피커]]가 있어서 카드의 잔액, 요금 처리 내역 등을 안내한다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%9D%B4%ED%8C%A8%EC%8A%A4&action=raw",
+     "quote": "전용 차로 통과 시에는 안전속도 30&nbsp;km/h를 준수하여야 한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하이패스",
+     "Hi-Pass",
+     "패스"
+    ],
+    "paraphrase": [
+     "고속 통과"
+    ],
+    "claims": [
+     "모든 요금소에서 30km/h 제한이다",
+     "삑 소리가 반드시 난다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12467,
+   "hash": "734d491351c2bc69",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 자원·연료",
+   "original": {
+    "question": "케로겐이라는 유기물이 많이 들어 있어 열을 가하면 액체 연료를 얻을 수 있는 퇴적암은 무엇일까요?",
+    "answer": "오일 셰일",
+    "also": [
+     "유혈암"
+    ],
+    "hint": "별도로 가공하지 않고도 태울 수 있어 선사 시대부터 연료로 썼습니다.",
+    "explain": "오일 셰일은 1973년 석유 파동 뒤 생산이 늘어 1980년에 세계 생산량이 정점에 이르렀습니다. 이후 1980년대에 값싼 석유와 경쟁하며 생산이 줄었습니다."
+   },
+   "answerScope": {
+    "kind": "가열하면 액체 연료가 나오는 퇴적암 이름",
+    "mustDistinguish": [
+     "셰일가스·타이트 오일(셰일 오일) — 암석 속의 가스·원유를 뽑는 것",
+     "석탄 — 케로겐 많은 암석이 아닌 탄"
+    ],
+    "finalAnswers": [
+     "오일 셰일",
+     "유혈암",
+     "함유 셰일",
+     "유모 혈암",
+     "석유 혈암",
+     "함유 혈암"
+    ]
+   },
+   "purpose": "이 답을 알면 원유 대신 암석에서 기름을 얻는 자원 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "케로겐이 많고 가열하면 액체 연료를 얻는 퇴적암"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1973 석유 파동 뒤 증가 · 1980 정점 · 이후 감소"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "선사 시대 연료",
+     "why": "석탄·토탄에도 맞는다",
+     "direction": "에스토니아가 이 돌을 태워 전기를 얻어 왔다는 장면(F1). 둘째 단서로 미국 서부의 거대한 매장층(F2). 암석 이름의 영어·한자 조각은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2009년 기준 세계에서 쓰인 양의 80%가 에스토니아에서 캐낸 것이었고, 에스토니아는 이 암석을 태우는 발전소를 여럿 돌렸다",
+     "scope": {
+      "who": "에스토니아",
+      "limit": "2009년 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "가장 큰 매장층은 미국 콜로라도·유타·와이오밍에 걸친 그린리버층이다",
+     "scope": {
+      "who": "세계 매장지",
+      "limit": "자원량 기준"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oil_shale&action=raw",
+     "quote": "80% of oil shale used globally is [[Oil shale in Estonia|extracted in Estonia]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oil_shale&action=raw",
+     "quote": "The largest deposits in the world occur in the United States in the Green River Formation"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "셰일",
+     "혈암",
+     "오일",
+     "석유"
+    ],
+    "paraphrase": [
+     "기름 혈",
+     "기름을 품은 돌"
+    ],
+    "claims": [
+     "지금도 80%가 에스토니아산이다",
+     "에스토니아 전기가 전부 이것이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9015,
+   "hash": "80ff3bc997e919d1",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "1908년에 자동차와 자전거에 달기 시작한 전기 기계식 경적은 무엇일까요?",
+    "answer": "클랙슨",
+    "also": [],
+    "hint": "처음에는 상표 이름이었습니다.",
+    "explain": "초기 제품은 손으로 톱니바퀴를 돌리거나 전동기로 돌려 소리를 냈습니다. 나중에는 손으로 작동하는 제품이 공장 사이렌과 군 대피 경보에도 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "경적을 부르는 이름",
+    "mustDistinguish": [
+     "혼(horn) — 경적의 다른 말",
+     "사이렌 — 길게 오르내리는 경보음",
+     "경음기 — 법률 용어"
+    ],
+    "finalAnswers": [
+     "클랙슨",
+     "클락션",
+     "크락션"
+    ]
+   },
+   "purpose": "이 답을 알면 차에서 누르는 경적을 일상에서 부르는 말과 그 유래를 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "처음에는 상표 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "손 톱니바퀴·전동기 구동 · 사이렌과 대피 경보에도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "1908년 전기 기계식 경적",
+     "why": "어떤 이름을 묻는지 흐리다",
+     "direction": "운전자가 운전대를 눌러 \"빵\" 하고 울리는 자동차 경적을 흔히 무엇이라 부르는지 이름을 묻는다(F1·F2). 상표였다는 말은 힌트의 몫, 1908년은 넣지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 말은 자동차의 경적을 뜻하며 만든 회사 이름에서 왔다",
+     "scope": {
+      "who": "우리말 뜻풀이",
+      "limit": "표준국어대사전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "자동차에서는 경적 스위치가 대개 운전대 어딘가에 있다",
+     "scope": {
+      "who": "자동차 경적",
+      "limit": "대개 · 주류 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%81%B4%EB%9E%99%EC%8A%A8",
+     "quote": "자동차의 경적. 제조 회사의 이름에서 온 말이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%A0%81&action=raw",
+     "quote": "대개는 운전대의 어딘가에 스위치가 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "클랙슨",
+     "클락션",
+     "크락션",
+     "klaxon"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "1908년에 처음 자동차와 자전거에 달렸다(위키 계열 밖 미확인)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6271,
+   "hash": "040e98ccf9033b9a",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "1810년 영국의 상인 듀랜드가 양철 깡통을 이용해 만드는 방식으로 특허를 받았습니다. 이처럼 깡통에 담아 보존하는 식품은 무엇일까요?",
+    "answer": "통조림",
+    "also": [
+     "캔"
+    ],
+    "hint": "앞서 상금을 받은 아페르의 방식은 병에 담는 것이었습니다.",
+    "explain": "전용 따개는 1855년 로버트 예이츠가 고안했습니다. 1850년대에 훨씬 얇은 깡통이 나온 뒤에야 전용 따개가 실용화됐습니다."
+   },
+   "answerScope": {
+    "kind": "금속 용기에 담아 보존하는 식품 이름",
+    "mustDistinguish": [
+     "병조림 — 유리병에 담는다",
+     "레토르트 식품 — 봉지에 담아 가열"
+    ],
+    "finalAnswers": [
+     "통조림"
+    ]
+   },
+   "purpose": "이 답을 알면 금속 용기 식품이 방부 처리 없이도 오래가는 원리를 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q6",
+     "text": "1810년 듀랜드 특허",
+     "why": "연혁이 쌓였다",
+     "direction": "음식을 깡통에 넣어 단단히 막고 오래 두고 먹게 만든 식품을 묻는다(F1). 연도·상인은 뺀다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "아페르 상금과 병",
+     "why": "깡통에서 더 나아가지 않는다",
+     "direction": "세계대전에서 병사들의 식량으로 크게 쓰였다는 장면(F2, 전해지는 수치로)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "따개 역사",
+     "why": "곁가지",
+     "direction": "오래 가는 원리: 공기·미생물을 막고 데워서 균을 없앤다(F3). 필요하면 불완전할 때의 위험 한 줄(F4). 질문에 쓴 문장을 되풀이하지 않는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "양철 같은 용기에 식품을 채워 밀봉하고 가열 살균해 상하지 않게 한 저장 식품이다",
+     "scope": {
+      "who": "이 식품",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2차 세계대전 때 미국 등 연합군 식량의 2/3가량이 이것으로 공급됐다고 한다",
+     "scope": {
+      "who": "연합군",
+      "limit": "\"라고 한다\"로 적힌 수치"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "밀봉이 바깥 공기와 미생물을 막고 가열 살균이 안의 미생물을 없애 오래 두고 먹을 수 있다",
+     "scope": {
+      "who": "이 식품",
+      "limit": "원리"
+     },
+     "certainty": "fact",
+     "causal": "밀봉과 가열살균으로 변패를 막아 장기 저장이 가능",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "살균이 완전하지 않으면 보툴리누스균이 남아 중독이 생기기도 한다",
+     "scope": {
+      "who": "일부 제품",
+      "limit": "드문 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "[[양철]]등으로 만든 용기에 식품을 채우고 밀봉한 후 가열살균을 하여 식품의 변패를 막도록 한 저장식품의 하나이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "연합군 식량의 2/3 정도가 통조림으로 공급되었다고 한다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "가열살균으로 내용물에 포함되어 있는 미생물을 살균함으로써 식품의 변패를 막아 장기 저장이 가능하도록 한 제품이다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+     "quote": "살균이 완벽하지 않아 혐기성 세균인 [[보툴리누스균]]이 남아 있어서"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "통조림",
+     "조림",
+     "캔"
+    ],
+    "paraphrase": [
+     "병이 아닌 조림"
+    ],
+    "claims": [
+     "방부제를 전혀 넣지 않는다",
+     "군 식량의 2/3이 사실로 확정됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9398,
+   "hash": "96e349a22591ec75",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "작은 관 안의 거울에 빛이 여러 번 반사돼 대칭 무늬가 보이는 광학 기구는 무엇일까요?",
+    "answer": "만화경",
+    "also": [
+     "칼레이도스코프"
+    ],
+    "hint": "1817년에 특허가 났습니다.",
+    "explain": "스코틀랜드의 데이비드 브루스터는 빛의 편광을 실험하다 촛불의 상이 중심을 둘러싸고 배열되는 것을 봤습니다. 그가 지은 기구의 이름은 그리스어의 세 낱말을 엮은 것으로 '아름다운 형태를 관찰한다'는 뜻입니다."
+   },
+   "answerScope": {
+    "kind": "거울 반사로 무늬를 보는 기구 이름",
+    "mustDistinguish": [
+     "프리즘·잠망경 — 대칭 무늬 장난감이 아니다",
+     "요지경 — 그림을 확대해 들여다보는 장난감"
+    ],
+    "finalAnswers": [
+     "만화경",
+     "칼레이도스코프"
+    ]
+   },
+   "purpose": "이 답을 알면 거울 몇 장으로 대칭 무늬가 생기는 장난감의 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "작은 관 · 거울 · 여러 번 반사 · 대칭 무늬 광학 기구"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "브루스터의 편광 실험 · 그리스어 \"아름다운 형태를 관찰\""
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "1817년 특허",
+     "why": "여러 발명품에 맞는다",
+     "direction": "아이들 장난감으로, 끝을 돌리면 안의 색색 조각이 굴러 볼 때마다 모양이 달라지는 손동작 장면(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "원통 속에 물들인 유리 조각 등을 넣은 장난감의 하나다",
+     "scope": {
+      "who": "사전의 뜻풀이",
+      "limit": "장난감"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "조각이 든 칸을 돌리면 조각이 움직여 보이는 모습이 계속 바뀐다",
+     "scope": {
+      "who": "대표적인 형태",
+      "limit": "조각이 움직이는 형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A7%8C%ED%99%94%EA%B2%BD",
+     "quote": "원통 속에 여러 가지로 물들인 유리 조각을 장치하고"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kaleidoscope&action=raw",
+     "quote": "Rotation of the cell causes motion of the materials, resulting in an ever-changing view being presented."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "만화",
+     "칼레이도",
+     "스코프"
+    ],
+    "paraphrase": [
+     "온갖 꽃 거울"
+    ],
+    "claims": [
+     "같은 무늬는 절대 다시 나오지 않는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4565,
+   "hash": "4494e47f8c50885d",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "오염된 물로 옮으며 쌀뜨물 같은 설사를 일으키는 병으로, 1854년 존 스노가 런던의 공용 펌프를 발병 원인으로 지목한 병은 무엇일까요?",
+    "answer": "콜레라",
+    "also": [
+     "호열자"
+    ],
+    "hint": "환자 분포를 점으로 찍은 지도가 역학의 출발점으로 여겨집니다.",
+    "explain": "문제의 우물은 오물 구덩이에서 약 0.9m 떨어져 있었습니다. 다른 곳에서 이 병에 걸린 아기의 기저귀를 빤 물이 그 구덩이로 흘러들었습니다."
+   },
+   "answerScope": {
+    "kind": "감염병 이름",
+    "mustDistinguish": [
+     "장티푸스 — 고열",
+     "이질 — 피 섞인 설사"
+    ],
+    "finalAnswers": [
+     "콜레라",
+     "호열자",
+     "호역",
+     "호열랄"
+    ]
+   },
+   "purpose": "이 답을 알면 깨끗한 물과 수분 보충이 왜 중요한지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오염된 물 · 쌀뜨물 같은 설사 · 1854년 존 스노와 런던 펌프"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "우물과 오물 구덩이 0.9m · 아기 기저귀 빤 물"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "점 지도",
+     "why": "존 스노 이야기의 연장",
+     "direction": "몇 시간 만에 몸의 물이 빠져나가(F1), 소금과 설탕을 탄 물을 마시게 해 채우는 치료 장면(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "설사가 심하면 몇 시간 안에 심한 탈수와 전해질 불균형에 이를 수 있다",
+     "scope": {
+      "who": "중증 환자",
+      "limit": "심한 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주된 치료는 약간 달고 짠 용액(경구 수분 보충염)으로 빠진 물과 전해질을 채우는 것이다",
+     "scope": {
+      "who": "환자 치료",
+      "limit": "주된 치료 · 중증은 정맥 수액"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cholera&action=raw",
+     "quote": "leads within hours to severe [[dehydration]] and [[electrolyte imbalance]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cholera&action=raw",
+     "quote": "replacement of fluids and electrolytes by using slightly sweet and salty solutions"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "콜레라",
+     "호열자",
+     "호역",
+     "호열랄"
+    ],
+    "paraphrase": [
+     "호랑이",
+     "범 역병"
+    ],
+    "claims": [
+     "설탕 소금물만으로 모두 낫는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4560,
+   "hash": "482b5bccd4bfd29b",
+   "grade": 1,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "가볍고 잘 녹슬지 않아 음료 캔과 포일, 비행기 몸체에 쓰이는 은백색 금속은 무엇일까요?",
+    "answer": "알루미늄",
+    "also": [],
+    "hint": "1884년 워싱턴 기념탑 꼭대기에 올린 꼭지의 재료로, 당시 값은 은과 맞먹었습니다.",
+    "explain": "1886년 찰스 마틴 홀과 폴 에루가 거의 같은 시기에 따로 이 금속의 제련법을 찾아냈습니다. 두 사람 모두 스물두 살이었습니다."
+   },
+   "answerScope": {
+    "kind": "금속 원소 이름",
+    "mustDistinguish": [
+     "마그네슘 — 더 가볍지만 캔·포일 재료가 아니다",
+     "티타늄 — 비행기에 쓰지만 음료 캔·포일이 아니다",
+     "주석 — 양철 도금"
+    ],
+    "finalAnswers": [
+     "알루미늄",
+     "알미늄",
+     "반소"
+    ]
+   },
+   "purpose": "이 답을 알면 음료 캔을 분리수거하는 것이 왜 에너지를 아끼는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "가볍고 잘 녹슬지 않음 · 캔·포일·비행기 몸체 · 은백색"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1886년 홀과 에루의 제련법 · 스물두 살"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "워싱턴 기념탑 · 은값",
+     "why": "귀금속이 먼저 떠오른다",
+     "direction": "보크사이트에서 뽑아내며(F1), 다시 녹여 쓰면 에너지가 크게 준다는 재활용 이야기(F2). 원문보다 낫지 않으면 원문 유지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 금속은 보크사이트라는 광석에서 얻는다",
+     "scope": {
+      "who": "산업 생산",
+      "limit": "거의 전부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "다 쓴 것을 재활용하면 광석에서 새로 만들 때의 약 5% 에너지만 든다",
+     "scope": {
+      "who": "재활용",
+      "limit": "광석(보크사이트)에서 만들 때와 견줌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aluminium&action=raw",
+     "quote": "It is obtained industrially by mining [[bauxite]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aluminium_recycling&action=raw",
+     "quote": "Recycling aluminium uses about 5% of the energy required to create aluminium from [[bauxite]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "알루미",
+     "알미늄",
+     "반소"
+    ],
+    "paraphrase": [
+     "은박 금속"
+    ],
+    "claims": [
+     "에루가 발견 때 22세였다(특허 때 기준 불확실)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9382,
+   "hash": "88b612e4edd9628d",
+   "grade": 1,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "큰 천 주머니 속 공기를 데워 바구니에 탄 사람을 하늘로 띄우는 탈것은 무엇일까요?",
+    "answer": "열기구",
+    "also": [],
+    "hint": "1783년 9월에는 사람을 태우지 않고 공개 비행을 했습니다.",
+    "explain": "공개 비행을 한 지 두 달쯤 지난 1783년 11월, 이번에는 사람이 탄 채 자유롭게 날았습니다. 그 첫 유인 자유 비행에 드 로지에와 다를랑드 후작이 올랐습니다."
+   },
+   "answerScope": {
+    "kind": "하늘을 나는 탈것 이름",
+    "mustDistinguish": [
+     "비행선 — 가스와 추진 장치가 있다",
+     "수소·헬륨 기구 — 데운 공기가 아니다"
+    ],
+    "finalAnswers": [
+     "열기구"
+    ]
+   },
+   "purpose": "이 답을 알면 데운 공기로 뜨는 원리와 인류의 첫 유인 비행을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "큰 천 주머니 속 공기를 데워 바구니에 탄 사람을 띄움"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "9월 무인 비행",
+     "why": "연혁은 이어지지 않는다",
+     "direction": "버너가 불길을 뿜어 올리는 모습(F1)과 카파도키아의 인기 관광거리(F2). 동물 비행은 가져가지 않아도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "공개 비행을 한 지 두 달쯤",
+     "why": "무엇의 비행인지 없다",
+     "direction": "해설 안에서 누구의 무엇인지 먼저 밝히고(몽골피에 형제가 만든 이 탈것) 첫 유인 비행을 말한다(F4, 필요하면 F5). 추진 장치 없이 바람을 타는 점(F3)도 가능. 원문 둘째 문장의 사실은 살릴 수 있다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "바구니 위에 달린 버너로 프로판 불길을 주머니 안에 뿜어 넣는다",
+     "scope": {
+      "who": "현대식",
+      "limit": "연료는 액화 프로판"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "튀르키예 카파도키아에서 매우 인기 있는 관광거리다",
+     "scope": {
+      "who": "카파도키아",
+      "limit": "괴레메에서 이용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "보통 바람을 타고 나아가며, 추진 장치를 단 것은 따로 열비행선이라 부른다",
+     "scope": {
+      "who": "일반적인 형태",
+      "limit": "추진 장치가 없는 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1783년 11월 21일 파리에서 몽골피에 형제가 만든 것으로 드 로지에와 다를랑드가 줄 없이 첫 유인 비행을 했다",
+     "scope": {
+      "who": "드 로지에 · 다를랑드",
+      "limit": "매인 줄 없는 비행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "그 두 달쯤 전인 1783년 9월 19일에는 양 등 동물을 태워 날린 공개 비행이 있었다",
+     "scope": {
+      "who": "몽골피에 형제의 기구",
+      "limit": "1783년 9월 공개 비행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hot_air_balloon&action=raw",
+     "quote": "Mounted above the basket and centered in the mouth is the \"burner\", which injects a flame into the envelope"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%B4%ED%8C%8C%EB%8F%84%ED%82%A4%EC%95%84&action=raw",
+     "quote": "카파도키아에서 매우 인기가 많으며 괴레메에서 이용할 수 있다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%B4%EA%B8%B0%EA%B5%AC&action=raw",
+     "quote": "보통 [[바람]]에 기체를 맡겨 추진력을 얻으며"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%B4%EA%B8%B0%EA%B5%AC&action=raw",
+     "quote": "세계 최초로 지상에 매인밧줄 없이 유인 열기구 비행을 성공시켰다"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=History_of_ballooning&action=raw",
+     "quote": "On 19 September 1783, their balloon ''Aerostat Réveillon'' was flown with the first (non-human) living creatures"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "열기구",
+     "기구"
+    ],
+    "paraphrase": [
+     "뜨거운 공기 풍선"
+    ],
+    "claims": [
+     "조종해서 원하는 방향으로 간다",
+     "9월 비행에 사람이 탔다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4844,
+   "hash": "535c196c027eb31d",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+   "original": {
+    "question": "전원을 꺼도 내용이 남고 전기로 지우고 다시 쓸 수 있어, USB 드라이브와 SSD에 쓰이는 저장 매체는 무엇일까요?",
+    "answer": "플래시 메모리",
+    "also": [],
+    "hint": "도시바의 마스오카 후지오가 1980년에 발명했습니다.",
+    "explain": "이름은 내용을 지우는 과정이 카메라의 섬광을 떠올리게 한다며 동료 아리이즈미 쇼지가 붙였다고 합니다."
+   },
+   "answerScope": {
+    "kind": "전원 없이 남는 반도체 저장 매체 이름",
+    "mustDistinguish": [
+     "램(DRAM) — 전원을 끄면 사라진다",
+     "EEPROM — 바이트 단위 지우기(이 답의 바탕 기술)",
+     "하드디스크 — 자기 원판"
+    ],
+    "finalAnswers": [
+     "플래시 메모리"
+    ]
+   },
+   "purpose": "이 답을 알면 USB·SSD가 전원 없이도 자료를 간직하는 까닭을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전원을 꺼도 남음 · 전기로 지우고 다시 씀 · USB 드라이브·SSD"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "섬광처럼 지운다는 이름 유래 · 아리이즈미 쇼지"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "마스오카 후지오 1980",
+     "why": "사람·연도는 이어지지 않는다",
+     "direction": "스마트폰과 작은 저장 카드 속에서 자료를 담는 칩(F1). 해설에 있는 이름 유래 이야기는 힌트로 가져오면 답의 첫 낱말이 샌다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "저장 카드와 스마트폰 같은 제품에서 자료를 저장하는 데 주로 쓰인다(NAND형)",
+     "scope": {
+      "who": "NAND형",
+      "limit": "주된 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flash_memory&action=raw",
+     "quote": "The NAND type is found mainly in [[memory card]]s, [[USB flash drive]]s, [[solid-state drive]]s (those produced since 2009), [[feature phone]]s, [[smartphone]]s"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "플래시",
+     "메모리",
+     "낸드",
+     "NAND"
+    ],
+    "paraphrase": [
+     "섬광",
+     "번쩍"
+    ],
+    "claims": [
+     "모든 스마트폰 저장이 NAND만이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6495,
+   "hash": "a08827fa9a14a83a",
+   "grade": 1,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "미국 대통령의 관저로, 웨스트 윙에 집무실인 오벌 오피스가 있는 건물은 무엇일까요?",
+    "answer": "백악관",
+    "also": [
+     "화이트 하우스"
+    ],
+    "hint": "아일랜드 태생의 제임스 호번이 설계했습니다.",
+    "explain": "1948년에는 무너질 위험이 임박했다는 판정을 받았습니다. 이후 내부를 뜯어내고 새 철골 구조 안에 방들을 다시 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "미국 대통령 관저 이름",
+    "mustDistinguish": [
+     "미 국회의사당(캐피톨) — 의회 건물",
+     "블레어 하우스 — 국빈 숙소"
+    ],
+    "finalAnswers": [
+     "백악관",
+     "화이트 하우스"
+    ]
+   },
+   "purpose": "이 답을 알면 미국 정부를 가리키는 말과 건물을 뉴스에서 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "미국 대통령 관저 · 웨스트 윙 · 오벌 오피스"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1948년 붕괴 위험 · 내부 해체 후 철골 재건"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "설계자 호번",
+     "why": "답을 모르는 사람에게 이어지지 않는다",
+     "direction": "20달러 지폐 뒷면에 그려진 건물(F1)과 펜실베이니아 애비뉴 1600번지라는 주소(F2). 벽 색은 말하지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 건물의 모습은 미국 20달러 지폐 뒷면에 그려져 있다",
+     "scope": {
+      "who": "20달러 지폐",
+      "limit": "뒷면 그림"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주소가 워싱턴 D.C. 펜실베이니아 애비뉴 1600번지다",
+     "scope": {
+      "who": "주소",
+      "limit": "현 주소"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%95%85%EA%B4%80&action=raw",
+     "quote": "백악관의 모습은 미국 [[미국 달러|20달러 지폐]]의 뒷면에 그려져 있다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=White_House&action=raw",
+     "quote": "Located at 1600 [[Pennsylvania Avenue]] [[Northwest (Washington, D.C.)|NW]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "백악",
+     "화이트"
+    ],
+    "paraphrase": [
+     "하얀 집",
+     "흰 집",
+     "흰색",
+     "하얀"
+    ],
+    "claims": [
+     "1815년 흰 칠에서 이름이 처음 생겼다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1393,
+   "hash": "b58ac79f6207d609",
+   "grade": 1,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "항공기의 비행 자료와 조종실 음성을 기록하며, 찾기 쉽도록 밝은 주황색으로 칠하는 장치는 무엇일까요?",
+    "answer": "블랙박스",
+    "also": [],
+    "hint": "자동차에 달아 쓰는 사고 기록 장치와 이름이 같습니다.",
+    "explain": "이 이름은 2차 대전 때 영국에서 비밀 전자 장비를 빛이 반사되지 않는 검은 상자에 넣었던 데서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "비행 기록 장치를 부르는 이름",
+    "mustDistinguish": [
+     "조종실 음성 기록 장치(CVR) — 음성만 담는 한 부분",
+     "비상 위치 발신기 — 기록이 아니라 위치 신호"
+    ],
+    "finalAnswers": [
+     "블랙박스",
+     "비행 기록 장치"
+    ]
+   },
+   "purpose": "이 답을 알면 항공 사고 조사에서 무엇을 찾아 분석하는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비행 자료·조종실 음성 기록 · 눈에 띄게 밝은 주황색"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "자동차 사고 기록 장치와 같은 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "영국 검은 상자에서 온 이름",
+     "why": "유래를 단정했다",
+     "direction": "유래는 불확실하며 2차 대전 영국의 은어설은 하나의 설이라고 말하고(F1), 남는 자리에 물속에서 신호를 보내는 장치(F2)를 쓸 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "이름의 유래는 확실하지 않고 구어로 쓰는 말이며, 2차 대전 영국 공군의 은어에서 왔다는 것은 여러 설 가운데 하나다",
+     "scope": {
+      "who": "\"블랙박스\"라는 말",
+      "limit": "유래 불확실"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "요즘 비행 자료 기록 장치에는 물에 잠기면 찾기 쉽게 초음파 신호를 내는 장치가 붙고, 이 신호는 최장 30일 이어진다",
+     "scope": {
+      "who": "현대 비행 자료 기록 장치",
+      "limit": "최장 30일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://aviationweek.com/mro/5-surprising-facts-about-black-boxes",
+     "quote": "is uncertain and the phrase is only used colloquially"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flight_recorder&action=raw",
+     "quote": "These beacons operate for up to 30 days"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "블랙박스",
+     "블랙",
+     "비행 기록 장치"
+    ],
+    "paraphrase": [
+     "검은 상자"
+    ],
+    "claims": [
+     "이름이 영국의 검은 상자에서 왔다고 단정",
+     "모든 장치가 30일 신호를 낸다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
