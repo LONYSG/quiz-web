@@ -1,0 +1,13 @@
+// G194 ① 확인 — 켜진 장이 001~032 · k01 에 실전 장으로 빠짐없이 한 번씩 들었나 · 쉰 장 · 숨긴 장이 실전에 섞이지 않았나 · 가림 글이 base(실 DB)와 같은가
+import fs from 'node:fs'; import { J, DIR } from '../recheck/lib.mjs';
+const rd = (p) => JSON.parse(fs.readFileSync(p, 'utf8')), B = new Map(rd(DIR + '/base-0101.json').cards.map((c) => [c.id, c])), raw = new Map(rd(DIR + '/../../../../tmp/recheck/base-raw-0101.json').rows.map((c) => [c.id, c])), n = new Map(), bad = [];
+const nos = [...Array(32)].map((_, i) => String(i + 1).padStart(3, '0')), old = new Set(['k01', ...nos.slice(0, 23)].flatMap((x) => J(`r4/batch-${x}-key.json`).random)), sz = [];
+for (const no of nos.slice(23)) { const b = J(`r4/batch-${no}.json`), k = J(`r4/batch-${no}-key.json`), sd = new Map(J(`r4/seeded-${no}.json`).cards.map((c) => [c.id, c])), all = Object.values(b.judge).flat();
+  for (const i of k.random) { n.set(i, (n.get(i) ?? 0) + 1); if (old.has(i)) bad.push(`${no} #${i} 앞에서 봄`); if (!raw.has(i) || B.get(i).sheet) bad.push(`${no} #${i} 쉰 장 · 시험지`); if (raw.get(i)?.q !== B.get(i).q) bad.push(`${no} #${i} 글 다름`); }
+  if (new Set(all).size !== all.length || all.length !== k.random.length + 9 || b.cards.length !== all.length) bad.push(no + ' 수'); if ([...k.gold, ...k.seeded].some((g) => k.random.includes(g) || !all.includes(g))) bad.push(no + ' 금'); if (b.base !== 'base-0101.json') bad.push(no + ' base');
+  let t = 0; for (const f of Object.keys(b.blind)) for (const s of [1, 2]) for (const c of J(`batch-${no}/${f}-${s}.json`).cards) { const id = k.key[c.t], z = sd.get(id)?.changed ?? { question: B.get(id).q, hint: B.get(id).hint }; t++; if (c.question !== z.question || (s === 2 && c.hint !== z.hint)) bad.push(`${no} 가림 글 #${id}`); } if (t !== all.length * 2) bad.push(no + ' 가림 수 ' + t);
+  const g = (x) => k.random.filter((i) => B.get(i).grade === x).length; sz.push({ 묶음: no, 장: k.random.length, 등급4: g(4), 등급5: g(5), 그밖: k.random.length - g(4) - g(5), 판정묶음: Object.keys(b.judge).length }); }
+const want = [...raw.keys()].filter((i) => !old.has(i)), miss = want.filter((i) => !n.has(i)); console.table(sz);
+console.log('안 본 켜진 장', want.length, '든 장', n.size, '두 번 든 장', [...n].filter((x) => x[1] > 1).length, '빠진 장', miss.join(' ') || 0, '틀림', bad.length, bad.slice(0, 10));
+// 12-23 의 쉼 후보 41장(ai-out/V169.txt)이 어디에 있나
+const txt = fs.readFileSync(DIR + '/../../../../ai-out/V169.txt', 'utf8'), at = txt.indexOf('쉼 후보 전부 41장'), ids = [...new Set([...txt.slice(at).matchAll(/^#(\d+) .*등급 ·/gm)].map((m) => +m[1]))].slice(0, 41), w = {}; for (const i of ids) { const k = n.has(i) ? nos.slice(23).find((x) => J(`r4/batch-${x}-key.json`).random.includes(i)) : !raw.has(i) ? '쉼' : '앞 묶음에서 봄'; (w[k] ??= []).push(i); } console.log('쉼 후보', ids.length, w);
