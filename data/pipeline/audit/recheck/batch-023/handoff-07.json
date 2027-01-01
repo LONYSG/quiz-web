@@ -1,0 +1,2431 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-07",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 2496,
+   "hash": "f1db0d376f97996f",
+   "grade": 3,
+   "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+   "original": {
+    "question": "투표를 법적 의무로 정하고 정당한 이유 없이 참여하지 않으면 벌칙을 주는 제도는 무엇일까요?",
+    "answer": "의무투표제",
+    "also": [
+     "의무투표",
+     "강제투표제",
+     "강제투표",
+     "투표 의무제"
+    ],
+    "hint": "오스트레일리아는 1924년 도입했고, 이듬해 첫 적용 선거의 투표율이 91.4%였습니다.",
+    "explain": "벨기에도 법으로는 이 제도를 두고 있지만 실제로 투표하지 않은 사람을 처벌하지는 않습니다."
+   },
+   "answerScope": {
+    "kind": "선거 참여를 법으로 강제하는 제도의 이름",
+    "mustDistinguish": [
+     "의무교육 같은 다른 의무 제도 — 선거 참여에 관한 것이다",
+     "투표 참여 장려 운동 — 벌칙이 따르지 않는다"
+    ],
+    "finalAnswers": [
+     "의무투표제",
+     "의무투표",
+     "강제투표제",
+     "강제투표",
+     "투표 의무제"
+    ]
+   },
+   "purpose": "이 답을 알면 어떤 나라에서 선거에 빠지면 불이익을 받는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "벨기에는 법에 두고 있지만 불참자를 실제로 처벌하지 않는다는 사례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "질문의 낱말을 이으면 답 이름이 된다",
+     "direction": "두 낱말을 한꺼번에 쓰지 않는다. 선거 날 나오지 않은 유권자에게 정당한 사유가 없으면 벌금 같은 불이익을 주는 제도를 묻는다 — F3",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "연도와 비율 숫자는 답으로 이어지지 않는다",
+     "direction": "선거를 거른 사람이 겪는 생활 속 불이익 장면 하나: F1(여권) 을 먼저, 필요하면 F2 의 벌금",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "브라질에서는 선거에 빠지고 사유를 인정받거나 벌금을 내지 않으면 여권 발급 같은 일부 업무를 볼 때 막힐 수 있다",
+     "scope": {
+      "who": "브라질의 선거 불참자",
+      "limit": "브라질 한 나라 · 증빙을 요구하는 일부 업무"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "오스트레일리아에서는 처음 불참한 사람에게 20호주달러를 내게 한다",
+     "scope": {
+      "who": "오스트레일리아의 첫 불참자",
+      "limit": "오스트레일리아 · 첫 위반 · 정당한 사유가 없을 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "선거에 나가지 않은 유권자에게 벌금을 물리는 나라가 있다",
+     "scope": {
+      "who": "일부 나라의 유권자",
+      "limit": "모든 나라가 아니며 집행 정도는 나라마다 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compulsory_voting&action=raw",
+     "quote": "Proof of voting compliance (by having voted, justified the absence or paid the fine) is required for some transactions such as obtaining a [[Brazilian passport]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compulsory_voting&action=raw",
+     "quote": "For first-time offenders, a {{currency|20|AUD}} fee is paid, which is regularly enforced."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compulsory_voting&action=raw",
+     "quote": "Those who do not vote in an election and do not later present an acceptable justification (such as being away from their voting location at the time) are subject to a fine"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "의무",
+     "강제"
+    ],
+    "paraphrase": [
+     "꼭 표를 던져야",
+     "반드시 표를 던져야"
+    ],
+    "claims": [
+     "모든 나라에서 처벌한다",
+     "벨기에에서는 처벌한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9959,
+   "hash": "8e79893e3a9c979a",
+   "grade": 1,
+   "path": "자연과학 > 동물 > 어류·해양 생물",
+   "original": {
+    "question": "아마존에서 날카로운 이빨과 강한 턱으로 잘 알려진 물고기는 무엇일까요?",
+    "answer": "피라냐",
+    "also": [
+     "피라니아"
+    ],
+    "hint": "검은색을 띠는 종은 몸집이 같은 미국악어보다 무는 힘이 세 배 강합니다.",
+    "explain": "피라냐는 사나운 사냥꾼이라는 평판이 있지만 살아 있는 먹이를 사냥하기보다 이미 죽은 먹이를 먹는 쪽이 더 흔합니다."
+   },
+   "answerScope": {
+    "kind": "물고기 이름",
+    "mustDistinguish": [
+     "상어 — 바다의 큰 포식자",
+     "메기 같은 다른 아마존 물고기 — 날카로운 이빨의 떼로 알려진 종이 아니다"
+    ],
+    "finalAnswers": [
+     "피라냐",
+     "피라니아"
+    ]
+   },
+   "purpose": "이 답을 알면 아마존의 사나운 물고기 이야기를 사실과 가려 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아마존 · 날카로운 이빨 · 강한 턱의 물고기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "사냥꾼 평판과 달리 죽은 먹이를 먹는 쪽이 더 흔함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문의 강한 턱을 다시 말한다",
+     "direction": "턱 힘을 버리고 다른 길: F2 의 유명인 묘사 장면, F1 의 소리는 덧붙일 수 있음",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "붉은배 종은 물 밖으로 꺼내면 북을 치는 듯한 낮은 소리를 낸다",
+     "scope": {
+      "who": "붉은배 종(한 종)",
+      "limit": "이 한 종 · 물 밖에서 손에 들고 관찰"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1913년 브라질을 탐험한 루스벨트 전 미국 대통령은 1914년 책에서 이 물고기를 사나운 생물로 묘사했다",
+     "scope": {
+      "who": "루스벨트의 묘사",
+      "limit": "한 사람의 책 속 묘사 — 실제 습성의 증거가 아니다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "페루 아마존에서는 이 물고기를 살짝 구워 먹기도 한다",
+     "scope": {
+      "who": "페루 아마존 사람들",
+      "limit": "한 지역의 식용 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Red-bellied_piranha&action=raw",
+     "quote": "When taken out of the water, the red-bellied piranha will emit a drumming-like sound"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piranha&action=raw",
+     "quote": "Roosevelt later described piranhas as vicious creatures in his 1914 book"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piranha&action=raw",
+     "quote": "A piranha, lightly grilled, served as food in the Peruvian Amazon"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [
+     "가위 물고기",
+     "이빨 물고기"
+    ],
+    "claims": [
+     "사람을 순식간에 뼈만 남긴다",
+     "모든 종이 사납다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 626,
+   "hash": "4e980e880d2c6ef5",
+   "grade": 1,
+   "path": "인문·사회 > 신화 > 북유럽 신화",
+   "original": {
+    "question": "북유럽의 천둥신 토르와 연결되는 영어 이름 Thursday가 가리키는 요일은 언제일까요?",
+    "answer": "목요일",
+    "also": [],
+    "hint": "월·화·수 다음에 오는 날입니다.",
+    "explain": "영어 요일 이름에는 다른 신도 남아 있습니다. 수요일을 뜻하는 Wednesday는 오딘에 해당하는 보덴의 날에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "요일 이름",
+    "mustDistinguish": [
+     "수요일(Wednesday · 보덴) — 해설의 이웃 답",
+     "금요일(Friday) — 다른 신의 날"
+    ],
+    "finalAnswers": [
+     "목요일"
+    ]
+   },
+   "purpose": "이 답을 알면 요일 이름에 남은 신화와 날짜 계산을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "영어 요일에 남은 다른 신 · Wednesday 가 보덴의 날"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q8",
+     "text": "",
+     "why": "영어 낱말 뜻만 알면 되는 번역 문제다",
+     "direction": "토르와 이어지는 요일이라는 줄기는 두되 영어 낱말을 빼고, 한국의 큰 시험이 치러지는 요일이라는 F1 로 묻는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "",
+     "why": "순서를 세면 답이 만들어진다",
+     "direction": "요일 차례 대신 미국 명절의 날짜 규칙 F2 하나를 쓴다. 영어 요일 낱말은 쓰지 않는다(F3 의 검은 날 이름은 요일 글자를 빼면 힘이 약하니 덜 권함)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "question",
+     "text": "대학수학능력시험은 11월 셋째 토요일 직전의 이 요일에 치른다",
+     "scope": {
+      "who": "한국의 수능",
+      "limit": "2017학년도부터의 원칙 · 재난 같은 이유로 미뤄진 해가 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "미국의 추수감사절은 11월 넷째 이 요일이다",
+     "scope": {
+      "who": "미국",
+      "limit": "미국 · 캐나다는 날짜가 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "1929년 10월 24일의 뉴욕 증시 폭락은 이 요일 이름을 붙여 검은 날로 불린다",
+     "scope": {
+      "who": "1929년 월가 폭락의 첫날",
+      "limit": "10월 24일 하루"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%99%EC%88%98%ED%95%99%EB%8A%A5%EB%A0%A5%EC%8B%9C%ED%97%98&action=raw",
+     "quote": "11월 셋째 토요일 직전 [[목요일]]로 시행일을 변경했으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Thanksgiving&action=raw",
+     "quote": "changing the official national Thanksgiving Day to the fourth Thursday in November"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wall_Street_crash_of_1929&action=raw",
+     "quote": "It is most associated with October 24, 1929, known as \"'''Black Thursday'''\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "Thursday"
+    ],
+    "paraphrase": [
+     "나무의 날",
+     "수요일 다음",
+     "금요일 전날",
+     "목성의 날"
+    ],
+    "claims": [
+     "수능은 언제나 같은 날짜다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6778,
+   "hash": "cbe3e5fc3f609278",
+   "grade": 2,
+   "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+   "original": {
+    "question": "잉글랜드 왕위를 놓고 흰 장미의 요크 가문과 붉은 장미의 랭커스터 가문 지지자들이 싸운 내전은 무엇일까요?",
+    "answer": "장미 전쟁",
+    "also": [],
+    "hint": "그 뒤 두 가문이 결혼으로 합쳐지며 대체로 끝났고, 튜더 왕조가 다스렸습니다.",
+    "explain": "이 이름은 월터 스콧의 1829년 소설이 나온 뒤 널리 쓰였습니다. 스콧은 셰익스피어 극에서 귀족들이 꽃을 골라 편을 드러내는 장면을 바탕으로 삼았습니다."
+   },
+   "answerScope": {
+    "kind": "영국 내전 이름",
+    "mustDistinguish": [
+     "백년 전쟁 — 프랑스와의 전쟁",
+     "청교도 혁명(잉글랜드 내전) — 왕과 의회의 싸움"
+    ],
+    "finalAnswers": [
+     "장미 전쟁"
+    ]
+   },
+   "purpose": "이 답을 알면 튜더 왕조가 어떻게 시작됐는지 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "월터 스콧 소설 뒤 널리 쓰인 이름 · 셰익스피어 극의 꽃 고르는 장면"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "질문의 꽃 이름에 갈래말을 붙이면 답이 된다",
+     "direction": "가문 이름 둘과 왕위 다툼은 두고 꽃 이름은 빼서 색 흰 꽃과 붉은 꽃 표지로만(또는 꽃 없이 F3 의 왕위 다툼) 묻는다",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "결혼과 왕조는 영국사를 아는 사람에게만 이어진다",
+     "direction": "F1 의 대중 작품 원작 영향 연결 하나. 주차장 발굴 F2 는 덧붙임 후보",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "조지 R. R. 마틴의 《얼음과 불의 노래》(드라마 《왕좌의 게임》의 원작)는 이 내전의 영향을 받았다",
+     "scope": {
+      "who": "마틴의 소설 연작",
+      "limit": "여러 영향 가운데 하나 · 직접 각색은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 내전의 마지막 전투에서 죽은 리처드 3세의 유해는 훗날 레스터 시내 주차장 아래에서 발굴됐다",
+     "scope": {
+      "who": "리처드 3세",
+      "limit": "전투에서 죽은 마지막 잉글랜드 왕 · 발굴은 현대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "잉글랜드 왕위를 놓고 요크 가문과 랭커스터 가문 쪽이 싸웠고, 튜더 가문의 헨리가 보즈워스에서 리처드 3세를 꺾었다",
+     "scope": {
+      "who": "15세기 잉글랜드",
+      "limit": "1485년 보즈워스까지의 큰 흐름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=A_Song_of_Ice_and_Fire&action=raw",
+     "quote": "and the [[Wars of the Roses]],"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Richard_III_of_England&action=raw",
+     "quote": "The excavators found the remains in the course of the first excavation at the [[car park]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wars_of_the_Roses&action=raw",
+     "quote": "defeated and killed Richard at the [[Battle of Bosworth Field]] in 1485."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "장미",
+     "Rose"
+    ],
+    "paraphrase": [
+     "가시 있는 꽃"
+    ],
+    "claims": [
+     "왕좌의 게임은 이 내전을 그대로 옮긴 작품이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12879,
+   "hash": "315aa8be978c21f0",
+   "grade": 2,
+   "path": "자연과학 > 인체·해부 > 뼈·근육",
+   "original": {
+    "question": "갓난아기의 머리뼈 사이에서 단단한 뼈 대신 막으로 덮여 말랑하게 느껴지는 부분을 무엇이라고 할까요?",
+    "answer": "숫구멍",
+    "also": [
+     "천문",
+     "대천문",
+     "숫구멍(대천문)"
+    ],
+    "hint": "앞쪽에 있는 것은 대개 생후 12~18개월 사이에 가장 늦게 닫힙니다.",
+    "explain": "숫구멍은 출산 중 머리뼈의 모양이 변할 여유를 줍니다. 태어난 뒤에는 뇌가 주변 뼈보다 빨리 자라도 머리뼈가 넓어질 수 있게 해 줍니다."
+   },
+   "answerScope": {
+    "kind": "아기 머리뼈의 말랑한 부분 이름",
+    "mustDistinguish": [
+     "가마 — 머리털이 돌아 난 자리",
+     "봉합선 — 뼈와 뼈의 이음매"
+    ],
+    "finalAnswers": [
+     "숫구멍",
+     "천문",
+     "대천문"
+    ]
+   },
+   "purpose": "이 답을 알면 아기 머리를 다룰 때 조심할 곳과 상태 신호를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "갓난아기 머리뼈 사이 막으로 덮여 말랑한 부분"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "출산 때 모양이 변할 여유 · 뇌 성장에 따라 머리뼈가 넓어짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "닫히는 달수는 이름으로 이끌지 않는다",
+     "direction": "부모가 눈으로 보는 장면: F1 의 팔딱임, 덧붙여 F2 의 꺼짐",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이곳은 심장 박동에 맞춰 팔딱거리는 것처럼 보일 수 있고 정상이다",
+     "scope": {
+      "who": "건강한 아기",
+      "limit": "원인은 정확히 밝혀지지 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이곳이 움푹 꺼지면 탈수나 영양 부족을 알리는 신호일 수 있다",
+     "scope": {
+      "who": "아기",
+      "limit": "진단 신호의 하나 · 이것만으로 판단하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fontanelle&action=raw",
+     "quote": "The fontanelle may pulsate, and although the precise cause of this is not known, it is normal and seems to echo the heartbeat"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fontanelle&action=raw",
+     "quote": "A sunken (also called \"depressed\") fontanelle indicates [[dehydration]] or [[malnutrition]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "숨구멍",
+     "정문",
+     "신문",
+     "구멍"
+    ],
+    "paraphrase": [
+     "숨 쉬는 곳",
+     "작은 샘",
+     "정수리의 틈"
+    ],
+    "claims": [
+     "팔딱임은 이상 신호다",
+     "숨을 쉬는 곳이다"
+    ]
+   },
+   "short": [
+    "표준국어대사전이 같은 말로 드는 숨구멍 · 정문 · 신문이 최종 인정 답에 없다 — 인정 답 판단 필요"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7372,
+   "hash": "9b9826fb1a620166",
+   "grade": 1,
+   "path": "자연과학 > 식물 > 작물·과일",
+   "original": {
+    "question": "쌉쌀한 맛의 큰 감귤 열매로, 붉은 속살 품종을 에이드로 즐기며 일부 스타틴 계열 약물에 영향을 주는 과일은 무엇일까요?",
+    "answer": "자몽",
+    "also": [
+     "그레이프프루트"
+    ],
+    "hint": "18세기 바베이도스에서 포멜로와 단오렌지가 우연히 교배되어 생겼습니다.",
+    "explain": "약 흡수에 미치는 영향은 1989년 데이비드 베일리 연구진이 알코올과 약의 상호작용을 시험하다 우연히 발견했습니다. 이중맹검 시험에서 알코올 맛을 감추려고 주스를 썼습니다."
+   },
+   "answerScope": {
+    "kind": "과일 이름",
+    "mustDistinguish": [
+     "포멜로 — 부모 쪽의 더 큰 감귤",
+     "오렌지 — 쌉쌀하지 않은 편"
+    ],
+    "finalAnswers": [
+     "자몽",
+     "그레이프프루트"
+    ]
+   },
+   "purpose": "이 답을 알면 어떤 약을 먹을 때 피할 과일을 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "쌉쌀한 큰 감귤 · 붉은 속살 에이드 · 스타틴에 영향"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1989년 알코올 실험 중 우연히 발견"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "교배 내력은 아는 사람이 드물다",
+     "direction": "나무에 열린 모습 F1 을 전해지는 설로 말한다. 영어 낱말은 쓰지 않고 포도송이 비유만",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영어 이름은 나무에 열매가 포도송이처럼 뭉쳐 달리는 모습에서 왔다는 설이 있다",
+     "scope": {
+      "who": "영어 이름",
+      "limit": "가능한 설명의 하나"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grapefruit&action=raw",
+     "quote": "An alternative explanation is that this name may allude to clusters of the fruit on the tree, which often appear similar to bunches of grapes."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "grape",
+     "그레이프"
+    ],
+    "paraphrase": [
+     "포도 과일"
+    ],
+    "claims": [
+     "이름 유래가 확정됐다",
+     "포도와 교배했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 606,
+   "hash": "2ad1894f1c155917",
+   "grade": 3,
+   "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+   "original": {
+    "question": "논리에서 「P이면 Q이다」가 참일 때, Q처럼 P가 성립하려면 반드시 충족해야 하는 조건을 무엇이라고 할까요?",
+    "answer": "필요조건",
+    "also": [],
+    "hint": "「사람이면 동물이다」에서 「동물이다」가 이 조건에 해당합니다.",
+    "explain": "같은 명제에서 반대로 P는 Q이기 위한 충분조건입니다."
+   },
+   "answerScope": {
+    "kind": "논리 용어",
+    "mustDistinguish": [
+     "충분조건 — 그것만 있으면 성립",
+     "필요충분조건 — 양쪽 모두"
+    ],
+    "finalAnswers": [
+     "필요조건"
+    ]
+   },
+   "purpose": "이 답을 알면 어떤 일에 꼭 있어야 하는 것과 그것만으로 되는 것을 가려 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "P이면 Q가 참일 때 Q처럼 반드시 충족해야 하는 조건"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "반대로 P는 충분조건"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문의 P·Q 자리에 예문을 끼운 꼴이다",
+     "direction": "생활 장면: F1 의 공기 — 없으면 살 수 없지만 그것만 있다고 사는 것은 아니라는 식",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "사람이 살려면 공기가 반드시 있어야 한다는 것이 이런 조건의 보기다",
+     "scope": {
+      "who": "사람의 생존",
+      "limit": "문서의 보기 · 공기만으로 살 수 있다는 뜻은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Necessity_and_sufficiency&action=raw",
+     "quote": "Similarly, in order for human beings to live, it is necessary that they have air."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "필요",
+     "충분"
+    ],
+    "paraphrase": [
+     "꼭 있어야 하는 조건",
+     "없으면 안 되는 조건"
+    ],
+    "claims": [
+     "공기만 있으면 산다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10380,
+   "hash": "c5557de81ffc1ac9",
+   "grade": 3,
+   "path": "자연과학 > 동물 > 어류·해양 생물",
+   "original": {
+    "question": "집게발에서 시속 약 90킬로미터의 속도로 거품을 쏘아 내는 새우는 무엇일까요?",
+    "answer": "딱총새우",
+    "also": [
+     "딱총새우과",
+     "권총새우"
+    ],
+    "hint": "무리 지어 내는 소음이 음파 탐지나 수중 통신을 방해할 수 있습니다.",
+    "explain": "딱총새우가 뿜어낸 거품은 꺼질 때 소리뿐 아니라 빛까지 낼 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "새우 이름",
+    "mustDistinguish": [
+     "맨티스 쉬림프(갯가재) — 주먹질로 때리는 다른 갑각류",
+     "보리새우 — 집게로 거품을 쏘지 않는다"
+    ],
+    "finalAnswers": [
+     "딱총새우",
+     "딱총새우과",
+     "권총새우"
+    ]
+   },
+   "purpose": "이 답을 알면 바닷속에서 들리는 큰 잡음의 주인공을 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "집게발에서 시속 약 90km 거품"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "거품이 꺼질 때 소리와 빛"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "소음이 탐지를 방해한다는 말은 이름으로 이끌지 않는다",
+     "direction": "다른 길: F2 의 집게 자리 바꿈, F1 의 망둥이와 동거. 무기에 빗대거나 흉내 내는 말은 쓰지 않는다",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "어떤 종들은 망둥이와 한 굴에서 산다. 새우가 굴을 파고 돌보며 망둥이는 망을 봐 준다",
+     "scope": {
+      "who": "일부 종",
+      "limit": "일부 종의 공생 · 전부가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "큰 집게를 잃으면 남은 작은 집게가 새 큰 집게로 자라고, 잃은 자리에는 작은 집게가 돋는다",
+     "scope": {
+      "who": "큰 집게를 잃은 개체",
+      "limit": "이 새우 무리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alpheidae&action=raw",
+     "quote": "Some snapping shrimp species share burrows with [[goby]] fish in a mutualistic [[symbiotic relationship]]: the burrow is built and tended by the pistol shrimp, and the goby provides protection by watching out for danger."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alpheidae&action=raw",
+     "quote": "When the snapping claw is lost, the missing limb [[Regeneration (biology)|regenerates]] into a smaller claw and the original smaller appendage grows into a new snapping claw."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "딱총",
+     "권총",
+     "pistol",
+     "딱"
+    ],
+    "paraphrase": [
+     "총을 쏘는",
+     "방아쇠",
+     "총소리"
+    ],
+    "claims": [
+     "모든 종이 망둥이와 산다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8698,
+   "hash": "f0da4822bb289bb5",
+   "grade": 1,
+   "path": "자연과학 > 동물 > 포유류",
+   "original": {
+    "question": "천적과 마주치면 가시가 난 등을 바깥으로 향하게 몸을 공처럼 마는 동물은 무엇일까요?",
+    "answer": "고슴도치",
+    "also": [],
+    "hint": "겨울잠도 자고 몸에 난 가시도 갈아 낍니다.",
+    "explain": "고슴도치의 등에는 털이 변해서 생긴 가시가 돋아 있습니다."
+   },
+   "answerScope": {
+    "kind": "동물 이름",
+    "mustDistinguish": [
+     "가시두더지 — 가시가 있고 몸을 말지만 알을 낳는다",
+     "호저 — 가시가 있는 설치류"
+    ],
+    "finalAnswers": [
+     "고슴도치"
+    ]
+   },
+   "purpose": "이 답을 알면 가시 달린 동물들의 차이를 가려 말할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "등의 가시는 털이 변한 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "",
+     "why": "가시두더지에도 맞는다",
+     "direction": "가시 난 등을 밖으로 하고 공처럼 마는 특징에 알이 아니라 새끼를 낳는다는 점을 더한다 — F1 과 F2 의 대비",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "겨울잠과 가시는 넓게 맞는 특징이다",
+     "direction": "대중 캐릭터 F3: 빠르게 달리는 파란 게임 주인공의 모델 동물",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "question",
+     "text": "갓 태어난 새끼는 눈이 보이지 않고 가시는 얇은 막에 덮여 있다",
+     "scope": {
+      "who": "이 동물의 새끼",
+      "limit": "알이 아니라 새끼로 태어난다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "question",
+     "text": "가시두더지는 알을 낳는 젖먹이동물이다",
+     "scope": {
+      "who": "가시두더지",
+      "limit": "이웃 답을 가르는 사실"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "게임 캐릭터 소닉은 파란 이 동물을 의인화한 것이다",
+     "scope": {
+      "who": "세가의 게임 캐릭터 소닉",
+      "limit": "캐릭터 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hedgehog&action=raw",
+     "quote": "Newborn hoglets are blind, with their quills covered by a protective membrane"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Echidna&action=raw",
+     "quote": "Echidnas and platypuses are the only egg-laying mammals"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sonic_the_Hedgehog_(character)&action=raw",
+     "quote": "Sonic is an [[anthropomorphism|anthropomorphic]] blue [[hedgehog]] who runs at [[supersonic speed]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "hedgehog"
+    ],
+    "paraphrase": [
+     "돼지를 닮은 가시"
+    ],
+    "claims": [
+     "가시가 있는 동물은 모두 알을 낳지 않는다",
+     "가시를 쏜다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1176,
+   "hash": "2ad69572d9157a3e",
+   "grade": 2,
+   "path": "자연과학 > 물리 > 역학·운동",
+   "original": {
+    "question": "물체의 무게가 한 점에 모인 것으로 보아, 그 점을 받치면 균형을 이룰 수 있는 곳은 무엇일까요?",
+    "answer": "무게중심",
+    "also": [
+     "질량중심"
+    ],
+    "hint": "도넛이나 말굽처럼 속이 비거나 트인 물체에서는 물체 바깥에 놓이기도 합니다.",
+    "explain": "아르키메데스는 중력이 균일하다고 가정하고 이 점의 수학적 성질을 연구했습니다."
+   },
+   "answerScope": {
+    "kind": "물리 개념(점)",
+    "mustDistinguish": [
+     "부력중심 — 뜨는 힘이 작용하는 점",
+     "기하학적 중심 — 모양의 한가운데"
+    ],
+    "finalAnswers": [
+     "무게중심",
+     "질량중심",
+     "중력중심"
+    ]
+   },
+   "purpose": "이 답을 알면 균형 잡기와 높이뛰기 자세의 원리를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "무게가 모인 것으로 보는 점 · 받치면 균형"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아르키메데스가 수학적 성질 연구"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "물체 바깥에 놓인다는 성질은 아는 사람에게만 이어진다",
+     "direction": "눈에 보이는 장면 F1(높이뛰기 선수의 휜 몸). 원문을 두는 것도 가능",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "배면뛰기 선수는 몸을 휘어 바를 넘을 때 이론상 이 점을 바 아래로 지나가게 할 수 있다",
+     "scope": {
+      "who": "높이뛰기 배면뛰기",
+      "limit": "이론상 가능 · 늘 그렇다는 뜻이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "한 점에 올려 세우는 균형 장난감은 이 점이 받침점 아래에 자리 잡는다",
+     "scope": {
+      "who": "균형 장난감",
+      "limit": "이런 구조의 장난감"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fosbury_flop&action=raw",
+     "quote": "It is theoretically possible for the [[center of mass]] to pass under the bar."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Center_of_mass&action=raw",
+     "quote": "Diagram of an educational toy that balances on a point: The center of mass (C) settles below its support (P)."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "중심",
+     "무게",
+     "질량",
+     "중력"
+    ],
+    "paraphrase": [
+     "균형점",
+     "한가운데 점"
+    ],
+    "claims": [
+     "배면뛰기에서는 항상 바 아래로 지난다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 80,
+   "hash": "41855863be9d2209",
+   "grade": 3,
+   "path": "자연과학 > 물리 > 전기·자기",
+   "original": {
+    "question": "도체의 두 점 사이 전류가 전압에 비례하며, 전압·전류·저항의 관계를 V=IR로 나타내는 법칙은 무엇일까요?",
+    "answer": "옴의 법칙",
+    "also": [
+     "옴 법칙"
+    ],
+    "hint": "1827년 측정 결과를 논문으로 발표한 독일 물리학자의 이름을 땄습니다.",
+    "explain": "발표 당시에는 비평가에게 「헛된 공상의 그물」이라는 비난을 받았고, 교육부 장관도 그를 과학을 가르칠 자격이 없다고 공격했습니다."
+   },
+   "answerScope": {
+    "kind": "전기 법칙 이름",
+    "mustDistinguish": [
+     "키르히호프의 법칙 — 회로의 갈림길 · 닫힌 길",
+     "줄의 법칙 — 열의 양"
+    ],
+    "finalAnswers": [
+     "옴의 법칙",
+     "옴 법칙"
+    ]
+   },
+   "purpose": "이 답을 알면 회로에서 전압 · 전류 · 저항 가운데 하나를 구할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전류가 전압에 비례 · V=IR"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "연도와 국적은 이름으로 이끌지 않는다",
+     "direction": "F1 의 수도관 비유 장면을 쓴다. 사람 이름 · 단위 기호는 말하지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "그를",
+     "why": "비난받은 대상의 주어가 없고 대명사가 가리킬 사람이 없다",
+     "direction": "F2 · F4 · F3: 주어를 이 법칙을 발표한 학자의 연구로 먼저 세우고 비난 두 가지를 잇는다",
+     "uses": [
+      "F2",
+      "F4",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 법칙은 물이 흐르는 관에 빗대어 설명하곤 한다. 관의 두 지점 사이 수압 차이가 물을 흐르게 하듯 전압 몫을 한다",
+     "scope": {
+      "who": "회로 설명의 비유",
+      "limit": "이해를 돕는 비유"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "발표 당시 비평가들은 그의 연구를 「헛된 공상의 그물」이라 불렀다",
+     "scope": {
+      "who": "발표 당시 이 법칙을 발표한 학자의 연구",
+      "limit": "영문 문서의 서술"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1827년 이 학자는 전압과 전류를 잰 결과를 논문에 담았다",
+     "scope": {
+      "who": "이 법칙을 발표한 독일 물리학자",
+      "limit": "1827년 저술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "교육부 장관은 그런 이단을 설파하는 교수는 과학을 가르칠 자격이 없다고 선언했다",
+     "scope": {
+      "who": "당시 독일 교육부 장관의 발언",
+      "limit": "영문 문서의 서술"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ohm's_law&action=raw",
+     "quote": "is the analog of voltage because establishing a water pressure difference between two points along a (horizontal) pipe causes water to flow."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ohm's_law&action=raw",
+     "quote": "They called his work a \"web of naked fancies\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ohm's_law&action=raw",
+     "quote": "who, in a treatise published in 1827, described measurements"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ohm's_law&action=raw",
+     "quote": "the Minister of Education proclaimed that \"a professor who preached such heresies was unworthy to teach science.\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "옴",
+     "Ohm",
+     "Ω",
+     "오메가"
+    ],
+    "paraphrase": [
+     "저항의 단위"
+    ],
+    "claims": [
+     "장관이 그를 직접 해임했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1843,
+   "hash": "4f0dd84df076b341",
+   "grade": 3,
+   "path": "자연과학 > 물리 > 전기·자기",
+   "original": {
+    "question": "전류의 흐름을 방해하는 정도를 나타내며, 같은 재료의 도선에서는 길이에 비례하고 단면적에 반비례하는 값은 무엇일까요?",
+    "answer": "저항",
+    "also": [
+     "전기저항"
+    ],
+    "hint": "단위는 옴이며 기호는 Ω입니다.",
+    "explain": "백열전구는 필라멘트에서 생기는 줄 가열로, 필라멘트를 하얗게 빛날 만큼 뜨겁게 해 빛을 냅니다."
+   },
+   "answerScope": {
+    "kind": "전기 물리량",
+    "mustDistinguish": [
+     "전류 — 흐르는 양",
+     "전압 — 밀어 주는 차이",
+     "비저항 — 재료 고유의 값(길이·단면적과 무관)"
+    ],
+    "finalAnswers": [
+     "저항",
+     "전기저항",
+     "저항값"
+    ]
+   },
+   "purpose": "이 답을 알면 전열기와 전구가 뜨거워지는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전류를 방해하는 정도 · 길이 비례 단면적 반비례"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "단위 옴 · 기호 Ω"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "전구 원리에 정답과의 이음이 없다",
+     "direction": "F1 로 전류가 지날 때 나는 열이 저항 가열이라 불린다고 잇고 F3 의 전구 장면. 대비가 필요하면 F2",
+     "uses": [
+      "F1",
+      "F3",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "전류가 도체를 지나면 열이 생기는데 이를 줄 가열 또는 저항 가열이라고 하며 전기난로와 오븐이 이것을 쓴다",
+     "scope": {
+      "who": "전류가 흐르는 도체",
+      "limit": "초전도체는 제외"
+     },
+     "certainty": "fact",
+     "causal": "전류가 도체를 지나며 열이 난다(문서의 정의)",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "초전도 상태의 물질은 전기 저항이 0이어서 이런 열이 생기지 않는다",
+     "scope": {
+      "who": "초전도 상태의 물질",
+      "limit": "초전도 상태에서만"
+     },
+     "certainty": "fact",
+     "causal": "저항이 0이기 때문에 줄 가열이 없다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "백열전구는 필라멘트를 줄 가열로 빛날 때까지 데워 빛을 낸다",
+     "scope": {
+      "who": "백열전구",
+      "limit": "백열 방식 전구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Joule_heating&action=raw",
+     "quote": "is the process by which the passage of an [[electric current]] through a [[conductor (material)|conductor]] produces [[heat]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Joule_heating&action=raw",
+     "quote": "Joule heating does not occur in [[superconductivity|superconducting]] materials, as these materials have zero electrical resistance in the superconducting state."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Incandescent_light_bulb&action=raw",
+     "quote": "that produces illumination by [[Joule heating]] a [[#Filament|filament]] until it [[incandescence|glows]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "저항"
+    ],
+    "paraphrase": [
+     "흐름을 막는 정도"
+    ],
+    "claims": [
+     "저항이 클수록 언제나 열이 많이 난다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1183,
+   "hash": "41cd23326ecf55dc",
+   "grade": 2,
+   "path": "자연과학 > 식물 > 꽃·꽃말",
+   "original": {
+    "question": "이름과 꽃말이 '나를 잊지 마오'라는 뜻이며, 5~6월에 하늘색 꽃이 피는 유럽 원산의 꽃은 무엇일까요?",
+    "answer": "물망초",
+    "also": [],
+    "hint": "물에 휩쓸린 기사가 연인에게 꽃을 던지며 마지막 말을 남겼다는 전설이 전합니다.",
+    "explain": "물망초는 미국 알래스카주의 공식 꽃이기도 합니다."
+   },
+   "answerScope": {
+    "kind": "꽃 이름",
+    "mustDistinguish": [
+     "수레국화 — 파란 꽃이지만 꽃말이 다르다",
+     "꽃마리 — 같은 과의 다른 식물"
+    ],
+    "finalAnswers": [
+     "물망초"
+    ]
+   },
+   "purpose": "이 답을 알면 꽃말 나를 잊지 마오의 이야기를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "나를 잊지 마오 · 5~6월 하늘색 유럽 원산"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "알래스카주의 공식 꽃"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "마지막 말을 남겼다는 전설이 전합니다",
+     "why": "전승의 말투가 맞지 않는다",
+     "direction": "F1·F2 를 전해집니다 꼴의 전승으로. 남긴 말의 글귀는 질문의 꽃말과 겹치니 마지막 말이라고만",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "독일의 전설에 따르면 청년이 연인에게 꽃을 꺾어 주려다 급류에 휘말렸고, 꽃을 던지며 나를 잊지 말라는 말을 남기고 사라졌다",
+     "scope": {
+      "who": "이 꽃의 이름 전설",
+      "limit": "독일 전설 · 사실이 아니라 이야기(영문 문서는 기사와 도나우강)"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "영문 문서의 전설에서는 기사가 연인과 도나우강 가를 걷다 파란 꽃을 따려 했다",
+     "scope": {
+      "who": "같은 전설의 다른 판",
+      "limit": "전설"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EA%BD%83%EB%A7%88%EB%A6%AC%EC%86%8D&action=raw",
+     "quote": "급류에 휘말리자"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Myosotis&action=raw",
+     "quote": "In the legend, a knight was walking with his lady near the [[Danube|Danube River]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "물망",
+     "勿忘"
+    ],
+    "paraphrase": [
+     "잊지 못하는 풀"
+    ],
+    "claims": [
+     "실제로 있었던 일이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9743,
+   "hash": "fb3c3787caaf8f26",
+   "grade": 1,
+   "path": "자연과학 > 동물 > 파충류·양서류",
+   "original": {
+    "question": "눈이 머리 위쪽에 있어 물에서 헤엄치면서 먹잇감을 살피는 파충류는 무엇일까요?",
+    "answer": "악어",
+    "also": [
+     "악어목"
+    ],
+    "hint": "물속에서는 팔다리를 몸에 붙이고 근육질의 꼬리를 좌우로 저어 나아갑니다.",
+    "explain": "부화할 때가 되면 악어 새끼는 알 속에서부터 소리를 냅니다. 일부 악어는 새끼가 둥지에서 빠져나올 수 있게 돕습니다. 그런 어미는 갓 깨어난 새끼를 입에 물어 물가까지 옮기기도 하죠."
+   },
+   "answerScope": {
+    "kind": "파충류 이름",
+    "mustDistinguish": [
+     "개구리 — 눈이 위에 있는 양서류",
+     "하마 — 눈이 위에 있는 젖먹이동물",
+     "거북 — 이빨이 없다"
+    ],
+    "finalAnswers": [
+     "악어",
+     "악어목",
+     "악어류"
+    ]
+   },
+   "purpose": "이 답을 알면 물가의 큰 파충류를 알아볼 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "알 속에서 소리 · 새끼를 돕고 입에 물어 옮김"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "",
+     "why": "눈 위치만으로는 알아볼 수 없다",
+     "direction": "F1 의 긴 주둥이 · F2 의 두꺼운 비늘 가죽과 강한 턱을 더해 파충류를 묻는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "꼬리 헤엄은 두루 맞는다",
+     "direction": "F3 의 거짓 눈물 표현 또는 F4 의 옷 로고 — 이름 글자는 말하지 않는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "question",
+     "text": "긴 주둥이와 옆으로 납작한 꼬리를 지니고 눈 · 귀 · 콧구멍이 머리 위쪽에 있다",
+     "scope": {
+      "who": "현생 이 무리 전체",
+      "limit": "몸의 기본 꼴"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "question",
+     "text": "원뿔꼴 이빨과 강한 무는 힘, 겹치지 않는 비늘로 덮인 두꺼운 가죽을 지닌다",
+     "scope": {
+      "who": "현생 이 무리",
+      "limit": "이 무리의 일반 특징"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "거짓으로 슬픈 척 흘리는 눈물을 이 동물의 눈물이라고 부른다",
+     "scope": {
+      "who": "관용 표현",
+      "limit": "비유 · 동물이 실제로 슬퍼한다는 뜻이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "옷 상표 라코스테는 초록색의 이 동물 로고로 알려져 있다",
+     "scope": {
+      "who": "라코스테",
+      "limit": "상표 로고"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Crocodylia&action=raw",
+     "quote": "Living crocodilians have flat heads with long snouts and tails that are compressed on the sides"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Crocodylia&action=raw",
+     "quote": "[[Crocodilian armor|thick skin covered in non-overlapping scales]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Crocodile_tears&action=raw",
+     "quote": "is a colloquial term used to describe a false, insincere display of emotion"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lacoste&action=raw",
+     "quote": "The company is globally recognised by its signature green [[crocodile]] logo."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "crocodile",
+     "앨리게이터"
+    ],
+    "paraphrase": [
+     "거짓 눈물의 이름"
+    ],
+    "claims": [
+     "먹으면서 슬퍼서 운다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12704,
+   "hash": "dc910f1839eb4718",
+   "grade": 2,
+   "path": "자연과학 > 화학·원소 > 화합물·분자",
+   "original": {
+    "question": "감자 같은 가지속 식물이 곤충에게 먹히지 않도록 방어하는 데 쓰는 독성 성분은 무엇일까요?",
+    "answer": "솔라닌",
+    "also": [],
+    "hint": "1820년 까마중 열매에서 처음 분리됐습니다.",
+    "explain": "솔라닌은 식물의 잎이나 덩이줄기가 빛을 받으면 더 많이 만들어집니다. 감자가 빛을 받아 띠는 초록색 자체는 이 물질이 아닌 엽록소의 색입니다."
+   },
+   "answerScope": {
+    "kind": "식물 독성 물질 이름",
+    "mustDistinguish": [
+     "차코닌 — 감자에 함께 든 비슷한 배당체 알칼로이드",
+     "아미그달린 — 매실 · 살구씨의 독"
+    ],
+    "finalAnswers": [
+     "솔라닌"
+    ]
+   },
+   "purpose": "이 답을 알면 싹 난 감자를 손질하는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "빛을 받으면 늘어남 · 초록색은 엽록소"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "차코닌에도 맞는다",
+     "direction": "가지속의 곤충 방어 독 성분에 F1 의 까마중 첫 분리를 더해 하나로 좁힌다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "발견 이력은 이어지지 않는다",
+     "direction": "부엌 장면: F2 의 싹 난 감자를 도려내는 일, F3 의 삶아도 거의 남는다는 점",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "question",
+     "text": "1820년 까마중 열매에서 처음 분리됐다",
+     "scope": {
+      "who": "이 물질",
+      "limit": "첫 분리 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "감자는 싹이 트면 이 물질을 더 많이 만들 수 있다",
+     "scope": {
+      "who": "감자",
+      "limit": "싹트기는 늘리는 요인의 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "감자를 삶아도 이 물질은 1.2%밖에 줄지 않았다",
+     "scope": {
+      "who": "삶은 감자",
+      "limit": "문서에 실린 한 결과 수치"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+     "quote": "Solanine was first isolated in 1820 from the [[Berry (botany)|berries]] of the European black nightshade"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+     "quote": "can stimulate increased solanine biosynthesis include mechanical damage, improper storage conditions, improper food processing, and [[sprouting]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+     "quote": "reduces the α-chaconine and α-solanine levels by only 3.5% and 1.2% respectively"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "솔라",
+     "Solan"
+    ],
+    "paraphrase": [
+     "가지속에서 딴 이름"
+    ],
+    "claims": [
+     "삶으면 없어진다",
+     "차코닌은 1820년에 까마중에서 분리됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11453,
+   "hash": "382e8603f3ac8442",
+   "grade": 2,
+   "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+   "original": {
+    "question": "아이돌 음악 방송에서 공연을 마치자마자 카메라가 얼굴을 3초 안팎 동안 가까이 비추는 멤버를 무엇이라고 부를까요?",
+    "answer": "엔딩 요정",
+    "also": [],
+    "hint": "샤이니의 키는 카메라가 자신을 잡자 한 박자 늦게 거친 숨을 내쉬었습니다.",
+    "explain": "아이돌의 엔딩 요정은 창극 무대에도 등장했습니다. 소리꾼 김준수는 국립창극단의 《절창》에서 소리를 마친 뒤 숨을 거칠게 몰아쉬는 모습으로 그 장면을 재현했습니다."
+   },
+   "answerScope": {
+    "kind": "아이돌 방송 은어",
+    "mustDistinguish": [
+     "센터 — 대형 가운데 서는 멤버",
+     "비주얼 — 외모 담당 역할"
+    ],
+    "finalAnswers": [
+     "엔딩 요정"
+    ]
+   },
+   "purpose": "이 답을 알면 음악 방송 뒤 아이돌 팬들이 말하는 장면을 알아들을 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "음악 방송 공연 직후 3초 안팎 얼굴이 가까이 비치는 멤버"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 사람 일화이고 카메라 장면은 질문이 말했다",
+     "direction": "F1 의 사과 쪼개기 · 종이 들기처럼 이 순간에 벌어지는 눈에 보이는 행동",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "곁가지뿐이라 뜻과 쓰임이 없다",
+     "direction": "F2 의 전형적인 모습과 까닭, F3 의 팬 놀이 문화",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "후배 아이돌들 사이에서 손으로 사과를 쪼개 베어 물거나 문구를 적은 종이를 드는 등 이 순간이 놀이가 됐다",
+     "scope": {
+      "who": "아이돌 그룹 멤버들",
+      "limit": "2021년 기사 속 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "무대를 막 끝낸 상태라 거칠게 숨을 몰아쉬는 모습과 아련한 눈빛이 흔히 이 장면의 특징으로 꼽힌다",
+     "scope": {
+      "who": "이 순간의 멤버",
+      "limit": "K팝 음악 방송 문화 · 2021년 기사의 설명"
+     },
+     "certainty": "claim",
+     "causal": "기사: 무대를 막 끝낸 상태이기 때문에",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "팬들은 마지막 장면을 짤과 패러디 밈으로 퍼뜨리고 엔딩 포즈로 포토 카드를 만들어 나누기도 한다",
+     "scope": {
+      "who": "K팝 팬",
+      "limit": "2021년 기사 시점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.newsis.com/view/NISX20210421_0001414865",
+     "quote": "멤버 종호는 손으로 사과를 반쪽으로 쪼개, 베어 무는 모습으로 화제가 됐다"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.newsis.com/view/NISX20210421_0001414865",
+     "quote": "무대를 막 끝낸 상태이기 때문에, 거칠게 숨을 몰아쉬는 모습과 아련한 눈빛"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.newsis.com/view/NISX20210421_0001414865",
+     "quote": "엔딩 포즈로 '포토 카드'를 만들어 '나눔'하는 K팝 팬들의 숫자도 급격하게 늘었다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "요정",
+     "엔딩",
+     "Ending"
+    ],
+    "paraphrase": [
+     "마지막 장면의 주인공",
+     "끝을 장식하는"
+    ],
+    "claims": [
+     "특정 가수가 처음 시작했다",
+     "특정 해에 생긴 말이다"
+    ]
+   },
+   "short": [
+    "말이 처음 생긴 때와 사람은 설이 갈려 확인 못 함 — 해설에 유래를 넣지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10176,
+   "hash": "3a31c1addbe6bf1e",
+   "grade": 3,
+   "path": "자연과학 > 화학·원소 > 화합물·분자",
+   "original": {
+    "question": "절지동물의 단단한 겉껍질과 균류의 세포벽을 이루는 성분으로 작은 당 분자가 긴 사슬로 이어진 물질은 무엇일까요?",
+    "answer": "키틴",
+    "also": [
+     "갑각소",
+     "키틴질"
+    ],
+    "hint": "자연에 존재하는 생물질 가운데 셀룰로스 다음으로 풍부합니다.",
+    "explain": "키틴의 화학 구조는 1929년 화학자 알베르트 호프만이 밝혔습니다. 키틴으로 상처를 꿰매는 봉합사를 실험적으로 만들기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "생체 고분자 이름",
+    "mustDistinguish": [
+     "셀룰로스 — 식물 세포벽",
+     "콜라겐 — 동물의 단백질",
+     "키토산 — 이 물질을 처리해 만든 것"
+    ],
+    "finalAnswers": [
+     "키틴",
+     "갑각소",
+     "키틴질"
+    ]
+   },
+   "purpose": "이 답을 알면 갑각류 껍데기와 버섯의 공통 성분을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "절지동물 겉껍질 · 균류 세포벽 · 당이 이어진 긴 사슬"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1929년 호프만 구조 규명 · 봉합사 실험"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "양의 순위는 이름으로 이끌지 않는다",
+     "direction": "F1 의 오징어 부리를 먼저, F2 의 식탁에서 남는 껍데기 장면을 덧붙일 수 있음",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "오징어 같은 두족류의 부리에도 들어 있다",
+     "scope": {
+      "who": "두족류",
+      "limit": "연체동물 일부 기관"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "산업에서는 수산물 가공 부산물인 게 · 새우 · 바닷가재 껍데기에서 뽑아낸다",
+     "scope": {
+      "who": "상업 생산",
+      "limit": "상업적 추출의 원료"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chitin&action=raw",
+     "quote": "[[cephalopod beak]]s and [[Gladius (cephalopod)|gladii]] of [[mollusc]]s"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chitin&action=raw",
+     "quote": "Commercially, chitin is extracted from the shells of crabs, shrimps, shellfish and lobsters"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "키토",
+     "Chitin"
+    ],
+    "paraphrase": [
+     "갑옷 성분"
+    ],
+    "claims": [
+     "오징어 부리 전체가 이것만으로 되어 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10057,
+   "hash": "b0f267d6a707985d",
+   "grade": 3,
+   "path": "자연과학 > 지구과학·기상 > 해양",
+   "original": {
+    "question": "무역풍이 강해지면서 적도 부근 동태평양의 바닷물이 평소보다 차가워지는 현상을 무엇이라고 할까요?",
+    "answer": "라니냐",
+    "also": [
+     "La Niña",
+     "반엘니뇨",
+     "라니냐 현상"
+    ],
+    "hint": "낮아진 수온이 다시 무역풍을 강화해 이 상태를 지속시킵니다.",
+    "explain": "라니냐는 스페인어로 ‘여자아이’라는 뜻입니다. 반엘니뇨라고도 부릅니다."
+   },
+   "answerScope": {
+    "kind": "해양·기상 현상 이름",
+    "mustDistinguish": [
+     "엘니뇨 — 동태평양이 따뜻해지는 반대 현상",
+     "태풍 — 열대 저기압이라 바다 수온의 여러 달 변화와 다르다"
+    ],
+    "finalAnswers": [
+     "라니냐",
+     "La Niña",
+     "반엘니뇨",
+     "라니냐 현상"
+    ]
+   },
+   "purpose": "이 답을 알면 어떤 해의 홍수나 가뭄 뉴스를 바다와 이어 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "무역풍이 강해지며 적도 동태평양이 차가워짐"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "스페인어 여자아이 · 반엘니뇨"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "무역풍과 수온을 되풀이한다",
+     "direction": "멀리서 나타나는 결과 F1 의 호주 홍수 장면, 덧붙여 F2",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 현상이 나타나는 해에 호주 동해안은 평년보다 비가 많고 큰 홍수가 나기 쉽다",
+     "scope": {
+      "who": "호주 동해안",
+      "limit": "대체로 그런 경향 · 매번은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "강해진 동풍 무역풍이 호주의 습기를 늘린다고 문서가 설명",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2010~2011년 호주 퀸즐랜드 대홍수는 강한 이 현상과 겹쳤다",
+     "scope": {
+      "who": "2010~11 퀸즐랜드 홍수",
+      "limit": "열대 저기압 등 다른 원인도 함께"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Effects_of_the_El_Ni%C3%B1o%E2%80%93Southern_Oscillation_in_Australia&action=raw",
+     "quote": "the eastern seaboard of Australia records above-average rainfall, usually creating damaging floods due to stronger easterly [[trade wind]]s"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=2010%E2%80%932011_Queensland_floods&action=raw",
+     "quote": "on catchments already saturated by a strong [[2010–2012 La Niña event|La Niña event]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "니냐",
+     "Niña",
+     "여자아이"
+    ],
+    "paraphrase": [
+     "엘니뇨의 반대",
+     "여자 아이"
+    ],
+    "claims": [
+     "이 현상 때문에만 홍수가 난다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6610,
+   "hash": "47d48472edba2cdf",
+   "grade": 3,
+   "path": "자연과학 > 인체·해부 > 신경·뇌",
+   "original": {
+    "question": "성장 호르몬을 분비하고 시상하부와 함께 내분비계 대부분을 조절하는 뇌 아래의 기관은 무엇일까요?",
+    "answer": "뇌하수체",
+    "also": [
+     "뇌하수체선",
+     "하수체",
+     "골밑샘"
+    ],
+    "hint": "나비뼈의 오목한 자리인 ‘터키 안장’ 안에 들어 있습니다.",
+    "explain": "갈레노스는 이 기관이 콧물을 내보내는 데 관여한다고 생각했습니다. 영어 이름도 점액이 떨어지는 샘이라는 뜻에서 왔으며, 이 생각은 17세기에 틀린 것으로 밝혀졌습니다."
+   },
+   "answerScope": {
+    "kind": "내분비 기관 이름",
+    "mustDistinguish": [
+     "시상하부 — 이 기관을 조절하는 뇌 부위",
+     "송과선(솔방울샘) — 멜라토닌",
+     "갑상샘 — 목의 샘"
+    ],
+    "finalAnswers": [
+     "뇌하수체",
+     "뇌하수체선",
+     "하수체",
+     "골밑샘"
+    ]
+   },
+   "purpose": "이 답을 알면 호르몬 검사나 성장 이상 설명을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "성장 호르몬 분비 · 시상하부와 함께 내분비 조절 · 뇌 아래"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "갈레노스의 콧물 생각 · 영어 이름 점액 뜻"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "터키 안장 위치는 이어지지 않는다",
+     "direction": "F1 의 크기 비유: 강낭콩만 하고 1그램이 채 안 되거나 그 안팎",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "사람의 것은 지름 1센티미터쯤, 무게 0.5~1그램의 타원형으로 강낭콩만 하다",
+     "scope": {
+      "who": "사람의 이 기관",
+      "limit": "평균 크기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pituitary_gland&action=raw",
+     "quote": "and about the size of a [[kidney bean]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하수체",
+     "골밑",
+     "pituitary"
+    ],
+    "paraphrase": [
+     "뇌 밑에 달린 샘",
+     "점액 샘"
+    ],
+    "claims": [
+     "완두콩만 하다고 단정하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6939,
+   "hash": "3832db8034f3a693",
+   "grade": 2,
+   "path": "자연과학 > 인체·해부 > 신경·뇌",
+   "original": {
+    "question": "뇌에서 발견된 아편 펩타이드로, 이름에 '몸 안에서 생긴 모르핀'이라는 뜻을 담은 것은 무엇일까요?",
+    "answer": "엔도르핀",
+    "also": [
+     "엔돌핀"
+    ],
+    "hint": "분비가 달리기 뒤의 행복감인 '러너스 하이'에 기여한다는 가설이 있습니다.",
+    "explain": "1973년 애버딘대의 휴스와 코스터리츠가 뇌 속 아편 펩타이드를 처음 찾았습니다. 에릭 사이먼이 이 펩타이드들에 지금의 이름을 붙였습니다."
+   },
+   "answerScope": {
+    "kind": "신경전달 펩타이드 이름",
+    "mustDistinguish": [
+     "엔케팔린 — 같은 아편 펩타이드의 다른 갈래",
+     "도파민 · 세로토닌 — 아편 펩타이드가 아니다"
+    ],
+    "finalAnswers": [
+     "엔도르핀",
+     "엔돌핀"
+    ]
+   },
+   "purpose": "이 답을 알면 몸이 스스로 통증을 누그러뜨리는 물질을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뇌에서 발견된 아편 펩타이드 · 몸 안의 모르핀"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "러너스 하이 가설"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "1973년",
+     "why": "1973년이 틀렸다",
+     "direction": "F1 로 해를 바로잡고 F2 의 이름 붙인 사람을 유지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "뇌 속 아편 펩타이드는 1975년 애버딘대의 존 휴스와 한스 코스터리츠가 처음 발견했다",
+     "scope": {
+      "who": "뇌 속 아편 펩타이드",
+      "limit": "1974년 학회에서 먼저 알리고 1975년 발표로 적는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "따로 아편 수용체를 발견한 에릭 사이먼이 나중에 이 펩타이드들을 지금의 이름으로 불렀다",
+     "scope": {
+      "who": "에릭 사이먼의 명명",
+      "limit": "문서의 서술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Endorphins&action=raw",
+     "quote": "in the brain were first discovered in 1975 by investigators at the University of Aberdeen"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Endorphins&action=raw",
+     "quote": "who independently discovered [[opioid receptor]]s, later termed these peptides as endorphins."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "엔도",
+     "endorphin"
+    ],
+    "paraphrase": [
+     "내인성 모르핀"
+    ],
+    "claims": [
+     "1973년에 처음 발견했다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
