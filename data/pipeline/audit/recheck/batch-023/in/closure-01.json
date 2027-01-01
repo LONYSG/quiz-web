@@ -1,0 +1,1473 @@
+{
+ "done": true,
+ "batch": "batch-023",
+ "cards": [
+  {
+   "id": 13674,
+   "original": {
+    "question": "공기가 새는 틈을 줄이고 단열을 강화해 난방에 드는 에너지를 크게 줄이는 주택 유형은 무엇일까요?",
+    "hint": "친환경 주택을 소개할 때 ‘액티브’ 방식과 짝을 이뤄 나오는 말입니다.",
+    "explain": "패시브 하우스의 단열재와 삼중 유리창은 보온병과 비슷한 역할을 합니다. 환기할 때도 안팎의 공기가 열을 주고받게 해 온도 차를 줄이면 열이 덜 빠져나가죠."
+   },
+   "answers": [
+    "패시브 하우스",
+    "패시브 주택"
+   ],
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "액티브 방식과 짝",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "액티브 방식과 짝"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "액티브 방식과 짝을 이뤄 소개됨"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "hint": {
+     "result": "retryPass",
+     "text": "북반구에서는 이런 집을 주로 남향으로 짓고 햇볕이 잘 들도록 남쪽에 창을 많이 냅니다.",
+     "mustChange": false,
+     "oneSided": false,
+     "firstNew": "북반구에서는 햇볕을 듬뿍 받도록 주로 남향으로 짓고 남쪽 벽에 창을 많이 냅니다.",
+     "retryNew": "북반구에서는 이런 집을 주로 남향으로 짓고 햇볕이 잘 들도록 남쪽에 창을 많이 냅니다.",
+     "problems": [
+      {
+       "type": "문장",
+       "text": "북반구에서는 햇볕을 듬뿍 받도록 주로 남향으로 짓고",
+       "why": "무엇을 짓는지 없어, 북반구의 집은 다 남향으로 짓는다는 말로 읽힌다",
+       "use": [
+        "F3"
+       ]
+      }
+     ],
+     "retryProblems": []
+    },
+    "question": {
+     "result": "unfixed",
+     "text": "공기가 새는 틈을 줄이고 단열을 강화해 난방에 드는 에너지를 크게 줄이는 주택 유형은 무엇일까요?",
+     "mustChange": true,
+     "oneSided": false,
+     "firstNew": "한국어 위키백과에 따르면 이 집은 난방비를 일반 주택의 10% 수준까지 줄일 수 있습니다. 1991년 독일 다름슈타트에 첫 주거용 건물이 들어선 이 주택 유형은 무엇일까요?",
+     "retryNew": "‘폐열 회수형 환기 장치’가 대표 설비인 에너지 절약형 주택입니다. 1991년 독일 다름슈타트에 첫 주거용 건물이 들어선 이 주택 유형은 무엇일까요?",
+     "problems": [
+      {
+       "type": "말투",
+       "text": "한국어 위키백과에 따르면",
+       "why": "퀴즈 질문에 출처 이름을 넣어 말해 진행자의 물음으로 읽히지 않는다",
+       "use": [
+        "F1",
+        "F4"
+       ]
+      },
+      {
+       "type": "문장",
+       "text": "이 집은 난방비를",
+       "why": "첫 문장의 '이 집'이 가리키는 앞말이 없다. 뒤에서야 '주택 유형'이 나온다",
+       "use": [
+        "F1",
+        "F4"
+       ]
+      }
+     ],
+     "retryProblems": [
+      {
+       "type": "겹침",
+       "text": "‘폐열 회수형 환기 장치’가 대표 설비인",
+       "why": "잠근 해설의 몫인 ‘환기 때 안팎 공기가 열을 주고받음’을 질문이 먼저 말한다. 세 칸을 이어 읽으면 같은 이야기가 두 번 나온다",
+       "use": [
+        "F4",
+        "F1"
+       ]
+      },
+      {
+       "type": "문장",
+       "text": "에너지 절약형 주택입니다",
+       "why": "무엇이 남다른 집인지(난방에 드는 비용 · 에너지를 크게 줄임)가 빠지고 설비 이름만 남아 처음 보는 사람이 원문보다 알기 어렵다. F4는 ‘줄일 수 있다고 한다’는 정도로만 쓴다",
+       "use": [
+        "F4",
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "1991년 독일 다름슈타트에 이 유형의 첫 주거용 건물이 지어졌다",
+      "scope": {
+       "who": "주거용 첫 사례",
+       "limit": "1990~1991년 다름슈타트"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "환기할 때 버려지는 공기의 열을 회수하는 장치가 대표 기술이다",
+      "scope": {
+       "who": "이 주택의 환기",
+       "limit": "대표 기술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "햇빛을 많이 받도록 주로 남향으로 짓고 남쪽에 창을 많이 낸다",
+      "scope": {
+       "who": "이 주택의 설계",
+       "limit": "주로 · 북반구 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "난방비를 일반 주택의 10% 수준으로 줄일 수 있다고 한다",
+      "scope": {
+       "who": "이 주택",
+       "limit": "가능한 수준"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+      "quote": "1991년 [[다름슈타트]]에 최초의 주거용 패시브 하우스가 지어진다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+      "quote": "환기기술 중 대표적인 것이 폐열 회수형 환기장치라는 것이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+      "quote": "태양빛을 많이 받기 위해 주로 남향으로 지어지는데, 집의 남쪽에는 크고 작은 창을 많이 내며"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%EC%8B%9C%EB%B8%8C_%ED%95%98%EC%9A%B0%EC%8A%A4&action=raw",
+      "quote": "난방비용을 일반주택의 10% 수준으로 줄일 수 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "패시브",
+      "액티브"
+     ],
+     "paraphrase": [
+      "수동형",
+      "소극적",
+      "수동적"
+     ],
+     "claims": [
+      "난방 장치가 전혀 필요 없다"
+     ]
+    },
+    "answerScope": {
+     "kind": "에너지를 아끼는 주택 유형 이름",
+     "mustDistinguish": [
+      "액티브 하우스 — 태양광 등으로 에너지를 만든다",
+      "제로 에너지 주택 — 쓰는 만큼 만든다는 수지 개념",
+      "저에너지 주택 — 범위가 넓은 일반 명칭"
+     ],
+     "finalAnswers": [
+      "패시브 하우스",
+      "패시브 주택"
+     ]
+    }
+   }
+  },
+  {
+   "id": 9015,
+   "original": {
+    "question": "1908년에 자동차와 자전거에 달기 시작한 전기 기계식 경적은 무엇일까요?",
+    "hint": "처음에는 상표 이름이었습니다.",
+    "explain": "초기 제품은 손으로 톱니바퀴를 돌리거나 전동기로 돌려 소리를 냈습니다. 나중에는 손으로 작동하는 제품이 공장 사이렌과 군 대피 경보에도 쓰였습니다."
+   },
+   "answers": [
+    "클랙슨",
+    "클락션",
+    "크락션"
+   ],
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needDirection · 운전대 스위치를 눌러 울리는 경적은 ‘혼’이나 ‘경음기’라고 해도 맞습니다. F1에서 이 이름만 가르는 제조 회사 이야기를 꺼내면 상표에서 왔다는 잠긴 힌트와 겹칩니다.",
+     "mustChange": false,
+     "text": "1908년에 자동차와 자전거에 달기 시작한 전기 기계식 경적은 무엇일까요?"
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 말은 자동차의 경적을 뜻하며 만든 회사 이름에서 왔다",
+      "scope": {
+       "who": "우리말 뜻풀이",
+       "limit": "표준국어대사전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "자동차에서는 경적 스위치가 대개 운전대 어딘가에 있다",
+      "scope": {
+       "who": "자동차 경적",
+       "limit": "대개 · 주류 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%81%B4%EB%9E%99%EC%8A%A8",
+      "quote": "자동차의 경적. 제조 회사의 이름에서 온 말이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%A0%81&action=raw",
+      "quote": "대개는 운전대의 어딘가에 스위치가 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "클랙슨",
+      "클락션",
+      "크락션",
+      "klaxon"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "1908년에 처음 자동차와 자전거에 달렸다(위키 계열 밖 미확인)"
+     ]
+    },
+    "answerScope": {
+     "kind": "경적을 부르는 이름",
+     "mustDistinguish": [
+      "혼(horn) — 경적의 다른 말",
+      "사이렌 — 길게 오르내리는 경보음",
+      "경음기 — 법률 용어"
+     ],
+     "finalAnswers": [
+      "클랙슨",
+      "클락션",
+      "크락션"
+     ]
+    }
+   }
+  },
+  {
+   "id": 6271,
+   "original": {
+    "question": "1810년 영국의 상인 듀랜드가 양철 깡통을 이용해 만드는 방식으로 특허를 받았습니다. 이처럼 깡통에 담아 보존하는 식품은 무엇일까요?",
+    "hint": "앞서 상금을 받은 아페르의 방식은 병에 담는 것이었습니다.",
+    "explain": "전용 따개는 1855년 로버트 예이츠가 고안했습니다. 1850년대에 훨씬 얇은 깡통이 나온 뒤에야 전용 따개가 실용화됐습니다."
+   },
+   "answers": [
+    "통조림"
+   ],
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "exp5",
+     "at": "exp",
+     "text": "1850년대에 얇아진 깡통 뒤에야 실용화",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "1850년대에 얇아진 깡통 뒤에야 실용화"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1850년대에 얇아진 뒤 따개 실용화"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "question": {
+     "result": "pass",
+     "text": "음식을 금속 용기에 담아 오래 두고 먹을 수 있게 만든 저장 식품은 무엇일까요?",
+     "mustChange": false,
+     "oneSided": false,
+     "firstNew": "음식을 금속 용기에 담아 오래 두고 먹을 수 있게 만든 저장 식품은 무엇일까요?",
+     "problems": []
+    },
+    "hint": {
+     "result": "unfixed",
+     "text": "앞서 상금을 받은 아페르의 방식은 병에 담는 것이었습니다.",
+     "mustChange": false,
+     "oneSided": false,
+     "firstNew": "양철 깡통의 입구를 빈틈없이 막은 뒤 깡통째로 가열합니다.",
+     "retryNew": "제2차 세계 대전 때 미군을 비롯한 연합군이 보급받던 군용 식량을 떠올리면 됩니다.",
+     "problems": [
+      {
+       "type": "답샘",
+       "text": "양철 깡통 … 깡통째로",
+       "why": "'깡통'은 인정 답 '캔'을 우리말로 그대로 옮긴 말이다",
+       "use": [
+        "F2"
+       ]
+      },
+      {
+       "type": "겹침",
+       "text": "입구를 빈틈없이 막은 뒤 깡통째로 가열합니다",
+       "why": "질문의 금속 용기를 되풀이하고, 해설의 밀봉·가열을 먼저 말해 버린다",
+       "use": [
+        "F2"
+       ]
+      }
+     ],
+     "retryProblems": [
+      {
+       "type": "재료밖",
+       "text": "연합군이 보급받던 군용 식량을 떠올리면 됩니다",
+       "why": "F2는 연합군 식량의 2/3가량이 이것으로 공급됐다고 ‘한다’는 말이다. 새 글은 비율과 ‘라고 한다’가 빠져 답이 곧 연합군의 군용 식량인 것처럼 읽히고, 전투식량 쪽을 떠올리게 한다",
+       "use": [
+        "F2"
+       ]
+      }
+     ]
+    },
+    "explain": {
+     "result": "retryPass",
+     "text": "통조림을 만들 때는 음식을 용기에 담고 밀봉해 바깥 공기와 미생물이 들어오지 못하게 합니다. 그런 다음 용기째 가열해 음식에 남아 있는 미생물을 없앱니다.",
+     "mustChange": false,
+     "oneSided": true,
+     "firstNew": "통조림을 밀봉하면 바깥 공기와 미생물이 들어오지 못하고, 열을 가하면 안에 있던 미생물도 죽습니다. 살균이 불완전하면 드물게 보툴리누스균이 남아 중독을 일으킬 수 있습니다.",
+     "retryNew": "통조림을 만들 때는 음식을 용기에 담고 밀봉해 바깥 공기와 미생물이 들어오지 못하게 합니다. 그런 다음 용기째 가열해 음식에 남아 있는 미생물을 없앱니다.",
+     "problems": [
+      {
+       "type": "문장",
+       "text": "통조림을 밀봉하면",
+       "why": "통조림은 이미 밀봉한 식품이라 말이 어긋난다. 식품을 용기에 담아 밀봉한다는 뜻이 되게 해야 한다",
+       "use": [
+        "F3"
+       ]
+      }
+     ],
+     "retryProblems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "양철 같은 용기에 식품을 채워 밀봉하고 가열 살균해 상하지 않게 한 저장 식품이다",
+      "scope": {
+       "who": "이 식품",
+       "limit": "정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2차 세계대전 때 미국 등 연합군 식량의 2/3가량이 이것으로 공급됐다고 한다",
+      "scope": {
+       "who": "연합군",
+       "limit": "\"라고 한다\"로 적힌 수치"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "밀봉이 바깥 공기와 미생물을 막고 가열 살균이 안의 미생물을 없애 오래 두고 먹을 수 있다",
+      "scope": {
+       "who": "이 식품",
+       "limit": "원리"
+      },
+      "certainty": "fact",
+      "causal": "밀봉과 가열살균으로 변패를 막아 장기 저장이 가능",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "살균이 완전하지 않으면 보툴리누스균이 남아 중독이 생기기도 한다",
+      "scope": {
+       "who": "일부 제품",
+       "limit": "드문 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+      "quote": "[[양철]]등으로 만든 용기에 식품을 채우고 밀봉한 후 가열살균을 하여 식품의 변패를 막도록 한 저장식품의 하나이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+      "quote": "연합군 식량의 2/3 정도가 통조림으로 공급되었다고 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+      "quote": "가열살균으로 내용물에 포함되어 있는 미생물을 살균함으로써 식품의 변패를 막아 장기 저장이 가능하도록 한 제품이다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%A1%B0%EB%A6%BC&action=raw",
+      "quote": "살균이 완벽하지 않아 혐기성 세균인 [[보툴리누스균]]이 남아 있어서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "통조림",
+      "조림",
+      "캔"
+     ],
+     "paraphrase": [
+      "병이 아닌 조림"
+     ],
+     "claims": [
+      "방부제를 전혀 넣지 않는다",
+      "군 식량의 2/3이 사실로 확정됐다"
+     ]
+    },
+    "answerScope": {
+     "kind": "금속 용기에 담아 보존하는 식품 이름",
+     "mustDistinguish": [
+      "병조림 — 유리병에 담는다",
+      "레토르트 식품 — 봉지에 담아 가열"
+     ],
+     "finalAnswers": [
+      "통조림"
+     ]
+    }
+   }
+  },
+  {
+   "id": 12578,
+   "original": {
+    "question": "공연장이나 방송에서 출연자가 무대에 나와 있지 않을 때 차례를 기다리거나 쉬는 공간을 현장 용어로 무엇이라고 할까요?",
+    "hint": "영국의 일부 극장에서는 출연진의 명성과 지위에 따라 여러 곳을 따로 마련했습니다.",
+    "explain": "그린룸은 예전에 이 방을 초록색으로 칠했던 데에서 이름이 나왔다는 이야기가 있습니다."
+   },
+   "answers": [
+    "그린룸"
+   ],
+   "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needHint · F2의 소파와 의자, F3의 긴장된 분위기는 일반 대기실에도 어울립니다. 색 이름이 든 영어 표현이라는 단서는 질문에 필요하고, 방을 칠한 색은 잠근 해설에 나옵니다.",
+     "mustChange": false,
+     "text": "공연장이나 방송에서 출연자가 무대에 나와 있지 않을 때 차례를 기다리거나 쉬는 공간을 현장 용어로 무엇이라고 할까요?"
+    },
+    "hint": {
+     "result": "need",
+     "why": "needHint · F2의 소파와 의자, F3의 긴장된 분위기는 일반 대기실에도 어울립니다. 색 이름이 든 영어 표현이라는 단서는 질문에 필요하고, 방을 칠한 색은 잠근 해설에 나옵니다.",
+     "mustChange": false,
+     "text": "영국의 일부 극장에서는 출연진의 명성과 지위에 따라 여러 곳을 따로 마련했습니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "영어권 쇼 비즈니스에서 이 공간은 출연자가 무대에 있지 않을 때 공연 전·중·후에 기다리고 쉬는 곳이다",
+      "scope": {
+       "who": "공연장과 비슷한 곳의 출연자",
+       "limit": "영어권 쇼 비즈니스 용어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "보통 천을 씌운 의자와 소파 같은 출연자용 좌석이 놓여 있다",
+      "scope": {
+       "who": "이 공간",
+       "limit": "보통(일반적인 꾸밈)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "긴장이 팽팽하고 신경이 곤두서는 극적인 자리가 되기도 한다",
+      "scope": {
+       "who": "이 공간의 분위기",
+       "limit": "그럴 때도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "1667년 새뮤얼 피프스의 기록에는 배우들이 차례를 기다리는 이런 방이 \"scene room\"이라는 이름으로 나온다",
+      "scope": {
+       "who": "런던 드루리 레인 극장 일대의 기록",
+       "limit": "한 연구자(Lawrence)가 처음으로 보이는 언급이라고 함"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Green_room&action=raw",
+      "quote": "that functions as a waiting room and lounge for [[Performing arts|performers]] before, during, and after a performance or show"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Green_room&action=raw",
+      "quote": "Green rooms typically have seating for the performers, such as upholstered chairs and sofas."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Green_room&action=raw",
+      "quote": "They can also be tense and dramatic settings in which nerves are taut and tempers evident."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Green_room&action=raw",
+      "quote": "such a room is seemingly first mentioned in 1667 by [[Samuel Pepys]], who refers to it as the \"scene room\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "그린",
+      "green",
+      "초록",
+      "녹색"
+     ],
+     "paraphrase": [
+      "푸른 방",
+      "풀빛 방"
+     ],
+     "claims": [
+      "현대의 이 방은 반드시 초록색이다",
+      "이름의 유래가 초록 칠이라고 확정됐다",
+      "국내 방송국에서 가장 흔히 쓰는 말이다"
+     ]
+    },
+    "answerScope": {
+     "kind": "공연·방송 현장의 대기 공간을 부르는 용어(색 이름이 든 영어 표현)",
+     "mustDistinguish": [
+      "대기실 — 가장 흔한 우리말. 빌려 쓰는 영어 표현이고 색 이름이 들었다는 점으로 가른다",
+      "분장실 — 분장하는 곳. 차례를 기다리며 쉬는 라운지와 다르다"
+     ],
+     "finalAnswers": [
+      "그린룸"
+     ]
+    }
+   }
+  },
+  {
+   "id": 7557,
+   "original": {
+    "question": "🦈👶🎵👪 — 이모지가 나타내는 한국 만화·애니메이션은?",
+    "hint": "2016년 전 세계 어린이가 따라 춘 율동 동요",
+    "explain": "이모지: 상어 · 아기 · 노래 · 가족"
+   },
+   "answers": [
+    "아기상어",
+    "핑크퐁 아기상어",
+    "상어가족"
+   ],
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "unfixed",
+     "text": "2016년 전 세계 어린이가 따라 춘 율동 동요",
+     "mustChange": true,
+     "oneSided": false,
+     "firstNew": "손동작을 곁들여 부르는 노래로, 핑크퐁이 2016년에 공개한 영상이 유명합니다. 2017년 인도네시아에서 아시아 각지로 퍼졌고, 2018년 8월부터는 서구에서도 유행했습니다.",
+     "retryNew": "손동작을 곁들여 부르는 노래로, 2016년 핑크퐁이 공개한 버전이 유명합니다.",
+     "problems": [
+      {
+       "type": "재료밖",
+       "text": "2017년 인도네시아에서 아시아 각지로 퍼졌고",
+       "why": "F3은 2017년 인도네시아에서 바이럴 영상이 됐다는 것까지다. 거기서 아시아 각지로 퍼졌다는 말은 재료에 없다.",
+       "use": [
+        "F3",
+        "F4"
+       ]
+      }
+     ],
+     "retryProblems": [
+      {
+       "type": "답샘",
+       "text": "핑크퐁이 공개한 버전",
+       "why": "‘핑크퐁’은 인정 답 ‘핑크퐁 아기상어’의 앞부분이고 원문 카드의 인정 답에도 그대로 있다. 힌트가 답 글자를 말한다",
+       "use": [
+        "F2",
+        "F3",
+        "F5"
+       ]
+      }
+     ]
+    },
+    "question": {
+     "result": "pass",
+     "text": "🦈👶🎵👪 — 이모지가 나타내는 동요의 제목은 무엇일까요?",
+     "mustChange": true,
+     "oneSided": false,
+     "firstNew": "🦈👶🎵👪 — 이모지가 나타내는 동요의 제목은 무엇일까요?",
+     "problems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "손동작 율동이 따르는 어린이 동요이며, 핑크퐁(한국 회사)이 2016년 6월에 낸 버전으로 유명해졌다",
+      "scope": {
+       "who": "핑크퐁 버전",
+       "limit": "원곡은 20세기 후반까지 거슬러 감"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "율동은 손동작으로 이뤄진다",
+      "scope": {
+       "who": "이 노래의 춤",
+       "limit": "일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "2017년 인도네시아에서 바이럴 영상이 됐다",
+      "scope": {
+       "who": "핑크퐁 버전의 유행",
+       "limit": "2017년 인도네시아"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "서구에서의 바이럴은 2018년 8월에 시작됐다",
+      "scope": {
+       "who": "서구권",
+       "limit": "2018년 8월부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "2019년 1월 빌보드 핫100에 32위로 들어갔다",
+      "scope": {
+       "who": "이 버전",
+       "limit": "2019년 1월 7일 주"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+      "quote": "became popular when [[Pinkfong]], a South Korean entertainment company, released a version of the song on June 17, 2016"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+      "quote": "is a [[children's song]] and YouTube music video associated with a dance involving hand movements"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+      "quote": "It became a viral video in Indonesia in 2017,"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+      "quote": "The song began to go viral in the Western world in August 2018."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+      "quote": "\"Baby Shark\" broke into the ''Billboard'' Hot 100 at number 32 during the week of January 7, 2019."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "상어",
+      "샤크",
+      "shark",
+      "뚜루루"
+     ],
+     "paraphrase": [
+      "바다 속 포식자 새끼",
+      "어린 바다 포식자"
+     ],
+     "claims": [
+      "2016년에 전 세계가 따라 췄다",
+      "핑크퐁이 원곡을 작곡했다"
+     ]
+    },
+    "answerScope": {
+     "kind": "어린이 동요(노래 제목)",
+     "mustDistinguish": [
+      "핑크퐁 — 만든 곳의 캐릭터·브랜드 이름이지 노래가 아니다",
+      "다른 동물 동요 — 이모지의 상어·아기·가족으로 가른다"
+     ],
+     "finalAnswers": [
+      "아기상어",
+      "핑크퐁 아기상어",
+      "상어가족"
+     ]
+    }
+   }
+  },
+  {
+   "id": 6490,
+   "original": {
+    "question": "미국의 애니메이터 척 존스와 밥 클램핏 등이 일한 고전 애니메이션 부서가 '흰개미 테라스'로 불렸던 할리우드 영화사는 어디일까요?",
+    "hint": "영화 '바비'와 '그래비티'의 배급을 맡은 회사입니다.",
+    "explain": "'흰개미 테라스'는 원래 자리가 모자라 옮겨 간 작은 건물의 별명이었습니다. 에이버리 팀이 그곳을 떠난 뒤에도 부서 전체를 가리키는 말로 남았습니다."
+   },
+   "answers": [
+    "워너 브라더스",
+    "워너 브러더스",
+    "Warner Bros",
+    "Warner Brothers",
+    "워너"
+   ],
+   "path": "문화·예술 > 애니메이션 > 제작사·스튜디오",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needDirection · F1과 F2로 《루니 툰》을 물으면 잠긴 해설에 나오는 ‘흰개미 테라스’가 어느 부서의 별명인지 알 수 없습니다. 새 질문에서 별명을 이어 줄 근거가 없습니다.",
+     "mustChange": false,
+     "text": "미국의 애니메이터 척 존스와 밥 클램핏 등이 일한 고전 애니메이션 부서가 '흰개미 테라스'로 불렸던 할리우드 영화사는 어디일까요?"
+    },
+    "hint": {
+     "result": "need",
+     "why": "needDirection · F1과 F2로 《루니 툰》을 물으면 잠긴 해설에 나오는 ‘흰개미 테라스’가 어느 부서의 별명인지 알 수 없습니다. 새 질문에서 별명을 이어 줄 근거가 없습니다.",
+     "mustChange": false,
+     "text": "영화 '바비'와 '그래비티'의 배급을 맡은 회사입니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "루니 툰 만화 시리즈를 만든 회사이며 벅스 버니·대피 덕이 거기 나온다",
+      "scope": {
+       "who": "루니 툰과 그 캐릭터",
+       "limit": "1930년 시작 시리즈"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "벅스 버니는 이 회사의 마스코트로 여겨진다",
+      "scope": {
+       "who": "벅스 버니",
+       "limit": "이 회사의 마스코트"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "첫 유성영화 재즈 싱어를 내놓아 영화 산업에 큰 변화를 일으켰다",
+      "scope": {
+       "who": "이 영화사",
+       "limit": "이 회사의 첫 유성영화로서 재즈 싱어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "해리 포터 영화 시리즈를 만들어 내놓았다",
+      "scope": {
+       "who": "이 영화사",
+       "limit": "2001~2011년 영화 여덟 편"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Looney_Tunes&action=raw",
+      "quote": "including [[Bugs Bunny]], [[Daffy Duck]], and [[Porky Pig]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Looney_Tunes&action=raw",
+      "quote": "as well as the mascot of Warner Bros., and has a star"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Warner_Bros._Pictures&action=raw",
+      "quote": "releasing its first sound film (or \"[[Sound film|talkie]]\"), ''[[The Jazz Singer]]''"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Warner_Bros._Pictures&action=raw",
+      "quote": "obtained rights to the ''[[Harry Potter]]'' novels and released feature film adaptations"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "워너",
+      "Warner",
+      "WB",
+      "브라더스",
+      "브러더스",
+      "형제"
+     ],
+     "paraphrase": [
+      "WB 방패"
+     ],
+     "claims": [
+      "재즈 싱어가 세계 첫 유성영화라는 단정"
+     ]
+    },
+    "answerScope": {
+     "kind": "할리우드 영화사 이름",
+     "mustDistinguish": [
+      "디즈니 — 루니 툰이 아님",
+      "MGM — 톰과 제리를 처음 만든 쪽"
+     ],
+     "finalAnswers": [
+      "워너 브라더스",
+      "워너 브러더스",
+      "Warner Bros",
+      "Warner Brothers",
+      "워너"
+     ]
+    }
+   }
+  },
+  {
+   "id": 2637,
+   "original": {
+    "question": "‘다시’라는 프랑스어에서 온 말로, 공연이 끝난 뒤 연주자가 다시 나와 연주해 달라고 외치는 말은 무엇일까요?",
+    "hint": "콘서트 마지막 곡 뒤 가수가 한두 곡을 더 부르며 관객의 요청에 응답하기도 합니다.",
+    "explain": "토스카니니는 1887년 아리아를 다시 연주해 달라는 요청을 끝내 거절했다가 결투 신청을 받았습니다."
+   },
+   "answers": [
+    "앙코르",
+    "앵콜",
+    "앙콜",
+    "앵코르"
+   ],
+   "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · F1의 ‘비스’는 프랑스 관객이 쓰는 다른 표현이라 우리 공연장에서 외치는 말을 떠올리기 어렵습니다. F2는 관습의 유래뿐입니다.",
+     "mustChange": false,
+     "text": "콘서트 마지막 곡 뒤 가수가 한두 곡을 더 부르며 관객의 요청에 응답하기도 합니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "정작 프랑스 사람들은 이때 흔히 \"비스(bis)\"(두 번째)라고 하거나 \"윈 오트르\"(하나 더)라고 한다",
+      "scope": {
+       "who": "프랑스어 화자",
+       "limit": "프랑스어권의 흔한 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "18세기 이탈리아 오페라에서 시작된 것으로 여겨진다",
+      "scope": {
+       "who": "이 청하는 관습",
+       "limit": "추정"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Encore&action=raw",
+      "quote": "''bis'' ('second time') in the same circumstances."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Encore&action=raw",
+      "quote": "are believed to have originated from Italian operas in the 18th century."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "앙코르",
+      "앵콜",
+      "앙콜",
+      "앵코르"
+     ],
+     "paraphrase": [
+      "다시",
+      "한 번 더"
+     ],
+     "claims": [
+      "프랑스에서는 이 말을 절대 안 쓴다는 말"
+     ]
+    },
+    "answerScope": {
+     "kind": "공연 뒤 외치는 말",
+     "mustDistinguish": [
+      "브라보 — 잘했다는 환호",
+      "커튼콜 — 불러내는 일 자체"
+     ],
+     "finalAnswers": [
+      "앙코르",
+      "앵콜",
+      "앙콜",
+      "앵코르"
+     ]
+    }
+   }
+  },
+  {
+   "id": 12216,
+   "original": {
+    "question": "오래 달린 뒤 잠시 기분이 좋아지고 불안이 줄면서 통증도 덜 느껴지는 상태를 무엇이라고 할까요?",
+    "hint": "달리기를 막 시작한 사람은 이런 기분을 보고하는 일이 드뭅니다.",
+    "explain": "러너스 하이에서 느끼는 행복감에는 엔도르핀이 제한적으로 관여한다는 연구가 있습니다."
+   },
+   "answers": [
+    "러너스 하이",
+    "러너즈 하이",
+    "러닝 하이"
+   ],
+   "path": "스포츠·게임 > 격투기·육상·수영 > 육상",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · F2의 장거리 달리기는 질문에 이미 나옵니다. F1은 몸속 물질에 관한 연구라서 달리는 사람이 어떤 순간에 이 상태를 알아차리는지 보여 주지 못합니다.",
+     "mustChange": false,
+     "text": "달리기를 막 시작한 사람은 이런 기분을 보고하는 일이 드뭅니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "몸에서 스스로 만드는 대마 성분 비슷한 물질(내인성 칸나비노이드)이 관여한다고 본다",
+      "scope": {
+       "who": "이 상태의 기전 설명",
+       "limit": "최근 연구들의 견해. 확정 아님"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "짧은 전력 질주보다 오래 달릴 때와 더 연관된다",
+      "scope": {
+       "who": "이 상태와 거리",
+       "limit": "고강도 단거리에서도 생길 수 있음"
+      },
+      "certainty": "claim",
+      "causal": "엔도카나비노이드가 길고 강한 운동 때 더 많이 분비된다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Runner's_high&action=raw",
+      "quote": "placing more importance in the endocannabinoids instead"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Runner's_high&action=raw",
+      "quote": "which is why the runner's high is more associated with [[Long-distance running|long distance running]] than [[Sprint (running)|sprinting]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하이",
+      "러너",
+      "러닝",
+      "high"
+     ],
+     "paraphrase": [
+      "들뜸의 절정",
+      "황홀경"
+     ],
+     "claims": [
+      "엔도카나비노이드가 원인이라고 단정"
+     ]
+    },
+    "answerScope": {
+     "kind": "달리기 중 겪는 심리 상태 이름",
+     "mustDistinguish": [
+      "세컨드 윈드 — 숨찬 상태가 풀리는 현상",
+      "번아웃 — 지친 상태"
+     ],
+     "finalAnswers": [
+      "러너스 하이",
+      "러너즈 하이",
+      "러닝 하이"
+     ]
+    }
+   }
+  },
+  {
+   "id": 20,
+   "original": {
+    "question": "자유의 여신상이 리버티섬에 서 있는 미국 도시의 영어 이름은 무엇일까요?",
+    "hint": "타임스 스퀘어와 맨해튼 금융가 월가로 알려진 미국 최대 인구 도시입니다.",
+    "explain": "여신상 받침대를 지을 돈은 퓰리처의 모금 운동을 통해 미국 국민의 기부로 마련했습니다."
+   },
+   "answers": [
+    "New York",
+    "뉴욕",
+    "new york city",
+    "NYC",
+    "뉴욕시"
+   ],
+   "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needCore · F1과 F2로 도시를 물을 수 있지만, 자유의 여신상을 빼면 잠긴 해설의 ‘여신상 받침대’가 어느 여신상을 말하는지 알 수 없습니다. 원문의 여신상 위치를 뒷받침하는 사실이 빠졌습니다.",
+     "mustChange": false,
+     "text": "자유의 여신상이 리버티섬에 서 있는 미국 도시의 영어 이름은 무엇일까요?"
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 도시는 1626년 네덜란드 정착지 뉴암스테르담으로 이름 붙었고 1664년 영국이 차지해 이름을 바꿨다",
+      "scope": {
+       "who": "이 도시",
+       "limit": "정착지 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "1952년 완공된 유엔 본부가 이 도시에 있다",
+      "scope": {
+       "who": "유엔 본부",
+       "limit": "맨해튼"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=New_York_City&action=raw",
+      "quote": "The settlement was named [[New Amsterdam]] in 1626"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=New_York_City&action=raw",
+      "quote": "The [[United Nations headquarters]] was completed in 1952"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "뉴욕",
+      "New York",
+      "NYC",
+      "요크"
+     ],
+     "paraphrase": [
+      "새 요크"
+     ],
+     "claims": [
+      "리버티섬의 행정 관할을 더 따지는 말"
+     ]
+    },
+    "answerScope": {
+     "kind": "미국 도시 이름",
+     "mustDistinguish": [
+      "워싱턴 D.C. — 수도",
+      "뉴저지 — 이웃 주"
+     ],
+     "finalAnswers": [
+      "New York",
+      "뉴욕",
+      "new york city",
+      "NYC",
+      "뉴욕시"
+     ]
+    }
+   }
+  },
+  {
+   "id": 9959,
+   "original": {
+    "question": "아마존에서 날카로운 이빨과 강한 턱으로 잘 알려진 물고기는 무엇일까요?",
+    "hint": "검은색을 띠는 종은 몸집이 같은 미국악어보다 무는 힘이 세 배 강합니다.",
+    "explain": "피라냐는 사나운 사냥꾼이라는 평판이 있지만 살아 있는 먹이를 사냥하기보다 이미 죽은 먹이를 먹는 쪽이 더 흔합니다."
+   },
+   "answers": [
+    "피라냐",
+    "피라니아"
+   ],
+   "path": "자연과학 > 동물 > 어류·해양 생물",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "hint4",
+     "at": "hint",
+     "text": "검은 종이 같은 몸집 미국악어보다 세 배 세게 문다",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "검은 종이 같은 몸집 미국악어보다 세 배 세게 문다"
+      }
+     ]
+    },
+    {
+     "key": "hint8",
+     "at": "hint",
+     "text": "검은 종의 무는 힘이 같은 크기 미국악어의 세 배",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "검은 종의 무는 힘이 같은 크기 미국악어의 세 배"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · F2에서 루스벨트가 사납다고 묘사한 대목은 해설의 첫 단서와 겹칩니다. F1의 소리와 F3의 조리법은 이 물고기를 떠올리기 어려운 단서입니다.",
+     "mustChange": false,
+     "text": "검은색을 띠는 종은 몸집이 같은 미국악어보다 무는 힘이 세 배 강합니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "붉은배 종은 물 밖으로 꺼내면 북을 치는 듯한 낮은 소리를 낸다",
+      "scope": {
+       "who": "붉은배 종(한 종)",
+       "limit": "이 한 종 · 물 밖에서 손에 들고 관찰"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1913년 브라질을 탐험한 루스벨트 전 미국 대통령은 1914년 책에서 이 물고기를 사나운 생물로 묘사했다",
+      "scope": {
+       "who": "루스벨트의 묘사",
+       "limit": "한 사람의 책 속 묘사 — 실제 습성의 증거가 아니다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "페루 아마존에서는 이 물고기를 살짝 구워 먹기도 한다",
+      "scope": {
+       "who": "페루 아마존 사람들",
+       "limit": "한 지역의 식용 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Red-bellied_piranha&action=raw",
+      "quote": "When taken out of the water, the red-bellied piranha will emit a drumming-like sound"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piranha&action=raw",
+      "quote": "Roosevelt later described piranhas as vicious creatures in his 1914 book"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piranha&action=raw",
+      "quote": "A piranha, lightly grilled, served as food in the Peruvian Amazon"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [
+      "가위 물고기",
+      "이빨 물고기"
+     ],
+     "claims": [
+      "사람을 순식간에 뼈만 남긴다",
+      "모든 종이 사납다"
+     ]
+    },
+    "answerScope": {
+     "kind": "물고기 이름",
+     "mustDistinguish": [
+      "상어 — 바다의 큰 포식자",
+      "메기 같은 다른 아마존 물고기 — 날카로운 이빨의 떼로 알려진 종이 아니다"
+     ],
+     "finalAnswers": [
+      "피라냐",
+      "피라니아"
+     ]
+    }
+   }
+  },
+  {
+   "id": 626,
+   "original": {
+    "question": "북유럽의 천둥신 토르와 연결되는 영어 이름 Thursday가 가리키는 요일은 언제일까요?",
+    "hint": "월·화·수 다음에 오는 날입니다.",
+    "explain": "영어 요일 이름에는 다른 신도 남아 있습니다. 수요일을 뜻하는 Wednesday는 오딘에 해당하는 보덴의 날에서 왔습니다."
+   },
+   "answers": [
+    "목요일"
+   ],
+   "path": "인문·사회 > 신화 > 북유럽 신화",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needSource · F1은 수능일만 뒷받침합니다. 토르를 빼면 잠긴 해설의 ‘다른 신’이 누구와 비교한 말인지 알 수 없습니다.",
+     "mustChange": false,
+     "text": "북유럽의 천둥신 토르와 연결되는 영어 이름 Thursday가 가리키는 요일은 언제일까요?"
+    },
+    "hint": {
+     "result": "need",
+     "why": "needSource · F1은 수능일만 뒷받침합니다. 토르를 빼면 잠긴 해설의 ‘다른 신’이 누구와 비교한 말인지 알 수 없습니다.",
+     "mustChange": false,
+     "text": "월·화·수 다음에 오는 날입니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "question",
+      "text": "대학수학능력시험은 11월 셋째 토요일 직전의 이 요일에 치른다",
+      "scope": {
+       "who": "한국의 수능",
+       "limit": "2017학년도부터의 원칙 · 재난 같은 이유로 미뤄진 해가 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "미국의 추수감사절은 11월 넷째 이 요일이다",
+      "scope": {
+       "who": "미국",
+       "limit": "미국 · 캐나다는 날짜가 다르다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "1929년 10월 24일의 뉴욕 증시 폭락은 이 요일 이름을 붙여 검은 날로 불린다",
+      "scope": {
+       "who": "1929년 월가 폭락의 첫날",
+       "limit": "10월 24일 하루"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%99%EC%88%98%ED%95%99%EB%8A%A5%EB%A0%A5%EC%8B%9C%ED%97%98&action=raw",
+      "quote": "11월 셋째 토요일 직전 [[목요일]]로 시행일을 변경했으며"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thanksgiving&action=raw",
+      "quote": "changing the official national Thanksgiving Day to the fourth Thursday in November"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wall_Street_crash_of_1929&action=raw",
+      "quote": "It is most associated with October 24, 1929, known as \"'''Black Thursday'''\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "Thursday"
+     ],
+     "paraphrase": [
+      "나무의 날",
+      "수요일 다음",
+      "금요일 전날",
+      "목성의 날"
+     ],
+     "claims": [
+      "수능은 언제나 같은 날짜다"
+     ]
+    },
+    "answerScope": {
+     "kind": "요일 이름",
+     "mustDistinguish": [
+      "수요일(Wednesday · 보덴) — 해설의 이웃 답",
+      "금요일(Friday) — 다른 신의 날"
+     ],
+     "finalAnswers": [
+      "목요일"
+     ]
+    }
+   }
+  }
+ ]
+}

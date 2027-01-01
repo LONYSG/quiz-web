@@ -1,0 +1,585 @@
+{
+ "done": true,
+ "batch": "batch-023",
+ "cards": [
+  {
+   "id": 8698,
+   "original": {
+    "question": "천적과 마주치면 가시가 난 등을 바깥으로 향하게 몸을 공처럼 마는 동물은 무엇일까요?",
+    "hint": "겨울잠도 자고 몸에 난 가시도 갈아 낍니다.",
+    "explain": "고슴도치의 등에는 털이 변해서 생긴 가시가 돋아 있습니다."
+   },
+   "answers": [
+    "고슴도치"
+   ],
+   "path": "자연과학 > 동물 > 포유류",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needCore · F1과 F2로 알을 낳는 가시두더지는 가릴 수 있지만, 호저와 구별할 핵심인 몸을 공처럼 마는 행동은 원문에만 있습니다.",
+     "mustChange": true,
+     "text": "천적과 마주치면 가시가 난 등을 바깥으로 향하게 몸을 공처럼 마는 동물은 무엇일까요?"
+    },
+    "hint": {
+     "result": "need",
+     "why": "needCore · F1과 F2로 알을 낳는 가시두더지는 가릴 수 있지만, 호저와 구별할 핵심인 몸을 공처럼 마는 행동은 원문에만 있습니다.",
+     "mustChange": false,
+     "text": "겨울잠도 자고 몸에 난 가시도 갈아 낍니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "question",
+      "text": "갓 태어난 새끼는 눈이 보이지 않고 가시는 얇은 막에 덮여 있다",
+      "scope": {
+       "who": "이 동물의 새끼",
+       "limit": "알이 아니라 새끼로 태어난다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "question",
+      "text": "가시두더지는 알을 낳는 젖먹이동물이다",
+      "scope": {
+       "who": "가시두더지",
+       "limit": "이웃 답을 가르는 사실"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "게임 캐릭터 소닉은 파란 이 동물을 의인화한 것이다",
+      "scope": {
+       "who": "세가의 게임 캐릭터 소닉",
+       "limit": "캐릭터 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hedgehog&action=raw",
+      "quote": "Newborn hoglets are blind, with their quills covered by a protective membrane"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Echidna&action=raw",
+      "quote": "Echidnas and platypuses are the only egg-laying mammals"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sonic_the_Hedgehog_(character)&action=raw",
+      "quote": "Sonic is an [[anthropomorphism|anthropomorphic]] blue [[hedgehog]] who runs at [[supersonic speed]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "hedgehog"
+     ],
+     "paraphrase": [
+      "돼지를 닮은 가시"
+     ],
+     "claims": [
+      "가시가 있는 동물은 모두 알을 낳지 않는다",
+      "가시를 쏜다"
+     ]
+    },
+    "answerScope": {
+     "kind": "동물 이름",
+     "mustDistinguish": [
+      "가시두더지 — 가시가 있고 몸을 말지만 알을 낳는다",
+      "호저 — 가시가 있는 설치류"
+     ],
+     "finalAnswers": [
+      "고슴도치"
+     ]
+    }
+   }
+  },
+  {
+   "id": 12704,
+   "original": {
+    "question": "감자 같은 가지속 식물이 곤충에게 먹히지 않도록 방어하는 데 쓰는 독성 성분은 무엇일까요?",
+    "hint": "1820년 까마중 열매에서 처음 분리됐습니다.",
+    "explain": "솔라닌은 식물의 잎이나 덩이줄기가 빛을 받으면 더 많이 만들어집니다. 감자가 빛을 받아 띠는 초록색 자체는 이 물질이 아닌 엽록소의 색입니다."
+   },
+   "answers": [
+    "솔라닌"
+   ],
+   "path": "자연과학 > 화학·원소 > 화합물·분자",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "unfixed",
+     "text": "감자 같은 가지속 식물이 곤충에게 먹히지 않도록 방어하는 데 쓰는 독성 성분은 무엇일까요?",
+     "mustChange": true,
+     "oneSided": false,
+     "firstNew": "감자에 든 독성 성분 가운데 1820년 까마중 열매에서 처음 분리된 물질은 무엇일까요?",
+     "problems": []
+    },
+    "hint": {
+     "result": "pass",
+     "text": "감자에 싹이 트면 이 성분이 늘어날 수 있습니다. 감자를 삶아도 이 성분은 약 1.2%밖에 줄지 않았다는 결과가 있습니다.",
+     "mustChange": false,
+     "oneSided": false,
+     "firstNew": "감자에 싹이 트면 이 성분이 늘어날 수 있습니다. 감자를 삶아도 이 성분은 약 1.2%밖에 줄지 않았다는 결과가 있습니다.",
+     "problems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "question",
+      "text": "1820년 까마중 열매에서 처음 분리됐다",
+      "scope": {
+       "who": "이 물질",
+       "limit": "첫 분리 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "감자는 싹이 트면 이 물질을 더 많이 만들 수 있다",
+      "scope": {
+       "who": "감자",
+       "limit": "싹트기는 늘리는 요인의 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "감자를 삶아도 이 물질은 1.2%밖에 줄지 않았다",
+      "scope": {
+       "who": "삶은 감자",
+       "limit": "문서에 실린 한 결과 수치"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+      "quote": "Solanine was first isolated in 1820 from the [[Berry (botany)|berries]] of the European black nightshade"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+      "quote": "can stimulate increased solanine biosynthesis include mechanical damage, improper storage conditions, improper food processing, and [[sprouting]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solanine&action=raw",
+      "quote": "reduces the α-chaconine and α-solanine levels by only 3.5% and 1.2% respectively"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "솔라",
+      "Solan"
+     ],
+     "paraphrase": [
+      "가지속에서 딴 이름"
+     ],
+     "claims": [
+      "삶으면 없어진다",
+      "차코닌은 1820년에 까마중에서 분리됐다"
+     ]
+    },
+    "answerScope": {
+     "kind": "식물 독성 물질 이름",
+     "mustDistinguish": [
+      "차코닌 — 감자에 함께 든 비슷한 배당체 알칼로이드",
+      "아미그달린 — 매실 · 살구씨의 독"
+     ],
+     "finalAnswers": [
+      "솔라닌"
+     ]
+    }
+   }
+  },
+  {
+   "id": 2329,
+   "original": {
+    "question": "북한강과 남한강이 양수리에서 만나 서울을 가로질러 서해로 흐르는 강은 무엇일까요?",
+    "hint": "한국전쟁 뒤 한국의 빠른 경제 성장을 이 강의 '기적'이라고 부릅니다.",
+    "explain": "두 강이 합쳐지는 곳은 두 물줄기가 머리를 맞대듯 만난다는 뜻으로 두물머리라고 부릅니다."
+   },
+   "answers": [
+    "한강",
+    "아리수",
+    "욱리하",
+    "한수",
+    "한가람"
+   ],
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needDirection · F1~F3으로 발원지와 서울 구간만 묻고 두 지류의 이름을 빼면 잠긴 해설의 ‘두 강’이 무엇을 가리키는지 알 수 없습니다.",
+     "mustChange": false,
+     "text": "북한강과 남한강이 양수리에서 만나 서울을 가로질러 서해로 흐르는 강은 무엇일까요?"
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 강은 강원도 태백시에서 시작해 한반도 중부를 동에서 서로 지나 서울을 거쳐 황해로 흘러든다",
+      "scope": {
+       "who": "이 강",
+       "limit": "본류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "발원지는 태백의 검룡소라는 샘이며 1987년 국립지리원이 공식 인정했다",
+      "scope": {
+       "who": "이 강의 발원지",
+       "limit": "공식 인정 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "서울 구간에는 여의도가 있고 샛강이 그 남쪽을 돌아간다",
+      "scope": {
+       "who": "서울 구간",
+       "limit": "지금의 모습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B0%95&action=raw",
+      "quote": "[[태백시]]에서 시작하여 한반도 중부를 동에서 서로 통과하며 [[서울특별시]]를 거쳐 [[황해]]로 유입되는"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EB%A3%A1%EC%86%8C&action=raw",
+      "quote": "검룡소는 1987년 국립지리원이 공식 인정한 발원지이다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B0%95&action=raw",
+      "quote": "[[여의도]] 남단을 통과하는 한강의 [[여의도 샛강|샛강]]에는 세 개의 교량이 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "한강",
+      "아리수",
+      "욱리하",
+      "한수",
+      "한가람",
+      "북한강",
+      "남한강"
+     ],
+     "paraphrase": [
+      "큰 강이라는 뜻의 옛 이름"
+     ],
+     "claims": [
+      "질문에 답 글자 \"한\"이 든 낱말(한국·북한강 등)을 써도 된다"
+     ]
+    },
+    "answerScope": {
+     "kind": "강 이름",
+     "mustDistinguish": [
+      "북한강·남한강 — 합쳐지기 전의 두 줄기",
+      "임진강 — 하구에서 합류하는 다른 강",
+      "낙동강 — 남해로 흐른다"
+     ],
+     "finalAnswers": [
+      "한강",
+      "아리수",
+      "욱리하",
+      "한수",
+      "한가람"
+     ]
+    }
+   }
+  },
+  {
+   "id": 10925,
+   "original": {
+    "question": "거친 말이나 돌발 사고가 그대로 전파를 타지 않도록 실시간 화면과 소리를 일부러 몇 초 늦게 내보내는 방식은 무엇일까요?",
+    "hint": "체스 대회 중계에서는 부정행위를 막으려고 쓰기도 합니다.",
+    "explain": "보스턴 WMEX에서 토크쇼를 진행한 제리 윌리엄스가 1950년대 후반에 테이프로 생방송을 늦췄다는 이야기가 있습니다. 최초의 디지털 생방송 지연 장치는 이븐타이드가 만들었습니다."
+   },
+   "answers": [
+    "방송 지연",
+    "7초 지연",
+    "욕설 지연",
+    "지연 방송",
+    "방송 딜레이",
+    "지연 송출",
+    "딜레이 방송"
+   ],
+   "path": "한국 > 한국 방송·예능 > 라디오 방송",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "unfixed",
+     "text": "체스 대회 중계에서는 부정행위를 막으려고 쓰기도 합니다.",
+     "mustChange": false,
+     "oneSided": true,
+     "firstNew": "라디오 방송 장치의 커다란 ‘DUMP’ 버튼을 누르면 내보내고 싶지 않은 대목이 잘려 나갔습니다. 문제가 된 말 대신 ‘삐’ 소리를 넣을 수도 있습니다.",
+     "retryNew": "라디오에서 이 방식으로 방송할 때 쓰던 장치에는 커다란 ‘DUMP’ 버튼이 있었습니다. 이 버튼을 누르면 원치 않는 대목이 잘려 나갔습니다.",
+     "problems": [
+      {
+       "type": "문장",
+       "text": "라디오 방송 장치의 커다란 ‘DUMP’ 버튼을 누르면",
+       "why": "어떤 장치인지 가리키는 말이 없어, 라디오 방송 장치라면 다 이 버튼이 있다는 말로 읽힌다. 재료는 이 방식에 쓰는 장치에 한한 이야기이고, 질문의 방식과의 이음도 빠졌다",
+       "use": [
+        "F1"
+       ]
+      }
+     ],
+     "retryProblems": [
+      {
+       "type": "재료밖",
+       "text": "라디오에서 이 방식으로 방송할 때 쓰던 장치에는 커다란 ‘DUMP’ 버튼이 있었습니다",
+       "why": "원문 문서에서 이 버튼은 한 회사가 처음 만든 디지털 장치(‘dump box’)의 것이다. 새 글은 라디오에서 쓰던 장치 전반에 있던 것처럼 넓혀 말한다. 특정한 한 장치의 이야기로 한정해야 하며, 잠근 해설의 회사 이름은 가져가지 않는다",
+       "use": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "장치에는 큰 \"DUMP\" 버튼이 있어 누르면 원치 않는 대목이 잘려 나갔다",
+      "scope": {
+       "who": "라디오 방송의 이 장치",
+       "limit": "영문 문서가 말하는 장치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "문제가 된 말 자리에는 삐 소리 같은 다른 소리를 넣을 수도 있다",
+      "scope": {
+       "who": "이 방식",
+       "limit": "지금 알려진 내용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Broadcast_delay&action=raw",
+      "quote": "had a large \"DUMP\"/\"DELAY DUMP\" button that would bring the delay to zero, thus removing unwanted segments"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A9%EC%86%A1_%EC%A7%80%EC%97%B0&action=raw",
+      "quote": "[[소음 검열|삐 소리 또는 다른 대체 음향]]을 삽입할 수 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "지연",
+      "딜레이"
+     ],
+     "paraphrase": [
+      "몇 초 늦게 내보내는",
+      "늦춰 송출"
+     ],
+     "claims": [
+      "모든 생방송이 이 장치를 쓴다"
+     ]
+    },
+    "answerScope": {
+     "kind": "방송 기술(방식)의 이름",
+     "mustDistinguish": [
+      "녹화 방송 — 미리 찍어 나중에 낸다",
+      "시간대 지연 편성 — 몇 시간 늦춘다",
+      "검열 삐 소리 — 지연한 틈에 덮는 수단"
+     ],
+     "finalAnswers": [
+      "방송 지연",
+      "7초 지연",
+      "욕설 지연",
+      "지연 방송",
+      "방송 딜레이",
+      "지연 송출",
+      "딜레이 방송"
+     ]
+    }
+   }
+  },
+  {
+   "id": 6912,
+   "original": {
+    "question": "두 나라의 돈을 바꾸는 비율로, 원·달러 기준으로 이 값이 오르면 원화 가치가 떨어집니다. 달러를 쓰는 해외여행도 더 비싸지게 하는 이 값은 무엇일까요?",
+    "hint": "공항 환전소나 은행 전광판에 통화별로 바뀌어 걸리는 숫자입니다.",
+    "explain": "돈끼리 바꾸는 비율은 명목환율, 두 나라 물건값까지 따져 견준 비율은 실질환율이라 부릅니다."
+   },
+   "answers": [
+    "환율",
+    "환시세",
+    "외국환 시세",
+    "외환 시세",
+    "외환율"
+   ],
+   "path": "인문·사회 > 경제·금융 상식 > 경제 개념·지표",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "환전소·은행 전광판에 통화별 숫자",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "환전소·은행 전광판에 통화별 숫자"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "환전소와 은행 전광판에 통화별로 걸리는 숫자"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "hint": {
+     "result": "keep",
+     "text": "공항 환전소나 은행 전광판에 통화별로 바뀌어 걸리는 숫자입니다.",
+     "mustChange": false,
+     "oneSided": true,
+     "firstNew": "인천공항 전광판에는 같은 외국 돈도 현찰로 ‘살 때’와 ‘팔 때’의 값이 따로 뜹니다.",
+     "problems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "공항의 돈 바꾸는 창구 전광판에는 \"살 때 1,624원\"처럼 값이 찍힌다",
+      "scope": {
+       "who": "인천공항 창구 전광판",
+       "limit": "글에 적힌 예시 값 · 값은 때마다 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "외국 돈 현찰은 \"살 때\"와 \"팔 때\" 값이 서로 다르게 매겨진다",
+      "scope": {
+       "who": "은행 · 공항 창구",
+       "limit": "현찰 거래"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://tilnote.io/pages/6af103260f59636c15a4fffc",
+      "quote": "인천공항 환전소 전광판에는 '살 때 1,624원'"
+     },
+     {
+      "id": "S2",
+      "url": "https://tilnote.io/pages/6af103260f59636c15a4fffc",
+      "quote": "외화 현찰 살 때/팔 때"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "환",
+      "시세"
+     ],
+     "paraphrase": [
+      "교환 비율",
+      "바꾸는 비율"
+     ],
+     "claims": [
+      "살 때와 팔 때 값이 같다"
+     ]
+    },
+    "answerScope": {
+     "kind": "경제 지표 이름",
+     "mustDistinguish": [
+      "금리 — 돈을 빌리는 값",
+      "물가 — 물건값 수준",
+      "환전 수수료 — 바꿔 주는 대가"
+     ],
+     "finalAnswers": [
+      "환율",
+      "환시세",
+      "외국환 시세",
+      "외환 시세",
+      "외환율"
+     ]
+    }
+   }
+  }
+ ]
+}
