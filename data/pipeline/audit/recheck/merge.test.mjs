@@ -65,6 +65,8 @@ export function selftest() {
   T('꼴 검사: 빠진 장 · 답 없는 후보', lintOne('also-01', { cards: [{ id: 0, items: [{ t: '새', kind: 'candidate' }] }, { id: 1, items: [] }] }, { done: true, cards: [{ id: 0, dig: { tail: '없음', trans: '없음', form: '없음' }, items: [] }] }, () => card, P), ['받은 장 2 ↔ 적은 장 1', '#0 "새" 답 없음', '#1 답 없음']);
   const job = (set, n) => Array.from({ length: n }, (_, k) => ({ set, name: 'x' + k, at: 1, k })), s1 = step({ run: [], wait: [...job('batch-003', 4), ...job('batch-002', 8)] }, 5, () => false), s2 = step(s1.st, 6, (x) => x.set === 'batch-002' && x.name === 'x0');
   T('자리 10: 두 묶음 합산 · 앞 묶음 먼저 · 끝난 만큼만 꺼냄', [s1.start.length, s1.start.filter((x) => x.set === 'batch-002').length, s1.st.wait.length, s2.ended.length, s2.start.map((x) => x.set + ' ' + x.name), s2.st.run.length], [10, 8, 2, 1, ['batch-003 x2'], 10]);
+  const s3 = step(s1.st, 6, (x) => x.name === 'x0', 10, ['batch-002']), s4 = step({ run: [], wait: [...job('batch-002', 3), ...job('batch-003', 3)] }, 5, () => false, 10, ['batch-003']);
+  T('자리: 제 묶음만 꺼냄 · 옆 줄 몫은 줄에 그대로(G194)', [s3.start.length, s3.st.wait.length, s4.start.map((x) => x.set), s4.st.wait.map((x) => x.set)], [0, 2, ['batch-003', 'batch-003', 'batch-003'], ['batch-002', 'batch-002', 'batch-002']]);
   console.log(rows.join('\n')); console.log(`\n스스로 시험 ${rows.length - bad}/${rows.length}`); return bad;
 }
 process.exit(selftest() ? 1 : 0);

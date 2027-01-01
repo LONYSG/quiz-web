@@ -21,7 +21,7 @@
 
 고친 뒤 가림(`after1 · after2 · after-score`)은 docs/33 §8 에서 뺐다 — 도구만 남아 있다.
 
-**동시 10개**(묶음 둘이 겹쳐 돌아도 합쳐서): 띄우기 전에 `node slots.mjs take batch-002 j-002-01-A …` → "띄움" 에 나온 것만 띄운다. 하나 끝날 때마다 `node slots.mjs next` 가 다음에 띄울 것을 준다(앞 묶음 먼저). 실패한 것은 `free`. 출력이 `out/<이름>.json` 이 아니면 길로 적는다(`retry/out/review-11-1`).
+**동시 10개**(묶음 둘이 겹쳐 돌아도 합쳐서): 띄우기 전에 `node slots.mjs take batch-002 j-002-01-A …` → "띄움" 에 나온 것만 띄운다. 하나 끝날 때마다 `node slots.mjs next batch-002`(★ 제 묶음 이름을 붙인다 — G194)가 다음에 띄울 제 것을 준다. `take` 도 제 것만 띄운다 — 옆 줄의 몫을 꺼내지 않는다. 이름 없이 부르면 옛 방식(모든 묶음에서 꺼냄). 제 것이 줄에만 있고 도는 것이 없으면 몇 분 뒤 다시 `next batch-002`. 실패한 것은 `free`. 출력이 `out/<이름>.json` 이 아니면 길로 적는다(`retry/out/review-11-1`).
 
 **받자마자 꼴 검사**: `node lint.mjs batch-002 j-002-01-A` — 걸린 자리만 같은 에이전트에게 돌려준다. 구실 글이 에이전트에게도 스스로 돌리라고 말한다. 검수도 된다(G190): `node lint.mjs batch-009 review-01-1 review-01-2` · 되돌림은 길로 `retry/out/review-21-1`.
 
