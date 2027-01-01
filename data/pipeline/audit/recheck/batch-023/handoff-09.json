@@ -1,0 +1,552 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-09",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 13252,
+   "hash": "a2f0e93888b888fd",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "내 사정이 급해 남을 돌볼 여유가 없을 때 얼굴의 한 부분을 빗대어 쓰는 속담은 무엇일까요?",
+    "answer": "내 코가 석 자",
+    "also": [],
+    "hint": "얼굴 한가운데서 뭔가가 거의 1m나 늘어진 모습을 떠올려 보세요.",
+    "explain": "‘내 코가 석 자’에서 코는 콧물이고 한 자는 약 30cm입니다. 길게 늘어진 콧물조차 제 손으로 수습하지 못한다는 뒷말이 생략된 것으로 보죠."
+   },
+   "answerScope": {
+    "kind": "속담",
+    "mustDistinguish": [
+     "발등에 불이 떨어지다 — 일이 급하게 닥침. 이 속담은 남을 돌볼 여유가 없다는 말이고 질문이 얼굴 부분을 빗댄다고 못박음"
+    ],
+    "finalAnswers": [
+     "내 코가 석 자",
+     "제 코가 석 자"
+    ]
+   },
+   "purpose": "이 답을 알면 남의 부탁을 들어줄 형편이 안 될 때 하는 말을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사정이 급해 남을 돌볼 여유가 없다는 뜻과 얼굴의 한 부분을 빗댄 속담이라는 틀"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "코는 콧물, 한 자는 약 30cm, 흘러내린 콧물을 제 손으로 수습 못 한다는 생략된 뒷말"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "얼굴 한가운데서 뭔가가 거의 1m나 늘어진 모습",
+     "why": "부위와 길이를 옮겨 말해 속담을 조립하게 한다",
+     "direction": "부위 · 길이 이야기를 빼고, 일을 도와 달라는 말에 손사래 치며 거절하는 대화 장면으로(F1). 한쪽 눈만 흠이라 더 낫지 않으면 원문 유지도 가능",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "직장에서 도움을 청받은 사람이 \"이거 안 보여?\"라며 자기도 이 속담의 처지라고 대꾸하는 식으로 쓴다",
+     "scope": {
+      "who": "이 속담을 쓰는 대화 장면",
+      "limit": "YTN 방송의 예시 대화 한 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.ytn.co.kr/_ln/0485_201612190602317725",
+     "quote": "이 대리 : 이거 안 보여? 나도 내 코가 석 자야."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "콧물",
+     "석 자",
+     "석자",
+     "삼척"
+    ],
+    "paraphrase": [
+     "얼굴 한가운데",
+     "1m",
+     "90cm",
+     "훌쩍",
+     "길게 늘어"
+    ],
+    "claims": [
+     "방이 설화 같은 특정 이야기에서 나온 속담이라는 말"
+    ]
+   },
+   "short": [
+    "hint: 코와 길이를 비켜 가는 다른 기억의 길이 쓰임 장면 하나뿐이고 질문의 뜻풀이와 겹치는 편 — 원문 유지도 후보"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9820,
+   "hash": "6b1466b89ba36a0d",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 말 유래",
+   "original": {
+    "question": "설날 전날인 섣달그믐을 부르는 말 가운데 윤극영의 동요 ‘설날’에도 나오는 말은 무엇일까요?",
+    "answer": "까치설날",
+    "also": [
+     "까치설"
+    ],
+    "hint": "이날 밤에는 잠들지 않고 밤을 새우는 ‘해지킴’ 풍습이 있었습니다.",
+    "explain": "설 전날을 작은설이라는 뜻에서 ‘아치설’이라 불렀다는 이야기가 전해집니다. 여기서 ‘아치’는 작다는 뜻입니다. 이 말이 소리가 비슷한 ‘까치’로 바뀌면서 ‘까치설’이 됐다는 풀이입니다."
+   },
+   "answerScope": {
+    "kind": "섣달그믐을 이르는 말(어린아이 말)",
+    "mustDistinguish": [
+     "작은설 — 섣달그믐을 이르지만 동요 ‘설날’ 노랫말의 말이 아님",
+     "섣달그믐 — 질문에 이미 나온 날 이름"
+    ],
+    "finalAnswers": [
+     "까치설날",
+     "까치설"
+    ]
+   },
+   "purpose": "이 답을 알면 동요 ‘설날’의 첫 소절이 어느 날을 말하는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "섣달그믐, 설날 전날, 윤극영 동요 ‘설날’에 나오는 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "작은설이라는 뜻의 ‘아치설’이 소리가 비슷한 말로 바뀌었다는 전해지는 풀이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "해지킴 풍습",
+     "why": "밤샘 풍습은 그날의 이름으로 이어지지 않는다",
+     "direction": "노래 첫머리를 떠올리게: 같은 말을 두 번 거듭 부르며 시작하고, 다음 줄의 ‘우리 우리 설날’과 짝을 이룬다(F1, F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "동요 ‘설날’ 1절은 첫 줄에서 어저께인 날을 부르고 바로 다음 줄에서 \"우리우리 설날은 오늘이래요\"라고 잇는다",
+     "scope": {
+      "who": "윤극영의 동요 ‘설날’ 1절",
+      "limit": "1절 첫 두 줄"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "첫 줄은 맨 앞의 같은 낱말을 두 번 거듭 부르며 시작한다",
+     "scope": {
+      "who": "윤극영의 동요 ‘설날’ 1절 첫 줄",
+      "limit": "첫 줄"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029014",
+     "quote": "까치까치 설날은 어저께고요"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "까치",
+     "아치"
+    ],
+    "paraphrase": [
+     "반가운 손님",
+     "반가운 소식",
+     "까만 새",
+     "작은설",
+     "새 이름",
+     "새의 이름"
+    ],
+    "claims": [
+     "까치가 설날 전날을 받은 설화를 사실처럼 말하기",
+     "댕기·신발 대목이 전날의 일이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7630,
+   "hash": "201a1071aea9a9ec",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 행정구역·도시",
+   "original": {
+    "question": "🌊🌉🐟🚢 — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "부산",
+    "also": [
+     "부산광역시",
+     "부산시"
+    ],
+    "hint": "대한민국 남동쪽 · 항구 도시",
+    "explain": "이모지: 바다 · 광안대교 · 생선 · 배"
+   },
+   "answerScope": {
+    "kind": "도시",
+    "mustDistinguish": [
+     "인천 · 여수 등 다른 항구 도시 — 대한민국 제2의 도시, 국제영화제 개최로 가른다"
+    ],
+    "finalAnswers": [
+     "부산",
+     "부산광역시",
+     "부산시"
+    ]
+   },
+   "purpose": "이 답을 알면 우리나라 제2의 도시이자 국제영화제가 열리는 항구 도시를 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "대한민국 남동쪽에 있는 항구 도시"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 네 개의 뜻: 바다 · 광안대교 · 생선 · 배"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "🌊🌉🐟🚢",
+     "why": "이모지만으로는 다른 항구 도시도 답이 된다",
+     "direction": "이모지 네 개는 그대로 두고 \"대한민국에서 인구가 두 번째로 많은 곳\"이라는 말을 덧붙이기(F1). 더 필요하면 해마다 가을 국제영화제가 열린다는 말(F2). 잠근 해설이 네 개만 풀이하므로 이모지는 늘리지 않음",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "부산은 서울에 이어 대한민국에서 두 번째로 인구가 많은 곳이다",
+     "scope": {
+      "who": "부산광역시",
+      "limit": "2026년 11월 주민등록 인구 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "부산에서는 매년 가을 국제영화제가 열린다",
+     "scope": {
+      "who": "부산국제영화제",
+      "limit": "1996년 시작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C&action=raw",
+     "quote": "[[서울특별시]]에 이어 대한민국에서 두 번째로 인구가 많다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%82%B0%EA%B5%AD%EC%A0%9C%EC%98%81%ED%99%94%EC%A0%9C&action=raw",
+     "quote": "매년 가을 [[대한민국]] [[부산광역시]] [[영화의전당]] 일원에서 개최되는 국제영화제"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "부산",
+     "BIFF"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "아시아 최대 영화제처럼 단정하는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1730,
+   "hash": "84b55d3053cc6a7c",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "당장은 도움이 되는 듯하지만 곧 더 나빠지는 임시방편을, 추위에 발을 녹이려는 행동에 빗댄 속담은 무엇일까요?",
+    "answer": "언 발에 오줌 누기",
+    "also": [],
+    "hint": "《조선왕조실록》에서는 뒷날을 생각하지 않는 유생을 빗대는 데 이 말을 썼습니다.",
+    "explain": "홍만종의 《순오지》에는 같은 뜻을 담은 한자 표현 '동족방뇨'가 실려 있습니다."
+   },
+   "answerScope": {
+    "kind": "속담",
+    "mustDistinguish": [
+     "하석상대 · 아랫돌 빼서 윗돌 괴기 — 둘러맞춤이지만 발을 녹이는 행동이 없음",
+     "동족방뇨 — 이 속담의 한자 표현, 잠근 해설의 몫"
+    ],
+    "finalAnswers": [
+     "언 발에 오줌 누기"
+    ]
+   },
+   "purpose": "이 답을 알면 잠깐만 효과 있고 결국 더 나빠지는 임시방편을 꼬집을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "당장은 도움 되는 듯하지만 곧 더 나빠지는 임시방편, 추위에 발을 녹이려는 행동에 빗댐"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "홍만종 《순오지》에 실린 한자 표현 동족방뇨"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "실록에서 유생을 빗댐",
+     "why": "실록의 쓰임은 속담을 떠올리게 하지 않는다",
+     "direction": "녹이는 데 쓴 것이 무엇인지는 말하지 말고, 잠깐은 따뜻해도 식으면 그 찬 기운까지 더해져 더 꽁꽁 언다는 결과(F1, F2)로 떠올리게",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "처음에는 따뜻해서 당장은 약간이나마 녹는 효과가 있을 것이다",
+     "scope": {
+      "who": "이 속담이 그리는 상황",
+      "limit": "국립국어연구원 글의 추정 설명"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "잠시 후 차가워지면 그 찬 기운까지 합해져 더욱 꽁꽁 얼어 버릴 것이다",
+     "scope": {
+      "who": "이 속담이 그리는 상황",
+      "limit": "국립국어연구원 글의 추정 설명"
+     },
+     "certainty": "estimate",
+     "causal": "글이 말한 까닭: 식은 것의 찬 기운이 더해져서",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.korean.go.kr/nkview/nknews/200108/37_1.html",
+     "quote": "따뜻해서 당장은 약간이나마 언 발을 녹이는 효과가 있을 것이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.korean.go.kr/nkview/nknews/200108/37_1.html",
+     "quote": "발은 더욱 꽁꽁 얼어 버릴 것이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오줌",
+     "소변",
+     "방뇨",
+     "동족"
+    ],
+    "paraphrase": [
+     "몸에서 나온",
+     "볼일",
+     "화장실",
+     "쉬야"
+    ],
+    "claims": [
+     "실제로 사람들이 늘 이렇게 발을 녹였다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4502,
+   "hash": "59e1479b5af8d6d2",
+   "grade": 4,
+   "path": "한국 > 한국어·한글 > 높임말·어법",
+   "original": {
+    "question": "‘자당’이 남의 어머니를 높이는 말이라면, 남의 아버지를 높여 이르는 세 글자 말은 무엇일까요?",
+    "answer": "춘부장",
+    "also": [
+     "노대인",
+     "존대인"
+    ],
+    "hint": "8천 년을 봄, 8천 년을 가을로 삼는다는 장수의 나무 대춘과 한자를 공유합니다.",
+    "explain": "표준국어대사전은 ‘노대인’, ‘부군’, ‘영존’, ‘존대인’ 등을 같은 뜻의 말로 싣습니다."
+   },
+   "answerScope": {
+    "kind": "남의 아버지를 높이는 말",
+    "mustDistinguish": [
+     "가친 · 엄친 — 자기 아버지를 남에게 이르는 말",
+     "선대인 — 돌아가신 남의 아버지",
+     "춘당 — 같은 뜻의 두 글자 말이라 질문의 세 글자와 다름"
+    ],
+    "finalAnswers": [
+     "춘부장",
+     "노대인",
+     "존대인"
+    ]
+   },
+   "purpose": "이 답을 알면 친구 아버지의 안부를 높임말로 묻는 말을 알아듣고 쓸 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "‘자당’(남의 어머니)과 짝을 이루는, 남의 아버지를 높이는 세 글자 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "표준국어대사전이 같은 뜻으로 싣는 ‘노대인’ · ‘부군’ · ‘영존’ · ‘존대인’"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "장수의 나무 대춘과 한자를 공유",
+     "why": "답의 첫 글자가 든 낱말을 준다",
+     "direction": "나무 이름 속 글자를 주지 말고, 아버지가 오래 사시길 바라는 뜻에서 장수하는 나무에 빗댄 말이라는 길(F1)과, 친구 아버지를 나무 · 어머니를 원추리에 빗대 편지에서 안부를 비는 중국 문학의 표현(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "남의 아버지가 장수하기를 바라는 뜻에서 부르는 존칭으로, 『장자』에 나오는 오래 사는 전설의 나무에서 유래했다고 한다",
+     "scope": {
+      "who": "이 존칭",
+      "limit": "신문 칼럼이 전하는 유래설"
+     },
+     "certainty": "claim",
+     "causal": "장수를 바라는 뜻에서(칼럼의 설명)",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "중국 문학에서는 편지로 친구의 부모에게 안녕을 빌 때 아버지를 참죽나무, 어머니를 원추리에 빗대 둘이 튼튼하고 즐겁기를 바란다고 쓰기도 한다",
+     "scope": {
+      "who": "중국 문학의 편지 표현",
+      "limit": "한국 편지 관습이라고 말할 수 없음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.imaeil.com/page/view/2023051107042690758",
+     "quote": "남의 아버지를 장수하라는 의미에서 부르는 존칭인 춘부장(椿府丈)이라는 말이 여기서 유래됐다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Toona_sinensis&action=raw",
+     "quote": "expressing best wishes to a friend's father and mother in a letter"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "춘",
+     "대춘",
+     "춘당",
+     "춘부",
+     "춘장",
+     "椿",
+     "대인"
+    ],
+    "paraphrase": [
+     "봄 춘",
+     "봄을 뜻하는",
+     "8천 년을 봄",
+     "집안의 어른"
+    ],
+    "claims": [
+     "한국에서 편지에 참죽나무와 원추리를 써 안부를 물었다는 말",
+     "참죽나무가 실제로 수천 년 산다는 말"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
