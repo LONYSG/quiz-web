@@ -1,0 +1,2598 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 10922,
+   "hash": "86faf7caeacc978d",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "자동차 연료가 공급 계통 안에서 증기로 바뀌어 엔진 출력이 떨어지거나 시동이 꺼지는 현상은 무엇일까요?",
+    "answer": "베이퍼록",
+    "also": [
+     "베이퍼 락",
+     "베이퍼 로크"
+    ],
+    "hint": "연료 펌프를 탱크 안으로 옮기면 이 현상을 막는 데 도움이 됩니다.",
+    "explain": "베이퍼록은 저압 기계식 장치를 쓰던 옛 휘발유차에서 훨씬 흔했습니다. 엔진이 뜨거운 상태에서 시동을 끄고 잠시 차를 세워 둘 때도 생길 수 있었습니다."
+   },
+   "answerScope": {
+    "kind": "자동차 연료 계통에서 생기는 고장 현상의 이름",
+    "mustDistinguish": [
+     "브레이크액이 끓는 제동 계통의 같은 이름 현상 — 이 카드는 연료 계통·엔진 출력",
+     "점화 계통 고장 — 연료가 증기가 되는지로 가른다"
+    ],
+    "finalAnswers": [
+     "베이퍼록",
+     "베이퍼 락",
+     "베이퍼 로크",
+     "김잠금"
+    ]
+   },
+   "purpose": "이 답을 알면 더운 날 옛 휘발유차가 멈추는 까닭을 설명할 때 연료가 끓어 생기는 문제를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "연료가 공급 계통에서 증기가 돼 출력 저하·시동 꺼짐이라는 증상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "옛 저압 기계식 휘발유차에서 흔했고, 뜨거운 채 잠깐 세워 둘 때도 생김"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "연료 펌프를 탱크 안으로 옮기면 …",
+     "why": "대책 이야기라 이름으로 이어지지 않는다",
+     "direction": "막히는 길·더운 날·높은 고지대에서 생기기 쉽다는 장면으로 쓴다. 이름의 뜻풀이는 하지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "자동차가 막히는 길에 있으면 보닛 아래 온도가 올라 이 현상이 생기기 쉽다",
+     "scope": {
+      "who": "휘발유 엔진 차",
+      "limit": "생기기 쉬운 조건 — 항상은 아님"
+     },
+     "certainty": "fact",
+     "causal": "막히는 길에서는 보닛 아래 온도가 오르기 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "더운 날씨나 높은 고지대에서 더 생기기 쉽다",
+     "scope": {
+      "who": "휘발유 엔진 차",
+      "limit": "경향"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vapor_lock&action=raw",
+     "quote": "A vapor lock is more likely to develop when the vehicle is in traffic because the under-hood temperature tends to rise."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vapor_lock&action=raw",
+     "quote": "The problem is more likely in hot weather or high altitude in either case."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "베이퍼",
+     "록",
+     "로크",
+     "잠금",
+     "증기 잠금"
+    ],
+    "paraphrase": [
+     "증기가 길을 막아 잠근다",
+     "기포가 통로를 잠그는 현상"
+    ],
+    "claims": [
+     "요즘 차에서는 절대 생기지 않는다"
+    ]
+   },
+   "short": [
+    "이름(vapor=증기 · lock=막힘)을 직접 떠올리게 하는 길은 뜻풀이밖에 없어 장면 힌트만 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7322,
+   "hash": "99cca8a0c357c12d",
+   "grade": 4,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "석회석과 점토를 구워 만든 클링커에 석고를 조금 넣고 빻아 만듭니다. 가장 흔한 종류의 시멘트로, 굳은 모습이 영국의 한 섬에서 나는 석회암을 닮아 이름 붙인 것은 무엇일까요?",
+    "answer": "포틀랜드 시멘트",
+    "also": [],
+    "hint": "1824년 잉글랜드의 벽돌공 조지프 애스프딘이 특허를 받았습니다.",
+    "explain": "아들 윌리엄이 1840년대 개량한 것이 현대 제품의 발명으로 여겨집니다. 아버지가 만든 것은 현대 제품과 상당히 달라 ‘원형’에 해당하는 것으로 불립니다."
+   },
+   "answerScope": {
+    "kind": "시멘트 종류 이름",
+    "mustDistinguish": [
+     "백색 시멘트 — 색이 다른 종류",
+     "혼합(고로·플라이애시) 시멘트 — 섞는 재료로 가른다"
+    ],
+    "finalAnswers": [
+     "포틀랜드 시멘트"
+    ]
+   },
+   "purpose": "이 답을 알면 건설 현장의 \"보통 시멘트\"가 무엇인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "클링커+석고 제법 · 가장 흔한 시멘트 · 영국 섬 석회암을 닮은 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아들 윌리엄의 1840년대 개량과 아버지의 원형"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1824년 … 특허",
+     "why": "연도·발명자는 이름으로 이어지지 않는다",
+     "direction": "콘크리트·모르타르를 만드는 회색 가루라는 쓰는 장면으로. 이름 조각은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "콘크리트와 모르타르의 기본 재료로 세계에서 가장 흔히 쓰인다",
+     "scope": {
+      "who": "이 시멘트",
+      "limit": "전 세계 일반적 사용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "흔히 보통 시멘트라 불리는 것은 회색이고, 흰색 종류도 따로 있다",
+     "scope": {
+      "who": "이 시멘트의 종류",
+      "limit": "보통 종류는 회색"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Portland_cement&action=raw",
+     "quote": "is the most common type of [[cement]] in general use around the world as a basic ingredient of [[concrete]], [[mortar (masonry)|mortar]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Portland_cement&action=raw",
+     "quote": "historically called ordinary Portland cement (OPC), is grey, but white Portland cement is also available."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "포틀랜드",
+     "시멘트",
+     "Portland"
+    ],
+    "paraphrase": [
+     "영국 섬의 돌 이름을 딴 가루"
+    ],
+    "claims": [
+     "애스프딘이 현대 제품을 처음 만들었다"
+    ]
+   },
+   "short": [
+    "\"포틀랜드\" 부분은 질문이 이미 섬·석회암 길을 씀 — 힌트는 쓰임·색만 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9447,
+   "hash": "6115b9def87a73c8",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "1865년 영국에서 도로 차량의 최고 속도를 도시에서는 시속 2마일, 시골에서는 4마일로 제한한 법은 무엇일까요?",
+    "answer": "적기조례",
+    "also": [
+     "붉은 깃발 법",
+     "적기법",
+     "기관차량 조례",
+     "붉은 깃발 조례",
+     "적색기 조례",
+     "적기조령",
+     "기관차 조례"
+    ],
+    "hint": "초기 도로 법규는 차량 등록이나 다리의 통과 중량 같은 기준도 공식화했습니다.",
+    "explain": "이 법은 사람이 붉은 깃발을 들고 차량 앞에서 걷게 했습니다. 속도 제한은 이후 완화됐고, 1896년 조례에서 최고 속도가 시속 14마일로 올랐습니다."
+   },
+   "answerScope": {
+    "kind": "영국의 도로 차량 규제 법 이름",
+    "mustDistinguish": [
+     "1896년 완화법(해방의 법) — 1865년 속도 제한법과 가른다",
+     "1861년·1878년 기관차량법 — 도시 2마일·시골 4마일은 1865년"
+    ],
+    "finalAnswers": [
+     "적기조례",
+     "붉은 깃발 법",
+     "적기법",
+     "기관차량 조례",
+     "붉은 깃발 조례",
+     "적색기 조례",
+     "적기조령",
+     "기관차 조례",
+     "빨간 깃발법"
+    ]
+   },
+   "purpose": "이 답을 알면 지나친 규제가 새 기술의 발목을 잡는 예를 말할 때 그 뜻을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1865년 영국 · 도시 2마일·시골 4마일 속도 제한"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "붉은 깃발을 든 사람이 앞서 걸은 장면 · 1896년 14마일 완화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "초기 도로 법규는 …",
+     "why": "어떤 교통법에도 맞는다",
+     "direction": "차 한 대에 세 사람이 필요했다는 것, 규제가 풀린 일을 기념한 런던–브라이턴 주행 가운데 쓴다. 해설이 그린 장면은 가져가지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 1865년 법은 차량 한 대에 필요한 운행 인원을 세 명으로 늘렸다",
+     "scope": {
+      "who": "1865년 법의 도로 기관차량",
+      "limit": "1865년 영국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1896년 규제가 풀리자 이를 축하하는 \"해방 주행\"이 열렸고, 런던–브라이턴 옛 자동차 주행의 첫 회가 되었다",
+     "scope": {
+      "who": "1896년 법 완화",
+      "limit": "1896년 첫 회 · 지금은 해마다 열리는 행사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Locomotive_Acts&action=raw",
+     "quote": "It increased the crew to three, of which one (in practice, usually a boy) was to walk 60 yards ahead"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=London_to_Brighton_Veteran_Car_Run&action=raw",
+     "quote": "The first edition, \"The Emancipation Run\" in 1896, celebrated the recently passed [[Locomotives on Highways Act 1896]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "적기",
+     "붉은",
+     "빨간",
+     "적색",
+     "깃발",
+     "기관차",
+     "조례",
+     "Red Flag"
+    ],
+    "paraphrase": [
+     "눈에 띄는 색의 천을 흔드는 법"
+    ],
+    "claims": [
+     "이 법 때문에 영국 자동차 산업이 뒤처졌다(단정)",
+     "철도업계가 만들게 했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8790,
+   "hash": "50d332d5d7e9d0c6",
+   "grade": 5,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "순수한 주석이 낮은 온도에서 은백색 금속에서 잘 부서지는 회색 물질로 바뀌는 현상은 무엇일까요?",
+    "answer": "주석 페스트",
+    "also": [
+     "주석 흑사병",
+     "틴 페스트",
+     "주석병",
+     "주석 역병"
+    ],
+    "hint": "1851년 과학 문헌에 기록된 사례는 추운 지방 교회의 파이프오르간에서 나왔습니다.",
+    "explain": "주석으로 만든 단추는 추위 속에서 모양을 잃고 가루가 되기도 합니다. 은백색 금속 주석이 잘 부서지는 회색 주석으로 형태를 바꾸면서 물건 전체가 무너지기 때문입니다."
+   },
+   "answerScope": {
+    "kind": "금속이 저온에서 변해 부서지는 현상 이름",
+    "mustDistinguish": [
+     "주석 수염(whisker) — 가는 결정이 자라는 다른 현상",
+     "저온 취성 — 상이 바뀌는 것이 아니라 깨지기 쉬워짐"
+    ],
+    "finalAnswers": [
+     "주석 페스트",
+     "주석 흑사병",
+     "틴 페스트",
+     "주석병",
+     "주석 역병",
+     "주석 질병",
+     "주석 전염병",
+     "주석 마름병"
+    ]
+   },
+   "purpose": "이 답을 알면 납 없는 전자제품 땜납에서 추위가 왜 걱정거리인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "순수 주석이 저온에서 회색 물질로 부서지는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "주석 단추가 추위에 가루가 되는 장면과 회색 주석으로의 변화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1851년 … 파이프오르간",
+     "why": "이름으로 이어지지 않는다",
+     "direction": "원문보다 생활에 가까운 길: 납 없는 땜납과 전자기기, 막으려 조금 섞는 안티모니·비스무트",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "납을 뺀 전자제품 땜납이 거의 순수한 주석으로 바뀌면서 이 문제가 다시 거론됐다",
+     "scope": {
+      "who": "전자기기 땜납",
+      "limit": "2003년 RoHS 이후 · 거의 순수 주석 땜납"
+     },
+     "certainty": "fact",
+     "causal": "납 섞인 땜납을 거의 순수한 주석으로 바꿨기 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "안티모니나 비스무트를 조금 섞으면 이 변화를 막을 수 있다",
+     "scope": {
+      "who": "주석 합금",
+      "limit": "\"일어나지 않을 수 있다\" 수준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tin_pest&action=raw",
+     "quote": "traditional lead/tin [[solder]] [[alloy]]s in electronic devices have been replaced by nearly pure tin, introducing tin pest"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tin_pest&action=raw",
+     "quote": "With the addition of [[antimony]] or [[bismuth]] the transformation might not occur at all, increasing durability."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "페스트",
+     "흑사병",
+     "역병",
+     "전염",
+     "질병",
+     "병",
+     "마름"
+    ],
+    "paraphrase": [
+     "한 곳에서 번지듯 옮는 현상",
+     "금속이 앓는다"
+    ],
+    "claims": [
+     "나폴레옹 단추 탓에 원정이 실패했다",
+     "스콧 탐험대가 이것 때문에 연료를 잃었다(단정)"
+    ]
+   },
+   "short": [
+    "\"병\"에 비유하는 이름 길은 전부 인정 답이라 못 씀 — 원문을 두는 것도 가능(한쪽 눈 흠)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4561,
+   "hash": "38ebed814b01b484",
+   "grade": 4,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "남인도에서 들여온 우츠강으로 만들었으며, 칼날에 흐르는 물 같은 무늬가 있는 강철은 무엇일까요?",
+    "answer": "다마스쿠스강",
+    "also": [
+     "다마스커스강",
+     "다마스쿠스 강철",
+     "다마스커스 강철"
+    ],
+    "hint": "비단 손수건을 칼 위에 떨어뜨리기만 해도 베어질 만큼 예리했다고 전합니다.",
+    "explain": "1970년대까지는 여러 겹의 쇠를 접어 만든 것으로 오해했으나, 1980년대 이후 연구로 다른 제작 방식임이 밝혀졌습니다."
+   },
+   "answerScope": {
+    "kind": "역사적 강철의 이름",
+    "mustDistinguish": [
+     "우츠강 — 원료 강괴 이름. 무늬 있는 칼 강철은 이 답",
+     "접쇠로 무늬를 낸 현대 강철 — 제법이 다름"
+    ],
+    "finalAnswers": [
+     "다마스쿠스강",
+     "다마스커스강",
+     "다마스쿠스 강철",
+     "다마스커스 강철"
+    ]
+   },
+   "purpose": "이 답을 알면 옛 명검의 물결무늬 이야기를 들을 때 어떤 강철인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "남인도 우츠강 · 흐르는 물 같은 무늬"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "접쇠 오해가 1980년대 이후 바로잡힌 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "예리했다고 전합니다",
+     "why": "전승 말투",
+     "direction": "내용은 그대로 두고 끝을 \"예리했다고 전해집니다\"로만 고친다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "비단 손수건을 칼 위에 떨어뜨리면 저절로 베어질 만큼 예리했다고 전해진다",
+     "scope": {
+      "who": "이 강철로 만든 검",
+      "limit": "전해 오는 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4_%EA%B0%95&action=raw",
+     "quote": "비단 손수건을 칼 위에 떨어뜨리면 저절로 베어질 만큼 예리할 뿐만 아니라"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "다마스쿠스",
+     "다마스커스"
+    ],
+    "paraphrase": [
+     "시리아의 수도 이름을 딴 강철"
+    ],
+    "claims": [
+     "실제로 손수건이 베어졌다(단정)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9450,
+   "hash": "752ff65f993b532b",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+   "original": {
+    "question": "인도 시장에서 가장 낮은 가격을 목표로 타타자동차가 설계한 작은 차는 무엇일까요?",
+    "answer": "타타 나노",
+    "also": [
+     "나노"
+    ],
+    "hint": "일부 홍보물에서는 이 차를 ‘국민차’로 내세웠습니다.",
+    "explain": "이 차는 안전성과 품질을 우려하는 시선도 받았습니다. 2018년에는 후속 모델과 함께 단종됐습니다."
+   },
+   "answerScope": {
+    "kind": "타타자동차의 소형차 모델 이름",
+    "mustDistinguish": [
+     "타타 인디카·티아고 — 인도 최저가 목표로 설계한 차가 아님",
+     "마루티 800 — 다른 회사의 국민차"
+    ],
+    "finalAnswers": [
+     "타타 나노",
+     "나노"
+    ]
+   },
+   "purpose": "이 답을 알면 초저가 자동차 사례를 말할 때 어떤 차인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "인도 시장 최저가를 목표로 타타가 설계한 작은 차"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "안전·품질 우려와 2018년 단종"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "국민차로 내세웠습니다",
+     "why": "비틀 등 여러 차에 붙는 말",
+     "direction": "와이퍼 하나·너트 세 개 같은 눈에 보이는 모양이나 10만 루피 가격 가운데 쓴다. 이름 뜻(작다)은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "처음 목표 가격은 10만 루피(1 라크), 당시 약 2천 달러였다",
+     "scope": {
+      "who": "출시 목표가",
+      "limit": "발표·출시 시점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "원가를 줄이려 와이퍼 하나, 바퀴마다 너트 세 개만 둔 설계였다",
+     "scope": {
+      "who": "초기 설계",
+      "limit": "초기 모델"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "처음 모델은 뒤 짐칸이 밖에서 열리지 않았다",
+     "scope": {
+      "who": "초기 4문 모델",
+      "limit": "2015년 해치백 이전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tata_Nano&action=raw",
+     "quote": "Tata aimed for a price of one [[lakh]] [[Indian rupee|rupees]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tata_Nano&action=raw",
+     "quote": "one wiper blade, only three lug nuts per wheel"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tata_Nano&action=raw",
+     "quote": "The [[Trunk (automobile)|trunk]] was only initially accessible from inside, as the rearmost panel did not open."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "나노",
+     "타타",
+     "Nano"
+    ],
+    "paraphrase": [
+     "아주 작다는 뜻의 단위 이름",
+     "10억 분의 1"
+    ],
+    "claims": [
+     "10만 루피에 계속 팔렸다",
+     "원가를 줄인 까닭을 문서에 없는 말로 덧붙이기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9092,
+   "hash": "086d6a96c1946b24",
+   "grade": 4,
+   "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+   "original": {
+    "question": "배관 속을 흐르던 물이 갑자기 멈추거나 방향을 바꿀 때 순간적으로 압력이 치솟는 현상은 무엇일까요?",
+    "answer": "수격작용",
+    "also": [
+     "수충격",
+     "워터 해머",
+     "수격 현상",
+     "워터해머 현상",
+     "워터 해머링"
+    ],
+    "hint": "영어에서는 배관 속을 망치로 때리는 듯한 이름으로 이 현상을 부릅니다.",
+    "explain": "배관을 타고 흐르던 물을 갑자기 멈추면 압력이 튑니다. 이때 생기는 힘을 이용해 물을 더 높은 곳으로 밀어 올리는 펌프도 있습니다."
+   },
+   "answerScope": {
+    "kind": "배관 속 유체의 순간 압력 상승 현상 이름",
+    "mustDistinguish": [
+     "공동현상(캐비테이션) — 압력이 낮아져 기포가 생기는 것",
+     "맥동 — 주기적 흔들림"
+    ],
+    "finalAnswers": [
+     "수격작용",
+     "수충격",
+     "워터 해머",
+     "수격 현상",
+     "워터해머 현상",
+     "워터 해머링"
+    ]
+   },
+   "purpose": "이 답을 알면 수도를 갑자기 잠글 때 배관에서 나는 큰 소리를 설명할 때 그 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "물이 갑자기 멈추거나 방향을 바꿀 때 압력 급상승"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "그 힘으로 물을 높이 올리는 펌프"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "영어에서는 … 망치로 때리는 듯한 이름",
+     "why": "번역이 인정 답을 만든다",
+     "direction": "세탁기가 급수를 끊는 순간 벽 속에서 쿵 소리가 나는 장면으로. \"때리다·친다\"는 말도 피한다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "집에서는 식기세척기·세탁기·변기가 물을 갑자기 끊을 때 생길 수 있다",
+     "scope": {
+      "who": "가정 배관",
+      "limit": "생길 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "배관에서 쿵쿵 크게 치는 소리가 나거나 떨릴 수 있다",
+     "scope": {
+      "who": "가정 배관",
+      "limit": "들릴 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hydraulic_shock&action=raw",
+     "quote": "In residential plumbing systems, water hammer may occur when a [[dishwasher]], [[washing machine]], or [[toilet]] suddenly shuts off water flow."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hydraulic_shock&action=raw",
+     "quote": "The result may be heard as a loud bang, repetitive banging"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "망치",
+     "해머",
+     "hammer",
+     "수격",
+     "수충격"
+    ],
+    "paraphrase": [
+     "물이 두드리는 연장",
+     "물이 때리는 충격"
+    ],
+    "claims": [
+     "반드시 배관이 터진다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11090,
+   "hash": "5494893b5908f98d",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+   "original": {
+    "question": "1885년 독일 기술자가 제작했고 독일 특허 문서 DRP 37435에 기록된 자동차 모델은 무엇일까요?",
+    "answer": "페이턴트 모터바겐",
+    "also": [
+     "벤츠 파텐트 모터바겐",
+     "파텐트 모토바겐",
+     "모터바겐",
+     "벤츠 파텐트 모토바겐",
+     "파텐트 모터바겐",
+     "벤츠 모터바겐"
+    ],
+    "hint": "연료가 떨어지자 비슬로흐의 약국에서 도움을 받았습니다.",
+    "explain": "페이턴트 모터바겐으로 장거리를 달릴 때 오르막길은 차의 힘만으로 오르기 어려웠습니다. 베르타 벤츠와 아들 오이겐이 직접 밀었습니다."
+   },
+   "answerScope": {
+    "kind": "카를 벤츠의 초기 자동차 모델 이름",
+    "mustDistinguish": [
+     "벤츠 빅토리아·벨로 — 뒤의 네 바퀴 모델",
+     "다임러의 자동차 — 만든 사람이 다름"
+    ],
+    "finalAnswers": [
+     "페이턴트 모터바겐",
+     "벤츠 파텐트 모터바겐",
+     "파텐트 모토바겐",
+     "모터바겐",
+     "벤츠 파텐트 모토바겐",
+     "파텐트 모터바겐",
+     "벤츠 모터바겐",
+     "벤츠 페이턴트 모터바겐",
+     "모토바겐"
+    ]
+   },
+   "purpose": "이 답을 알면 가솔린 자동차의 출발점을 말할 때 그 첫 차가 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "특허 문서 번호",
+     "why": "특징이 연도·번호뿐",
+     "direction": "1885년 카를 벤츠가 만든 세 바퀴 실용 가솔린 자동차로 묻는다. 문서 번호와 이름 조각은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "약국에서 도움",
+     "why": "이름으로 이어지지 않는다",
+     "direction": "둥근 운전대 대신 손 레버로 방향을 잡는 모양으로. 세 바퀴는 질문 몫",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "오르막에서 민 일화",
+     "why": "무엇인지 알 수 없다",
+     "direction": "실용 자동차의 출발점이라는 뜻과 1888년 베르타의 장거리 주행을 잇는다",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1885년부터 만든 세계 최초의 실용 생산 자동차로 꼽힌다",
+     "scope": {
+      "who": "카를 벤츠의 이 차",
+      "limit": "\"실용 · 생산\" 자동차 — 증기차 등 그 전의 시도는 있었다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "세 바퀴에 4행정 단기통 엔진과 벨트 구동을 갖췄다",
+     "scope": {
+      "who": "첫 모델들",
+      "limit": "1893년 네 바퀴 이전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "첫 차는 방향 조종과 구동·제동을 손 레버로 했다",
+     "scope": {
+      "who": "1호차",
+      "limit": "1호차 기준 — 둥근 운전대 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1888년 8월 베르타 벤츠가 두 아들과 만하임에서 포르츠하임까지 남편 몰래 몰고 갔고, 첫 장거리 주행으로 꼽힌다",
+     "scope": {
+      "who": "베르타 벤츠의 3호 모델 주행",
+      "limit": "1888년 · 약 105km"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "significance",
+     "text": "그 주행으로 이 차가 세계의 주목을 받고 회사가 첫 일반 판매를 얻었다",
+     "scope": {
+      "who": "베르타의 주행",
+      "limit": "문서가 말한 성과"
+     },
+     "certainty": "fact",
+     "causal": "장거리 주행으로 주목과 판매를 얻음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Benz_Patent-Motorwagen&action=raw",
+     "quote": "was the world's first practical production [[automobile]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Benz_Patent-Motorwagen&action=raw",
+     "quote": "Featuring three wheels, a single-cylinder four-stroke engine and belt-drive"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Benz_Patent-Motorwagen&action=raw",
+     "quote": "the steering and drive/brake controls, both hand levers"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bertha_Benz&action=raw",
+     "quote": "she became the first person to drive an [[Internal combustion engine|internal-combustion-engined]] automobile over a long distance"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bertha_Benz&action=raw",
+     "quote": "In doing so, she brought the Patent-Motorwagen worldwide attention and got the company its first general sales."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "모터바겐",
+     "모토바겐",
+     "파텐트",
+     "페이턴트",
+     "특허",
+     "Motorwagen"
+    ],
+    "paraphrase": [
+     "특허를 받은 모터 수레",
+     "발명 특허 자동차",
+     "모터 마차"
+    ],
+    "claims": [
+     "세계 최초의 자동차(단서 없이)",
+     "약국 연료 일화를 다른 사람 이야기로 섞기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3034,
+   "hash": "9eb4d9375322c923",
+   "grade": 4,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "콘크리트 부재를 공장에서 미리 만들어 굳힌 뒤 현장으로 옮겨 조립하는 공법은 무엇일까요?",
+    "answer": "프리캐스트",
+    "also": [
+     "프리캐스트 콘크리트",
+     "PC 공법",
+     "PC",
+     "프리캐스트 공법"
+    ],
+    "hint": "주차 건물에서는 여러 층의 벽판과 안팎 기둥 등을 짜 맞춰 짓습니다.",
+    "explain": "영어 이름은 ‘미리’를 뜻하는 pre와 ‘부어 만들다’를 뜻하는 cast가 합쳐진 말입니다."
+   },
+   "answerScope": {
+    "kind": "콘크리트 시공 공법 이름",
+    "mustDistinguish": [
+     "현장 타설 — 만드는 자리가 다름",
+     "프리스트레스트 — 미리 힘을 주는 것이지 만드는 곳이 기준이 아님"
+    ],
+    "finalAnswers": [
+     "프리캐스트",
+     "프리캐스트 콘크리트",
+     "PC 공법",
+     "PC",
+     "프리캐스트 공법"
+    ]
+   },
+   "purpose": "이 답을 알면 아파트·다리 공사에서 부재를 실어 와 조립하는 모습을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공장에서 미리 만들어 굳혀 옮겨 조립"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "pre(미리)+cast(부어 만들다) 풀이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "벽판과 기둥을 짜 맞춤",
+     "why": "조립식 전반에 맞고 질문 되풀이",
+     "direction": "거푸집을 거듭 쓰는 장면이나 하수관·터널 조각 같은 보기. \"미리\"는 해설 몫",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "공장의 거푸집은 수백에서 수천 번 다시 써서 단가를 낮출 수 있다",
+     "scope": {
+      "who": "공장 거푸집",
+      "limit": "흔히 더 싸다 — 항상은 아님"
+     },
+     "certainty": "fact",
+     "causal": "거푸집을 여러 번 써서 단가가 낮아짐",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "하수관, 맨홀, 터널을 이루는 조각, 다리 보도 이렇게 만든다",
+     "scope": {
+      "who": "토목 제품",
+      "limit": "이 방식으로도 만든다는 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Precast_concrete&action=raw",
+     "quote": "The forms used in a precast plant can be reused hundreds to thousands of times"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Precast_concrete&action=raw",
+     "quote": "Stormwater drainage, water and sewage pipes, and tunnels also make use of precast concrete units."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "프리캐스트",
+     "PC",
+     "precast"
+    ],
+    "paraphrase": [
+     "미리 부어 만든",
+     "선제작 타설"
+    ],
+    "claims": [
+     "현장 타설보다 항상 튼튼하다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12313,
+   "hash": "f80f994f41b8fb75",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "자동차를 정면이나 뒤에서 봤을 때 바퀴가 차체의 수직선에서 얼마나 기울어져 있는지를 나타내는 각은 무엇일까요?",
+    "answer": "캠버",
+    "also": [
+     "캠버각"
+    ],
+    "hint": "바퀴 윗부분이 안쪽으로 기울면 코너에서 접지력이 좋아질 수 있습니다.",
+    "explain": "캠버를 보면 트럭이나 트랙터 같은 무거운 차량은 바퀴 윗부분이 바깥쪽으로 기우는 경향이 있습니다. 짐을 실어 차체가 낮아지면 바퀴가 거의 수직이 됩니다."
+   },
+   "answerScope": {
+    "kind": "휠 정렬의 각도 이름",
+    "mustDistinguish": [
+     "토(toe) — 위에서 본 바퀴 방향",
+     "캐스터 — 옆에서 본 조향축 기울기"
+    ],
+    "finalAnswers": [
+     "캠버",
+     "캠버각"
+    ]
+   },
+   "purpose": "이 답을 알면 타이어가 한쪽만 닳을 때 휠 정렬을 설명할 때 그 말을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "앞뒤에서 본 바퀴의 수직선 대비 기울기 각"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "바퀴 윗부분이 안쪽으로 …",
+     "why": "질문 뜻 되풀이",
+     "direction": "타이어가 안쪽·바깥쪽만 닳거나 정비소에서 휠 정렬 때 토·캐스터와 함께 보는 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "캠버를 보면 …",
+     "why": "번역 투",
+     "direction": "\"트럭이나 트랙터 같은 무거운 차량은 …\"으로 시작하고 내용은 같게",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 각이 지나치면 타이어가 고르지 않게 닳는다",
+     "scope": {
+      "who": "타이어",
+      "limit": "지나칠 때"
+     },
+     "certainty": "fact",
+     "causal": "각이 지나치면 타이어 한쪽에 하중이 몰림",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "휠 얼라인먼트에서 토, 캐스터와 함께 조정하는 값이다",
+     "scope": {
+      "who": "휠 정렬 작업",
+      "limit": "차에 따라 조정 가능 여부는 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "트랙터·트럭 같은 무거운 차량은 바퀴 윗부분이 바깥으로 기운 각을 더 두는 경향이 있어, 짐을 실어 차체가 내려가면 바퀴가 거의 수직이 된다",
+     "scope": {
+      "who": "중량 차량",
+      "limit": "경향"
+     },
+     "certainty": "fact",
+     "causal": "무거운 짐으로 차체가 낮아지면 바퀴가 거의 수직이 됨",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Camber_angle&action=raw",
+     "quote": "If excessive camber—either positive or negative—is applied, the vehicle's tires will wear unevenly"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wheel_alignment&action=raw",
+     "quote": "These adjustments are the [[Camber angle|camber]], [[Caster angle|caster]] and [[Toe (automotive)|toe]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Camber_angle&action=raw",
+     "quote": "Heavy-duty vehicles, such as tractors, trucks, etc., tend to have more positive camber angle, so that when they are loaded and the whole vehicle lowers, the wheels are almost vertical."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "캠버",
+     "camber",
+     "캠버각"
+    ],
+    "paraphrase": [
+     "활처럼 휜 각"
+    ],
+    "claims": [
+     "바깥 기울임이 항상 더 좋다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10920,
+   "hash": "5588fb840ac5ac72",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "자동차에서 길이가 늘고 줄며 충격을 줄이는 댐퍼의 윗부분을 바퀴를 돌리는 위쪽 축점으로 쓰는 현가 방식은 무엇일까요?",
+    "answer": "맥퍼슨 스트럿",
+    "also": [
+     "맥퍼슨 서스펜션",
+     "맥퍼슨 스트럿 서스펜션"
+    ],
+    "hint": "구조가 단순해서 부품들을 한 덩어리로 미리 조립할 수 있습니다.",
+    "explain": "맥퍼슨 스트럿을 양산차에 처음 장착하려던 곳은 GM이었습니다. 실제 첫 양산차는 설계자 맥퍼슨이 포드로 옮긴 뒤 영국에서 만든 1950년형 차였습니다."
+   },
+   "answerScope": {
+    "kind": "자동차 현가장치 방식 이름",
+    "mustDistinguish": [
+     "더블 위시본 — 위아래 컨트롤 암이 둘",
+     "멀티링크 — 링크가 여럿"
+    ],
+    "finalAnswers": [
+     "맥퍼슨 스트럿",
+     "맥퍼슨 서스펜션",
+     "맥퍼슨 스트럿 서스펜션",
+     "스트럿 식 서스펜션",
+     "스트럿 식"
+    ]
+   },
+   "purpose": "이 답을 알면 소형 앞바퀴굴림차의 앞 서스펜션 설명을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "댐퍼 윗부분을 위쪽 조향 축점으로 쓰는 방식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "구조가 단순해서 …",
+     "why": "여러 부품에 맞는다",
+     "direction": "위 컨트롤 암이 빠져 엔진실이 넓어지는 앞바퀴굴림 소형차 장면으로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "1950년형 차였습니다",
+     "why": "영국 포드 콘술(1951년형), 1950년 공개",
+     "direction": "GM 카데트 계획 취소 → 포드 이직 → 1950년 런던 모터쇼의 콘술(1951년형). 설계자 이름은 해설에만",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "위쪽 컨트롤 암이 없어 엔진실 폭을 더 확보할 수 있고, 가로 배치 엔진의 앞바퀴굴림 소형차에 쓸모가 있다",
+     "scope": {
+      "who": "앞 현가",
+      "limit": "소형차·가로 배치 엔진에서의 이점"
+     },
+     "certainty": "fact",
+     "causal": "위 컨트롤 암이 없어 폭이 넓어짐",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "GM의 소형차 카데트가 첫 양산 적용 예정이었지만 1947년 계획이 취소됐다",
+     "scope": {
+      "who": "GM 카데트",
+      "limit": "\"예정\" — 카데트 설계가 완전한 이 방식이었는지는 문서마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "맥퍼슨이 포드로 옮긴 뒤, 영국 포드가 1950년 런던 모터쇼에서 콘술을 처음 선보였다",
+     "scope": {
+      "who": "영국 포드 콘술(1951년형)",
+      "limit": "1950년 공개"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "첫 양산차는 영국에서 만든 콘술과 뒤이은 제퍼로 꼽힌다",
+     "scope": {
+      "who": "콘술·제퍼",
+      "limit": "문서에 따라 프랑스 베데트 등 다른 설 있음 — \"꼽힌다\"로"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+     "quote": "allows for more width in the engine compartment, which is useful for smaller cars, particularly with [[transverse engine|transverse]]-mounted engines"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+     "quote": "The Cadet was slated to be the first production vehicle with MacPherson struts, but the project was cancelled in 1947"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ford_Consul&action=raw",
+     "quote": "The 1.5&nbsp;L four-cylinder Consul was first shown at the 1950 London Motor Show."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+     "quote": "the first production car to feature MacPherson struts was the British-built 1950 [[Ford Consul]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "맥퍼슨",
+     "스트럿",
+     "MacPherson",
+     "strut",
+     "맥퍼슨 스트럿 서스펜션"
+    ],
+    "paraphrase": [
+     "버팀대",
+     "지지 기둥"
+    ],
+    "claims": [
+     "GM 카데트에 실제로 달려 팔렸다",
+     "1950년형이 첫 양산차라는 단정(공개 1950, 1951년형)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8791,
+   "hash": "44791856785bf478",
+   "grade": 5,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "서로 다른 금속이 전기적으로 이어진 상태에서 전해질을 만나 한쪽이 부식하는 현상은 무엇일까요?",
+    "answer": "갈바니 부식",
+    "also": [
+     "이종 금속 부식",
+     "갈바닉 부식"
+    ],
+    "hint": "이탈리아 의사의 이름이 붙은 현상입니다.",
+    "explain": "1980년대 자유의 여신상을 점검하다 뜻밖의 부식이 드러났습니다. 겉을 이루는 구리와 안에서 받치는 철이 맞닿은 곳에서 일어난 부식이었습니다."
+   },
+   "answerScope": {
+    "kind": "부식의 종류 이름",
+    "mustDistinguish": [
+     "전식(외부 전류 부식) — 밖에서 흘린 전류가 원인",
+     "틈 부식 — 한 금속 안에서 일어남"
+    ],
+    "finalAnswers": [
+     "갈바니 부식",
+     "이종 금속 부식",
+     "갈바닉 부식"
+    ]
+   },
+   "purpose": "이 답을 알면 서로 다른 금속을 함께 쓸 때 왜 녹이 빨리 스는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이어진 서로 다른 금속이 전해질에서 한쪽만 부식"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "자유의 여신상 구리·철 부식 장면"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "이탈리아 의사의 이름",
+     "why": "단서가 부족",
+     "direction": "개구리 다리 실험으로 사람을 가리킨다. 이름은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름의 주인은 개구리 다리가 전기 불꽃에 움찔하는 것을 발견한 이탈리아 학자다",
+     "scope": {
+      "who": "루이지 갈바니",
+      "limit": "1780년 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 원리를 거꾸로 이용해, 대신 녹는 금속(희생 양극)을 붙여 보호 대상 금속을 지키기도 한다",
+     "scope": {
+      "who": "희생 양극",
+      "limit": "짝을 이룬 금속"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Luigi_Galvani&action=raw",
+     "quote": "using a frog, he discovered that the muscles of dead frogs' legs twitched when struck by an electrical spark"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Galvanic_corrosion&action=raw",
+     "quote": "sacrificial anodes]] work as part of a galvanic couple, promoting corrosion of the anode, while protecting the cathode metal."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "갈바니",
+     "갈바닉",
+     "Galvani",
+     "이종"
+    ],
+    "paraphrase": [
+     "서로 다른 금속의 부식",
+     "아연 도금 \"갈바나이징\""
+    ],
+    "claims": [
+     "갈바니가 이 부식을 발견했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11237,
+   "hash": "d9744857c9adc66b",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "스웨덴이 도로의 차량 통행을 좌측에서 우측으로 한꺼번에 바꾼 날을 무엇이라고 부를까요?",
+    "answer": "다겐 H",
+    "also": [
+     "H의 날",
+     "H데이"
+    ],
+    "hint": "전국의 알림 표지에 적힌 것은 1967년 9월 3일이라는 날짜뿐이었습니다.",
+    "explain": "다겐 H를 소재로 한 노래가 스웨덴의 인기 음악 차트에서 5위까지 올랐습니다."
+   },
+   "answerScope": {
+    "kind": "스웨덴 통행 방향 전환일의 이름",
+    "mustDistinguish": [
+     "같은 해 다른 나라의 통행 전환일 — 스웨덴인지로 가른다"
+    ],
+    "finalAnswers": [
+     "다겐 H",
+     "H의 날",
+     "H데이"
+    ]
+   },
+   "purpose": "이 답을 알면 나라 전체가 통행 방향을 바꾼 사례를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스웨덴이 좌측에서 우측통행으로 한꺼번에 바꾼 날"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "날짜는 …",
+     "why": "이름이 안 떠오름",
+     "direction": "새벽 4시 50분 멈춰 서 길을 건너는 장면으로. 알파벳·머리글자는 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "노래 순위",
+     "why": "무엇이 바뀌었는지 모름",
+     "direction": "H의 뜻과 국민투표를 뒤집은 전환 배경을 쓴다",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "그날 새벽 4시 50분에 모든 차가 멈춰 길 반대편으로 옮긴 뒤, 5시에 다시 출발했다",
+     "scope": {
+      "who": "당시 도로에 있던 차",
+      "limit": "1967년 9월 3일 일요일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "H는 스웨덴어로 우측통행을 뜻하는 Högertrafik의 머리글자다",
+     "scope": {
+      "who": "이름의 H",
+      "limit": "문장 그대로의 범위"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1955년 국민투표에서는 83%가 좌측통행 유지를 택했지만, 의회는 1963년 우측통행 전환을 의결했다",
+     "scope": {
+      "who": "스웨덴",
+      "limit": "1955년 권고 투표 · 1963년 의결"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "이웃 나라가 모두 우측통행이었고 대부분의 차가 좌핸들이어서 좁은 길 추월 사고가 많았다",
+     "scope": {
+      "who": "스웨덴",
+      "limit": "전환 배경"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dagen_H&action=raw",
+     "quote": "Any vehicles on the roads during that time had to come to a complete stop at 04:50, then carefully change to the right-hand side of the road"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dagen_H&action=raw",
+     "quote": "The \"H\" stands for \"''Högertrafik''\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dagen_H&action=raw",
+     "quote": "in a [[1955 Swedish driving side referendum|1955 referendum]], 83 percent voted to keep driving on the left."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dagen_H&action=raw",
+     "quote": "More than 90 percent of Swedes drove left-hand-drive vehicles, and this led to many head-on collisions when passing on narrow two-lane highways"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "다겐",
+     "H의 날",
+     "H데이",
+     "Högertrafik(힌트에서)"
+    ],
+    "paraphrase": [
+     "우측통행의 머리글자 날(힌트에서)",
+     "알파벳 하나가 붙은 날"
+    ],
+    "claims": [
+     "표지에는 날짜만 적혔다",
+     "전환 뒤 사고가 영구히 줄었다"
+    ]
+   },
+   "short": [
+    "힌트가 이름 자체(H)로 데려가는 길은 글자 조립뿐이라 장면 힌트만 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9449,
+   "hash": "c35f54aaaa2cad1d",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+   "original": {
+    "question": "지붕과 문 등의 일부를 단단한 플라스틱으로 만든 차로 동독에서 가장 흔했던 모델은 무엇일까요?",
+    "answer": "트라반트",
+    "also": [
+     "트라비"
+    ],
+    "hint": "이름은 소련의 인공위성 스푸트니크에서 영감을 받았습니다.",
+    "explain": "이 차는 흔했지만 막상 주문한 뒤 받아 오기까지는 보통 10년 정도 걸렸습니다. 대기 명단에서 13년까지 기다리는 경우도 있었습니다."
+   },
+   "answerScope": {
+    "kind": "동독 자동차 모델 이름",
+    "mustDistinguish": [
+     "바르트부르크 — 같은 동독차지만 더 큼",
+     "폭스바겐 비틀 — 서독"
+    ],
+    "finalAnswers": [
+     "트라반트",
+     "트라비"
+    ]
+   },
+   "purpose": "이 답을 알면 베를린 장벽이 열릴 때 나온 작은 차들이 무엇인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "지붕·문 일부가 단단한 플라스틱 · 동독 최다 모델"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "주문 뒤 10년 남짓 대기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "스푸트니크에서 영감",
+     "why": "이름 뜻을 아는 사람만",
+     "direction": "장벽 붕괴 때 국경을 넘던 작은 차 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1989년 장벽이 무너질 때 동독 사람들이 이 차를 몰고 서독으로 넘어가는 모습이 전 세계에 방송됐다",
+     "scope": {
+      "who": "1989년 동독 국경",
+      "limit": "방송 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2행정 엔진이라 주유할 때 휘발유에 엔진 오일을 섞어야 했다",
+     "scope": {
+      "who": "이 차(1990년 1.1 이전)",
+      "limit": "2행정 모델"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trabant&action=raw",
+     "quote": "It came to symbolise the country during the [[fall of the Berlin Wall]] in 1989, as images of East Germans crossing the border into [[West Germany]] were broadcast around the globe."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trabant&action=raw",
+     "quote": "Since the engine was [[two stroke oil|two-stroke]], oil had to be added"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "트라반트",
+     "트라비",
+     "Trabant",
+     "Trabi"
+    ],
+    "paraphrase": [
+     "동반자·위성이라는 뜻(스푸트니크)"
+    ],
+    "claims": [
+     "모든 연식이 2행정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12648,
+   "hash": "90b80a621f0cf923",
+   "grade": 5,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "도로의 직선과 커브를 이을 때 쓰는 곡선 중 길이를 따라 굽은 정도가 일정한 비율로 달라지는 곡선은 무엇일까요?",
+    "answer": "클로소이드",
+    "also": [
+     "클로소이드 곡선",
+     "오일러 나선",
+     "코르뉴 나선"
+    ],
+    "hint": "19세기에 열차가 빨라지면서 선로의 굽은 정도를 서서히 바꿀 필요가 생겼습니다.",
+    "explain": "클로소이드는 그리스 신화에서 생명의 실을 잣는 운명의 여신 클로토의 이름에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "곡선 이름",
+    "mustDistinguish": [
+     "3차 포물선 — 곡률 변화가 근사일 뿐",
+     "원곡선 — 곡률 일정"
+    ],
+    "finalAnswers": [
+     "클로소이드",
+     "클로소이드 곡선",
+     "오일러 나선",
+     "코르뉴 나선",
+     "코르뉘 나선"
+    ]
+   },
+   "purpose": "이 답을 알면 고속도로 커브에서 핸들을 천천히 돌리게 설계한 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "직선과 커브를 잇는, 길이에 따라 곡률이 일정 비율로 변하는 곡선"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "운명의 여신 클로토에서 온 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "19세기 … 선로",
+     "why": "다른 완화 곡선에도 맞음",
+     "direction": "롤러코스터 고리나 운전대를 고르게 돌리는 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일정한 속도로 달리며 운전대를 고르게 돌리면 차가 그리는 길이 거의 이 곡선이다",
+     "scope": {
+      "who": "자동차",
+      "limit": "속도 일정 · 조향 고르게 · 근사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "롤러코스터의 눈물방울을 뒤집은 모양 고리에도 흔히 쓴다",
+     "scope": {
+      "who": "롤러코스터 수직 고리",
+      "limit": "흔히 쓰는 모양 — 전부는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://de.wikipedia.org/w/index.php?title=Klothoide&action=raw",
+     "quote": "Bei konstanter Fahrgeschwindigkeit und gleichmäßiger Zunahme des Lenkeinschlages bewegt sich das Fahrzeug auf einer Linie, die näherungsweise einer Klothoide entspricht."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vertical_loop&action=raw",
+     "quote": "A commonly used shape is the [[clothoid]] loop, which resembles an inverted tear drop"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "클로소이드",
+     "오일러",
+     "코르뉴",
+     "코르뉘",
+     "clothoid",
+     "Euler",
+     "Cornu",
+     "나선"
+    ],
+    "paraphrase": [
+     "실을 잣는 여신의 곡선"
+    ],
+    "claims": [
+     "모든 완화 곡선이 이것"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12347,
+   "hash": "a10f9b69e4ad52ae",
+   "grade": 5,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "재료를 호스로 보낼 수 있게 배합해 벽이나 천장에 흘러내리지 않게 붙이는 시공법으로 건식과 습식 방식이 있는 것은 무엇일까요?",
+    "answer": "숏크리트",
+    "also": [
+     "쇼크리트",
+     "뿜어붙이기 콘크리트",
+     "건나이트",
+     "숏크리트 공법"
+    ],
+    "hint": "젖은 반죽을 쓰는 방식은 1950년대에 고안됐습니다.",
+    "explain": "숏크리트는 1907년 박제사 칼 에이클리가 시카고 박물관의 허물어져 가는 정면을 수리하려고 만든 시공법입니다."
+   },
+   "answerScope": {
+    "kind": "콘크리트 시공법 이름",
+    "mustDistinguish": [
+     "펌프 타설 — 거푸집에 붓는 것",
+     "미장(바르기) — 손·흙손으로 바름"
+    ],
+    "finalAnswers": [
+     "숏크리트",
+     "쇼크리트",
+     "뿜어붙이기 콘크리트",
+     "건나이트",
+     "숏크리트 공법"
+    ]
+   },
+   "purpose": "이 답을 알면 터널 벽을 굳히는 작업을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1907년 박제사 에이클리가 박물관 정면 수리용으로 만듦"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "흘러내리지 않게 붙이는 시공법",
+     "why": "대표 특징·갈래·쓰는 자리가 흐림",
+     "direction": "재료(시멘트 섞은 반죽)를 압축 공기로 터널 벽에 고속 분사한다는 장면으로. \"뿜\"·\"분사 콘크리트\" 붙임말은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1950년대 …",
+     "why": "연대는 이름으로 안 이어짐",
+     "direction": "수영장 공사에도 쓰고 튕겨 나오는 재료가 생긴다는 쪽. 터널은 질문 몫",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "콘크리트나 모르타르를 호스로 보내 압축 공기의 힘으로 표면에 빠른 속도로 쏘아 붙인다",
+     "scope": {
+      "who": "이 시공법",
+      "limit": "건식·습식 포함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "터널 벽, 광산, 지하철, 도로 터널을 덧씌우는 데 흔히 쓴다",
+     "scope": {
+      "who": "터널 등 지하 공간",
+      "limit": "흔한 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "수영장 공사에서도 쓴다",
+     "scope": {
+      "who": "수영장 시공",
+      "limit": "이름 구분은 습식/건식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "건식으로 하면 먼지가 많고 튕겨 떨어지는 재료가 더 많다",
+     "scope": {
+      "who": "건식 방식",
+      "limit": "습식과의 견줌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shotcrete&action=raw",
+     "quote": "is [[concrete]] or [[mortar (masonry)|mortar]] conveyed through a hose and [[pneumatics|pneumatically]] projected at high velocity onto a surface."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shotcrete&action=raw",
+     "quote": "Shotcrete is commonly used to line tunnel walls, in mines, subways, and automobile tunnels."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shotcrete&action=raw",
+     "quote": "In swimming pool construction, however"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shotcrete&action=raw",
+     "quote": "A disadvantage to the dry mix method is dust and higher rebound."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "숏크리트",
+     "쇼크리트",
+     "건나이트",
+     "뿜어붙이",
+     "뿜",
+     "shot",
+     "gunite"
+    ],
+    "paraphrase": [
+     "쏜 콘크리트(질문 끝에서 \"분사 콘크리트 공법\" 꼴로 부르기)",
+     "총처럼 쏘는 반죽"
+    ],
+    "claims": [
+     "에이클리가 터널용으로 만들었다"
+    ]
+   },
+   "short": [
+    "질문의 뜻 자체가 인정 답 \"뿜어붙이기 콘크리트\"와 가까움 — 붙임말만 피하면 됨"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8795,
+   "hash": "7a3f4a6d67dde993",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "차 바퀴가 밟으면 차 안에 진동과 소리를 내 운전자의 주의를 끄는 도로 시설은 무엇일까요?",
+    "answer": "럼블 스트립",
+    "also": [
+     "노면 요철 포장",
+     "럼블 스트립스"
+    ],
+    "hint": "졸음을 깨운다는 뜻으로 ‘웨이크업 콜’이라고도 부릅니다.",
+    "explain": "뉴저지의 도로에서 일찍이 이 시설을 시험한 사례가 있습니다. 1943년에 그레이트노치 인근 6번 도로에서 쓰였고, 1952년에는 같은 주의 가든스테이트 파크웨이에 설치됐습니다."
+   },
+   "answerScope": {
+    "kind": "도로 안전 시설 이름",
+    "mustDistinguish": [
+     "과속방지턱 — 속도를 줄이려 솟게 한 것",
+     "차선 이탈 경고 장치 — 차에 달린 전자 장치"
+    ],
+    "finalAnswers": [
+     "럼블 스트립",
+     "노면 요철 포장",
+     "럼블 스트립스",
+     "슬리퍼 라인",
+     "얼럿 스트립"
+    ]
+   },
+   "purpose": "이 답을 알면 고속도로 갓길에서 드르륵 소리가 날 때 무슨 시설인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "바퀴가 밟으면 진동·소리로 주의를 끄는 시설"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "뉴저지의 1943년·1952년 사례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "졸음을 깨운다는 …",
+     "why": "질문 되풀이",
+     "direction": "지나가며 노래가 들리게 만든 음악 도로가 같은 원리라는 이야기로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "홈의 간격과 속도에 따라 소리 높낮이가 달라져, 이 원리로 노래가 들리는 도로를 만들기도 했다",
+     "scope": {
+      "who": "음악 도로",
+      "limit": "이 시설의 소리 원리를 이용한 것"
+     },
+     "certainty": "fact",
+     "causal": "간격과 속도에 따라 소리 주파수가 정해지기 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "갓길이나 중앙선을 따라 두어, 차로를 벗어나는 졸음·부주의 운전자를 깨운다",
+     "scope": {
+      "who": "갓길·중앙선형",
+      "limit": "이탈 경고용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rumble_strip&action=raw",
+     "quote": "As rumble strips produce audible rumbling in specific [[audio frequency|audio frequencies]] based on the spacing of the grooves and the speed of the automobile, they have been used to create novel [[musical road]]s."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rumble_strip&action=raw",
+     "quote": "They alert distracted or drowsy drivers that they are leaving the roadway or crossing the centerline of the road."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "럼블",
+     "스트립",
+     "요철",
+     "슬리퍼",
+     "얼럿",
+     "rumble",
+     "alert"
+    ],
+    "paraphrase": [
+     "울퉁불퉁 띠 포장",
+     "잠꾸러기 선"
+    ],
+    "claims": [
+     "1943년이 세계 최초",
+     "가든스테이트 파크웨이가 최초(단정)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11089,
+   "hash": "2b1fd461cb02748c",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+   "original": {
+    "question": "자동차 업계의 실패를 이야기할 때 특히 자주 거론되는 포드의 자동차 브랜드는 무엇일까요?",
+    "answer": "에드셀",
+    "also": [
+     "포드 에드셀"
+    ],
+    "hint": "이름 후보 중에는 시인 메리앤 무어가 제안한 ‘유토피안 터틀톱’도 있었습니다.",
+    "explain": "에드셀의 세로 그릴은 개발 도중 커졌습니다. 기술진이 처음 디자인으로는 냉각이 부족하다고 판단해 그릴을 키웠습니다."
+   },
+   "answerScope": {
+    "kind": "포드의 자동차 브랜드 이름",
+    "mustDistinguish": [
+     "머큐리·링컨 — 포드의 다른 브랜드이며 실패의 대명사가 아님",
+     "핀토 — 차종이지 브랜드가 아님"
+    ],
+    "finalAnswers": [
+     "에드셀",
+     "포드 에드셀"
+    ]
+   },
+   "purpose": "이 답을 알면 큰 기대를 받은 상품이 실패한 예를 말할 때 어떤 이야기인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "실패 이야기에 자주 거론되는 포드 브랜드"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이름 후보 일화",
+     "why": "이름으로 안 이어짐",
+     "direction": "창업자 아들의 이름을 딴 브랜드라는 길로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "그릴만 말함",
+     "why": "왜 실패 대명사인지 모름",
+     "direction": "불황 속 출시·혹평·큰 손실과 1959년 단종으로",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "창업자 헨리 포드의 아들 이름을 붙였다",
+     "scope": {
+      "who": "브랜드 이름",
+      "limit": "문장 그대로의 범위"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "중간 가격대 차가 모두 덜 팔리던 1958년 불황에 나왔다",
+     "scope": {
+      "who": "1958년 출시",
+      "limit": "문장 그대로의 범위"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "과하게 선전됐고 품질이 낮고 못생겼다는 평을 들었으며 특히 세로 그릴이 놀림감이었다",
+     "scope": {
+      "who": "당시 평",
+      "limit": "평가 — 문서 서술"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "significance",
+     "text": "개발·생산·판매에서 2억 5천만 달러 넘게 잃고 1959년 11월 브랜드를 접어, 상업적 실패의 상징이 됐다",
+     "scope": {
+      "who": "이 브랜드",
+      "limit": "손실액은 문서의 \"over\""
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Edsel&action=raw",
+     "quote": "in honor of [[Edsel Ford]], son of the company's founder [[Henry Ford]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Edsel&action=raw",
+     "quote": "Introduced [[Recession of 1958|in a recession]] that drastically reduced sales of all medium-priced cars"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Edsel&action=raw",
+     "quote": "Edsels were considered overhyped, low quality, and unattractive, particularly the prominent vertical grille"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Edsel&action=raw",
+     "quote": "Following a loss of over $250 million"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "에드셀",
+     "Edsel"
+    ],
+    "paraphrase": [
+     "헨리 2세 아버지의 이름(직접 글자 없음은 괜찮음)"
+    ],
+    "claims": [
+     "그릴 하나 때문에 실패했다",
+     "1958년에 단종"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12562,
+   "hash": "9077755a9f36d3a8",
+   "grade": 4,
+   "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+   "original": {
+    "question": "댐이나 폭포에 막힌 회유성 생물이 물 밖으로 나오지 않고 장애물 반대편으로 오갈 수 있도록 만든 시설은 무엇일까요?",
+    "answer": "어도",
+    "also": [
+     "물고기길",
+     "물고기 사다리",
+     "어도(魚道)",
+     "어류 이동 통로"
+    ],
+    "hint": "17세기 프랑스에는 가파른 물줄기에 나뭇가지 다발을 놓아 단차를 만들었다는 기록이 있습니다.",
+    "explain": "어도에는 낮은 턱을 여러 개 이어 만든 형태가 있습니다. 턱 사이마다 물이 고이는 곳이 있어 물고기가 잠시 쉬었다가 다음 턱으로 오를 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "하천 장애물의 물고기 이동 시설 이름",
+    "mustDistinguish": [
+     "갑문 — 배가 다니는 시설",
+     "생태통로 — 육상 동물용"
+    ],
+    "finalAnswers": [
+     "어도",
+     "물고기길",
+     "물고기 사다리",
+     "어류 이동 통로"
+    ]
+   },
+   "purpose": "이 답을 알면 댐 옆의 계단 물길이 무엇을 위한 것인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "댐·폭포에 막힌 회유성 생물이 물 밖에 나오지 않고 오감"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "낮은 턱과 물 고이는 쉼터를 차례로 오르는 모습"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "17세기 … 나뭇가지 다발",
+     "why": "이름으로 안 이어짐",
+     "direction": "산란하러 오르는 연어, 관람창에서 물고기를 세는 장면으로. 인정 답의 조각이 되는 말은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "산란하러 거슬러 오르는 연어를 위한 이 시설이 댐 곁에 만들어진다",
+     "scope": {
+      "who": "연어 등 회유어",
+      "limit": "연어가 대표 보기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "미국 보너빌 댐에는 지나가는 물고기를 들여다보는 창과 달마다 센 수를 보여 주는 안내판이 있다",
+     "scope": {
+      "who": "보너빌 댐 시설",
+      "limit": "한 곳의 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fish_ladder&action=raw",
+     "quote": "A pool and [[weir]] salmon ladder was built around 1830"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fish_ladder&action=raw",
+     "quote": "The viewing area also shows information signs that highlight the types of fish species moving through the fish ladder and monthly fish counts for several years."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "어도",
+     "魚道",
+     "물고기길",
+     "물고기 길",
+     "사다리",
+     "어류 이동"
+    ],
+    "paraphrase": [
+     "물고기가 타고 오르는 계단",
+     "고기 다니는 길"
+    ],
+    "claims": [
+     "17세기 프랑스가 최초"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8792,
+   "hash": "e64468f6295141ff",
+   "grade": 4,
+   "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+   "original": {
+    "question": "지구 저궤도에서 우주 물체끼리 충돌하며 생긴 파편이 다시 충돌을 일으켜 잔해가 급증하는 시나리오는 무엇일까요?",
+    "answer": "케슬러 증후군",
+    "also": [
+     "케슬러 신드롬",
+     "케슬러 효과"
+    ],
+    "hint": "1978년 미국 항공우주국의 연구자 두 명이 제시했습니다.",
+    "explain": "위성 사이의 충돌은 가정에 그친 일이 아닙니다. 2009년에도 위성 두 대가 부딪혔습니다. 충돌과 파편 증가가 꼬리를 물면 특정 궤도는 더 이상 쓸 수 없게 될 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "우주 파편 연쇄 충돌 시나리오 이름",
+    "mustDistinguish": [
+     "우주 쓰레기 일반 — 연쇄로 늘어나는 시나리오인지로 가른다"
+    ],
+    "finalAnswers": [
+     "케슬러 증후군",
+     "케슬러 신드롬",
+     "케슬러 효과",
+     "케슬러 현상"
+    ]
+   },
+   "purpose": "이 답을 알면 우주 쓰레기 뉴스에서 연쇄 충돌 걱정이 무슨 말인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "저궤도 충돌 파편의 연쇄로 잔해 급증"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2009년 위성 충돌과 궤도를 못 쓰게 될 위험"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1978년 … 두 명",
+     "why": "이름으로 안 이어짐",
+     "direction": "영화 《그래비티》의 첫 재난 장면으로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2013년 영화 《그래비티》에서 이야기를 여는 재난으로 나온다",
+     "scope": {
+      "who": "영화 그래비티",
+      "limit": "영화 속 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kessler_syndrome&action=raw",
+     "quote": "The 2013 film ''[[Gravity (2013 film)|Gravity]]'' features a Kessler syndrome catastrophe as the inciting incident of the story"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "케슬러",
+     "Kessler",
+     "케슬러 신드롬"
+    ],
+    "paraphrase": [
+     "NASA 학자 이름 증후군"
+    ],
+    "claims": [
+     "이미 이 현상이 일어났다(단정)"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
