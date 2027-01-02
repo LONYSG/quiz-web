@@ -5,7 +5,7 @@ VERIFY V188 — 재검수 024 를 gpt 글로 다시 → 028 (판 r4 · 실 DB �
   다음: 검수 1차 02~14(Sonnet role-review · out/review-NN-1) → merge review2 → 2차 → retry(gpt) → retry-review → final → closure(새 눈 · 새 눈 40 · 정답 꼴) → load 셈 → 개발 DB 예행 → "V188 중간 — 024 끝".
   주의: out/review-01-1·2 는 V187 것(그대로 쓴다). 02~14 의 out/ 은 비어 있다.
 - gpt: 쓰기 모드는 안 됨 → 읽기 모드로 성공. python tmp/recheck/v188/mkread.py NN → gpt-run --account 1 --read --brief tmp/recheck/v188/read24-NN.md (되돌림도 같은 꼴 · Verify3 가 찾은 방법). 위의 "gpt 를 기다림" 절은 지난 일.
-- 028: pair · fact · also · counter 끝(커밋) · merge arb 끝(in/arb-01~12). 가름 out/arb 는 01~06 을 띄웠다가 한도 때문에 멈춤 → 없는 것만 Opus role-arbiter 로 다시. 그 뒤 merge close → 나무위키 → 재료.
+- 028: pair · fact · also · counter 끝(커밋) · merge arb 끝(in/arb-01~12). 가름 out/arb 는 06 만 끝(저장 · lint 통과) · 01~05 는 한도 때문에 멈춤 → 없는 것만 Opus role-arbiter 로 다시. 그 뒤 merge close → 나무위키 → 재료.
 
 ★★ gpt 를 기다림 (01-02 16:36) — 찬종이 볼 것
 - 계정 2: "Your workspace is out of credits"(workspace_owner_credits_depleted · 16:29). 러너가 이 문구를 한도로 못 알아봐 v188b-12 · -14 를 failed 로 버렸다(다른 줄 일도 같은 일이 생길 수 있다).
