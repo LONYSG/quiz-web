@@ -1,0 +1,2177 @@
+{
+ "rev": "r4",
+ "batch": "arb-01",
+ "cards": [
+  {
+   "id": 10922,
+   "card": {
+    "question": "자동차 연료가 공급 계통 안에서 증기로 바뀌어 엔진 출력이 떨어지거나 시동이 꺼지는 현상은 무엇일까요?",
+    "answer": "베이퍼록",
+    "also": [
+     "베이퍼 락",
+     "베이퍼 로크"
+    ],
+    "hint": "연료 펌프를 탱크 안으로 옮기면 이 현상을 막는 데 도움이 됩니다.",
+    "explain": "베이퍼록은 저압 기계식 장치를 쓰던 옛 휘발유차에서 훨씬 흔했습니다. 엔진이 뜨거운 상태에서 시동을 끄고 잠시 차를 세워 둘 때도 생길 수 있었습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "grade": 5
+   },
+   "blind": [
+    "베이퍼 록",
+    "베이퍼 록"
+   ],
+   "asks": [
+    {
+     "n": "x1",
+     "k": "also",
+     "kind": "candidate",
+     "t": "증기 폐색",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: vapor lock 을 우리말로 옮긴 이름",
+      "B: vapor lock 의 우리말 옮김으로 적는 사람이 있을 수 있다"
+     ],
+     "line": {
+      "t": "증기 폐색",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 표준국어대사전 · 한국어 위키에서 이 옮김을 적은 대목을 못 찾음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x1"
+     }
+    },
+    {
+     "n": "x2",
+     "k": "also",
+     "kind": "candidate",
+     "t": "김잠금",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "김잠금",
+      "src": "found",
+      "v": "hold",
+      "rule": "A4",
+      "why": "표준국어대사전이 베이퍼 로크와 같은 말(≒)로 실은 이름",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B9%80%EC%9E%A0%EA%B8%88",
+      "quote": "김-잠금 「명사」  『기계』 제동 장치액의 과열로 그 액의 일부가 증발하여 연료 공급 장치 안에서 거품이 생겨 제동력의 전달이 방해를 받는 일. 제동 장치의 과도한 사용 따위로 일어난다.≒베이퍼 로크.",
+      "same": "뜻풀이에 연료 공급 장치 안 거품이 들어 있고 베이퍼 로크와 ≒",
+      "counter": "더 넓게 쓰이는지 · 다른 뜻이 있는지 견줌 — 사전에 이 뜻 하나뿐이고 북한어 표시가 없음. 증기 폐색처럼 새로 옮긴 말이 아니라 사전 표제어",
+      "demoted": "반례 칸에 스스로 더 넓게 쓰인다고 적음",
+      "by": [
+       "found"
+      ],
+      "n": "x2"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7322,
+   "card": {
+    "question": "석회석과 점토를 구워 만든 클링커에 석고를 조금 넣고 빻아 만듭니다. 가장 흔한 종류의 시멘트로, 굳은 모습이 영국의 한 섬에서 나는 석회암을 닮아 이름 붙인 것은 무엇일까요?",
+    "answer": "포틀랜드 시멘트",
+    "also": [],
+    "hint": "1824년 잉글랜드의 벽돌공 조지프 애스프딘이 특허를 받았습니다.",
+    "explain": "아들 윌리엄이 1840년대 개량한 것이 현대 제품의 발명으로 여겨집니다. 아버지가 만든 것은 현대 제품과 상당히 달라 ‘원형’에 해당하는 것으로 불립니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+    "grade": 4
+   },
+   "blind": [
+    "포틀랜드 시멘트",
+    "포틀랜드 시멘트"
+   ],
+   "asks": [
+    {
+     "n": "x3",
+     "k": "also",
+     "kind": "candidate",
+     "t": "보통 포틀랜드 시멘트",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 가장 흔한 종류를 부르는 이름(1종)",
+      "B: OPC 를 우리말로 부르는 이름"
+     ],
+     "line": {
+      "t": "보통 포틀랜드 시멘트",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "정답의 한 갈래(1종) — 2~5종도 포틀랜드 시멘트지만 보통 포틀랜드 시멘트는 아니다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x3"
+     }
+    },
+    {
+     "n": "x4",
+     "k": "also",
+     "kind": "candidate",
+     "t": "OPC",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 문서 첫머리에 함께 적힌 약칭"
+     ],
+     "line": {
+      "t": "OPC",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "Ordinary Portland Cement 의 약자라 1종(보통)만 가리키는 쓰임이 있음 · 정답은 약자를 묻는 카드가 아님",
+      "by": [
+       "A"
+      ],
+      "n": "x4"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5052,
+   "card": {
+    "question": "탄소 함량이 0.05% 미만이고 잘 구부러져 두드려 모양 내기 쉬운 철입니다. 에펠탑의 쇠뼈대에도 쓰인 이 철은 무엇일까요?",
+    "answer": "연철",
+    "also": [],
+    "hint": "강철이 흔해지기 전에는 못·사슬·난간 등을 만드는 데 쓰였습니다.",
+    "explain": "녹인 선철을 휘저어 탄소를 태워 없애는 퍼들법으로 만들었습니다. 헨리 코트는 1784년 이 방법을 개량해 특허를 냈습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 4
+   },
+   "blind": [
+    "연철",
+    "연철"
+   ],
+   "asks": [
+    {
+     "n": "x5",
+     "k": "also",
+     "kind": "candidate",
+     "t": "단철",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 두드려 만드는 철이라는 뜻으로 wrought iron 을 옮겨 부르는 말",
+      "B: 두드려 단련한 쇠라는 뜻으로 낼 법하다"
+     ],
+     "line": {
+      "t": "단철",
+      "v": "hold",
+      "why": "표준국어대사전 「단철(鍛鐵)」은 쇠를 불려 단련함 또는 그 쇠 — wrought iron 하나를 가리키는지 대목이 흐림",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x5"
+     }
+    },
+    {
+     "n": "x6",
+     "k": "also",
+     "kind": "candidate",
+     "t": "시우쇠",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: wrought iron 을 가리키는 고유어"
+     ],
+     "line": {
+      "t": "시우쇠",
+      "v": "hold",
+      "why": "우리역사넷 · 사전은 시우쇠=숙철이라 하나, 이 카드의 연철(wrought iron)과 같다고 적은 대목을 못 찾음. 사전 풀이는 「단단하게 만든」 쇠",
+      "by": [
+       "B"
+      ],
+      "n": "x6"
+     }
+    },
+    {
+     "n": "x7",
+     "k": "also",
+     "kind": "candidate",
+     "t": "숙철",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "숙철",
+      "src": "found",
+      "v": "hold",
+      "why": "표준국어대사전이 시우쇠와 같은 말(=)로 적음 — 시우쇠와 함께 위에서 가름",
+      "by": [
+       "found"
+      ],
+      "n": "x7"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9447,
+   "card": {
+    "question": "1865년 영국에서 도로 차량의 최고 속도를 도시에서는 시속 2마일, 시골에서는 4마일로 제한한 법은 무엇일까요?",
+    "answer": "적기조례",
+    "also": [
+     "붉은 깃발 법",
+     "적기법",
+     "기관차량 조례",
+     "붉은 깃발 조례",
+     "적색기 조례",
+     "적기조령",
+     "기관차 조례"
+    ],
+    "hint": "초기 도로 법규는 차량 등록이나 다리의 통과 중량 같은 기준도 공식화했습니다.",
+    "explain": "이 법은 사람이 붉은 깃발을 들고 차량 앞에서 걷게 했습니다. 속도 제한은 이후 완화됐고, 1896년 조례에서 최고 속도가 시속 14마일로 올랐습니다.",
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "grade": 4
+   },
+   "blind": [
+    "붉은 깃발법",
+    "붉은 깃발법"
+   ],
+   "asks": [
+    {
+     "n": "x8",
+     "k": "also",
+     "kind": "candidate",
+     "t": "레드 플래그 법",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 영어 별칭 Red Flag Act 의 소리 옮김",
+      "B: Red Flag Act 를 소리대로 부를 수 있다"
+     ],
+     "line": {
+      "t": "레드 플래그 법",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 영어 Red Flag Act 는 확인되나 한글 「레드 플래그 법」이 적힌 문서를 열지 못함",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x8"
+     }
+    },
+    {
+     "n": "x9",
+     "k": "also",
+     "kind": "candidate",
+     "t": "빨간 깃발법",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "빨간 깃발법",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "1865년 조례의 별명",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%81%EA%B8%B0%EC%A1%B0%EB%A1%80&action=raw",
+      "quote": "1865년 제정된 조례(\"빨간 깃발법\")",
+      "same": "질문의 1865년 속도 제한 법 그 조례를 가리킴",
+      "counter": "다른 나라의 비슷한 법(미국 버몬트)과 견줌 — 1865년 영국 법을 묻는 말이라 이미 받는 붉은 깃발 법과 범위가 같음",
+      "by": [
+       "found"
+      ],
+      "n": "x9"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8790,
+   "card": {
+    "question": "순수한 주석이 낮은 온도에서 은백색 금속에서 잘 부서지는 회색 물질로 바뀌는 현상은 무엇일까요?",
+    "answer": "주석 페스트",
+    "also": [
+     "주석 흑사병",
+     "틴 페스트",
+     "주석병",
+     "주석 역병"
+    ],
+    "hint": "1851년 과학 문헌에 기록된 사례는 추운 지방 교회의 파이프오르간에서 나왔습니다.",
+    "explain": "주석으로 만든 단추는 추위 속에서 모양을 잃고 가루가 되기도 합니다. 은백색 금속 주석이 잘 부서지는 회색 주석으로 형태를 바꾸면서 물건 전체가 무너지기 때문입니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 5
+   },
+   "blind": [
+    "주석 페스트",
+    "주석 페스트"
+   ],
+   "asks": [
+    {
+     "n": "x10",
+     "k": "also",
+     "kind": "candidate",
+     "t": "주석 질병",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 문서가 함께 적은 이름"
+     ],
+     "line": {
+      "t": "주석 질병",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%84%9D%EB%B3%91&action=raw",
+      "quote": "주석병은 주석 질병, 주석 마름병, 주석 전염병, 또는 주석 나병으로도 불린다.",
+      "same": "같은 동소 변환 현상의 다른 이름으로 적힘",
+      "counter": "주석 수염(위스커) 같은 다른 주석 고장과 견줌 — 문서가 따로 구별해 섞이지 않음",
+      "by": [
+       "A"
+      ],
+      "n": "x10"
+     }
+    },
+    {
+     "n": "x11",
+     "k": "also",
+     "kind": "candidate",
+     "t": "주석 전염병",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 한국어 문서가 적은 다른 이름"
+     ],
+     "line": {
+      "t": "주석 전염병",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%84%9D%EB%B3%91&action=raw",
+      "quote": "주석병은 주석 질병, 주석 마름병, 주석 전염병, 또는 주석 나병으로도 불린다.",
+      "same": "같은 동소 변환 현상을 부른 말",
+      "counter": "감염병으로 읽힐 수 있는지 견줌 — 「주석」이 붙어 다른 대상이 없음",
+      "by": [
+       "B"
+      ],
+      "n": "x11"
+     }
+    },
+    {
+     "n": "x12",
+     "k": "also",
+     "kind": "candidate",
+     "t": "주석 마름병",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "주석 마름병",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%84%9D%EB%B3%91&action=raw",
+      "quote": "주석병은 주석 질병, 주석 마름병, 주석 전염병, 또는 주석 나병으로도 불린다.",
+      "same": "같은 동소 변환 현상을 부른 말",
+      "counter": "식물의 마름병과 견줌 — 「주석」이 붙어 다른 대상이 없음",
+      "by": [
+       "found"
+      ],
+      "n": "x12"
+     }
+    },
+    {
+     "n": "x13",
+     "k": "also",
+     "kind": "candidate",
+     "t": "주석 나병",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "주석 나병",
+      "src": "found",
+      "v": "hold",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EC%84%9D%EB%B3%91&action=raw",
+      "quote": "주석병은 주석 질병, 주석 마름병, 주석 전염병, 또는 주석 나병으로도 불린다.",
+      "same": "같은 동소 변환 현상을 부른 말",
+      "counter": "다른 금속 고장 이름과 견줌 — 겹치는 것 없음",
+      "demoted": "긴 이름의 일부로만 나옴",
+      "by": [
+       "found"
+      ],
+      "n": "x13"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4561,
+   "card": {
+    "question": "남인도에서 들여온 우츠강으로 만들었으며, 칼날에 흐르는 물 같은 무늬가 있는 강철은 무엇일까요?",
+    "answer": "다마스쿠스강",
+    "also": [
+     "다마스커스강",
+     "다마스쿠스 강철",
+     "다마스커스 강철"
+    ],
+    "hint": "비단 손수건을 칼 위에 떨어뜨리기만 해도 베어질 만큼 예리했다고 전합니다.",
+    "explain": "1970년대까지는 여러 겹의 쇠를 접어 만든 것으로 오해했으나, 1980년대 이후 연구로 다른 제작 방식임이 밝혀졌습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 4
+   },
+   "blind": [
+    "다마스쿠스 강철",
+    "다마스쿠스 강철"
+   ],
+   "asks": [
+    {
+     "k": "spelling",
+     "why": "한쪽만",
+     "A": {
+      "v": "ok"
+     },
+     "B": {
+      "v": "rename",
+      "to": "다마스쿠스 강철",
+      "why": "\"다마스쿠스강\"은 강(河) 이름으로 읽힌다. 이미 받는 \"다마스쿠스 강철\"이 뜻이 분명하다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4_%EA%B0%95&action=raw"
+     },
+     "n": "g1"
+    },
+    {
+     "n": "x14",
+     "k": "also",
+     "kind": "candidate",
+     "t": "다마스쿠스 검",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 칼 이름으로 답할 수 있으나 묻는 것은 강철"
+     ],
+     "line": {
+      "t": "다마스쿠스 검",
+      "split": true,
+      "v": "reject",
+      "ask": 3,
+      "why": "묻는 것은 강철인데 그 강철로 만든 칼 — 재료와 산물을 바꿔 부름",
+      "by": [
+       "B"
+      ],
+      "n": "x14"
+     }
+    },
+    {
+     "n": "x15",
+     "k": "also",
+     "kind": "candidate",
+     "t": "다마스커스",
+     "why": "보류",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "다마스커스",
+      "v": "hold",
+      "why": "다른 카드(6805) 답과 글자가 같음 — 가름에서 두 카드를 나란히 봄",
+      "by": [
+       "room"
+      ],
+      "n": "x15"
+     }
+    },
+    {
+     "n": "x16",
+     "k": "also",
+     "kind": "candidate",
+     "t": "다마스커스검",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "다마스커스검",
+      "split": true,
+      "v": "reject",
+      "ask": 3,
+      "why": "묻는 것은 강철인데 칼 이름",
+      "by": [
+       "room"
+      ],
+      "n": "x16"
+     }
+    },
+    {
+     "n": "x17",
+     "k": "also",
+     "kind": "candidate",
+     "t": "다마스쿠스",
+     "why": "보류",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "다마스쿠스",
+      "v": "hold",
+      "why": "다른 카드(6805) 답과 글자가 같음 — 가름에서 두 카드를 나란히 봄",
+      "by": [
+       "room"
+      ],
+      "n": "x17"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9092,
+   "card": {
+    "question": "배관 속을 흐르던 물이 갑자기 멈추거나 방향을 바꿀 때 순간적으로 압력이 치솟는 현상은 무엇일까요?",
+    "answer": "수격작용",
+    "also": [
+     "수충격",
+     "워터 해머",
+     "수격 현상",
+     "워터해머 현상",
+     "워터 해머링"
+    ],
+    "hint": "영어에서는 배관 속을 망치로 때리는 듯한 이름으로 이 현상을 부릅니다.",
+    "explain": "배관을 타고 흐르던 물을 갑자기 멈추면 압력이 튑니다. 이때 생기는 힘을 이용해 물을 더 높은 곳으로 밀어 올리는 펌프도 있습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "grade": 4
+   },
+   "blind": [
+    "수격 현상",
+    "수격 현상"
+   ],
+   "asks": [
+    {
+     "n": "x18",
+     "k": "also",
+     "kind": "candidate",
+     "t": "수격",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 꼬리말 작용·현상을 뗀 꼴",
+      "B: \"현상은\"이 주어져 뗀 꼴로 낼 수 있다"
+     ],
+     "line": {
+      "t": "수격",
+      "v": "hold",
+      "why": "「수격 방지기」처럼 쓰이나 홀로 이 현상의 이름으로 적은 대목이 흐림 · 사전의 「수격」은 다른 뜻(手格 등)",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x18"
+     }
+    },
+    {
+     "n": "x19",
+     "k": "also",
+     "kind": "candidate",
+     "t": "유압 충격",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: hydraulic shock 의 번역"
+     ],
+     "line": {
+      "t": "유압 충격",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — hydraulic shock 을 이렇게 옮겨 이 현상을 부른 문서를 못 찾음 · 유압 장치의 충격 일반으로 읽힘",
+      "by": [
+       "A"
+      ],
+      "n": "x19"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11090,
+   "card": {
+    "question": "1885년 독일 기술자가 제작했고 독일 특허 문서 DRP 37435에 기록된 자동차 모델은 무엇일까요?",
+    "answer": "페이턴트 모터바겐",
+    "also": [
+     "벤츠 파텐트 모터바겐",
+     "파텐트 모토바겐",
+     "모터바겐",
+     "벤츠 파텐트 모토바겐",
+     "파텐트 모터바겐",
+     "벤츠 모터바겐"
+    ],
+    "hint": "연료가 떨어지자 비슬로흐의 약국에서 도움을 받았습니다.",
+    "explain": "페이턴트 모터바겐으로 장거리를 달릴 때 오르막길은 차의 힘만으로 오르기 어려웠습니다. 베르타 벤츠와 아들 오이겐이 직접 밀었습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+    "grade": 5
+   },
+   "blind": [
+    "다임러 라이트바겐",
+    "다임러 라이트바겐"
+   ],
+   "asks": [
+    {
+     "n": "x20",
+     "k": "also",
+     "kind": "candidate",
+     "t": "벤츠 페이턴트 모터바겐",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 회사명을 붙인 대표 표기"
+     ],
+     "line": {
+      "t": "벤츠 페이턴트 모터바겐",
+      "rule": "A2",
+      "v": "add",
+      "why": "회사명을 붙인 문서 표제",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%A4%EC%B8%A0_%ED%8E%98%EC%9D%B4%ED%84%B4%ED%8A%B8_%EB%AA%A8%ED%84%B0%EB%B0%94%EA%B2%90&action=raw",
+      "quote": "'''벤츠 페이턴트 모터바겐'''(Benz Patent-Motorwagen)",
+      "same": "1885년 카를 벤츠의 그 차 · 대표 정답에 회사명을 붙인 꼴",
+      "counter": "이후의 벤츠 차(벨로 등)와 견줌 — Patent-Motorwagen 은 이 모델만 가리킴",
+      "by": [
+       "B"
+      ],
+      "n": "x20"
+     }
+    },
+    {
+     "n": "x21",
+     "k": "also",
+     "kind": "candidate",
+     "t": "모토바겐",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "모토바겐",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "같은 차를 부른 다른 표기",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EB%A5%B4%EC%84%B8%EB%8D%B0%EC%8A%A4-%EB%B2%A4%EC%B8%A0&action=raw",
+      "quote": "자동차인 [[3륜차]] 모토바겐([[:en:Benz Patent-Motorwagen|Benz Patent-Motorwagen]])",
+      "same": "링크 대상이 Benz Patent-Motorwagen 그 차",
+      "counter": "독일어 Motorwagen 은 옛 자동차 일반이기도 함 — 이미 모터바겐을 받고 있어 표기만 다른 같은 범위",
+      "by": [
+       "found"
+      ],
+      "n": "x21"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1522,
+   "card": {
+    "question": "방사성 물질처럼 어떤 양이 처음의 절반으로 줄어드는 데 걸리는 시간을 무엇이라고 할까요?",
+    "answer": "반감기",
+    "also": [],
+    "hint": "탄소-14는 이 시간이 약 5,730년으로, 유물의 연대를 재는 데 쓰입니다.",
+    "explain": "이 개념은 1927년 러더퍼드의 발견에서 나왔고, 영어 이름은 1950년대 초 'half-life period'에서 'half-life'로 짧아졌습니다.",
+    "path": "자연과학 > 화학·원소 > 주기율표",
+    "grade": 3
+   },
+   "blind": [
+    "반감기",
+    "반감기"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "1927년 러더퍼드의 발견",
+       "url": "https://en.wikipedia.org/w/index.php?title=Half-life&action=raw",
+       "quote": "discovery of the principle in 1907"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "1927년 러더퍼드의 발견 — 문서는 1907년",
+       "url": "https://en.wikipedia.org/w/index.php?title=Half-life&action=raw",
+       "quote": "Rutherford]]'s discovery of the principle in 1907"
+      }
+     ],
+     "n": "g2"
+    },
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "ok"
+     },
+     "B": {
+      "v": "unsure",
+      "why": "방사성 붕괴·지수 감소 개념이라 주기율표 소분류가 맞는지 불분명"
+     },
+     "n": "g3"
+    },
+    {
+     "n": "x22",
+     "k": "fact",
+     "why": "사실 전담이 틀림으로 봄",
+     "at": "exp",
+     "key": "exp5",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1950년대 초 half-life 로 짧아짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Half-life&action=raw",
+       "quote": "was shortened to ''half-life'' in the early 1950s"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1950년대 초 half-life 로 짧아짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Half-life&action=raw",
+       "quote": "was shortened to ''half-life'' in the early 1950s"
+      },
+      {
+       "by": "fact",
+       "text": "1950년대 초 half-life 로 짧아짐",
+       "key": "exp5",
+       "v": "wrong",
+       "gist": "카드 문장 앞부분 1927년 러더퍼드의 발견이 틀림. 러더퍼드가 반감기를 알아낸 것은 맥길 대학 시절(1898~1907)로 1927년보다 훨씬 전이고, 영문 Half-life 문서는 1907년이라 적음. 1950년대 초에 half-life 로 줄었다는 뒷부분은 Half-life 문서가 뒷받침",
+       "url": "https://en.wikipedia.org/w/index.php?title=Ernest_Rutherford&action=raw",
+       "quote": "a phenomenon for which he coined the term \"[[half-life]]\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9655,
+   "card": {
+    "question": "금속 부품의 맞닿는 면을 가열하거나 녹이지 않아도 두 부품이 붙는 접합 현상은 무엇일까요?",
+    "answer": "냉간 용접",
+    "also": [
+     "냉간 압접",
+     "진공 용접",
+     "콜드 웰딩",
+     "냉간 접합"
+    ],
+    "hint": "공기가 없는 곳에서 같은 종류의 금속이 깨끗하고 평평한 면끼리 맞닿을 때 관찰됐습니다.",
+    "explain": "1991년 기술진이 갈릴레오 탐사선의 안테나를 펼치려 했지만 끝내 완전히 열리지 않았습니다. 맞닿은 금속 부품이 서로 달라붙는 냉간 용접이 이 고장의 원인으로 널리 지목됐습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 5
+   },
+   "blind": [
+    "냉간 용접",
+    "냉간 용접"
+   ],
+   "asks": [
+    {
+     "n": "x23",
+     "k": "also",
+     "kind": "candidate",
+     "t": "콜드 용접",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 인정 답 콜드 웰딩과 대표 정답을 섞은 꼴"
+     ],
+     "line": {
+      "t": "콜드 용접",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 영어와 우리말을 섞은 꼴을 이름으로 쓴 문서를 못 찾음",
+      "by": [
+       "A"
+      ],
+      "n": "x23"
+     }
+    },
+    {
+     "n": "x24",
+     "k": "also",
+     "kind": "candidate",
+     "t": "상온 접합",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 가열 없이 붙인다는 우리말 이름으로 낼 수 있다"
+     ],
+     "line": {
+      "t": "상온 접합",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "접착 · 표면 활성화 접합 등 가열 없이 붙이는 기술 일반을 가리키는 넓은 말",
+      "by": [
+       "B"
+      ],
+      "n": "x24"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12944,
+   "card": {
+    "question": "급한 비탈에서 차량의 바퀴에 난 이가 선로 가운데의 레일에 맞물려 올라가는 철도 방식은 무엇일까요?",
+    "answer": "랙식 철도",
+    "also": [
+     "톱니궤도 철도",
+     "톱니 철도",
+     "치상궤도 철도",
+     "랙 레일 철도",
+     "래크식 철도",
+     "치궤 철도"
+    ],
+    "hint": "스위스 필라투스산의 열차는 최대 경사 48% 구간을 오릅니다.",
+    "explain": "랙식 철도는 평지에서도 쇠바퀴와 쇠레일 사이의 마찰이 부족할 거란 초기 발명가 블렌킨솝의 생각에서 출발했습니다. 평지에서는 바퀴와 레일의 마찰만으로도 충분하다는 사실이 드러났습니다.",
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "grade": 5
+   },
+   "blind": [
+    "랙 레일웨이(톱니 철도)",
+    "랙 레일웨이(톱니 철도)"
+   ],
+   "asks": [
+    {
+     "n": "x25",
+     "k": "also",
+     "kind": "candidate",
+     "t": "랙 철도",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: \"식\"을 뗀 꼴",
+      "B: \"식\"을 뗀 꼴"
+     ],
+     "line": {
+      "t": "랙 철도",
+      "rule": "A3",
+      "v": "add",
+      "why": "「식」을 뺀 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9E%99%EC%8B%9D_%EC%B2%A0%EB%8F%84&action=raw",
+      "quote": "대부분의 랙 철도는 산악 철도지만",
+      "same": "랙식 철도 문서가 같은 것을 이렇게 부름",
+      "counter": "일반 산악 철도 · 펠 식(톱니 없음)과 견줌 — 문서가 펠 식은 랙 철도가 아니라고 가름",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x25"
+     }
+    },
+    {
+     "n": "x26",
+     "k": "also",
+     "kind": "candidate",
+     "t": "톱니바퀴 철도",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: cogwheel railway 를 옮긴 흔한 말",
+      "B: 흔히 부를 법한 우리말"
+     ],
+     "line": {
+      "t": "톱니바퀴 철도",
+      "v": "add",
+      "rule": "A4",
+      "why": "cogwheel railway 를 옮긴 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%91_%EC%98%A4%EB%B8%8C_%EC%9C%A0%EB%9F%BD&action=raw",
+      "quote": "[[융프라우 철도]]의 톱니바퀴 철도로 이동 가능하다",
+      "same": "융프라우 철도(랙식)의 방식을 이렇게 부름",
+      "counter": "일반 철도도 바퀴가 있으나 「톱니바퀴」는 랙 방식만 — 부다페스트 톱니바퀴 철도도 랙식 철도",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x26"
+     }
+    },
+    {
+     "n": "x27",
+     "k": "also",
+     "kind": "candidate",
+     "t": "랙 앤드 피니언 철도",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: rack-and-pinion railway 의 소리 옮김"
+     ],
+     "line": {
+      "t": "랙 앤드 피니언 철도",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 랙 앤드 피니언은 장치 이름으로만 확인 · 철도 이름으로 적은 한국어 문서를 못 찾음",
+      "by": [
+       "A"
+      ],
+      "n": "x27"
+     }
+    },
+    {
+     "n": "x28",
+     "k": "also",
+     "kind": "candidate",
+     "t": "톱니바퀴식 철도",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "톱니바퀴식 철도",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 함께 적은 이름",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%95%84%ED%94%84%ED%8A%B8%EC%8B%9D%20%EC%B2%A0%EB%8F%84",
+      "quote": "≒톱니바퀴식 철도",
+      "same": "톱니바퀴와 레일이 맞물리는 방식의 철도",
+      "counter": "사전이 아프트식의 같은 말로 올린 점을 견줌 — 글자 자체는 방식 일반이고 이미 받는 톱니 철도와 같은 범위",
+      "by": [
+       "found"
+      ],
+      "n": "x28"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12345,
+   "card": {
+    "question": "삼각형 면들이 이어져 공의 절반이나 밑을 잘라 낸 공처럼 생긴 건축물은 무엇일까요?",
+    "answer": "지오데식 돔",
+    "also": [
+     "측지 돔",
+     "측지적 돔",
+     "측지선 돔"
+    ],
+    "hint": "디즈니월드 엡콧에서 1982년에 문을 연 스페이스십 어스가 이 구조로 지어졌습니다.",
+    "explain": "지오데식 돔은 제1차 세계대전이 끝난 뒤 천문관에 처음 쓰일 구조로 설계됐습니다. 광학회사 자이스의 수석 기술자가 자신이 만든 천체 투영기를 넣으려고 고안했습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+    "grade": 4
+   },
+   "blind": [
+    "지오데식 돔",
+    "지오데식 돔"
+   ],
+   "asks": [
+    {
+     "n": "x29",
+     "k": "also",
+     "kind": "candidate",
+     "t": "풀러 돔",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 벅민스터 풀러의 이름을 붙여 부르는 말"
+     ],
+     "line": {
+      "t": "풀러 돔",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 풀러가 지오데식 돔을 설계했다는 문서뿐 이 이름으로 부른 대목을 못 찾음",
+      "by": [
+       "A"
+      ],
+      "n": "x29"
+     }
+    },
+    {
+     "n": "x30",
+     "k": "also",
+     "kind": "candidate",
+     "t": "지오데식",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"건축물\"이 주어져 돔을 뗄 수 있는지 확인"
+     ],
+     "line": {
+      "t": "지오데식",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "따로 들으면 측지선(곡선) · 측지 다면체를 가리키는 말 — 건축물 이름이 아님",
+      "by": [
+       "B"
+      ],
+      "n": "x30"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12313,
+   "card": {
+    "question": "자동차를 정면이나 뒤에서 봤을 때 바퀴가 차체의 수직선에서 얼마나 기울어져 있는지를 나타내는 각은 무엇일까요?",
+    "answer": "캠버",
+    "also": [
+     "캠버각"
+    ],
+    "hint": "바퀴 윗부분이 안쪽으로 기울면 코너에서 접지력이 좋아질 수 있습니다.",
+    "explain": "캠버를 보면 트럭이나 트랙터 같은 무거운 차량은 바퀴 윗부분이 바깥쪽으로 기우는 경향이 있습니다. 짐을 실어 차체가 낮아지면 바퀴가 거의 수직이 됩니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "grade": 4
+   },
+   "blind": [
+    "캠버각",
+    "캠버각"
+   ],
+   "asks": [
+    {
+     "n": "x31",
+     "k": "also",
+     "kind": "candidate",
+     "t": "캠버 앵글",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: camber angle 의 소리 옮김"
+     ],
+     "line": {
+      "t": "캠버 앵글",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — camber angle 의 소리 옮김을 한글로 적은 문서를 열지 못함",
+      "by": [
+       "A"
+      ],
+      "n": "x31"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10920,
+   "card": {
+    "question": "자동차에서 길이가 늘고 줄며 충격을 줄이는 댐퍼의 윗부분을 바퀴를 돌리는 위쪽 축점으로 쓰는 현가 방식은 무엇일까요?",
+    "answer": "맥퍼슨 스트럿",
+    "also": [
+     "맥퍼슨 서스펜션",
+     "맥퍼슨 스트럿 서스펜션"
+    ],
+    "hint": "구조가 단순해서 부품들을 한 덩어리로 미리 조립할 수 있습니다.",
+    "explain": "맥퍼슨 스트럿을 양산차에 처음 장착하려던 곳은 GM이었습니다. 실제 첫 양산차는 설계자 맥퍼슨이 포드로 옮긴 뒤 영국에서 만든 1950년형 차였습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "grade": 5
+   },
+   "blind": [
+    "맥퍼슨 스트럿",
+    "맥퍼슨 스트럿"
+   ],
+   "asks": [
+    {
+     "n": "x32",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음 장착하려던 곳은 GM",
+       "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+       "quote": "The Cadet was slated to be the first production vehicle with MacPherson struts"
+      },
+      {
+       "by": "fact",
+       "text": "처음 장착하려던 곳은 GM",
+       "key": "exp4",
+       "v": "differ",
+       "gist": "영문 Earle_S._MacPherson 은 GM 카데트의 스트럿이 진짜 맥퍼슨 스트럿은 아니었다고 적음(ateupwithmotor 도 후대 설계의 '조상'이라 함). seen 문서는 카데트가 첫 적용 예정이었다고 적음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Earle_S._MacPherson&action=raw",
+       "quote": "(although the Cadet did not use a true MacPherson strut design)"
+      }
+     ]
+    },
+    {
+     "n": "x33",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp5",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "포드 이직 뒤 영국제 1950년형이 첫 양산차",
+       "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+       "quote": "the first production car to feature MacPherson struts was the British-built 1950"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "실제 첫 양산차는 영국 1950년형 포드",
+       "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+       "quote": "the first production car to feature MacPherson struts was the British-built 1950"
+      },
+      {
+       "by": "fact",
+       "text": "포드 이직 뒤 영국제 1950년형이 첫 양산차",
+       "key": "exp5",
+       "v": "differ",
+       "gist": "첫 양산차가 다른 문서에서 갈림: ateupwithmotor 는 1951년형 영국 포드 콘술·제퍼(1950년 말 생산 적용), Earle_S._MacPherson 은 진짜 스트럿 첫 차를 1955년 포드 베데트로 적고 콘술·제퍼는 '주장되기도 한다'고 함",
+       "url": "https://ateupwithmotor.com/terms-technology-definitions/macpherson-strut-history/view-all/",
+       "quote": "The first production cars with MacPherson struts were the 1951 English Ford Consul and the six-cylinder Ford Zephyr."
+      }
+     ]
+    },
+    {
+     "n": "x34",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp7",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "처음 장착 예정이던 곳은 GM",
+       "url": "https://en.wikipedia.org/w/index.php?title=MacPherson_strut&action=raw",
+       "quote": "The Cadet was slated to be the first production vehicle with MacPherson struts"
+      },
+      {
+       "by": "fact",
+       "text": "처음 장착 예정이던 곳은 GM",
+       "key": "exp7",
+       "v": "differ",
+       "gist": "영문 Earle_S._MacPherson 은 GM 카데트의 스트럿이 진짜 맥퍼슨 스트럿은 아니었다고 적음(ateupwithmotor 도 후대 설계의 '조상'이라 함). seen 문서는 카데트가 첫 적용 예정이었다고 적음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Earle_S._MacPherson&action=raw",
+       "quote": "(although the Cadet did not use a true MacPherson strut design)"
+      }
+     ]
+    },
+    {
+     "n": "x35",
+     "k": "also",
+     "kind": "candidate",
+     "t": "맥퍼슨",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 흔히 \"맥퍼슨 타입\"이라 줄여 부름",
+      "B: \"현가 방식\"이 주어져 이름만 말할 수 있다"
+     ],
+     "line": {
+      "t": "맥퍼슨",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "따로 들으면 사람 이름(여러 인물) — 현가 방식 이름으로 홀로 쓴 대목 없음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x35"
+     }
+    },
+    {
+     "n": "x36",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스트럿 방식",
+     "why": "보류",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 자동차 제원에서 같은 방식을 줄여 부름"
+     ],
+     "line": {
+      "t": "스트럿 방식",
+      "v": "hold",
+      "why": "문서는 「스트럿 식」이라 적음 — 「스트럿 방식」 글자 그대로의 대목은 못 찾음",
+      "by": [
+       "A"
+      ],
+      "n": "x36"
+     }
+    },
+    {
+     "n": "x37",
+     "k": "also",
+     "kind": "candidate",
+     "t": "맥퍼슨식",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 방식 이름의 꼬리말 꼴"
+     ],
+     "line": {
+      "t": "맥퍼슨식",
+      "v": "hold",
+      "why": "문서는 「맥퍼슨 스트럿(…)식」 · 「맥퍼슨」에 바로 「식」을 붙인 대목은 못 찾음",
+      "by": [
+       "B"
+      ],
+      "n": "x37"
+     }
+    },
+    {
+     "n": "x38",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스트럿 서스펜션",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 스트럿식으로 부를 수 있다"
+     ],
+     "line": {
+      "t": "스트럿 서스펜션",
+      "v": "hold",
+      "why": "문서의 꼴은 「스트럿 식 서스펜션」 — 「식」 없는 꼴의 대목은 흐림",
+      "by": [
+       "B"
+      ],
+      "n": "x38"
+     }
+    },
+    {
+     "n": "x39",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스트럿 식 서스펜션",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "스트럿 식 서스펜션",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A5%ED%8D%BC%EC%8A%A8_%EC%8A%A4%ED%8A%B8%EB%9F%BF_%EC%8B%9D_%EC%84%9C%EC%8A%A4%ED%8E%9C%EC%85%98&action=raw",
+      "quote": "단순히 '''스트럿 식 서스펜션'''이라고도 한다",
+      "same": "맥퍼슨 스트럿 문서가 같은 방식의 다른 이름으로 적음",
+      "counter": "채프먼 스트럿(뒷바퀴)과 견줌 — 질문이 바퀴를 돌리는 축점이라 좁히지만 문서가 말 그대로 같은 이름으로 적음",
+      "by": [
+       "found"
+      ],
+      "n": "x39"
+     }
+    },
+    {
+     "n": "x40",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스트럿 식",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "스트럿 식",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 줄여 부른 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A5%ED%8D%BC%EC%8A%A8_%EC%8A%A4%ED%8A%B8%EB%9F%BF_%EC%8B%9D_%EC%84%9C%EC%8A%A4%ED%8E%9C%EC%85%98&action=raw",
+      "quote": "일반 차량에 많이 채용되는 스트럿 식은",
+      "same": "같은 문서에서 이 방식을 가리킴",
+      "counter": "더블 위시본 식과 나란히 견주는 대목 — 방식 이름으로 쓰임. 채프먼 스트럿은 흔히 따로 부름",
+      "by": [
+       "found"
+      ],
+      "n": "x40"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8791,
+   "card": {
+    "question": "서로 다른 금속이 전기적으로 이어진 상태에서 전해질을 만나 한쪽이 부식하는 현상은 무엇일까요?",
+    "answer": "갈바니 부식",
+    "also": [
+     "이종 금속 부식",
+     "갈바닉 부식"
+    ],
+    "hint": "이탈리아 의사의 이름이 붙은 현상입니다.",
+    "explain": "1980년대 자유의 여신상을 점검하다 뜻밖의 부식이 드러났습니다. 겉을 이루는 구리와 안에서 받치는 철이 맞닿은 곳에서 일어난 부식이었습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 5
+   },
+   "blind": [
+    "갈바닉 부식",
+    "갈바닉 부식"
+   ],
+   "asks": [
+    {
+     "n": "x41",
+     "k": "also",
+     "kind": "candidate",
+     "t": "접촉 부식",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 다른 금속이 닿아 생기는 같은 현상의 다른 이름",
+      "B: 이종 금속 접촉 부식의 다른 이름"
+     ],
+     "line": {
+      "t": "접촉 부식",
+      "v": "hold",
+      "why": "「이종금속접촉부식」의 일부로 확인 · 홀로 쓴 사전 · 백과 대목은 못 찾음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x41"
+     }
+    },
+    {
+     "n": "x42",
+     "k": "also",
+     "kind": "candidate",
+     "t": "전지 부식",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 전지 작용 부식을 줄여 낼 수 있다"
+     ],
+     "line": {
+      "t": "전지 부식",
+      "v": "hold",
+      "why": "「전지작용부식」이라는 말은 블로그에서만 확인 · 사전 · 백과 대목 없음",
+      "by": [
+       "B"
+      ],
+      "n": "x42"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11237,
+   "card": {
+    "question": "스웨덴이 도로의 차량 통행을 좌측에서 우측으로 한꺼번에 바꾼 날을 무엇이라고 부를까요?",
+    "answer": "다겐 H",
+    "also": [
+     "H의 날",
+     "H데이"
+    ],
+    "hint": "전국의 알림 표지에 적힌 것은 1967년 9월 3일이라는 날짜뿐이었습니다.",
+    "explain": "다겐 H를 소재로 한 노래가 스웨덴의 인기 음악 차트에서 5위까지 올랐습니다.",
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "grade": 5
+   },
+   "blind": [
+    "다겐 H",
+    "다겐 H"
+   ],
+   "asks": [
+    {
+     "n": "x43",
+     "k": "also",
+     "kind": "candidate",
+     "t": "에이치 데이",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: H-day 의 소리 옮김",
+      "B: 약자 소리 읽기"
+     ],
+     "line": {
+      "t": "에이치 데이",
+      "v": "hold",
+      "why": "이미 받는 H데이의 H 를 소리대로 읽은 꼴 — 대표 정답이 약자 카드가 아니고 이 글자를 적은 대목이 없어 위에서 가름",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x43"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12648,
+   "card": {
+    "question": "도로의 직선과 커브를 이을 때 쓰는 곡선 중 길이를 따라 굽은 정도가 일정한 비율로 달라지는 곡선은 무엇일까요?",
+    "answer": "클로소이드",
+    "also": [
+     "클로소이드 곡선",
+     "오일러 나선",
+     "코르뉴 나선"
+    ],
+    "hint": "19세기에 열차가 빨라지면서 선로의 굽은 정도를 서서히 바꿀 필요가 생겼습니다.",
+    "explain": "클로소이드는 그리스 신화에서 생명의 실을 잣는 운명의 여신 클로토의 이름에서 왔습니다.",
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "grade": 5
+   },
+   "blind": [
+    "클로소이드",
+    "클로소이드"
+   ],
+   "asks": [
+    {
+     "n": "x44",
+     "k": "also",
+     "kind": "candidate",
+     "t": "코르뉘 나선",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 문서 표제 표기",
+      "B: 한국어 문서의 표기"
+     ],
+     "line": {
+      "t": "코르뉘 나선",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%81%B4%EB%A1%9C%EC%86%8C%EC%9D%B4%EB%93%9C&action=raw",
+      "quote": "'''코르뉘 나선'''(Cornu spiral)",
+      "same": "클로소이드 문서 첫머리의 같은 곡선 이름",
+      "counter": "로그 나선 등 다른 나선과 견줌 — 문서가 곡률이 길이에 비례하는 이 곡선의 이름으로 적음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x44"
+     }
+    },
+    {
+     "n": "x45",
+     "k": "also",
+     "kind": "candidate",
+     "t": "오일러 곡선",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 나선을 곡선으로 바꿔 부름",
+      "B: 나선을 곡선으로 부를 수 있다"
+     ],
+     "line": {
+      "t": "오일러 곡선",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 오일러의 다른 곡선 · 경로로도 읽히고 이 곡선의 이름으로 적은 문서 없음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x45"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12347,
+   "card": {
+    "question": "재료를 호스로 보낼 수 있게 배합해 벽이나 천장에 흘러내리지 않게 붙이는 시공법으로 건식과 습식 방식이 있는 것은 무엇일까요?",
+    "answer": "숏크리트",
+    "also": [
+     "쇼크리트",
+     "뿜어붙이기 콘크리트",
+     "건나이트",
+     "숏크리트 공법"
+    ],
+    "hint": "젖은 반죽을 쓰는 방식은 1950년대에 고안됐습니다.",
+    "explain": "숏크리트는 1907년 박제사 칼 에이클리가 시카고 박물관의 허물어져 가는 정면을 수리하려고 만든 시공법입니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+    "grade": 5
+   },
+   "blind": [
+    "숏크리트",
+    "숏크리트"
+   ],
+   "asks": [
+    {
+     "n": "x46",
+     "k": "also",
+     "kind": "candidate",
+     "t": "뿜칠 콘크리트",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 현장에서 부를 법한 말"
+     ],
+     "line": {
+      "t": "뿜칠 콘크리트",
+      "v": "hold",
+      "why": "뜻은 같아 보이나 이 이름을 적은 사전 · 백과 대목을 열지 못함 · 사전의 「뿜칠」은 도료 칠",
+      "by": [
+       "B"
+      ],
+      "n": "x46"
+     }
+    },
+    {
+     "n": "x47",
+     "k": "also",
+     "kind": "candidate",
+     "t": "분사 콘크리트",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: sprayed concrete 의 옮김"
+     ],
+     "line": {
+      "t": "분사 콘크리트",
+      "v": "hold",
+      "why": "sprayed concrete 의 옮김 — 이 이름을 적은 한국어 대목을 열지 못함",
+      "by": [
+       "B"
+      ],
+      "n": "x47"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8795,
+   "card": {
+    "question": "차 바퀴가 밟으면 차 안에 진동과 소리를 내 운전자의 주의를 끄는 도로 시설은 무엇일까요?",
+    "answer": "럼블 스트립",
+    "also": [
+     "노면 요철 포장",
+     "럼블 스트립스"
+    ],
+    "hint": "졸음을 깨운다는 뜻으로 ‘웨이크업 콜’이라고도 부릅니다.",
+    "explain": "뉴저지의 도로에서 일찍이 이 시설을 시험한 사례가 있습니다. 1943년에 그레이트노치 인근 6번 도로에서 쓰였고, 1952년에는 같은 주의 가든스테이트 파크웨이에 설치됐습니다.",
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "grade": 4
+   },
+   "blind": [
+    "럼블 스트립",
+    "럼블 스트립"
+   ],
+   "asks": [
+    {
+     "n": "x48",
+     "k": "also",
+     "kind": "candidate",
+     "t": "졸음 방지턱",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 일상에서 이 시설을 부를 법한 말"
+     ],
+     "line": {
+      "t": "졸음 방지턱",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 일상에서 낼 법하나 문서가 이 이름으로 적은 대목을 못 찾음",
+      "by": [
+       "A"
+      ],
+      "n": "x48"
+     }
+    },
+    {
+     "n": "x49",
+     "k": "also",
+     "kind": "candidate",
+     "t": "노면요철",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"시설\"이 주어져 \"포장\"을 뗄 수 있다"
+     ],
+     "line": {
+      "t": "노면요철",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "따로 들으면 도로 면의 울퉁불퉁함 자체 — 시설이 아님",
+      "by": [
+       "B"
+      ],
+      "n": "x49"
+     }
+    },
+    {
+     "n": "x50",
+     "k": "also",
+     "kind": "candidate",
+     "t": "슬리퍼 라인",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "슬리퍼 라인",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9F%BC%EB%B8%94_%EC%8A%A4%ED%8A%B8%EB%A6%BD&action=raw",
+      "quote": "'''럼블 스트립'''(Rumble strip, '''슬리퍼 라인'''(sleeper line) 또는 '''얼럿 스트립'''(alert strip)이라고도 함)",
+      "same": "같은 시설의 다른 이름",
+      "counter": "럼블 스트라이프(표시 결합형)와 견줌 — 문서가 이 둘은 따로 적고 슬리퍼 라인은 같은 말로 적음",
+      "by": [
+       "found"
+      ],
+      "n": "x50"
+     }
+    },
+    {
+     "n": "x51",
+     "k": "also",
+     "kind": "candidate",
+     "t": "얼럿 스트립",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "얼럿 스트립",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 함께 적은 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9F%BC%EB%B8%94_%EC%8A%A4%ED%8A%B8%EB%A6%BD&action=raw",
+      "quote": "'''럼블 스트립'''(Rumble strip, '''슬리퍼 라인'''(sleeper line) 또는 '''얼럿 스트립'''(alert strip)이라고도 함)",
+      "same": "같은 시설의 다른 이름",
+      "counter": "다른 경고 시설(표지병)과 견줌 — 문서가 같은 말로 적음",
+      "by": [
+       "found"
+      ],
+      "n": "x51"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12562,
+   "card": {
+    "question": "댐이나 폭포에 막힌 회유성 생물이 물 밖으로 나오지 않고 장애물 반대편으로 오갈 수 있도록 만든 시설은 무엇일까요?",
+    "answer": "어도",
+    "also": [
+     "물고기길",
+     "물고기 사다리",
+     "어도(魚道)",
+     "어류 이동 통로"
+    ],
+    "hint": "17세기 프랑스에는 가파른 물줄기에 나뭇가지 다발을 놓아 단차를 만들었다는 기록이 있습니다.",
+    "explain": "어도에는 낮은 턱을 여러 개 이어 만든 형태가 있습니다. 턱 사이마다 물이 고이는 곳이 있어 물고기가 잠시 쉬었다가 다음 턱으로 오를 수 있습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "grade": 4
+   },
+   "blind": [
+    "어도",
+    "어도"
+   ],
+   "asks": [
+    {
+     "n": "x52",
+     "k": "also",
+     "kind": "candidate",
+     "t": "어류 사다리",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: fish ladder 를 옮긴 다른 꼴"
+     ],
+     "line": {
+      "t": "어류 사다리",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 이 꼴을 적은 문서를 못 찾음(문서는 물고기 사다리 · 어도)",
+      "by": [
+       "A"
+      ],
+      "n": "x52"
+     }
+    },
+    {
+     "n": "x53",
+     "k": "also",
+     "kind": "candidate",
+     "t": "고깃길",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 사전이 같은 말로 적은 고유어"
+     ],
+     "line": {
+      "t": "고깃길",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 어도 같은 말 · 신문이 어도를 이렇게 부름",
+      "url": "https://www.khan.co.kr/article/200111202315181",
+      "quote": "‘고깃길’내야 섬진강 살아난다",
+      "same": "섬진강에 어도를 내야 한다는 기사 제목 · 사전은 「고깃길 ≒어도」",
+      "counter": "사전 뜻풀이는 「고기 떼가 늘 지나다니는 길」이라 자연의 길도 됨 — 사전이 어도와 같은 말로 묶었고 기사도 시설을 가리켜 씀",
+      "by": [
+       "B"
+      ],
+      "n": "x53"
+     }
+    },
+    {
+     "n": "x54",
+     "k": "also",
+     "kind": "candidate",
+     "t": "물고기 계단",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: fish ladder 를 풀어 낼 법하다"
+     ],
+     "line": {
+      "t": "물고기 계단",
+      "v": "hold",
+      "why": "한국어 위키 「댐과 환경」에 「물고기용 계단」이 있으나 이 꼴 그대로의 대목은 못 찾음",
+      "by": [
+       "B"
+      ],
+      "n": "x54"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8792,
+   "card": {
+    "question": "지구 저궤도에서 우주 물체끼리 충돌하며 생긴 파편이 다시 충돌을 일으켜 잔해가 급증하는 시나리오는 무엇일까요?",
+    "answer": "케슬러 증후군",
+    "also": [
+     "케슬러 신드롬",
+     "케슬러 효과"
+    ],
+    "hint": "1978년 미국 항공우주국의 연구자 두 명이 제시했습니다.",
+    "explain": "위성 사이의 충돌은 가정에 그친 일이 아닙니다. 2009년에도 위성 두 대가 부딪혔습니다. 충돌과 파편 증가가 꼬리를 물면 특정 궤도는 더 이상 쓸 수 없게 될 수 있습니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "grade": 4
+   },
+   "blind": [
+    "케슬러 신드롬",
+    "케슬러 신드롬"
+   ],
+   "asks": [
+    {
+     "n": "x55",
+     "k": "also",
+     "kind": "candidate",
+     "t": "케슬러 현상",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 꼬리말을 현상으로 바꿔 부를 법함",
+      "B: 효과 · 현상 꼬리말을 바꿔 부를 법함"
+     ],
+     "line": {
+      "t": "케슬러 현상",
+      "rule": "A3",
+      "v": "add",
+      "why": "문서 본문이 같은 것을 이렇게 부름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BC%80%EC%8A%AC%EB%9F%AC_%EC%A6%9D%ED%9B%84%EA%B5%B0&action=raw",
+      "quote": "케슬러 현상은 [[켄 맥클라우드]]의 미래역사 소설",
+      "same": "케슬러 증후군 문서 안에서 같은 시나리오를 가리킴",
+      "counter": "케슬러가 붙은 다른 현상과 견줌 — 우주 파편 연쇄 충돌 말고 떠오르는 것 없음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x55"
+     }
+    }
+   ]
+  },
+  {
+   "id": 709,
+   "card": {
+    "question": "방직공장 노동자 출신으로, 1963년 홀로 우주 비행에 나서 첫 여성 우주비행사가 된 사람은 누구일까요?",
+    "answer": "테레시코바",
+    "also": [
+     "발렌티나 테레시코바"
+    ],
+    "hint": "보스토크 6호로 지구를 48바퀴 돌았으며 호출 부호는 ‘갈매기’였습니다.",
+    "explain": "다음 여성 우주비행사인 스베틀라나 사비츠카야가 우주에 간 것은 19년 뒤인 1982년이었습니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "grade": 4
+   },
+   "blind": [
+    "발렌티나 테레시코바",
+    "발렌티나 테레시코바"
+   ],
+   "asks": [
+    {
+     "n": "x56",
+     "k": "also",
+     "kind": "candidate",
+     "t": "테레슈코바",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 성을 적는 흔한 다른 표기"
+     ],
+     "line": {
+      "t": "테레슈코바",
+      "rule": "A6",
+      "v": "add",
+      "why": "백과사전 항목 이름에 쓴 같은 성의 다른 표기",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%9C%EB%A0%8C%ED%8B%B0%EB%82%98_%ED%85%8C%EB%A0%88%EC%8B%9C%EC%BD%94%EB%B0%94&action=raw",
+      "quote": "{{글로벌세계대백과|제목= 우주비행사 - 테레슈코바}}",
+      "same": "발렌티나 테레시코바 문서가 바탕으로 삼은 백과사전의 같은 인물 항목",
+      "counter": "같은 성의 다른 우주비행사를 떠올려 견줬으나 우주비행사 테레슈코바는 이 사람뿐",
+      "by": [
+       "B"
+      ],
+      "n": "x56"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9829,
+   "card": {
+    "question": "유인 우주선 발사에 위급한 문제가 생겼을 때 승무원 캡슐을 로켓에서 재빨리 떼어 내는 장치는 무엇일까요?",
+    "answer": "비상 탈출 시스템",
+    "also": [
+     "발사 탈출 시스템",
+     "발사 중단 시스템",
+     "LES",
+     "LAS",
+     "비상 탈출 장치",
+     "발사 탈출 장치",
+     "발사 중단 장치"
+    ],
+    "hint": "1958년에 맥심 파제가 별도의 로켓으로 캡슐을 떼어 내자는 생각을 내놓았습니다.",
+    "explain": "1983년 소유스 T-10-1의 발사를 앞두고 로켓에 불이 났습니다. 발사 직전 캡슐에 있던 승무원들은 이 장치가 작동하면서 로켓에서 떨어져 나왔습니다. 몇 초 뒤 로켓은 폭발했고 승무원이 탄 캡슐은 이미 그곳을 벗어나 있었습니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "grade": 4
+   },
+   "blind": [
+    "비상 탈출 장치",
+    "비상 탈출 장치"
+   ],
+   "asks": [
+    {
+     "k": "spelling",
+     "why": "한쪽만",
+     "A": {
+      "v": "ok"
+     },
+     "B": {
+      "v": "rename",
+      "to": "발사 탈출 시스템",
+      "why": "문서의 이름은 launch escape system(발사 탈출)이고 “비상 탈출 시스템”은 항공기 사출 장치까지 가리키는 넓은 말. 이미 인정 답에 있는 꼴",
+      "url": "https://en.wikipedia.org/w/index.php?title=Launch_escape_system&action=raw"
+     },
+     "n": "g4"
+    },
+    {
+     "n": "x57",
+     "k": "also",
+     "kind": "candidate",
+     "t": "긴급 탈출 장치",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 비상을 긴급으로 말할 법함"
+     ],
+     "line": {
+      "t": "긴급 탈출 장치",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 발사체의 이 장치를 이 이름으로 적은 문서를 열지 못했다. 항공기 · 차량의 탈출 장치에도 두루 쓸 말",
+      "by": [
+       "A"
+      ],
+      "n": "x57"
+     }
+    },
+    {
+     "n": "x58",
+     "k": "also",
+     "kind": "candidate",
+     "t": "비상 탈출 로켓",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "비상 탈출 로켓",
+      "src": "found",
+      "v": "hold",
+      "why": "한국어 위키 소유스 문서가 캡슐을 떼어 내는 장치를 이렇게 부르나, 장치 전체인지 그 로켓 부분인지 혼자 정하기 어렵다",
+      "by": [
+       "found"
+      ],
+      "n": "x58"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4249,
+   "card": {
+    "question": "위쪽은 맞배, 아래쪽은 우진각을 합친 형태로, 근정전과 부석사 무량수전에 쓰인 한옥 지붕은 무엇일까요?",
+    "answer": "팔작지붕",
+    "also": [
+     "팔작집",
+     "합각지붕"
+    ],
+    "hint": "조선 시대 권위 있는 건축에 가장 흔히 쓰인 지붕입니다.",
+    "explain": "중국에서 비롯해 아시아에 널리 퍼졌습니다. 중국에서는 '셰산', 일본에서는 '이리모야'라고 부릅니다.",
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "grade": 4
+   },
+   "blind": [
+    "팔작지붕",
+    "팔작지붕"
+   ],
+   "asks": [
+    {
+     "n": "x59",
+     "k": "also",
+     "kind": "candidate",
+     "t": "팔작",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 지붕을 묻는 질문이라 지붕을 뗀 말로 답할 법함"
+     ],
+     "line": {
+      "t": "팔작",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 문서에서는 “팔작지붕 · 팔작 기와지붕 · 팔작집”처럼 뒤에 말이 붙고 “팔작” 홀로 지붕 이름으로 쓴 대목을 찾지 못했다",
+      "by": [
+       "A"
+      ],
+      "n": "x59"
+     }
+    },
+    {
+     "n": "x60",
+     "k": "also",
+     "kind": "doubt",
+     "t": "팔작집",
+     "why": "빼기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 지붕이 아니라 그런 지붕을 한 집을 가리켜 “지붕은?”과 어긋남"
+     ],
+     "line": {
+      "t": "팔작집",
+      "v": "remove",
+      "rule": "A8",
+      "ask": 3,
+      "why": "표준국어대사전에서 지붕이 아니라 “네 귀에 모두 추녀를 달아 지은 집”",
+      "counter": "지붕 모양을 “팔작집”이라고 말하는 일이 있는지 떠올렸으나 사전 · 문서(청풍 한벽루 “중층 팔작집”)는 건물을 가리킨다",
+      "by": [
+       "B"
+      ],
+      "n": "x60"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10735,
+   "card": {
+    "question": "우주선이 출발한 천체에서 멀어졌다가 추가 추진 없이 그 천체로 돌아올 수 있게 하는 궤도는 무엇일까요?",
+    "answer": "자유귀환 궤도",
+    "also": [
+     "자유귀환 경로"
+    ],
+    "hint": "1959년 소련의 무인 우주선 루나 3호가 이 궤도를 처음 이용했습니다.",
+    "explain": "자유귀환 궤도를 발사 때부터 고집하면 달에 내릴 수 있는 지점이 제한됩니다. 아폴로 12호부터는 그래서 혼합 궤도를 사용했습니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "grade": 5
+   },
+   "blind": [
+    "자유 귀환 궤도",
+    "자유 귀환 궤도"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q3",
+       "text": "",
+       "why": "“멀어졌다가 추진 없이 돌아온다”는 말은 타원 · 탄도 궤도에도 맞고 이 궤도의 대표 단서가 빠졌다 / 모자란 단서: 다른 천체(달)의 중력으로 방향을 바꿔 돌아온다는 핵심 특징",
+       "by": "B"
+      },
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "“멀어졌다가 추진 없이 돌아온다”는 말은 타원 · 탄도 궤도에도 맞고 이 궤도의 대표 단서가 빠졌다 / 모자란 단서: 다른 천체(달)의 중력으로 방향을 바꿔 돌아온다는 핵심 특징",
+       "by": "B"
+      }
+     ],
+     "n": "g5"
+    },
+    {
+     "n": "x61",
+     "k": "also",
+     "kind": "candidate",
+     "t": "자유 귀환 궤적",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: trajectory를 궤적으로 옮겨 부를 법함",
+      "B: trajectory 를 궤적으로 옮긴 이름"
+     ],
+     "line": {
+      "t": "자유 귀환 궤적",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — trajectory를 옮긴 꼴로 그럴듯하나 이 이름을 적은 문서를 열지 못했다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x61"
+     }
+    },
+    {
+     "n": "x62",
+     "k": "also",
+     "kind": "candidate",
+     "t": "자유 복귀 궤도",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 귀환을 복귀로 옮겨 말할 법함"
+     ],
+     "line": {
+      "t": "자유 복귀 궤도",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 열어 본 기사 · 문서는 “자유 귀환 궤도”로 적는다",
+      "by": [
+       "A"
+      ],
+      "n": "x62"
+     }
+    }
+   ]
+  }
+ ]
+}
