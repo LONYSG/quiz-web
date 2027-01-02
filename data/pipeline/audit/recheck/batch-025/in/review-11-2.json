@@ -1,0 +1,3201 @@
+{
+ "rev": "r4",
+ "batch": "review-11-2",
+ "cards": [
+  {
+   "id": 9425,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9425,
+    "hash": "494828034218ee73",
+    "grade": 5,
+    "path": "자연과학 > 생물학 > 분류·진화",
+    "original": {
+     "question": "원시 인류의 화석이라고 알려졌으나 사람과 유인원의 뼈를 짜맞춘 것으로 밝혀진 영국의 유물은 무엇일까요?",
+     "answer": "필트다운인",
+     "also": [],
+     "hint": "당시 영국의 과학자들은 자국에서도 원시 인류의 화석을 찾았다는 것을 큰 성과로 여겼습니다.",
+     "explain": "1953년 조사에서 머리뼈는 현생 인류의 것이고 아래턱뼈는 오랑우탄의 것으로 밝혀졌습니다. 오래된 것처럼 색을 낸 흔적도 있었지만 누가 꾸몄는지는 밝혀지지 않았습니다."
+    },
+    "answerScope": {
+     "kind": "고인류학 위조 화석 이름",
+     "mustDistinguish": [
+      "자바 원인 · 베이징 원인 — 진짜 화석인가",
+      "네브래스카인 — 영국에서 나온 짜맞춘 뼈인가"
+     ],
+     "finalAnswers": [
+      "필트다운인",
+      "에오안트로푸스",
+      "효인"
+     ]
+    },
+    "purpose": "이 답을 알면 과학에서 위조가 어떻게 받아들여지고 뒤에 어떻게 걸러지는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "원시 인류 화석이라 알려졌으나 사람과 유인원 뼈를 짜맞춘 것으로 밝혀진 영국의 유물"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "당시 영국의 과학자들은 자국에서도 원시 인류의 화석을 찾았다는 것을 큰 성과로 여겼습니다.",
+      "why": "당시 분위기 이야기라 이름으로 이어지지 않음",
+      "direction": "당시에는 유인원과 사람을 잇는 빠진 고리라고 떠받들어졌다는 장면으로(F1). 발표 연도 1912년을 붙여도 된다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "누가 꾸몄는지 밝혀지지 않았다 — 2016년 검토에서 도슨으로 확정",
+      "why": "맞는 사실: 2016년에 발표된 정밀 조사는 화석을 찾았다고 한 아마추어 고고학자 찰스 도슨이 꾸민 것으로 결론지었다.",
+      "direction": "2016년 검토가 도슨의 소행으로 결론지었다는 사실로 바로잡는다(F6). 착색이나 불소 검사 하나를 곁들여 어떻게 드러났는지 잇는다(F3 · F4 · F5). \"누가 꾸몄는지 밝혀지지 않았다\"는 쓰지 않는다",
+      "uses": [
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1912년 발견자는 이 화석이 유인원과 사람 사이의 빠진 고리라고 주장했다",
+      "scope": {
+       "who": "발견자 찰스 도슨",
+       "limit": "1912년 당시의 주장"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "머리뼈 조각은 영국 이스트서식스의 한 마을 근처 자갈층에서 나왔다고 보고됐다",
+      "scope": {
+       "who": "발견지",
+       "limit": "발견자의 보고 — 마을 이름은 쓰지 않는다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1953년에 위조로 드러났고, 오랑우탄의 아래턱뼈와 이빨을 현생 인류의 머리뼈에 짜맞춘 것이었다",
+      "scope": {
+       "who": "이 화석",
+       "limit": "1953년 판정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "누군가 철 용액과 크롬산으로 뼈를 물들여 오래된 것처럼 꾸몄다",
+      "scope": {
+       "who": "이 화석의 뼈",
+       "limit": "착색 수법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "뼈 속 불소 양을 재는 연대 측정에서 아래턱뼈와 이빨에는 머리뼈보다 훨씬 적은 불소가 나왔다",
+      "scope": {
+       "who": "이 화석",
+       "limit": "1950년대 초 대영박물관 과학자들의 검사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "2016년 검토는 이 위조를 아마추어 고고학자 찰스 도슨의 소행으로 결론지었다",
+      "scope": {
+       "who": "위조한 사람",
+       "limit": "2016년 검토의 결론"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piltdown_Man&action=raw",
+      "quote": "In 1912, Dawson claimed that he had discovered the \"[[Missing link (human evolution)|missing link]]\" between early apes and humans."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piltdown_Man&action=raw",
+      "quote": "in [[Pleistocene]] gravel beds near [[Piltdown, East Sussex]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piltdown_Man&action=raw",
+      "quote": "It was found to have consisted of the altered [[mandible]] and some teeth of an [[orangutan]] deliberately combined with the [[cranium]] of a fully developed, though small-brained, [[modern human]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piltdown_Man&action=raw",
+      "quote": "Someone had created the appearance of age by staining the bones with an iron solution and [[chromic acid]]."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piltdown_Man&action=raw",
+      "quote": "there were far lower amounts in the jaw and teeth"
+     },
+     {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piltdown_Man&action=raw",
+      "quote": "An extensive scientific review in 2016 established that the hoax had been perpetrated by amateur archaeologist [[Charles Dawson]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "필트다운",
+      "Piltdown",
+      "에오안트로푸스",
+      "효인"
+     ],
+     "paraphrase": [
+      "새벽의 사람",
+      "여명의 사람"
+     ],
+     "claims": [
+      "누가 꾸몄는지 밝혀지지 않았다",
+      "도슨 말고 다른 사람이 함께 꾸몄다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9425,
+    "status": "written",
+    "hint": "1912년 아마추어 고고학자 찰스 도슨은 유인원과 사람 사이의 ‘빠진 고리’를 찾았다고 주장했습니다.",
+    "explain": "뼈의 연대를 알아보려고 불소의 양을 재 보니 아래턱뼈와 이빨에서 머리뼈보다 훨씬 적게 나왔습니다. 1953년 위조로 밝혀졌고, 2016년 정밀 조사에서는 발견자 찰스 도슨이 꾸민 일이라는 결론이 나왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1912년 아마추어 고고학자 찰스 도슨은 유인원과 사람 사이의 ‘빠진 고리’를 찾았다고 주장했습니다.",
+       "f": [
+        "F1",
+        "F6"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "뼈의 연대를 알아보려고 불소의 양을 재 보니 아래턱뼈와 이빨에서 머리뼈보다 훨씬 적게 나왔습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "1953년 위조로 밝혀졌고, 2016년 정밀 조사에서는 발견자 찰스 도슨이 꾸민 일이라는 결론이 나왔습니다.",
+       "f": [
+        "F1",
+        "F3",
+        "F6"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 11557,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11557,
+    "hash": "4be23fa9d88b14d0",
+    "grade": 4,
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "original": {
+     "question": "사도행전에 나오는 마술사 시몬의 이름에서 영어 명칭을 따온 행위로 교회의 직책이나 성스러운 물건을 돈을 받고 파는 일은 무엇일까요?",
+     "answer": "성직 매매",
+     "also": [
+      "시모니"
+     ],
+     "hint": "지금도 가톨릭 교회법에서 금지하는 행위입니다.",
+     "explain": "성직 매매는 단테의 《신곡》에서도 다뤄집니다. 지옥을 그린 편에서 교황 니콜라오 3세는 이 죄 때문에 벌을 받습니다."
+    },
+    "answerScope": {
+     "kind": "교회의 부패 행위 이름",
+     "mustDistinguish": [
+      "면죄부 판매 — 직책이나 성물을 사고파는가, 벌을 면해 주는 증서인가",
+      "서임권 분쟁 — 임명 권한 다툼인가 돈거래인가"
+     ],
+     "finalAnswers": [
+      "성직 매매",
+      "시모니",
+      "시모니아"
+     ]
+    },
+    "purpose": "이 답을 알면 중세 교회 개혁에서 무엇을 부패로 문제 삼았는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "마술사 시몬의 이름에서 온 명칭과 교회 직책 · 성물을 돈 받고 파는 행위라는 뜻"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "단테 《신곡》 지옥 편에서 교황 니콜라오 3세가 이 죄로 벌받는 장면"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "지금도 가톨릭 교회법에서 금지하는 행위입니다.",
+      "why": "교회가 금지하는 여러 행위에 똑같이 맞음",
+      "direction": "중세에 교회 안에 널리 퍼져, 그렇게 자리를 얻은 사람의 자격이 유효한가 하는 논쟁까지 불렀다는 장면으로(F1 · F2). 교회가 금지하는 다른 행위와 갈리게 돈으로 자리를 얻는 쪽을 살리되 질문 문장을 되풀이하지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "교회법상 중죄로 여겨졌지만 9~10세기 가톨릭 교회에 널리 퍼졌던 것으로 본다",
+      "scope": {
+       "who": "가톨릭 교회",
+       "limit": "9~10세기 — 추정 서술"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "11세기에는 이렇게 자리를 얻은 성직자의 서품이 유효한가를 두고 큰 논쟁이 벌어졌다",
+      "scope": {
+       "who": "서방 교회",
+       "limit": "11세기 논쟁"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 행위로 얻은 직무 임명은 교회법상 그 자체로 무효다",
+      "scope": {
+       "who": "가톨릭 교회법",
+       "limit": "교회법 149조 3항"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simony&action=raw",
+      "quote": "simony is thought to have become widespread in the [[Catholic Church]] during the 9th and 10th centuries."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simony&action=raw",
+      "quote": "Central to this debate was the validity of simoniacal orders: that is, whether a cleric who had obtained their office through simony was validly ordained."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simony&action=raw",
+      "quote": "Provision of an office made as a result of simony is invalid by the law itself."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시모니",
+      "시모니아",
+      "성직",
+      "매매",
+      "simony"
+     ],
+     "paraphrase": [
+      "벼슬을 사고파는",
+      "직분을 돈으로 거래",
+      "매관"
+     ],
+     "claims": [
+      "모든 중세 교황이 이 행위를 했다",
+      "면죄부 판매와 같은 것"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11557,
+    "status": "written",
+    "hint": "11세기 서방 교회에서는 이렇게 자리를 얻은 이의 서품을 인정할지를 두고 큰 논쟁이 벌어졌습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "11세기 서방 교회에서는 이렇게 자리를 얻은 이의 서품을 인정할지를 두고 큰 논쟁이 벌어졌습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12547,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12547,
+    "hash": "1801001a8a57c047",
+    "grade": 5,
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "original": {
+     "question": "서로 다른 계통의 바이러스가 섞이면서 우리 몸의 방어 체계가 알아보는 표지가 한꺼번에 달라지는 현상은 무엇일까요?",
+     "answer": "항원 대변이",
+     "also": [
+      "항원 시프트",
+      "항원 불연속 변이"
+     ],
+     "hint": "A형 독감 바이러스는 사람뿐 아니라 오리와 닭, 돼지에서도 발견됩니다.",
+     "explain": "항원 대변이는 1957년 아시아 독감과 1968년 홍콩 독감의 범유행을 일으킨 변화였습니다."
+    },
+    "answerScope": {
+     "kind": "바이러스 변이 방식 이름",
+     "mustDistinguish": [
+      "항원 소변이 — 조금씩 쌓이는 돌연변이인가, 다른 계통이 섞여 한꺼번에 바뀌는가",
+      "유전적 부동 — 바이러스 표지 변화인가"
+     ],
+     "finalAnswers": [
+      "항원 대변이",
+      "항원 시프트",
+      "항원 불연속 변이",
+      "항원 이동"
+     ]
+    },
+    "purpose": "이 답을 알면 왜 어떤 독감은 갑자기 세계적 유행이 되는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "서로 다른 계통의 바이러스가 섞여 면역이 알아보는 표지가 한꺼번에 달라지는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1957년 아시아 독감과 1968년 홍콩 독감의 범유행을 일으킨 변화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "A형 독감 바이러스는 사람뿐 아니라 오리와 닭, 돼지에서도 발견됩니다.",
+      "why": "여러 동물에서 발견된다는 말은 A형 독감의 일반 정보라 변이 이름을 가르지 못한다",
+      "direction": "원문의 여러 동물 일반 정보보다, 돼지 몸속이 섞는 그릇이 되어 벌어진다는 장면이 낫다(F1). 시간이 지나며 쌓이는 돌연변이와 견주는 길도 있다(F2). 견줌의 상대 이름(소변이)은 글자가 겹치니 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "돼지는 여러 동물의 독감 바이러스에 감염될 수 있어 바이러스를 섞는 그릇 구실을 한다",
+      "scope": {
+       "who": "돼지",
+       "limit": "A형 독감"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 돼지는 여러 종의 독감에 감염될 수 있다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "대비되는 변화는 알려진 바이러스가 시간이 지나며 돌연변이로 달라지는 것이다",
+      "scope": {
+       "who": "A형 독감",
+       "limit": "문서의 대비 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "사람 면역계가 새 바이러스를 알아보기 어려워 매우 위험할 수 있고 새 범유행으로 이어질 수 있다",
+      "scope": {
+       "who": "새로 생긴 독감 바이러스",
+       "limit": "가능성"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 면역계가 새 바이러스를 알아보기 어렵다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Antigenic_shift&action=raw",
+      "quote": "Because pigs can be infected with strains of influenza that infect various other species of animals, they act as 'mixing pots' for the virus."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Antigenic_shift&action=raw",
+      "quote": "which is the natural [[mutation]] over time of known strains of influenza"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Antigenic_shift&action=raw",
+      "quote": "Because the human [[immune system]] has difficulty recognizing the new influenza strain, it may be highly dangerous, and result in a new pandemic."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "항원",
+      "대변이",
+      "소변이",
+      "시프트",
+      "불연속",
+      "이동",
+      "shift"
+     ],
+     "paraphrase": [
+      "크게 바뀌는 변이",
+      "갑작스러운 대규모 변화"
+     ],
+     "claims": [
+      "1918년 스페인 독감이 이 현상 때문이었다고 단정",
+      "B형 · C형 독감에서도 일어난다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12547,
+    "status": "written",
+    "hint": "돼지는 여러 동물의 A형 독감 바이러스에 감염될 수 있어 서로 다른 바이러스를 섞는 그릇 구실을 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "돼지는 여러 동물의 A형 독감 바이러스에 감염될 수 있어 서로 다른 바이러스를 섞는 그릇 구실을 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10217,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10217,
+    "hash": "e3c747cbb8994c00",
+    "grade": 5,
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "original": {
+     "question": "관다발식물에 감염하는 물질로 단백질 껍질 없이 짧은 고리 모양의 한 가닥 RNA만으로 이루어진 것은 무엇일까요?",
+     "answer": "바이로이드",
+     "also": [
+      "비로이드"
+     ],
+     "hint": "처음 알려진 것은 감자에 병을 일으키는 물질이었습니다.",
+     "explain": "바이로이드에는 유전 물질인 RNA가 있지만, 그 안에는 단백질을 만드는 정보가 들어 있지 않습니다."
+    },
+    "answerScope": {
+     "kind": "병원체 종류 이름",
+     "mustDistinguish": [
+      "프라이온 — RNA 인가 단백질인가",
+      "바이러스 — 단백질 껍질이 있는가",
+      "바이러소이드(위성 RNA) — 도우미 바이러스가 필요한가"
+     ],
+     "finalAnswers": [
+      "바이로이드",
+      "비로이드"
+     ]
+    },
+    "purpose": "이 답을 알면 바이러스보다 단순한 RNA 병원체가 식물 병을 일으킨다는 것을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "관다발식물에 감염, 단백질 껍질 없는 짧은 고리 모양 한 가닥 RNA"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "RNA에 단백질을 만드는 정보가 들어 있지 않음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "처음 알려진 것은 감자에 병을 일으키는 물질이었습니다.",
+      "why": "최초 발견 이력이라 모르는 사람에게 이어지지 않음",
+      "direction": "원문의 최초 발견 이력 대신, 유전 물질이 염기 수백 개뿐이라 식물 바이러스보다 훨씬 작고 스스로는 아무것도 못 해 숙주에 통째로 기댄다는 크기 · 살아가는 방식으로(F1 · F2 · F3). 원문의 감자 보기를 살려 함께 써도 된다. 원문보다 나은 재료가 아니라고 보면 원문을 두어도 된다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 병원체 종류의 한 종(감자를 병들게 하는 속의 대표종)의 RNA는 염기 356~361개다",
+      "scope": {
+       "who": "대표종 한 종",
+       "limit": "그 종의 길이 — 전체 범위가 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "식물 바이러스인 담배 모자이크 바이러스의 RNA는 염기 6400개다",
+      "scope": {
+       "who": "담배 모자이크 바이러스",
+       "limit": "견줌 보기 한 가지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이동 단백질을 만드는 식물 바이러스와 달리 완전히 수동적이어서 전적으로 숙주에 기댄다",
+      "scope": {
+       "who": "이 병원체 종류",
+       "limit": "식물 바이러스와의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Viroid&action=raw",
+      "quote": "type species: ''[[Potato spindle tuber viroid|Pospiviroid fusituberis]]'' (former name ''Potato spindle tuber viroid''<ref>{{cite web |author1=ICTV |author1-link=International Committee on Taxonomy of Viruses |title=Pospiviroid fusituberis: Taxon Details |website=ICTV Taxonomy Browser |access-date=9 December 2024 |url=https://ictv.global/taxonomy/taxondetails?taxnode_id=202304527&taxon_name=Pospiviroid%20fusituberis}}</ref>);  356–361 nucleotides(nt)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tobacco_mosaic_virus&action=raw",
+      "quote": "one molecule of genomic single strand RNA, 6400 bases long"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Viroid&action=raw",
+      "quote": "viroids are entirely passive, relying entirely on the host."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "바이로이드",
+      "비로이드",
+      "viroid"
+     ],
+     "paraphrase": [
+      "바이러스 비슷한",
+      "바이러스를 닮은",
+      "바이러스 같은"
+     ],
+     "claims": [
+      "모든 바이로이드가 356~361개라고 하기",
+      "지구에서 가장 작은 병원체라고 단정",
+      "단백질 껍질 없음을 힌트로 되풀이"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10217,
+    "status": "written",
+    "hint": "식물 안에서 이동할 때도 숙주에 전적으로 의존합니다. 감자에 병을 일으키는 한 종류는 RNA를 이루는 염기가 360개 안팎에 불과합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "식물 안에서 이동할 때도 숙주에 전적으로 의존합니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "감자에 병을 일으키는 한 종류는 RNA를 이루는 염기가 360개 안팎에 불과합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10965,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10965,
+    "hash": "d2cabd634c61146d",
+    "grade": 5,
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "original": {
+     "question": "히브리어로 쓰인 유대교 성경을 그리스어로 옮긴 번역본 가운데 오늘날까지 남아 있는 가장 오래된 것은 무엇일까요?",
+     "answer": "칠십인역",
+     "also": [
+      "70인역",
+      "셉투아진트",
+      "LXX",
+      "셉투아긴타"
+     ],
+     "hint": "신약성경을 쓴 이들이 유대교 경전의 내용을 인용할 때 이 번역본을 썼습니다.",
+     "explain": "동방 정교회는 칠십인역을 신의 영감을 받은 번역으로 보아 지금도 사용합니다."
+    },
+    "answerScope": {
+     "kind": "성경 번역본 이름",
+     "mustDistinguish": [
+      "불가타 — 라틴어인가 그리스어인가",
+      "타르굼 — 아람어 옮김인가 그리스어인가",
+      "아퀼라역 등 — 가장 오래 남은 것인가"
+     ],
+     "finalAnswers": [
+      "칠십인역",
+      "70인역",
+      "셉투아진트",
+      "LXX",
+      "셉투아긴타"
+     ]
+    },
+    "purpose": "이 답을 알면 기독교 구약 목록이 유대교 성경과 왜 다른지 살필 때 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "히브리어 유대교 성경을 그리스어로 옮긴, 남아 있는 가장 오래된 번역본"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "동방 정교회가 영감 받은 번역으로 보아 지금도 씀"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "신약성경을 쓴 이들이 유대교 경전의 내용을 인용할 때 이 번역본을 썼습니다.",
+      "why": "신약 저자가 인용했다는 사실은 이름으로 이어지지 않는다",
+      "direction": "신약 인용 이력 대신 이집트 왕이 학자들을 불러 옮기게 했다는 전설을 \"전해진다\"로(F1). 사람 수는 절대 쓰지 않는다. 토빗기 · 유딧기가 들어 있다는 눈에 보이는 차이를 덧붙일 수 있다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "전해 오는 이야기로는 이집트의 프톨레마이오스 2세가 학자들을 알렉산드리아로 불러 율법을 그리스어로 옮기게 했다",
+      "scope": {
+       "who": "프톨레마이오스 2세",
+       "limit": "유대 전승 — 율법(첫 다섯 권) 번역에 대한 것"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "유대교 정경에 없는 토빗기와 유딧기 같은 책이 이 번역본에는 들어 있다",
+      "scope": {
+       "who": "이 번역본",
+       "limit": "수록 책"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Septuagint&action=raw",
+      "quote": "According to tradition, Ptolemy II Philadelphus, the [[ancient Macedonians|Macedonian Greek]] [[pharaoh]] of Egypt, sent seventy-two Hebrew [[sofer|translators]]—six from each of the [[Twelve Tribes of Israel]]—from [[Jerusalem during the Second Temple period|Second Temple era Jerusalem]] to [[Alexandria"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Septuagint&action=raw",
+      "quote": "Some ancient scriptures are found in the LXX, but not in the Hebrew Bible. The books are Tobit; Judith;"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "칠십",
+      "70",
+      "일흔",
+      "셉투아",
+      "LXX",
+      "Septuagint",
+      "72",
+      "일흔두",
+      "칠십이"
+     ],
+     "paraphrase": [
+      "열두 지파에서 여섯 명씩",
+      "여섯 명씩 열두"
+     ],
+     "claims": [
+      "프톨레마이오스 전설을 사실처럼 단정",
+      "성경 전체가 그때 한꺼번에 옮겨졌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10965,
+    "status": "written",
+    "hint": "이집트 왕 프톨레마이오스 2세가 학자들을 알렉산드리아로 불러 율법을 번역하게 했다고 전해집니다. 유대교 정경에 없는 토빗기와 유딧기도 이 번역본에 들어 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이집트 왕 프톨레마이오스 2세가 학자들을 알렉산드리아로 불러 율법을 번역하게 했다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "유대교 정경에 없는 토빗기와 유딧기도 이 번역본에 들어 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12539,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12539,
+    "hash": "44d358990923aa5a",
+    "grade": 5,
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "original": {
+     "question": "물과 뭍을 떠도는 영혼과 아귀에게 부처의 가르침을 들려주고 음식을 베푸는 불교 의례는 무엇일까요?",
+     "answer": "수륙재",
+     "also": [],
+     "hint": "인도에서 아귀를 위해 올리던 비슷한 의식에는 불교가 생기기 전 조상을 기리는 풍습이 스며 있습니다.",
+     "explain": "수륙재는 유교를 표방한 조선에서 거행이 공인된 유일한 불교 의례였습니다. 다른 불교 행사가 축소되거나 통폐합되는 동안에도 수륙재는 많이 열렸고 의례 절차도 체계적으로 정비됐습니다."
+    },
+    "answerScope": {
+     "kind": "불교 의례 이름",
+     "mustDistinguish": [
+      "영산재 — 석가의 설법 장면을 재현하는가, 물 · 뭍의 외로운 혼을 달래는가",
+      "우란분재 — 조상 천도 보름 행사인가",
+      "생전예수재 — 살아서 닦는 재인가"
+     ],
+     "finalAnswers": [
+      "수륙재",
+      "수륙회",
+      "수륙대재",
+      "수륙굿",
+      "무차수륙회"
+     ]
+    },
+    "purpose": "이 답을 알면 조선이 떠도는 넋을 달래려 연 불교 의례를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "물과 뭍의 영혼과 아귀에게 가르침과 음식을 베푸는 의례"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "조선에서 거행이 공인된 유일한 불교 의례였고 절차가 정비됨"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "인도에서 아귀를 위해 올리던 비슷한 의식에는 불교가 생기기 전 조상을 기리는 풍습이 스며 있습니다.",
+      "why": "기원 이야기라 이름으로 이어지지 않음",
+      "direction": "조선 태조가 나라를 세우며 죽은 고려 왕씨의 넋을 달래려 열었다는 장면(F1), 지금도 진관사 · 삼화사에서 이어진다는 현장(F2). 질문의 물 · 뭍 표현은 되풀이하지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "조선 태조는 1395년 개국 과정에서 죽은 고려 왕씨 등의 원혼을 달래려 이 의례를 열게 했다",
+      "scope": {
+       "who": "조선 태조",
+       "limit": "1395년 관음굴 · 현암사 · 삼화사"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 고려 왕씨 등의 원혼을 달래려고",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "서울 진관사, 동해 삼화사, 마산 백운사에서 치르는 이 의례는 2013년 국가무형유산(당시 중요무형문화재)으로 지정됐다",
+      "scope": {
+       "who": "세 사찰의 의례",
+       "limit": "2013년 지정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%98%EB%A5%99%EC%9E%AC&action=raw",
+      "quote": "태조 4년([[1395년]]) 2월에 개국과정에서 죽임을 당한 고려 왕씨를 비롯한 군신들의 원혼을 달래기 위해 개성의 [[관음굴]](觀音窟), [[거제시|거제]] [[현암사]](見岩寺), [[동해시|동해]] [[삼화사]](三和寺)에서 수륙재를 베풀고"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%98%EB%A5%99%EC%9E%AC&action=raw",
+      "quote": "2013년 12월 문체부에서는 서울의 진관사, 동해의 삼화사, 경남 마산의 백운사에서 설행되는 수륙재에 대해 국가중요무형문화재로 지정하였다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "수륙",
+      "水陸"
+     ],
+     "paraphrase": [
+      "물과 땅",
+      "바다와 육지"
+     ],
+     "claims": [
+      "양 무제 개최를 사실로 단정",
+      "조선 태조가 한국에서 처음 열었다",
+      "아래녘 의례까지 같은 지정이라고 하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12539,
+    "status": "written",
+    "hint": "조선 태조는 나라를 세우는 과정에서 목숨을 잃은 고려 왕씨들의 넋을 달래려고 동해 삼화사 등에서 이 의례를 열게 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "조선 태조는 나라를 세우는 과정에서 목숨을 잃은 고려 왕씨들의 넋을 달래려고 동해 삼화사 등에서 이 의례를 열게 했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4289,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4289,
+    "hash": "38a13420f79749fa",
+    "grade": 4,
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "original": {
+     "question": "잎에 얼룩과 변색을 일으키며, 처음 발견된 바이러스로 알려진 가지과 식물의 RNA 바이러스는 무엇일까요?",
+     "answer": "담배 모자이크 바이러스",
+     "also": [
+      "TMV"
+     ],
+     "hint": "1892년 이바놉스키가 세균을 거르는 필터를 통과한 병든 즙도 병을 옮긴다는 것을 보였습니다.",
+     "explain": "1935년 웬들 스탠리가 결정화에 성공했고 결정이 된 뒤에도 활성이 남았습니다. 첫 전자현미경 사진은 1939년에 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "바이러스 이름",
+     "mustDistinguish": [
+      "토마토 모자이크 바이러스 — 처음 발견된 바이러스인가",
+      "감자 바이러스 Y — 첫 발견인가"
+     ],
+     "finalAnswers": [
+      "담배 모자이크 바이러스",
+      "TMV"
+     ]
+    },
+    "purpose": "이 답을 알면 바이러스라는 존재가 식물 병 연구에서 처음 드러난 과정을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "잎에 얼룩 · 변색, 처음 발견된 바이러스, 가지과 식물의 RNA 바이러스"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1935년 스탠리의 결정화와 1939년 첫 전자현미경 사진"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1892년 이바놉스키가 세균을 거르는 필터를 통과한 병든 즙도 병을 옮긴다는 것을 보였습니다.",
+      "why": "질문의 첫 발견을 사람과 연도로 다시 말함",
+      "direction": "원문의 1892년 실험 대신 눈에 보이는 모양(가는 막대, 단백질이 RNA를 나선으로 감쌈)과 프랭클린이 만국박람회용 모형을 만들었다는 장면으로(F1 · F2). 숙주 작물 이름이나 그것을 태워 즐기는 습관 이야기는 이름 앞부분을 그대로 주므로 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "모양은 가늘고 긴 막대이고, 단백질 2130개가 RNA 한 가닥을 나선으로 감싼다",
+      "scope": {
+       "who": "이 바이러스 입자",
+       "limit": "전자현미경으로 본 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "DNA 구조 연구로 알려진 로절린드 프랭클린이 이 바이러스의 모형을 만들어 1958년 브뤼셀 만국박람회에 내놓았다",
+      "scope": {
+       "who": "로절린드 프랭클린",
+       "limit": "1958년 박람회용 모형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "곤충이 옮기는 것이 아니라 닿아서 이웃 세포로 번진다",
+      "scope": {
+       "who": "이 바이러스",
+       "limit": "감염 전파"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tobacco_mosaic_virus&action=raw",
+      "quote": "Its [[capsid]] is made from 2130 [[molecules]] of coat protein and one molecule of genomic single strand RNA"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tobacco_mosaic_virus&action=raw",
+      "quote": "later designed and built a model of TMV for the [[1958 World's Fair]] at [[Brussels]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tobacco_mosaic_virus&action=raw",
+      "quote": "instead spreads by direct contact to the neighboring cells"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "담배",
+      "모자이크",
+      "TMV",
+      "연초",
+      "토바코"
+     ],
+     "paraphrase": [
+      "흡연",
+      "궐련",
+      "니코틴",
+      "타일 조각",
+      "얼룩무늬"
+     ],
+     "claims": [
+      "프랭클린이 이 바이러스를 처음 발견",
+      "1892년을 첫 분리 연도로 단정"
+     ]
+    },
+    "short": [
+     "가지과 숙주를 가리키는 쉬운 단서는 정답 앞부분을 주어 쓸 수 없다 — 모양 · 연구 인물 단서만 있어 원문보다 낫지 않으면 원문을 둔다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4289,
+    "status": "written",
+    "hint": "전자현미경으로 보면 가늘고 긴 막대 모양입니다. 단백질 2,130개가 RNA 한 가닥을 나선 모양으로 감싸고 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "전자현미경으로 보면 가늘고 긴 막대 모양입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "단백질 2,130개가 RNA 한 가닥을 나선 모양으로 감싸고 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11560,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11560,
+    "hash": "2332f99d29767534",
+    "grade": 4,
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "original": {
+     "question": "325년에 주교들이 모여 삼위일체와 부활절 문제를 논의하고 아리우스파를 이단으로 정한 회의는 무엇일까요?",
+     "answer": "제1차 니케아 공의회",
+     "also": [
+      "니케아 공의회",
+      "니카이아 공의회",
+      "1차 니케아 공의회",
+      "니케아 1차 공의회"
+     ],
+     "hint": "황제는 나랏돈으로 참석 주교들의 여비와 숙박비를 댔습니다.",
+     "explain": "제1차 니케아 공의회가 열릴 무렵에는 안티오키아를 비롯한 일부 교회가 유대인 달력으로 부활절 날짜를 정했습니다. 그래서 교회에 따라 부활절이 서로 다른 날에 돌아오기도 했습니다. 이 회의에서 니콜라오스가 아리우스의 뺨을 때렸다는 이야기도 전해집니다."
+    },
+    "answerScope": {
+     "kind": "교회 회의 이름",
+     "mustDistinguish": [
+      "콘스탄티노폴리스 공의회(381) — 325년인가",
+      "에페소 · 칼케돈 공의회 — 아리우스를 다뤘는가"
+     ],
+     "finalAnswers": [
+      "제1차 니케아 공의회",
+      "니케아 공의회",
+      "니카이아 공의회",
+      "1차 니케아 공의회",
+      "니케아 1차 공의회",
+      "니케아 종교회의"
+     ]
+    },
+    "purpose": "이 답을 알면 삼위일체 교리가 회의에서 정리된 출발점을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "325년 주교들이 모여 삼위일체 · 부활절을 논의하고 아리우스파를 이단으로 정함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "부활절 날짜가 교회마다 달랐던 사정과 니콜라오스의 뺨 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "황제는 나랏돈으로 참석 주교들의 여비와 숙박비를 댔습니다.",
+      "why": "여비를 댄 일화는 회의 이름을 떠올리게 하지 않는다",
+      "direction": "여비 일화 대신 콘스탄티누스 황제가 불렀고 오늘날 튀르키예 이즈니크에서 열렸다는 직접 단서로(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "로마 황제 콘스탄티누스 1세가 소집했다",
+      "scope": {
+       "who": "콘스탄티누스 1세",
+       "limit": "325년 소집"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "열린 도시는 오늘날 튀르키예의 이즈니크다",
+      "scope": {
+       "who": "개최 도시",
+       "limit": "옛 도시가 현대 도시 안에 있음 — 옛 도시 이름은 쓰지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=First_Council_of_Nicaea&action=raw",
+      "quote": "convened in the city of [[Nicaea]] by the [[Roman emperor|Roman Emperor]] [[Constantine the Great|Constantine I]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nicaea&action=raw",
+      "quote": "The ancient city is located within the modern [[Turkey|Turkish]] city of [[İznik]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "니케아",
+      "니카이아",
+      "공의회",
+      "종교회의",
+      "Nicaea",
+      "1차"
+     ],
+     "paraphrase": [
+      "첫 번째 세계 교회 회의",
+      "최초의 보편 회의"
+     ],
+     "claims": [
+      "황제가 교리를 혼자 정했다",
+      "뺨 이야기를 사실로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11560,
+    "status": "written",
+    "hint": "로마 황제 콘스탄티누스 1세가 주교들을 불러 모은 곳은 오늘날 튀르키예의 이즈니크입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "로마 황제 콘스탄티누스 1세가 주교들을 불러 모은 곳은 오늘날 튀르키예의 이즈니크입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3862,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3862,
+    "hash": "5d18688b906c0c83",
+    "grade": 4,
+    "path": "인문·사회 > 종교·경전 상식 > 이슬람",
+    "original": {
+     "question": "꾸란과 무함마드의 언행을 바탕으로 믿음·예배·사회생활까지 다루는 이슬람 율법은 무엇일까요?",
+     "answer": "샤리아",
+     "also": [
+      "샤리아법",
+      "이슬람법"
+     ],
+     "hint": "큰 갈래를 의례와 사회 관계로 나눕니다.",
+     "explain": "아랍어 이름은 본래 ‘물로 가는 길’을 뜻하며, 꾸란에서는 ‘길’이라는 뜻으로 한 번 나옵니다."
+    },
+    "answerScope": {
+     "kind": "종교 법 체계 이름",
+     "mustDistinguish": [
+      "피크 — 신의 길 자체인가, 학자의 법 해석 학문인가",
+      "파트와 — 개별 판단인가 체계 전체인가",
+      "수나 — 예언자의 관행인가 율법인가"
+     ],
+     "finalAnswers": [
+      "샤리아",
+      "샤리아법",
+      "샤리아 율법"
+     ]
+    },
+    "purpose": "이 답을 알면 이슬람 사회에서 음식 · 금융 · 생활 규범이 무엇에 근거해 정해지는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "꾸란 · 무함마드 언행에 바탕한, 믿음 · 예배 · 사회생활까지 다루는 율법"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "아랍어 이름의 뜻 ‘물로 가는 길’, 꾸란에 한 번 나옴"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "큰 갈래를 의례와 사회 관계로 나눕니다.",
+      "why": "분류 방식만으로는 이름에 이어지지 않음",
+      "direction": "이자를 받지 않는 금융이라는 눈에 보이는 장면으로(F1). 무프티라는 법률가가 해석해 왔다는 말을 덧붙일 수 있다(F2). 질문이 이미 말한 생활 전반은 되풀이하지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "돈을 빌려주고 붙이는 이자(리바)를 이 율법은 금지한다",
+      "scope": {
+       "who": "이 율법",
+       "limit": "리바(이자) 금지 — 일부 무슬림은 범위에 이견"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "전통적으로 무프티라는 법률가가 이것을 해석했다",
+      "scope": {
+       "who": "무프티",
+       "limit": "전통적 해석 담당"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Islamic_banking_and_finance&action=raw",
+      "quote": "[[Sharia]] prohibits ''[[riba]]'', or [[usury]], generally defined as interest paid on all loans of money"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sharia&action=raw",
+      "quote": "Sharia was traditionally interpreted by [[mufti]]s."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "샤리아",
+      "이슬람법",
+      "Sharia",
+      "할랄"
+     ],
+     "paraphrase": [
+      "물로 가는 길",
+      "알라의 길"
+     ],
+     "claims": [
+      "모든 이슬람 국가가 국법으로 쓴다",
+      "이자 금지에 이견이 전혀 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3862,
+    "status": "written",
+    "hint": "돈을 빌려주고 이자를 받는 일을 금지하는 규정이 있습니다. 전통적으로 무프티라는 법률가가 이 율법을 해석했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "돈을 빌려주고 이자를 받는 일을 금지하는 규정이 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "전통적으로 무프티라는 법률가가 이 율법을 해석했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 105,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 105,
+    "hash": "746500505324f260",
+    "grade": 4,
+    "path": "자연과학 > 생물학 > 분류·진화",
+    "original": {
+     "question": "생물의 학명을 '속명'과 '종소명' 두 단어로 적도록 린네가 제안한 명명 방식을 무엇이라고 할까요?",
+     "answer": "이명법",
+     "also": [],
+     "hint": "사람을 'Homo sapiens'로 적듯, 오늘날 생물의 학명을 적는 기본 방식입니다.",
+     "explain": "린네가 1753년 책 '식물의 종'에서 쓰면서 널리 자리 잡았습니다."
+    },
+    "answerScope": {
+     "kind": "학명 표기 방식 이름",
+     "mustDistinguish": [
+      "삼명법 — 아종까지 세 낱말인가",
+      "다명법 — 긴 설명을 붙이는 옛 방식인가"
+     ],
+     "finalAnswers": [
+      "이명법",
+      "이명명법",
+      "이명식 명명법"
+     ]
+    },
+    "purpose": "이 답을 알면 학명을 읽고 쓰는 규칙을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "속명과 종소명 두 단어로 적도록 린네가 제안한 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "린네가 1753년 《식물의 종》에서 쓰며 자리 잡음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "사람을 'Homo sapiens'로 적듯, 오늘날 생물의 학명을 적는 기본 방식입니다.",
+      "why": "Homo sapiens 는 속명+종소명 두 단어라는 질문의 말을 예로 되풀이할 뿐 이름으로 이어지는 새 고리가 없다",
+      "direction": "Homo sapiens 되풀이 대신 사람의 성과 이름처럼 짝지어 부른다는 견줌(F2), 또는 설명처럼 길던 옛 이름을 짧게 바꿨다는 장면(F3). 덧붙이려면 첫 낱말만 대문자로 시작한다는 모양(F1)",
+      "uses": [
+       "F2",
+       "F3",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "앞 낱말의 첫 글자는 대문자, 뒤 낱말은 사람 이름에서 왔어도 소문자로 적는다",
+      "scope": {
+       "who": "학명 쓰기",
+       "limit": "현대 표기 관행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "많은 문화권에서 쓰는 성과 이름 방식과 닮았다",
+      "scope": {
+       "who": "이 명명 방식",
+       "limit": "문서의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이전의 긴 설명식 이름보다 짧고 외우기 쉬워 결국 그것을 대신했다",
+      "scope": {
+       "who": "린네의 짧은 이름",
+       "limit": "옛 긴 이름과의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 외우고 쓰기 훨씬 쉬워서",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Binomial_nomenclature&action=raw",
+      "quote": "the first letter of the generic name is always capitalized in writing, while that of the specific epithet is not"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Binomial_nomenclature&action=raw",
+      "quote": "as well as the widespread system of [[family name]] plus [[given name]](s) used to name people in many cultures"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Binomial_nomenclature&action=raw",
+      "quote": "Linnaeus's trivial names were much easier to remember and use than the parallel polynomial names, and eventually replaced them."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이명",
+      "二名",
+      "binomial"
+     ],
+     "paraphrase": [
+      "두 이름",
+      "두 낱말 이름",
+      "두 단어"
+     ],
+     "claims": [
+      "린네가 처음 발명했다",
+      "모든 생물 이름이 라틴어 낱말이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 105,
+    "status": "written",
+    "hint": "사람을 성과 이름으로 부르는 방식과 비슷합니다. 학명을 쓸 때는 앞 낱말만 대문자로 시작합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "사람을 성과 이름으로 부르는 방식과 비슷합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "학명을 쓸 때는 앞 낱말만 대문자로 시작합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9112,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9112,
+    "hash": "5667b26b50d51a63",
+    "grade": 5,
+    "path": "자연과학 > 인체·해부 > 감각기관",
+    "original": {
+     "question": "피부 깊은 곳과 내부 장기 등에서 진동이나 깊은 압력에 반응하는 기계수용기는 무엇일까요?",
+     "answer": "파치니 소체",
+     "also": [
+      "파터-파치니 소체"
+     ],
+     "hint": "큰 것은 맨눈으로 볼 수 있습니다.",
+     "explain": "파치니 소체의 가운데에는 신경섬유 끝이 있습니다. 그 둘레를 결합 조직이 여러 겹으로 감싸고 있어서 단면을 보면 양파를 자른 것처럼 보입니다."
+    },
+    "answerScope": {
+     "kind": "피부 감각 수용기 이름",
+     "mustDistinguish": [
+      "마이스너 소체 — 얕은 곳의 가벼운 촉각인가",
+      "메르켈 원반 — 지속 압력인가",
+      "루피니 소체 — 늘어남인가"
+     ],
+     "finalAnswers": [
+      "파치니 소체",
+      "파터-파치니 소체",
+      "파시니안 소체"
+     ]
+    },
+    "purpose": "이 답을 알면 손에 쥔 도구의 떨림을 어떻게 느끼는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "피부 깊은 곳 · 내부 장기에서 진동 · 깊은 압력에 반응하는 기계수용기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "가운데 신경 끝을 결합 조직이 여러 겹 감싼 양파 단면 모양"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "큰 것은 맨눈으로 볼 수 있습니다.",
+      "why": "맨눈으로 보인다는 크기 이야기는 '가장 큰 수용기'라는 것을 이미 아는 사람에게만 이어진다",
+      "direction": "원문의 크기 이야기 대신, 꾹 누르고 가만있으면 잠잠해지고 갑자기 눌리거나 빠르게 떨릴 때 반응한다는 쓰임 장면(F2 · F1). 도구를 쥘 때의 감각(F3)도 가능",
+      "uses": [
+       "F2",
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가장 잘 반응하는 진동수는 약 250Hz다",
+      "scope": {
+       "who": "이 수용기",
+       "limit": "최적 감도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "피부가 갑자기 눌릴 때는 반응하지만 압력이 일정하게 이어지면 반응하지 않는다",
+      "scope": {
+       "who": "이 수용기",
+       "limit": "빠른 순응"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 감싼 캡슐 때문",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "손에 든 도구에서 촉감이 어디에 생겼는지 알아채는 데에도 관여한다고 알려져 있다",
+      "scope": {
+       "who": "이 수용기",
+       "limit": "관여한다는 연구 서술"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pacinian_corpuscle&action=raw",
+      "quote": "Their optimal sensitivity is 250&nbsp;Hz"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pacinian_corpuscle&action=raw",
+      "quote": "Pacinian corpuscles respond when the skin is rapidly indented but not when the pressure is steady"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pacinian_corpuscle&action=raw",
+      "quote": "They have also been implicated in detecting the location of touch sensations on handheld tools."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "파치니",
+      "파시니",
+      "Pacini",
+      "층판소체",
+      "층판"
+     ],
+     "paraphrase": [
+      "양파 모양",
+      "겹겹이 싸인"
+     ],
+     "claims": [
+      "장기에 있는 수용기는 이것뿐이다",
+      "가장 큰 수용기라고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9112,
+    "status": "written",
+    "hint": "피부를 갑자기 꾹 누르면 반응하지만 같은 힘으로 계속 누르고 있으면 반응을 멈춥니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "피부를 갑자기 꾹 누르면 반응하지만 같은 힘으로 계속 누르고 있으면 반응을 멈춥니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9634,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9634,
+    "hash": "29d0f797e441025c",
+    "grade": 5,
+    "path": "자연과학 > 인체·해부 > 감각기관",
+    "original": {
+     "question": "눈에 실제로 빛이 들어오지 않았는데도 빛이 보이는 현상을 무엇이라고 할까요?",
+     "answer": "안내섬광",
+     "also": [
+      "포스핀",
+      "자각광감"
+     ],
+     "hint": "우주에서 방사선에 노출된 우주비행사들도 이 현상을 경험했다고 보고했습니다.",
+     "explain": "안내섬광은 방사선 치료 중에도 보고됐습니다. 치료를 받던 환자들이 푸른빛이 번쩍였다고 말한 사례가 있으며, 위키백과는 그 빛이 나타난 원리가 체렌코프 복사와 비슷하다고 소개합니다."
+    },
+    "answerScope": {
+     "kind": "시각 현상 이름",
+     "mustDistinguish": [
+      "비문증 — 떠다니는 점 그림자인가, 빛 자체인가",
+      "잔상 — 먼저 빛을 봤는가",
+      "광시증 — 질병 증상 말로 좁혀 쓰는가"
+     ],
+     "finalAnswers": [
+      "안내섬광",
+      "포스핀",
+      "자각광감",
+      "포스펜"
+     ]
+    },
+    "purpose": "이 답을 알면 눈을 비빌 때 보이는 빛을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "눈에 빛이 들어오지 않았는데 빛이 보이는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "방사선 치료 중 환자가 푸른빛을 봤다는 사례와 체렌코프 복사 비유"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "우주에서 방사선에 노출된 우주비행사들도 이 현상을 경험했다고 보고했습니다.",
+      "why": "우주비행사 보고는 질문의 '빛이 보인다'를 우주 장면으로 옮긴 일화일 뿐 이름으로 이어지지 않는다",
+      "direction": "감은 눈을 비비거나 눌렀을 때, 재채기나 갑자기 일어설 때 눈앞에 별이 보인다는 누구나의 경험으로(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "감은 눈을 비비거나 눌러도 망막이 자극돼 빛 무늬가 보인다",
+      "scope": {
+       "who": "감은 눈",
+       "limit": "압력에 의한 것"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 압력이 망막 세포를 기계적으로 자극",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "재채기, 심한 기침, 머리 타격, 갑자기 일어설 때 \"눈앞에 별이 보인다\"는 것도 이 현상이다",
+      "scope": {
+       "who": "흔한 경험",
+       "limit": "여러 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Phosphene&action=raw",
+      "quote": "are [[pressure]] phosphenes, caused by rubbing or applying pressure on or near the closed eyes."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Phosphene&action=raw",
+      "quote": "Another common phosphene is \"seeing stars\" from a [[sneeze]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "안내섬광",
+      "섬광",
+      "포스핀",
+      "포스펜",
+      "자각광감",
+      "phosphene"
+     ],
+     "paraphrase": [
+      "눈 속 번갯불",
+      "눈 안의 번쩍임"
+     ],
+     "claims": [
+      "누구에게나 항상 나타난다",
+      "눈을 세게 누르라고 권하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9634,
+    "status": "written",
+    "hint": "감은 눈을 비빌 때 빛 무늬가 보이거나 갑자기 일어설 때 눈앞에 별이 보이는 게 그 예입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "감은 눈을 비빌 때 빛 무늬가 보이거나 갑자기 일어설 때 눈앞에 별이 보이는 게 그 예입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9921,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9921,
+    "hash": "8c4fdfd39d4813c8",
+    "grade": 4,
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "original": {
+     "question": "서로 2만큼 차이 나는 소수의 쌍이 무한히 많다는 수학의 주장은 무엇일까요?",
+     "answer": "쌍둥이 소수 추측",
+     "also": [
+      "쌍둥이 소수 문제",
+      "쌍둥이 소수 가설"
+     ],
+     "hint": "비교하자면 모든 소수의 역수를 차례로 더한 값은 한없이 커집니다.",
+     "explain": "비고 브룬은 1919년에 이처럼 짝을 이루는 소수만 골라 역수를 더하면 일정한 값에 가까워진다는 사실을 보였습니다. 이 값은 브룬 상수로 불립니다."
+    },
+    "answerScope": {
+     "kind": "수학의 미해결 추측 이름",
+     "mustDistinguish": [
+      "골드바흐 추측 — 짝수를 두 소수의 합으로 쓰는가",
+      "리만 가설 — 제타 함수의 근인가"
+     ],
+     "finalAnswers": [
+      "쌍둥이 소수 추측",
+      "쌍둥이 소수 문제",
+      "쌍둥이 소수 가설"
+     ]
+    },
+    "purpose": "이 답을 알면 아직 풀리지 않은 소수 간격 문제를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "차이가 2인 소수 쌍이 무한히 많다는 주장"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "브룬이 1919년 짝 소수의 역수 합이 수렴함을 보인 브룬 상수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "비교하자면 모든 소수의 역수를 차례로 더한 값은 한없이 커집니다.",
+      "why": "모든 소수의 역수 합이 커진다는 말은 해설의 브룬 결과를 아는 사람만 대비로 읽을 수 있고 이름으로 이어지지 않는다",
+      "direction": "원문의 역수 합 견줌 대신 11과 13, 17과 19 같은 보기(F1)를 보여 준다. 2013년 장이탕이 간격을 7000만 아래로 좁힌 돌파(F2)를 덧붙일 수 있다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "11과 13, 17과 19, 41과 43이 이런 쌍의 보기다",
+      "scope": {
+       "who": "소수 쌍",
+       "limit": "작은 수의 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2013년 장이탕은 간격이 7000만 미만인 소수 쌍이 무한히 많이 나타남을 증명했다고 발표했고, 그해 논문이 받아들여졌다",
+      "scope": {
+       "who": "장이탕",
+       "limit": "이 추측 자체의 증명은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twin_prime&action=raw",
+      "quote": "(3, 5), (5, 7), (11, 13),}} {{math| (17, 19), (29, 31), (41, 43),"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twin_prime&action=raw",
+      "quote": "Yitang Zhang]] announced a proof that there exists an [[integer]] {{mvar|N}} that is less than 70&nbsp;million"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쌍둥이",
+      "twin"
+     ],
+     "paraphrase": [
+      "나란히 태어난",
+      "한배에서 난"
+     ],
+     "claims": [
+      "이 추측이 증명됐다",
+      "장이탕이 간격 2를 증명했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9921,
+    "status": "written",
+    "hint": "11과 13, 17과 19, 41과 43이 이렇게 짝을 이루는 소수들입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "11과 13, 17과 19, 41과 43이 이렇게 짝을 이루는 소수들입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12707,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12707,
+    "hash": "e733a67a5949dd31",
+    "grade": 4,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "길이 20피트짜리 표준 컨테이너 하나를 기준으로 배나 항만의 화물 용량을 표시하는 단위는 무엇일까요?",
+     "answer": "TEU",
+     "also": [
+      "티이유",
+      "20피트 컨테이너 환산 단위",
+      "twenty-foot equivalent unit"
+     ],
+     "hint": "기준이 되는 금속 상자는 배나 기차, 트럭 사이를 옮겨 싣기 쉽습니다.",
+     "explain": "TEU를 기준으로 작은 컨테이너 두 개를 배에 놓으면 고정 장치 때문에 그 사이에 3인치가량의 틈이 생깁니다. 그래서 그 위에 40피트짜리 하나를 맞춰 올릴 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "화물 용량 단위 이름",
+     "mustDistinguish": [
+      "FEU — 40피트 기준인가",
+      "총톤수 · 재화중량 — 무게나 부피 톤인가"
+     ],
+     "finalAnswers": [
+      "TEU",
+      "티이유",
+      "20피트 컨테이너 환산 단위",
+      "twenty-foot equivalent unit"
+     ]
+    },
+    "purpose": "이 답을 알면 컨테이너선과 항만의 처리 규모를 읽을 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "20피트 표준 컨테이너 하나를 기준으로 배 · 항만 화물 용량을 표시하는 단위"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story+broad",
+      "text": "기준이 되는 금속 상자는 배나 기차, 트럭 사이를 옮겨 싣기 쉽습니다.",
+      "why": "옮겨 싣기 쉬운 금속 상자라는 말은 컨테이너를 가리킬 뿐 단위 이름으로 이어지지 않는다 / 컨테이너가 옮겨 싣기 쉽다는 일반 성질이라 단위 이름으로 이어지지 않는다",
+      "direction": "금속 상자의 성질 대신 긴 40피트 상자 하나를 둘로 세는 셈법으로(F1). 질문의 20피트 기준과 겹치지 않게 셈 장면만 쓴다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3+voice",
+      "text": "TEU를 기준으로 작은 컨테이너 두 개를 배에 놓으면",
+      "why": "TEU 가 무엇을 말해 주는지보다 20피트 두 개 사이 틈과 40피트 쌓기라는 곁가지가 해설 전부다 / 'TEU를 기준으로'가 뒤 문장과 이어지지 않는 어긋난 말",
+      "direction": "이 단위가 무엇을 말해 주는지로: 배 · 항만 규모를 비교할 때 쓰지만(F2) 상자 높이가 달라도 길이가 같으면 1로 치므로 정확한 부피 · 무게는 아니다(F3 · F4). 3인치 틈 이야기는 뺀다",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "40피트 컨테이너 하나는 이 단위로 2로 센다",
+      "scope": {
+       "who": "40피트 컨테이너",
+       "limit": "40피트 환산 단위의 정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "컨테이너선과 컨테이너 항만의 용량을 말할 때 자주 쓴다",
+      "scope": {
+       "who": "배와 항만",
+       "limit": "흔한 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "높이가 다른 상자(9.5피트 하이큐브, 4.25피트 절반 높이)도 길이가 같으면 1로 친다",
+      "scope": {
+       "who": "여러 높이의 20피트 상자",
+       "limit": "관행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "정확하지 않은 단위라 다른 단위로 딱 떨어지게 바꿀 수 없다",
+      "scope": {
+       "who": "이 단위",
+       "limit": "환산의 한계"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 부정확한 단위라서",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twenty-foot_equivalent_unit&action=raw",
+      "quote": "The related unit ''forty-foot equivalent unit'', however, is defined as two TEU."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twenty-foot_equivalent_unit&action=raw",
+      "quote": "often used for [[container ship]]s and [[container port]]s."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twenty-foot_equivalent_unit&action=raw",
+      "quote": "containers are also reckoned as 1 TEU."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twenty-foot_equivalent_unit&action=raw",
+      "quote": "As the TEU is an inexact unit, it cannot be converted precisely into other units."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "TEU",
+      "티이유",
+      "twenty-foot",
+      "FEU"
+     ],
+     "paraphrase": [
+      "20피트 환산"
+     ],
+     "claims": [
+      "TEU 로 무게를 알 수 있다",
+      "20피트 두 개 사이 3인치 틈(교차 확인 안 됨)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12707,
+    "status": "written",
+    "hint": "길이가 40피트인 컨테이너는 하나를 실어도 이 단위로는 둘로 셉니다.",
+    "explain": "길이가 20피트인 컨테이너는 높이가 9.5피트든 4.25피트든 똑같이 1TEU로 칩니다. TEU만으로는 화물의 부피나 무게를 정확히 알 수 없습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "길이가 40피트인 컨테이너는 하나를 실어도 이 단위로는 둘로 셉니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "길이가 20피트인 컨테이너는 높이가 9.5피트든 4.25피트든 똑같이 1TEU로 칩니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "TEU만으로는 화물의 부피나 무게를 정확히 알 수 없습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10222,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10222,
+    "hash": "d37b2866ce644b51",
+    "grade": 5,
+    "path": "자연과학 > 생물학 > 생태계",
+    "original": {
+     "question": "보전 계획을 짤 때 보호 범위 안에 다른 생물의 서식지도 들어오는지를 보고 기준으로 삼는 종을 무엇이라고 할까요?",
+     "answer": "우산종",
+     "also": [
+      "엄브렐러 종"
+     ],
+     "hint": "러시아 극동의 아무르호랑이가 이런 대상으로 꼽힙니다.",
+     "explain": "우산종으로 삼은 북방점박이올빼미의 보호 범위에는 연체동물과 도롱뇽도 들어갑니다. 어떤 경우에 이 방식이 효과적인지를 두고는 개념이 나온 뒤 오랫동안 논쟁이 이어졌습니다."
+    },
+    "answerScope": {
+     "kind": "보전 생물학의 종 구분 이름",
+     "mustDistinguish": [
+      "핵심종 — 생태계에 미치는 영향이 큰가, 보호 범위로 고르는가",
+      "깃대종 — 대중의 관심을 끄는 상징인가",
+      "지표종 — 환경 상태를 알려 주는가"
+     ],
+     "finalAnswers": [
+      "우산종",
+      "엄브렐러 종"
+     ]
+    },
+    "purpose": "이 답을 알면 한 종을 앞세운 보호 구역 설계를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "보호 범위 안에 다른 생물 서식지도 들어오는지를 보고 기준으로 삼는 종"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "북방점박이올빼미 보호 범위의 연체동물 · 도롱뇽, 효과 논쟁"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "러시아 극동의 아무르호랑이가 이런 대상으로 꼽힙니다.",
+      "why": "아무르호랑이는 문서가 핵심종으로도 드는 보기라 핵심종·깃대종에도 똑같이 맞는다",
+      "direction": "원문의 아무르호랑이 보기 대신, 몸집이 크고 멀리 돌아다녀 넓은 땅이 필요한 동물이 흔히 꼽힌다는 성질로(F1 · F2). 호랑이 보기를 곁들여도 되지만 원문보다 낫지 않으면 원문을 둔다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "전통적으로는 몸집이 비교적 크고 넓은 범위를 돌아다니는 고등 척추동물이 이런 종으로 꼽혔다",
+      "scope": {
+       "who": "전통적 선정",
+       "limit": "한 문헌의 정리"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "넓은 면적이 필요한 종을 지키면 같은 서식지를 쓰는 다른 종도 함께 보호된다는 발상이다",
+      "scope": {
+       "who": "넓은 서식지가 필요한 종",
+       "limit": "개념 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Umbrella_species&action=raw",
+      "quote": "Traditional umbrella species, relatively large-bodied and wide-ranging species of higher vertebrates"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Umbrella_species&action=raw",
+      "quote": "species with large area requirements for which protection of the species offers protection to other species that share the same habitat"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "우산",
+      "엄브렐러",
+      "umbrella"
+     ],
+     "paraphrase": [
+      "비를 막아",
+      "그늘막",
+      "지붕처럼 덮"
+     ],
+     "claims": [
+      "꼭 큰 동물만 된다",
+      "아무르호랑이가 핵심종이 아니라고 하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10222,
+    "status": "written",
+    "hint": "한 문헌에 따르면 예전에는 주로 몸집이 비교적 크고 넓은 지역을 돌아다니는 척추동물을 골랐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 문헌에 따르면 예전에는 주로 몸집이 비교적 크고 넓은 지역을 돌아다니는 척추동물을 골랐습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9321,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9321,
+    "hash": "21c504c922f23283",
+    "grade": 4,
+    "path": "자연과학 > 수학·수 상식 > 확률·통계",
+    "original": {
+     "question": "무작위로 값을 여러 번 뽑아 계산하고 그 결과로 함수의 값을 어림하는 방법은 무엇일까요?",
+     "answer": "몬테카를로 방법",
+     "also": [
+      "몬테카를로 시뮬레이션",
+      "몬테카를로 실험",
+      "몬테카를로 법"
+     ],
+     "hint": "엔리코 페르미도 중성자의 특성을 연구할 때 활용했습니다.",
+     "explain": "이름은 도박으로 알려진 모나코의 도시에서 따왔습니다. 수학자 스타니스와프 울람의 삼촌이 그곳에서 도박을 하려고 친척들에게 종종 돈을 빌렸다는 일화가 전해집니다."
+    },
+    "answerScope": {
+     "kind": "계산 기법 이름",
+     "mustDistinguish": [
+      "수치 적분(사다리꼴 등) — 무작위 표본을 쓰는가",
+      "라스베이거스 알고리즘 — 결과가 늘 맞는가, 어림인가"
+     ],
+     "finalAnswers": [
+      "몬테카를로 방법",
+      "몬테카를로 시뮬레이션",
+      "몬테카를로 실험",
+      "몬테카를로 법",
+      "몬테카를로 기법"
+     ]
+    },
+    "purpose": "이 답을 알면 풀기 어려운 계산을 무작위 표본으로 어림하는 원리를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "무작위로 값을 여러 번 뽑아 함수값을 어림하는 방법"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "도박으로 알려진 모나코 도시에서 온 이름, 울람 삼촌 일화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "엔리코 페르미도 중성자의 특성을 연구할 때 활용했습니다.",
+      "why": "페르미가 썼다는 것은 한 사람의 이력이라 답을 모르는 사람을 이름으로 데려가지 않는다",
+      "direction": "페르미 이력 대신 눈에 보이는 장면: 사분원을 그린 정사각형에 알갱이를 흩뿌려 원 안 개수로 원주율을 어림(F1). 1946년 핵무기 연구 배경(F2)은 덧붙일 수 있다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "정사각형 안 사분원에 알갱이를 흩뿌려 원 안에 든 수를 세면 원주율을 어림할 수 있다",
+      "scope": {
+       "who": "교과서적 보기",
+       "limit": "원주율 어림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1946년 로스앨러모스의 핵무기 물리학자들이 중성자 확산 문제를 풀려던 일에서 현대적 방법이 나왔다",
+      "scope": {
+       "who": "로스앨러모스",
+       "limit": "1946년 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Monte_Carlo_method&action=raw",
+      "quote": "One can generate random inputs by scattering grains over the square"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Monte_Carlo_method&action=raw",
+      "quote": "In 1946, nuclear weapons physicists at Los Alamos were investigating neutron diffusion in the core of a nuclear weapon."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "몬테",
+      "카를로",
+      "Monte",
+      "Carlo"
+     ],
+     "paraphrase": [
+      "카지노",
+      "도박",
+      "모나코",
+      "주사위 도시"
+     ],
+     "claims": [
+      "페르미가 이 이름을 지었다",
+      "원주율 어림이 이 방법의 시초다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9321,
+    "status": "written",
+    "hint": "정사각형 안에 사분원을 그리고 정사각형 전체에 알갱이를 흩뿌립니다. 사분원 안에 떨어진 알갱이가 몇 개인지 세어 원주율을 어림할 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "정사각형 안에 사분원을 그리고 정사각형 전체에 알갱이를 흩뿌립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사분원 안에 떨어진 알갱이가 몇 개인지 세어 원주율을 어림할 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12968,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12968,
+    "hash": "bba2b8e8221edbaf",
+    "grade": 3,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "과일주스처럼 액체에 녹은 고형분의 양을 재어 주로 당 함량을 표시하는 단위는 무엇일까요?",
+     "answer": "브릭스",
+     "also": [
+      "°Bx",
+      "브릭스 당도",
+      "브릭스도",
+      "Brix"
+     ],
+     "hint": "와인과 메이플 시럽, 꿀 업계에서도 오랫동안 쓰였습니다.",
+     "explain": "브릭스라는 단위의 이름은 독일의 수학자이자 공학자인 아돌프 브릭스에게서 왔습니다."
+    },
+    "answerScope": {
+     "kind": "농도(당도) 단위 이름",
+     "mustDistinguish": [
+      "보메 — 비중 눈금인가",
+      "플라토 — 맥주 업계 눈금인가",
+      "욱슬레 — 독일 · 스위스 와인 눈금인가"
+     ],
+     "finalAnswers": [
+      "브릭스",
+      "°Bx",
+      "브릭스 당도",
+      "브릭스도",
+      "Brix"
+     ]
+    },
+    "purpose": "이 답을 알면 과일 당도 표시를 읽을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "액체에 녹은 고형분의 양을 재어 주로 당 함량을 표시하는 단위"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름이 수학자 · 공학자 아돌프 브릭스에게서 옴"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "와인과 메이플 시럽, 꿀 업계에서도 오랫동안 쓰였습니다.",
+      "why": "와인·메이플 시럽·꿀 업계라는 말은 당 재는 단위(보메 등)에 두루 맞는 쓰임새일 뿐이다",
+      "direction": "업계 나열 대신 과수원에서 즙 한 방울을 재어 언제 딸지 정하는 장면(F2), 12라면 대략 100g 중 당 12g이라는 읽는 법(F1). 잘못 일반화하지 않게 \"과일즙이라면\"을 붙인다",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "과일즙에서는 1도가 질량 기준 당 1%로 여겨진다",
+      "scope": {
+       "who": "과일즙",
+       "limit": "근사 표시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "현장에서 쉽게 잴 수 있어 과일 · 채소를 언제 거둘지 정하는 데 쓴다",
+      "scope": {
+       "who": "농가",
+       "limit": "현장 측정"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 현장에서 쉽게 잴 수 있어서",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brix&action=raw",
+      "quote": "For fruit juices, 1.0 degree Brix is denoted as 1.0% sugar by mass."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brix&action=raw",
+      "quote": "This ability to easily measure Brix in the field makes it possible to determine ideal harvesting times of fruit and vegetables"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브릭스",
+      "Brix",
+      "Bx",
+      "브릭"
+     ],
+     "paraphrase": [
+      "당도"
+     ],
+     "claims": [
+      "°Bx 값이 언제나 정확한 당 함량",
+      "즙 한 방울이라는 말은 문서에 없음"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12968,
+    "status": "written",
+    "hint": "과수원에서 과일을 언제 딸지 정할 때 이 수치를 잽니다. 과일즙에서 12가 나오면 즙 100g에 당이 약 12g 들어 있다는 뜻입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "과수원에서 과일을 언제 딸지 정할 때 이 수치를 잽니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "과일즙에서 12가 나오면 즙 100g에 당이 약 12g 들어 있다는 뜻입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9315,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9315,
+    "hash": "fe050fe02950ff78",
+    "grade": 5,
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "original": {
+     "question": "헝가리 수학자 한 사람에게 공동 저자를 몇 단계나 거치면 닿는지 나타내는 수는 무엇일까요?",
+     "answer": "에르되시 수",
+     "also": [
+      "에르되시 넘버",
+      "에르되스 수"
+     ],
+     "hint": "같은 발상을 영화에 적용한 예로 케빈 베이컨의 여섯 단계가 있습니다.",
+     "explain": "이 수의 기준이 된 에르되시 팔은 평생 논문을 약 1,500편 썼고 대부분이 공동 저술이었습니다. 함께 일한 사람이 워낙 많아서, 업적을 많이 남긴 수학자일수록 그와 짧은 경로로 연결되는 경향이 있습니다."
+    },
+    "answerScope": {
+     "kind": "학계 협력 거리 지표 이름",
+     "mustDistinguish": [
+      "베이컨 수 — 배우 출연작 거리인가, 논문 공저 거리인가",
+      "h 지수 — 인용 지표인가"
+     ],
+     "finalAnswers": [
+      "에르되시 수",
+      "에르되시 넘버",
+      "에르되스 수"
+     ]
+    },
+    "purpose": "이 답을 알면 공저 관계망에서 거리를 재는 개념을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "헝가리 수학자에게 공동 저자를 몇 단계 거쳐 닿는지 나타내는 수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "약 1,500편 대부분 공저, 업적 많은 수학자일수록 짧은 경로"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "같은 발상을 영화에 적용한 예로 케빈 베이컨의 여섯 단계가 있습니다.",
+      "why": "몇 단계 거치면 닿느냐는 같은 발상을 예로 되풀이할 뿐 이름은 주지 않는다",
+      "direction": "영화 비유 대신 세는 규칙을 눈에 보이게: 본인은 0, 직접 함께 쓴 509명은 1(F1 · F2), 사슬이 아예 없으면 무한대(F3). 사람 이름은 쓰지 않는다. 원문보다 낫지 않으면 원문을 둔다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "기준이 되는 본인과 직접 함께 쓴 사람은 1, 그 사람과만 함께 쓴 사람은 2가 된다(본인은 0)",
+      "scope": {
+       "who": "세는 규칙",
+       "limit": "가장 짧은 경로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그와 직접 함께 쓴 사람, 곧 1인 사람은 509명이다",
+      "scope": {
+       "who": "직접 공저자",
+       "limit": "문서 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "그와 이어지는 공저 사슬이 없으면 무한대로 친다",
+      "scope": {
+       "who": "연결이 없는 사람",
+       "limit": "정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Erd%C5%91s_number&action=raw",
+      "quote": "then Alice is given an Erdős number of 1 and Bob is given an Erdős number of 2"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Erd%C5%91s_number&action=raw",
+      "quote": "He had 509 direct collaborators"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Erd%C5%91s_number&action=raw",
+      "quote": "A person with no such coauthorship chain connecting to Erdős has an Erdős number of [[infinity]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "에르되시",
+      "에르되스",
+      "Erdős",
+      "Erdos"
+     ],
+     "paraphrase": [
+      "베이컨"
+     ],
+     "claims": [
+      "모든 수학자가 이 수를 갖는다"
+     ]
+    },
+    "short": [
+     "이름으로 이어지는 직접 단서는 기준 인물 이름뿐이라 힌트에 쓸 수 없다 — 원문을 두는 것도 좋다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9315,
+    "status": "written",
+    "hint": "기준이 되는 수학자 본인은 0, 그와 직접 논문을 쓴 509명은 1입니다. 공동 저자를 아무리 거쳐도 그와 이어지지 않으면 무한대로 칩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "기준이 되는 수학자 본인은 0, 그와 직접 논문을 쓴 509명은 1입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "공동 저자를 아무리 거쳐도 그와 이어지지 않으면 무한대로 칩니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9318,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9318,
+    "hash": "391eaae3c64056f9",
+    "grade": 5,
+    "path": "자연과학 > 수학·수 상식 > 확률·통계",
+    "original": {
+     "question": "평행선이 그어진 바닥에 가느다란 물체를 떨어뜨렸을 때 선을 가로지를 확률을 묻는 고전 문제는 무엇일까요?",
+     "answer": "뷔퐁의 바늘",
+     "also": [
+      "뷔퐁의 바늘 문제",
+      "뷔퐁 바늘"
+     ],
+     "hint": "18세기에 제기된 기하확률 문제입니다.",
+     "explain": "물체를 여러 번 떨어뜨려 선을 넘는 경우를 세면 원주율을 어림잡을 수 있습니다. 다만 뷔퐁 백작이 확률을 물었을 때 처음부터 원주율을 구하려고 낸 문제는 아니었습니다."
+    },
+    "answerScope": {
+     "kind": "고전 확률 문제 이름",
+     "mustDistinguish": [
+      "베르트랑의 역설 — 원의 현을 고르는 문제인가",
+      "몬티 홀 문제 — 문 고르기인가"
+     ],
+     "finalAnswers": [
+      "뷔퐁의 바늘",
+      "뷔퐁의 바늘 문제",
+      "뷔퐁 바늘"
+     ]
+    },
+    "purpose": "이 답을 알면 무작위 실험으로 원주율을 어림하는 기하확률의 예를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "평행선 바닥에 가는 물체를 떨어뜨려 선을 가로지를 확률을 묻는 문제"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "원주율 어림, 뷔퐁 백작이 처음부터 원주율을 구하려던 것은 아님"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "18세기에 제기된 기하확률 문제입니다.",
+      "why": "18세기 기하확률이라는 말은 시대와 분야만 알려 준다",
+      "direction": "시대 · 분야 말 대신 《박물지》를 쓴 프랑스 박물학자가 낸 문제라는 직접 단서(F1). 1901년 한 수학자가 실제로 해 본 실험(F2)도 쓸 수 있으나 답은 던지는 물건 이름을 말하지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 문제를 낸 사람은 생전에 36권짜리 《박물지》를 펴낸 18세기 프랑스 박물학자다",
+      "scope": {
+       "who": "문제를 낸 사람",
+       "limit": "생전 발행 36권 — 이름은 쓰지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1901년 이탈리아 수학자 라자리니가 이 실험을 실제로 해 보았다",
+      "scope": {
+       "who": "라자리니",
+       "limit": "1901년 실험 — 얻은 값은 의심받으므로 쓰지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Georges-Louis_Leclerc%2C_Comte_de_Buffon&action=raw",
+      "quote": "published thirty-six [[quarto]] volumes of his ''[[Histoire Naturelle]]'' during his lifetime"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Buffon's_needle_problem&action=raw",
+      "quote": "In 1901, Italian mathematician Mario Lazzarini performed Buffon's needle experiment."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "뷔퐁",
+      "바늘",
+      "Buffon"
+     ],
+     "paraphrase": [
+      "바느질 도구",
+      "꿰매는 도구",
+      "재봉"
+     ],
+     "claims": [
+      "뷔퐁이 원주율을 구하려고 문제를 냈다",
+      "라자리니의 결과를 정확한 실험 값으로 소개"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9318,
+    "status": "written",
+    "hint": "이 문제를 낸 사람은 생전에 《박물지》 36권을 펴낸 18세기 프랑스 박물학자입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 문제를 낸 사람은 생전에 《박물지》 36권을 펴낸 18세기 프랑스 박물학자입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11689,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11689,
+    "hash": "51668e32c59bc023",
+    "grade": 4,
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "original": {
+     "question": "자기 손이 의식적으로 시킨 적 없는 움직임을 마치 제멋대로 하는 것처럼 느끼는 여러 상태를 묶어 무엇이라고 할까요?",
+     "answer": "외계인 손 증후군",
+     "also": [
+      "외계인 손",
+      "닥터 스트레인지러브 증후군",
+      "외계 손 증후군"
+     ],
+     "hint": "좌우 대뇌반구를 수술로 분리한 사람에게서 이 증상이 특히 잘 기록돼 있습니다.",
+     "explain": "외계인 손 증후군이 있는 한 환자는 주로 쓰는 손으로 블라우스 단추를 잠그는 동안 반대편 손으로는 동시에 단추를 풀고 있었습니다."
+    },
+    "answerScope": {
+     "kind": "신경계 증후군 이름",
+     "mustDistinguish": [
+      "틱 장애 — 반복 동작인가, 손이 목적 있는 듯 움직이는가",
+      "환상지 — 없는 팔다리를 느끼는가",
+      "헌팅턴 무도증 — 목적 없는 춤추는 움직임인가"
+     ],
+     "finalAnswers": [
+      "외계인 손 증후군",
+      "외계인 손",
+      "닥터 스트레인지러브 증후군",
+      "외계 손 증후군"
+     ]
+    },
+    "purpose": "이 답을 알면 손의 움직임과 스스로 했다는 느낌이 갈라질 수 있음을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "의식적으로 시킨 적 없는 움직임을 손이 제멋대로 하는 것처럼 느끼는 상태들의 묶음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한 손이 단추를 잠그고 반대 손이 푸는 환자 사례"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "좌우 대뇌반구를 수술로 분리한 사람에게서 이 증상이 특히 잘 기록돼 있습니다.",
+      "why": "분리뇌 수술 환자라는 말은 그 환자들의 여러 증상에 맞아 손이 제멋대로인 이름을 새로 떠올리게 하지 않는다",
+      "direction": "분리뇌 말 대신 말을 안 듣는 손에 사람 이름까지 붙여 꾸짖듯 대하는 환자가 있다는 장면으로(F1 · F2). 꾸짖는다는 말은 문서에 없으니 이름을 붙인다까지만. 잠근 단추 사례는 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "어떤 환자들은 말을 안 듣는 손에 사람처럼 이름을 붙이며, 한 환자는 아기 이름을 붙였다",
+      "scope": {
+       "who": "일부 환자",
+       "limit": "개별 사례 · 이름은 대개 부정적"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아픈 쪽 손은 \"제멋대로\" 혹은 \"말을 안 듣는\" 손으로 여겨진다",
+      "scope": {
+       "who": "환자의 느낌",
+       "limit": "다른 손은 평소처럼 조절됨"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "뇌수술, 뇌졸중, 감염, 종양 뒤에도 나타날 수 있다",
+      "scope": {
+       "who": "원인",
+       "limit": "일부 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alien_hand_syndrome&action=raw",
+      "quote": "described a patient who named her alien hand \"baby Joseph"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alien_hand_syndrome&action=raw",
+      "quote": "the affected hand is viewed as \"wayward\" and sometimes \"disobedient\""
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alien_hand_syndrome&action=raw",
+      "quote": "It also occurs in some cases after [[brain surgery]], [[stroke]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "외계인",
+      "외계",
+      "스트레인지",
+      "러브",
+      "alien",
+      "Strangelove"
+     ],
+     "paraphrase": [
+      "남의 손",
+      "지구 밖",
+      "우주 생명체"
+     ],
+     "claims": [
+      "손이 실제로 스스로 생각한다",
+      "분리뇌 수술을 해야만 생긴다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11689,
+    "status": "written",
+    "hint": "말을 듣지 않는 쪽 손에 사람처럼 이름을 붙이는 환자도 있습니다. 한 환자는 그 손에 아기 이름을 붙였습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "말을 듣지 않는 쪽 손에 사람처럼 이름을 붙이는 환자도 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "한 환자는 그 손에 아기 이름을 붙였습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}

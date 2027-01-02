@@ -1,0 +1,3037 @@
+{
+ "rev": "r4",
+ "batch": "review-03-2",
+ "cards": [
+  {
+   "id": 10134,
+   "newIs": {
+    "question": "Y",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10134,
+    "hash": "5364e6f60ae0c911",
+    "grade": 4,
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "original": {
+     "question": "히에로니무스 보스의 그림 중 펼치면 유화 세 폭이 보이고 닫으면 참나무 판 두 폭이 드러나는 작품은 무엇일까요?",
+     "answer": "쾌락의 정원",
+     "also": [
+      "세속적 쾌락의 정원",
+      "지상 쾌락의 정원",
+      "지상의 쾌락의 정원"
+     ],
+     "hint": "유혹의 위험을 경고한 그림이라는 해석이 있습니다.",
+     "explain": "《쾌락의 정원》은 한때 ‘세상의 죄’나 ‘죄의 대가’라는 이름으로도 불렸습니다. 세 폭을 접어 닫으면 바깥쪽 두 판에 그려진 창조의 셋째 날이 나타납니다."
+    },
+    "answerScope": {
+     "kind": "보스의 세 폭 그림 한 점의 제목",
+     "mustDistinguish": [
+      "《건초 수레》 등 보스의 다른 세 폭 그림 — 벌거벗은 무리 · 거대한 과일과 새가 있는 가운데 폭으로 가른다",
+      "보스 《최후의 심판》 — 왼쪽 에덴 · 오른쪽 지옥만으로는 겹치므로 가운데 장면이 필요"
+     ],
+     "finalAnswers": [
+      "쾌락의 정원",
+      "세속적 쾌락의 정원",
+      "지상 쾌락의 정원",
+      "지상의 쾌락의 정원"
+     ]
+    },
+    "purpose": "이 답을 알면 보스의 대표작을 볼 때 세 폭이 에덴 · 욕망의 장면 · 지옥으로 이어진다는 것을 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "옛 별칭(세상의 죄 · 죄의 대가)과, 접어 닫으면 바깥 두 판에 창조의 셋째 날이 나타난다는 장면"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "",
+      "why": "판 수와 재료만으로는 보스의 다른 세 폭 그림과 갈리지 않는다",
+      "direction": "F2의 벌거벗은 무리와 거대한 과일을 가운데 장면으로, F1의 양옆(아담과 하와 · 지옥)을 붙여 보스의 어느 그림인지 가른다. 접힌 바깥은 넣지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "유혹 경고 해석은 다른 교훈화에도 맞는다",
+      "direction": "F3 · F4의 지옥 폭 눈에 띄는 장면(나무 인간 · 거대한 악기 · 엉덩이 악보)에서 하나 둘",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "왼쪽 폭은 에덴에서 신이 하와를 아담에게 데려오는 장면, 오른쪽 폭은 지옥으로 읽힌다",
+      "scope": {
+       "who": "이 세 폭 그림",
+       "limit": "흔한 해석"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "가운데 폭에는 벌거벗은 남녀가 여러 동물 · 식물 · 과일과 가득하고, 과일이 거대하게 그려져 있다",
+      "scope": {
+       "who": "가운데 폭",
+       "limit": "이 그림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "오른쪽 지옥에는 속이 빈 몸통에 사람 얼굴을 한 \"나무 인간\"과 거대한 악기들이 있다",
+      "scope": {
+       "who": "오른쪽 폭",
+       "limit": "이 그림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "지옥 폭의 한 무리는 엉덩이에 적힌 악보를 보고 노래한다",
+      "scope": {
+       "who": "오른쪽 폭의 \"음악가의 지옥\"",
+       "limit": "이 그림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "1605년의 한 기록은 이 세 폭 그림을 \"딸기 그림\"이라고 불렀다",
+      "scope": {
+       "who": "이 그림",
+       "limit": "1605년의 한 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Garden_of_Earthly_Delights&action=raw",
+      "quote": "depicts a scene from the [[paradise]] of the [[Garden of Eden]] commonly interpreted as the moment when God presents [[Eve]] to [[Adam]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Garden_of_Earthly_Delights&action=raw",
+      "quote": "teeming with male and female nudes, together with various animals, plants, and fruits"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Garden_of_Earthly_Delights&action=raw",
+      "quote": "The focal point of the scene is the \"Tree-Man,\" whose cavernous torso is supported by what could be contorted arms or rotting tree trunks."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Garden_of_Earthly_Delights&action=raw",
+      "quote": "A choir sings from a score inscribed on a pair of buttocks"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Garden_of_Earthly_Delights&action=raw",
+      "quote": "A description of the triptych in 1605 called it the \"strawberry painting,\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쾌락",
+      "정원",
+      "동산"
+     ],
+     "paraphrase": [
+      "즐거움의 뜰",
+      "환락의 낙원",
+      "꽃밭"
+     ],
+     "claims": [
+      "보스가 직접 붙인 제목이라는 말",
+      "교회 제단에 걸렸다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10134,
+    "status": "written",
+    "question": "세 폭 그림의 가운데에는 벌거벗은 남녀와 거대한 과일이 가득합니다. 왼쪽은 에덴, 오른쪽은 지옥으로 해석되는 이 작품의 제목은 무엇일까요?",
+    "hint": "지옥에는 거대한 악기들이 있습니다. 엉덩이에 적힌 악보를 보며 노래하는 무리도 보입니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "세 폭 그림의 가운데에는 벌거벗은 남녀와 거대한 과일이 가득합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "왼쪽은 에덴, 오른쪽은 지옥으로 해석되는 이 작품의 제목은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "지옥에는 거대한 악기들이 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "엉덩이에 적힌 악보를 보며 노래하는 무리도 보입니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 11516,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11516,
+    "hash": "5dedf225390ab11e",
+    "grade": 5,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "노수현이 1924년 《조선일보》에 연재하기 시작한 한국 최초의 네 칸 연재만화는 무엇일까요?",
+     "answer": "멍텅구리",
+     "also": [
+      "멍텅구리 헛물켜기",
+      "멍텅구리 시리즈"
+     ],
+     "hint": "당시 신문에는 ‘그림이야기’라는 이름으로 실렸습니다.",
+     "explain": "멍텅구리는 신문 연재를 넘어 동명의 코미디 영화와 가극으로도 만들어졌습니다. 한국 만화의 인물과 이야기를 여러 매체에 옮긴 첫 사례로 꼽힙니다."
+    },
+    "answerScope": {
+     "kind": "일제강점기 신문 연재만화 제목",
+     "mustDistinguish": [
+      "같은 시기의 다른 신문 만화 — 1924년 《조선일보》 노수현 네 칸으로 가른다"
+     ],
+     "finalAnswers": [
+      "멍텅구리",
+      "멍텅구리 헛물켜기",
+      "멍텅구리 시리즈"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 네 칸 연재만화의 출발을 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "노수현 · 1924년 조선일보 · 한국 최초의 네 칸 연재만화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "동명의 코미디 영화와 가극 · 여러 매체로 옮긴 첫 사례"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "\"그림이야기\" 표기는 제목으로 이어지지 않는다",
+      "direction": "F2처럼 제목이 누군가를 놀릴 때 쓰는 말이라는 갈래만 알려 주고, F1의 옥매를 쫓아다니는 이야기를 붙인다. 뜻은 풀지 않고 주인공 이름은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "주인공은 기생 옥매에게 한눈에 반해 쫓아다니고, 친구 윤바람이 바람을 잡는다",
+      "scope": {
+       "who": "이 만화의 첫 단원부터의 인물들",
+       "limit": "이 연재만화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "제목의 큰 주제명은 사람을 놀림조로 이를 때 쓰는 낱말이다",
+      "scope": {
+       "who": "표준국어대사전의 낱말",
+       "limit": "사전 뜻 1"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "연애 · 가정생활에 이어 세계 일주 같은 단원이 이어졌다",
+      "scope": {
+       "who": "이 연재만화의 단원",
+       "limit": "1924~1927년 연재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0081434",
+      "quote": "주인공 최멍텅을 중심으로 그가 한 눈에 반해 쫓아다니던 기생 옥매, 그리고 최멍텅의 바람잡이 친구인 윤바람"
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A9%8D%ED%85%85%EA%B5%AC%EB%A6%AC",
+      "quote": "아둔하고 어리석은 사람을 놀림조로 이르는 말"
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0081434",
+      "quote": "‘헛물켜기’를 시작으로 ‘연애생활’, ‘자작자급’, ‘가정생활’, ‘세계일주’"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "멍텅",
+      "구리",
+      "헛물",
+      "최멍텅"
+     ],
+     "paraphrase": [
+      "어리석은 사람",
+      "바보",
+      "멍청이",
+      "얼간이",
+      "아둔한",
+      "어수룩"
+     ],
+     "claims": [
+      "놀림말이 이 만화에서 처음 생겼다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11516,
+    "status": "written",
+    "hint": "주인공은 기생 옥매에게 한눈에 반해 쫓아다니고, 친구 윤바람은 옆에서 바람을 잡습니다. 제목은 누군가를 놀릴 때 쓰는 말입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공은 기생 옥매에게 한눈에 반해 쫓아다니고, 친구 윤바람은 옆에서 바람을 잡습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "제목은 누군가를 놀릴 때 쓰는 말입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9279,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9279,
+    "hash": "9478c427a1b3596d",
+    "grade": 5,
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "original": {
+     "question": "삶의 덧없음과 죽음의 필연을 일깨우려고 한때 아름다웠거나 귀한 물건을 소재로 삼는 정물화의 갈래는 무엇일까요?",
+     "answer": "바니타스",
+     "also": [
+      "바니타스화",
+      "바니타스 정물화"
+     ],
+     "hint": "바로크 시대 네덜란드 화가들이 많이 그렸습니다.",
+     "explain": "화가는 물건 하나마다 다른 뜻을 담았습니다. 썩은 과일은 부패를, 거품은 삶이 짧고 죽음은 갑작스럽다는 점을 나타냈습니다. 두개골을 통해서는 누구도 죽음을 피할 수 없다는 사실을 떠올리게 했습니다."
+    },
+    "answerScope": {
+     "kind": "정물화의 한 갈래 이름",
+     "mustDistinguish": [
+      "메멘토 모리 — 주제 전반, 여기서는 정물화 갈래",
+      "꽃 · 과일 정물 등 다른 네덜란드 정물 — 헛됨의 상징 물건으로 가른다"
+     ],
+     "finalAnswers": [
+      "바니타스",
+      "바니타스화",
+      "바니타스 정물화"
+     ]
+    },
+    "purpose": "이 답을 알면 정물화 속 해골 · 모래시계가 무엇을 말하는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "삶의 덧없음과 죽음의 필연 · 아름답거나 귀한 물건을 소재로 한 정물화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "썩은 과일 · 거품 · 두개골의 뜻"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "시대 · 나라만으로는 다른 정물화 갈래에도 맞는다",
+      "direction": "F1의 전도서 구절을 이름으로 가는 길로 쓰고, 여유가 있으면 F2의 모래시계처럼 해설이 안 쓴 물건 하나를 보탠다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 갈래의 이름은 성경 전도서의 \"헛되고 헛되니 모든 것이 헛되도다\" 구절과 함께 자주 인용된다",
+      "scope": {
+       "who": "이 갈래의 이름(라틴어 낱말)",
+       "limit": "불가타 라틴어 성경의 구절"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "연기 · 시계 · 모래시계 · 악기도 자주 그려지는 상징이다",
+      "scope": {
+       "who": "이 갈래의 그림",
+       "limit": "일반적인 상징 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%8B%88%ED%83%80%EC%8A%A4%ED%99%94&action=raw",
+      "quote": "[[성경]]의 [[전도서]] 1:2;12:8에서 이 단어와 함께 자주 인용된다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%8B%88%ED%83%80%EC%8A%A4%ED%99%94&action=raw",
+      "quote": "연기, 시계, 모래시계 (인생의 짧음), 악기 (인생의 간결함과 덧없음)이 포함된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "바니타스",
+      "Vanitas"
+     ],
+     "paraphrase": [
+      "허영",
+      "공허"
+     ],
+     "claims": [
+      "전도서 구절이 라틴어 말고 원문에도 같은 낱말이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9279,
+    "status": "written",
+    "hint": "모래시계나 연기가 자주 그려집니다. 이 갈래의 이름은 전도서의 ‘헛되고 헛되니 모든 것이 헛되도다’라는 구절과 함께 자주 인용됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "모래시계나 연기가 자주 그려집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 갈래의 이름은 전도서의 ‘헛되고 헛되니 모든 것이 헛되도다’라는 구절과 함께 자주 인용됩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 541,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 541,
+    "hash": "3c41319f5c91d7e5",
+    "grade": 4,
+    "path": "문화·예술 > 만화·웹툰 > 만화 용어·형식",
+    "original": {
+     "question": "“쾅”처럼 소리를 흉내 낸 말을 가리키며, 만화에서는 글자 자체를 그림처럼 그려 소리를 강조하기도 하는 표현의 외래어 이름은 무엇일까요?",
+     "answer": "오노마토페",
+     "also": [
+      "오노마토피아"
+     ],
+     "hint": "고대 그리스어로 이름을 만든다는 뜻에서 온 말입니다.",
+     "explain": "같은 소리도 언어마다 다르게 옮깁니다. 시계 소리는 영어로 tick tock, 일본어로 kachi kachi라고 적습니다."
+    },
+    "answerScope": {
+     "kind": "외래어 표현 용어",
+     "mustDistinguish": [
+      "의태어 — 소리가 아니라 모양",
+      "효과선 — 글자가 아닌 선"
+     ],
+     "finalAnswers": [
+      "오노마토페",
+      "오노마토피아",
+      "오노마토피어"
+     ]
+    },
+    "purpose": "이 답을 알면 만화 속 \"쾅\" 같은 글자 그림을 부르는 말을 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "\"쾅\"처럼 소리를 흉내 낸 말 · 만화에서 글자를 그림처럼 그림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "언어마다 시계 소리를 다르게 적는 보기(tick tock · kachi kachi)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "어원 풀이는 이름으로 데려가지 않는다",
+      "direction": "F1 · F2의 리히텐슈타인 그림 속 커다란 WHAAM! 글자를 장면 단서로 쓴다(질문의 \"글자를 그림처럼\"을 되풀이하지 말고 작품을 중심으로)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "로이 리히텐슈타인의 1963년 팝아트 《Whaam!》은 전투기가 로켓을 맞는 그림에 \"WHAAM!\"이라는 큰 글자를 넣었다",
+      "scope": {
+       "who": "이 그림 한 점",
+       "limit": "만화책 그림을 옮긴 작품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "《Whaam!》의 큰 글자는 효과음을 눈에 보이게 옮긴 것이다",
+      "scope": {
+       "who": "이 그림의 글자",
+       "limit": "이 그림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Onomatopoeia&action=raw",
+      "quote": "''[[Whaam!]]'' (1963) by [[Roy Lichtenstein]] is an early example of [[pop art]], featuring a reproduction of comic book art"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Whaam!&action=raw",
+      "quote": "The textual exclamation \"WHAAM!\" can be considered the graphic equivalent of a [[sound effect]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오노마토",
+      "onomatop"
+     ],
+     "paraphrase": [
+      "의성어",
+      "이름을 만든다"
+     ],
+     "claims": [
+      "리히텐슈타인이 이 말을 처음 만들었다는 식의 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 541,
+    "status": "written",
+    "hint": "팝아트 작품 《Whaam!》에서 전투기가 로켓을 맞는 장면에 큼직하게 적힌 ‘WHAAM!’이 한 예입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "팝아트 작품 《Whaam!》에서 전투기가 로켓을 맞는 장면에 큼직하게 적힌 ‘WHAAM!’이 한 예입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10985,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10985,
+    "hash": "fb3ceb93356cc27b",
+    "grade": 5,
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "original": {
+     "question": "건물 한가운데에서 양쪽 끝으로 갈수록 기둥을 조금씩 높이는 전통 건축 기법은 무엇일까요?",
+     "answer": "귀솟음",
+     "also": [
+      "귀솟음 기법",
+      "귀솟음법",
+      "귀솟음 공법"
+     ],
+     "hint": "기둥을 모두 같은 높이로 세우면 건물 양쪽이 처져 보일 수 있습니다.",
+     "explain": "귀솟음을 적용할 때는 기둥 위에 얹는 부재까지 치수를 아주 정밀하게 조정해야 합니다."
+    },
+    "answerScope": {
+     "kind": "전통 목조건축의 기둥 기법",
+     "mustDistinguish": [
+      "안쏠림 — 기둥을 안쪽으로 기울임(높이 아님)",
+      "배흘림 — 기둥 몸통 모양"
+     ],
+     "finalAnswers": [
+      "귀솟음",
+      "귀솟음 기법",
+      "귀솟음법",
+      "귀솟음 공법"
+     ]
+    },
+    "purpose": "이 답을 알면 옛 건물의 기둥 높이가 서로 다른 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "가운데에서 양 끝으로 갈수록 기둥을 조금씩 높이는 전통 기법"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "착시를 바로잡는다는 까닭만으로는 이웃 기법에도 맞는다",
+      "direction": "F1의 부석사 무량수전을 보기로 들고, F2의 \"어깨가 처져 보이는\" 모습을 붙여 다른 두 기법과 가른다. 다른 기법의 이름은 힌트에 쓰지 않는다(같은 묶음에 안쏠림 카드가 있다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "정밀 시공 곁가지뿐",
+      "direction": "F2의 착시 교정을 먼저, F3의 구조 안정이나 F4의 오래된 내력 가운데 하나를 덧붙인다",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "부석사 무량수전에는 안쏠림 · 배흘림기둥과 함께 이 기법이 쓰였다",
+      "scope": {
+       "who": "부석사 무량수전",
+       "limit": "이 건물"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "같은 높이로 기둥을 세우면 건물 양쪽이 어깨가 처진 것처럼 보이는 착시가 있다",
+      "scope": {
+       "who": "한국 목조건축",
+       "limit": "같은 높이로 세운 경우"
+      },
+      "certainty": "fact",
+      "causal": "착시를 바로잡기 위해 — \"가장 큰 목적은 착시현상을 교정하기 위한 것\"",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "하중을 가장 많이 받는 모서리 기둥을 높여 구조를 안정시키는 구실도 한다",
+      "scope": {
+       "who": "모서리 기둥",
+       "limit": "백과의 설명(안쏠림과 함께 말함)"
+      },
+      "certainty": "fact",
+      "causal": "모서리 기둥을 높여 구조적 안정감",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "삼국시대 석탑에서도 비슷한 예가 보여 적어도 삼국시대 이전부터 쓰인 것으로 본다",
+      "scope": {
+       "who": "이 기법",
+       "limit": "추정"
+      },
+      "certainty": "claim",
+      "causal": "석탑의 유례가 있어서",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%81%EC%A3%BC_%EB%B6%80%EC%84%9D%EC%82%AC_%EB%AC%B4%EB%9F%89%EC%88%98%EC%A0%84&action=raw",
+      "quote": "기둥의 안쏠림과 [[귀솟음]], [[배흘림기둥]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0071914",
+      "quote": "같은 높이로 기둥을 세우면 건물 양쪽이 어깨가 처진 것처럼 보이는 착시현상이 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0071914",
+      "quote": "하중을 가장 많이 받는 귓기둥을 높여줌으로 구조적인 안정감을 주기도 한다"
+     },
+     {
+      "id": "S4",
+      "url": "https://encykorea.aks.ac.kr/Article/E0071914",
+      "quote": "삼국시대 의 석탑에서도 유례를 볼 수 있기 때문에 최소 삼국시대 이전부터 사용된 기법"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "귀솟음",
+      "솟음",
+      "귓기둥",
+      "귀기둥"
+     ],
+     "paraphrase": [
+      "모서리가 솟",
+      "끝이 올라"
+     ],
+     "claims": [
+      "무량수전에서 몇 cm 높였다는 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10985,
+    "status": "written",
+    "hint": "부석사 무량수전에도 쓰인 기법입니다. 건물 양쪽이 축 처진 어깨처럼 보이는 착시를 바로잡습니다.",
+    "explain": "귀솟음은 건물의 무게를 가장 많이 받는 모서리 기둥을 높여 구조를 안정시키는 역할도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "부석사 무량수전에도 쓰인 기법입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "건물 양쪽이 축 처진 어깨처럼 보이는 착시를 바로잡습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "귀솟음은 건물의 무게를 가장 많이 받는 모서리 기둥을 높여 구조를 안정시키는 역할도 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12928,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12928,
+    "hash": "666eacfe8fad85a3",
+    "grade": 5,
+    "path": "문화·예술 > 미술·화가 > 조각",
+    "original": {
+     "question": "지금은 흰색으로 보이는 고대 그리스 조각을 만들 당시 여러 빛깔의 안료를 입혔던 장식 방식을 무엇이라고 할까요?",
+     "answer": "폴리크롬",
+     "also": [
+      "채색 조각",
+      "다색 채색",
+      "폴리크로미"
+     ],
+     "hint": "중국 사원과 마야 도기에서도 같은 방식을 볼 수 있습니다.",
+     "explain": "폴리크롬으로 꾸민 조각은 안료가 사라지면서 본래의 빛깔을 잃었습니다. 다행히 안료 자국이 잘 남은 작품에서는 학자들이 그 색을 토대로 원래 모습을 되살려 볼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "조각 · 도기의 채색 장식을 가리키는 미술 용어",
+     "mustDistinguish": [
+      "프레스코 — 벽에 그리는 방식",
+      "단청 — 목조건축 채색"
+     ],
+     "finalAnswers": [
+      "폴리크롬",
+      "다색 채색",
+      "폴리크로미"
+     ]
+    },
+    "purpose": "이 답을 알면 흰 고대 조각이 원래 색이 있었다는 이야기를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "흰색으로 보이는 고대 그리스 조각에 여러 빛깔 안료를 입힌 장식 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "안료가 사라져 색을 잃었고, 남은 자국으로 원래 모습을 되살림"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "중국 사원 · 마야 도기는 이름 단서가 아니다",
+      "direction": "F1의 병마용(원래 색이 칠해져 있었다)과 F2의 네페르티티 흉상처럼 누구나 떠올리는 작품으로 같은 방식을 보여 준다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "진시황릉 병마용도 원래는 여러 광물 안료로 칠해져 있었다",
+      "scope": {
+       "who": "병마용",
+       "limit": "원래 상태 — 지금은 대부분 벗겨짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "베를린의 네페르티티 흉상은 석회암과 석고에 채색한 작품이다",
+      "scope": {
+       "who": "네페르티티 흉상",
+       "limit": "이 작품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Terracotta_Army&action=raw",
+      "quote": "Originally, the figures were painted with ground precious stones"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polychrome&action=raw",
+      "quote": "[[Nefertiti Bust|Bust of Nefertiti]]'', {{circa|1352|1336 BC}}, polychrome limestone and plaster"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "폴리",
+      "크롬",
+      "크로미",
+      "다색",
+      "poly",
+      "chrome"
+     ],
+     "paraphrase": [
+      "많은 색",
+      "색이 많은",
+      "모노크롬"
+     ],
+     "claims": [
+      "병마용에 이 용어를 공식으로 쓴다는 말"
+     ]
+    },
+    "short": [
+     "hint — 이름으로 바로 이어지는 길은 없고 대표 보기만 있음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12928,
+    "status": "written",
+    "hint": "진시황릉 병마용도 원래는 여러 광물 안료로 칠했습니다. 네페르티티 흉상은 석회암과 석고 위에 색을 입힌 작품입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "진시황릉 병마용도 원래는 여러 광물 안료로 칠했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "네페르티티 흉상은 석회암과 석고 위에 색을 입힌 작품입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10132,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10132,
+    "hash": "06d4dcfa6e84341c",
+    "grade": 4,
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "original": {
+     "question": "클로드 모네의 그림 가운데 인상주의라는 미술 사조의 이름이 생기는 계기가 된 작품은 무엇일까요?",
+     "answer": "인상, 해돋이",
+     "also": [
+      "해돋이 인상"
+     ],
+     "hint": "당대의 한 평론가는 이 그림의 진보성을 에둘러 비꼬았습니다.",
+     "explain": "《인상, 해돋이》라는 제목은 대상을 흐릿하게 그린 화풍 때문에 모네가 붙였다는 이야기도 있습니다."
+    },
+    "answerScope": {
+     "kind": "모네 그림 한 점의 제목",
+     "mustDistinguish": [
+      "《수련》 · 《루앙 대성당》 연작 — 사조 이름의 계기가 아님"
+     ],
+     "finalAnswers": [
+      "인상, 해돋이",
+      "해돋이 인상",
+      "인상, 일출"
+     ]
+    },
+    "purpose": "이 답을 알면 인상주의라는 이름의 출발을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "모네 그림 가운데 인상주의라는 이름이 생긴 계기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "흐릿한 화풍 때문에 모네가 제목을 붙였다는 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "평론가의 비꼼은 제목을 떠올리게 하지 않는다",
+      "direction": "F1 · F2의 르아브르 항구, 안개, 작은 배 두 척으로 화면을 보여 준다. 붉은 원 · 시간대는 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 그림은 모네의 고향 르아브르의 항구를 그렸다",
+      "scope": {
+       "who": "이 그림",
+       "limit": "실제 경치와 똑같지는 않음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "앞쪽에 작은 노 젓는 배 두 척이 있고, 뒤로는 안개 속에 돛대와 굴뚝의 윤곽이 보인다",
+      "scope": {
+       "who": "이 그림의 화면",
+       "limit": "이 그림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Impression,_Sunrise&action=raw",
+      "quote": "depicts the port of [[Le Havre]], Monet's hometown"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Impression,_Sunrise&action=raw",
+      "quote": "Behind them are other misty shapes that \"are not trees but smokestacks of pack boats and steamships"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "인상",
+      "해돋이",
+      "일출",
+      "sunrise",
+      "impression"
+     ],
+     "paraphrase": [
+      "해가 뜨",
+      "해가 떠",
+      "떠오르는",
+      "아침 해",
+      "붉은 태양",
+      "새벽"
+     ],
+     "claims": [
+      "그린 날짜와 시각"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10132,
+    "status": "written",
+    "hint": "모네의 고향인 르아브르의 항구 풍경입니다. 작은 배 두 척 뒤로 안개에 가린 돛대와 굴뚝이 어렴풋이 보입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "모네의 고향인 르아브르의 항구 풍경입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "작은 배 두 척 뒤로 안개에 가린 돛대와 굴뚝이 어렴풋이 보입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11971,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11971,
+    "hash": "26e6642856fe8352",
+    "grade": 4,
+    "path": "문화·예술 > 미술·화가 > 조각",
+    "original": {
+     "question": "조너선 보로프스키가 노동자를 상징하는 인물의 팔에 모터를 달아 반복해서 움직이게 한 조각 연작은 무엇일까요?",
+     "answer": "해머링 맨",
+     "also": [
+      "망치질하는 사람"
+     ],
+     "hint": "시애틀의 작품은 새벽 시간과 노동절에는 움직임을 멈춥니다.",
+     "explain": "해머링 맨 연작 가운데 가장 큰 작품은 서울 광화문에 있습니다. 2002년에 설치한 이 작품은 높이가 22미터이며 1분 17초마다 한 번 망치를 내리칩니다."
+    },
+    "answerScope": {
+     "kind": "보로프스키의 조각 연작 제목",
+     "mustDistinguish": [
+      "《걸어서 하늘까지》(Walking to the Sky) 등 보로프스키의 다른 작품 — 팔이 움직이는 노동자로 가른다"
+     ],
+     "finalAnswers": [
+      "해머링 맨",
+      "망치질하는 사람",
+      "망치질하는 남자"
+     ]
+    },
+    "purpose": "이 답을 알면 광화문의 움직이는 거인 조각이 무엇인지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "보로프스키 · 노동자를 상징하는 인물 · 팔에 모터 · 반복 움직임 · 조각 연작"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "시애틀의 쉬는 시간은 아는 사람에게만 이어진다",
+      "direction": "F1의 광화문 앞 검고 키 큰 거인 모습으로 떠올리게 한다. 손에 든 도구와 치는 동작은 말하지 않는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1분 17초마다 한 번",
+      "why": "1분 17초는 틀렸다 — 35초",
+      "direction": "F2의 35초와 주말 휴식, F3의 수선공 사진 착상을 쓴다. F4의 크기 · 설치 연도는 필요하면 한 구절",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "서울 광화문(새문안로) 흥국생명 빌딩 앞에 키 22m의 검은 강철 거인이 서 있다",
+      "scope": {
+       "who": "서울 작품",
+       "limit": "서울"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "서울 작품은 평일 오전 8시부터 저녁 7시(하절기)까지 35초마다 한 번 움직이고, 주말과 공휴일에는 쉰다",
+      "scope": {
+       "who": "서울 작품",
+       "limit": "2022년 기사 기준 · 하절기 시간"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "작가는 1976년 튀니지의 구두 수선공이 망치질하는 사진을 보고 이 연작을 스케치했다고 한다",
+      "scope": {
+       "who": "이 연작의 착상",
+       "limit": "전해지는 말(기사)"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "서울 작품은 2002년 6월 설치됐고 연작 가운데 가장 크다",
+      "scope": {
+       "who": "서울 작품",
+       "limit": "연작 가운데"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.koreatimes.co.kr/lifestyle/arts-theater/20220607/seouls-landmark-hammering-man-celebrates-20th-anniversary",
+      "quote": "a 22-meter-tall black steel giant"
+     },
+     {
+      "id": "S2",
+      "url": "https://weekly.khan.co.kr/article/202206101405091",
+      "quote": "평일이면 오전 8시부터 저녁 7시(하절기 기준)까지 35초마다 1회씩 망치질을 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://weekly.khan.co.kr/article/202206101405091",
+      "quote": "1976년 튀니지의 구두 수선공이 망치질하는 모습을 찍은 사진을 보고"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hammering_Man&action=raw",
+      "quote": "The largest ''Hammering Man'' is in [[Seoul]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "해머",
+      "망치",
+      "hammer"
+     ],
+     "paraphrase": [
+      "두드리",
+      "내리치",
+      "못을 박"
+     ],
+     "claims": [
+      "1분 17초",
+      "모든 도시 작품이 35초마다 움직인다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11971,
+    "status": "written",
+    "hint": "서울 광화문 흥국생명 빌딩 앞에 서 있는 키 22미터의 검은 강철 거인도 이 연작의 하나입니다.",
+    "explain": "2022년 보도에 따르면 보로프스키는 튀니지의 구두 수선공이 망치질하는 사진을 보고 《해머링 맨》을 스케치했습니다. 당시 서울 작품은 평일 가동 시간에 35초마다 한 번씩 움직였고 주말과 공휴일에는 쉬었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "서울 광화문 흥국생명 빌딩 앞에 서 있는 키 22미터의 검은 강철 거인도 이 연작의 하나입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "2022년 보도에 따르면 보로프스키는 튀니지의 구두 수선공이 망치질하는 사진을 보고 《해머링 맨》을 스케치했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "당시 서울 작품은 평일 가동 시간에 35초마다 한 번씩 움직였고 주말과 공휴일에는 쉬었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12750,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12750,
+    "hash": "14790033b16051b8",
+    "grade": 5,
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "original": {
+     "question": "전통 목조건축에서 가장자리 기둥의 윗부분을 건물 중심 쪽으로 약간 기울이는 기법은 무엇일까요?",
+     "answer": "안쏠림",
+     "also": [
+      "오금법",
+      "안오금",
+      "안쏠림 기법",
+      "안쏠림법"
+     ],
+     "hint": "근세 목조건축에서 많이 확인되고 오늘날에도 가끔 쓰입니다.",
+     "explain": "안쏠림은 눈에 잘 띄지 않을 만큼 미세하지만 건물에 시각적 안정감을 줍니다."
+    },
+    "answerScope": {
+     "kind": "전통 목조건축의 기둥 기법",
+     "mustDistinguish": [
+      "귀솟음 — 높이를 다르게 함(기울임 아님)",
+      "배흘림 — 기둥 몸통 모양"
+     ],
+     "finalAnswers": [
+      "안쏠림",
+      "오금법",
+      "안오금",
+      "안쏠림 기법",
+      "안쏠림법"
+     ]
+    },
+    "purpose": "이 답을 알면 옛 건물의 가장자리 기둥이 살짝 기운 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전통 목조건축 · 가장자리 기둥 윗부분을 중심 쪽으로 기울이는 기법"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "눈에 안 띌 만큼 미세하지만 시각적 안정감"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "시대만으로는 어느 기법에나 맞는다",
+      "direction": "F1의 \"곧게 세우면 위가 벌어져 보인다\"를 중심으로, F2의 파르테논 기둥을 견줌으로 붙일 수 있다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이렇게 하지 않으면 기둥이 위로 갈수록 벌어져 보이는 착시가 생긴다",
+      "scope": {
+       "who": "한국 목조건축",
+       "limit": "곧게 세운 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "고대 그리스 파르테논 신전의 기둥도 안쪽으로 살짝 기울어져 있다",
+      "scope": {
+       "who": "파르테논 신전",
+       "limit": "이 건물 — 같은 이름의 기법이라는 말은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0071914",
+      "quote": "안쏠림을 하지 않으면 기둥이 위로 갈수록 벌어지는 착시현상이 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parthenon&action=raw",
+      "quote": "both the columns and naos walls incline slightly inward"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "안쏠림",
+      "쏠림",
+      "오금"
+     ],
+     "paraphrase": [
+      "안으로 쏠"
+     ],
+     "claims": [
+      "파르테논이 한국 기법에 영향을 줬다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12750,
+    "status": "written",
+    "hint": "기둥을 똑바로 세우면 위로 갈수록 기둥 사이가 벌어져 보입니다. 그리스 파르테논 신전의 기둥도 안쪽으로 살짝 기울어져 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "기둥을 똑바로 세우면 위로 갈수록 기둥 사이가 벌어져 보입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그리스 파르테논 신전의 기둥도 안쪽으로 살짝 기울어져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12307,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12307,
+    "hash": "2dbad8304583838e",
+    "grade": 4,
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "original": {
+     "question": "1863년 심사에서 출품된 그림의 3분의 2가 탈락한 뒤 그 작품들을 따로 공개한 전시는 무엇일까요?",
+     "answer": "낙선전",
+     "also": [
+      "낙선자 전람회",
+      "살롱 데 레퓌제",
+      "살롱 낙선전",
+      "낙선전람회",
+      "낙선작 전시회"
+     ],
+     "hint": "당시 심사위원들은 사진처럼 정교하면서도 이상화된 그림을 기대했습니다.",
+     "explain": "낙선전에서는 에두아르 마네가 그린 《풀밭 위의 점심 식사》 같은 작품이 관객과 비평가의 조롱을 받았습니다. 그런데 비평가들의 관심은 새롭게 등장한 전위 회화가 인정받는 데도 한몫했습니다."
+    },
+    "answerScope": {
+     "kind": "1863년 파리의 특별 전시 이름",
+     "mustDistinguish": [
+      "살롱전(파리 살롱) — 심사를 통과한 공식 전시",
+      "앵데팡당전 — 1884년 이후 심사 없는 전시"
+     ],
+     "finalAnswers": [
+      "낙선전",
+      "낙선자 전람회",
+      "살롱 데 레퓌제",
+      "살롱 낙선전",
+      "낙선전람회",
+      "낙선작 전시회"
+     ]
+    },
+    "purpose": "이 답을 알면 새 그림이 공식 심사 밖에서 관객을 만난 일을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1863년 심사에서 3분의 2가 탈락한 뒤 그 작품을 따로 공개한 전시"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "마네 《풀밭 위의 점심 식사》가 조롱받음 · 비평가의 관심이 전위 회화 인정에 한몫"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "심사위원 취향은 전시 이름으로 이어지지 않는다",
+      "direction": "F1의 황제가 \"대중이 직접 판단하라\"며 열게 한 장면을 쓴다. F2의 휘슬러 그림은 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "항의가 나폴레옹 3세에게까지 닿자, 황제는 대중이 직접 판단하게 하겠다며 산업궁의 다른 곳에 전시하게 했다",
+      "scope": {
+       "who": "1863년의 전시",
+       "limit": "1863년 파리"
+      },
+      "certainty": "fact",
+      "causal": "항의가 닿아 황제가 결정",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "휘슬러의 《흰옷 소녀》(흰색 교향곡 1번)도 이때 걸렸다",
+      "scope": {
+       "who": "휘슬러의 그림",
+       "limit": "1863년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Salon_des_Refus%C3%A9s&action=raw",
+      "quote": "His Majesty, wishing to let the public judge the legitimacy of these complaints"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Salon_des_Refus%C3%A9s&action=raw",
+      "quote": "which included such famous paintings as Édouard Manet's ''[[Déjeuner sur l'herbe]]'' and James McNeill Whistler's"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "낙선",
+      "레퓌제",
+      "refus"
+     ],
+     "paraphrase": [
+      "떨어진 작품",
+      "거절당한",
+      "거부당한",
+      "불합격"
+     ],
+     "claims": [
+      "황제가 그 그림들을 좋아했다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12307,
+    "status": "written",
+    "hint": "심사 결과에 대한 항의가 황제 나폴레옹 3세에게까지 닿았습니다. 황제는 대중에게 직접 판단을 맡기겠다며 파리 산업궁에 전시 공간을 따로 마련하게 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "심사 결과에 대한 항의가 황제 나폴레옹 3세에게까지 닿았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "황제는 대중에게 직접 판단을 맡기겠다며 파리 산업궁에 전시 공간을 따로 마련하게 했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12242,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12242,
+    "hash": "7dbb5b96901dd550",
+    "grade": 4,
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "original": {
+     "question": "중국 당나라 때 장안과 낙양의 귀족 무덤에 말이나 낙타 모양으로 만들어 함께 묻은 도기는 무엇일까요?",
+     "answer": "당삼채",
+     "also": [],
+     "hint": "사람이나 신을 본뜬 것도 많이 만들었습니다.",
+     "explain": "당삼채는 남북조 시대에 시작돼 수나라 때에도 이어졌고 당나라 때 성행했습니다."
+    },
+    "answerScope": {
+     "kind": "당나라 도기의 한 종류",
+     "mustDistinguish": [
+      "당나라의 무유 · 채색 도용(명기) — 여러 빛깔 유약으로 가른다",
+      "신라삼채 · 나라삼채 — 당을 본뜬 것",
+      "청자 · 백자 — 단색 유약"
+     ],
+     "finalAnswers": [
+      "당삼채"
+     ]
+    },
+    "purpose": "이 답을 알면 박물관의 알록달록한 당나라 말 · 낙타 도기를 알아볼 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "",
+      "why": "유약 없이 빚은 당나라 명기도 조건을 채운다",
+      "direction": "F1 · F2의 녹색 · 갈색 · 흰색 유약이 흘러 어우러진 모습을 넣고 F3의 귀족 무덤 · 말과 낙타를 남긴다. 빛깔의 수는 세어 말하지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "사람 · 신 모양은 다른 흙 인형에도 맞는다",
+      "direction": "F4의 서아시아풍 차림이 보인다는 눈에 띄는 단서를 쓴다",
+      "uses": [
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "시작 시기만 말한다",
+      "direction": "F5의 낮은 온도 납유약과 F6의 이름 속 수가 꼭 세 색만은 아니라는 설명을 쓴다",
+      "uses": [
+       "F5",
+       "F6"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "녹색 · 갈색(호박색) · 우윳빛 흰색 유약이 주로 쓰였고, 가장자리에서 서로 흘러 섞이며 무늬를 이룬다",
+      "scope": {
+       "who": "이 도기",
+       "limit": "주된 빛깔 — 파랑 · 검정 등도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "유약은 함께 쓰면 가장자리에서 서로 번져 장식의 성격을 만든다",
+      "scope": {
+       "who": "이 도기의 유약",
+       "limit": "여러 빛깔을 함께 쓴 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "주로 장안 · 낙양 귀족의 장례용으로 만들어 무덤에 묻었고, 말 · 낙타 · 사람 모양 등이 있다",
+      "scope": {
+       "who": "이 도기",
+       "limit": "주로 장례용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "당시 유행한 서아시아풍의 의장과 복식이 가끔 보인다",
+      "scope": {
+       "who": "이 도기의 인물 · 장식",
+       "limit": "가끔"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "납이 든 유약을 써서 비교적 낮은 온도에서 구웠다",
+      "scope": {
+       "who": "이 도기",
+       "limit": "온도 수치는 자료마다 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "이름의 \"삼채\"는 꼭 세 색만 썼다는 뜻이 아니라 여러 색을 뜻한다고 설명된다",
+      "scope": {
+       "who": "이름",
+       "limit": "국문 위키의 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sancai&action=raw",
+      "quote": "predominantly in the three colours of brown (or [[amber]]), green, and a creamy off-white"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sancai&action=raw",
+      "quote": "the glazes ran into each other at the edges, giving much of the character of the decoration"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EC%82%BC%EC%B1%84&action=raw",
+      "quote": "주로 [[장안]]·[[낙양]] [[귀족]]들의 장례용으로 제작되었고, 묘릉에 부장되었다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EC%82%BC%EC%B1%84&action=raw",
+      "quote": "당시 유행한 [[서아시아]]풍 의장과 복식이 가끔 보인다"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sancai&action=raw",
+      "quote": "It is a kind of low-temperature glazed pottery popular in the Tang dynasty"
+     },
+     {
+      "id": "S6",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EC%82%BC%EC%B1%84&action=raw",
+      "quote": "“삼채”(三彩)는 세 가지의 색채만을 사용한다는 것이 아니라, 다양한 색채를 뜻한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "당삼채",
+      "삼채"
+     ],
+     "paraphrase": [
+      "세 가지 색",
+      "세 빛깔",
+      "세 색"
+     ],
+     "claims": [
+      "구운 온도의 수치",
+      "남북조 시대에 시작됐다는 말(근거 약함)",
+      "셋만 썼다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12242,
+    "status": "written",
+    "question": "녹색과 갈색, 우윳빛 흰색 유약이 서로 번져 무늬를 이룹니다. 중국 당나라 때 장안과 낙양의 귀족 무덤에 주로 묻었던 이 도기는 무엇일까요?",
+    "hint": "말이나 낙타 모양으로 빚은 것도 있고, 당시 유행한 서아시아풍 옷을 입은 인물도 간혹 보입니다.",
+    "explain": "당삼채는 납이 든 유약을 발라 비교적 낮은 온도에서 구웠습니다. 파란색이나 검은색 유약을 쓴 작품도 있습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "녹색과 갈색, 우윳빛 흰색 유약이 서로 번져 무늬를 이룹니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "중국 당나라 때 장안과 낙양의 귀족 무덤에 주로 묻었던 이 도기는 무엇일까요?",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "말이나 낙타 모양으로 빚은 것도 있고, 당시 유행한 서아시아풍 옷을 입은 인물도 간혹 보입니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "당삼채는 납이 든 유약을 발라 비교적 낮은 온도에서 구웠습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "파란색이나 검은색 유약을 쓴 작품도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3419,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3419,
+    "hash": "3b5fa16cf3ee8d4d",
+    "grade": 3,
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "original": {
+     "question": "회청색 바탕에 흰 흙을 발라 꾸민 조선 초기의 자기입니다. 청자와 백자 사이를 잇는 이 자기는 무엇일까요?",
+     "answer": "분청사기",
+     "also": [
+      "분청"
+     ],
+     "hint": "세종에서 세조에 이르는 15세기에 전성기를 누린 도자기입니다.",
+     "explain": "이름은 고유섭이 붙인 '분장회청사기'를 줄인 말입니다. 한국에서는 16세기 뒤 거의 사라졌지만 일본에서는 그 미감을 이은 '미시마' 도자기가 계속 만들어졌습니다."
+    },
+    "answerScope": {
+     "kind": "조선 전기 자기의 한 종류",
+     "mustDistinguish": [
+      "상감청자 — 고려의 청자",
+      "조선 백자 — 흰 바탕흙의 자기"
+     ],
+     "finalAnswers": [
+      "분청사기",
+      "분청",
+      "분장회청사기"
+     ]
+    },
+    "purpose": "이 답을 알면 흰 흙을 쓱 바른 조선 그릇을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "회청색 바탕에 흰 흙 · 조선 초기 · 청자와 백자 사이"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "고유섭이 붙인 이름의 준말 · 일본 미시마"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "15세기 전성기는 백자에도 걸친다",
+      "direction": "F1의 귀얄(거친 솔 자국)과 F2의 덤벙(백토물에 담금)을 눈에 보이는 장면으로 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "풀비 비슷한 거친 솔에 백토를 묻혀 쓱 바르는 귀얄 기법을 쓴 것이 있다",
+      "scope": {
+       "who": "이 자기의 일부",
+       "limit": "여러 기법 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그릇을 백토물에 덤벙 담갔다 꺼내는 덤벙 기법을 쓴 것이 있다",
+      "scope": {
+       "who": "이 자기의 일부",
+       "limit": "여러 기법 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.gimhae.go.kr/06351/06352/06356.web",
+      "quote": "귀얄이란 일종의 풀비와 유사한 것으로 이 도구에 백토를 묻혀 그릇 표면을 바른다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.gimhae.go.kr/06351/06352/06356.web",
+      "quote": "백토물에 그릇을 덤벙 담궈서 백토 분장하므로"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "분청",
+      "분장",
+      "회청",
+      "미시마"
+     ],
+     "paraphrase": [
+      "가루를 칠한 청",
+      "청색 분"
+     ],
+     "claims": [
+      "귀얄 · 덤벙이 이 자기에만 있다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3419,
+    "status": "written",
+    "hint": "거친 솔로 백토를 쓱 바르는 ‘귀얄’ 기법도 쓰고, 그릇을 백토물에 담갔다 꺼내는 ‘덤벙’ 기법도 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "거친 솔로 백토를 쓱 바르는 ‘귀얄’ 기법도 쓰고, 그릇을 백토물에 담갔다 꺼내는 ‘덤벙’ 기법도 씁니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 874,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 874,
+    "hash": "ffc3a47d1ea7a32b",
+    "grade": 4,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "1950년 첫선을 보인 김성환의 작품으로, 한국 언론사상 최장기 연재 기록을 가진 네 칸 시사만화는 무엇일까요?",
+     "answer": "고바우 영감",
+     "also": [],
+     "hint": "1955년 동아일보 연재를 시작했으며, 2000년 1만 4139회를 끝으로 막을 내렸습니다.",
+     "explain": "이름은 아이가 바위처럼 건강하게 자라기를 바라며 붙이던 ‘바우’에서 따왔다고 합니다."
+    },
+    "answerScope": {
+     "kind": "네 칸 시사만화 제목",
+     "mustDistinguish": [
+      "《왈순 아지매》 · 《나대로 선생》 · 《두꺼비》 — 김성환 · 최장기 연재로 가른다"
+     ],
+     "finalAnswers": [
+      "고바우 영감",
+      "고바우"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 신문 시사만화의 대표 주인공을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1950년 첫선 · 김성환 · 최장기 연재 네 칸 시사만화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "아이가 바위처럼 건강하길 바라는 \"바우\"에서 왔다는 이름 유래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "연재 연도 · 회수는 제목을 떠올리게 하지 않는다",
+      "direction": "F1의 머리 위 머리카락 한 올로 감정을 보여 주는 생김새를 쓴다. 주인공을 나이 든 호칭으로 부르지 않는다. F2는 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "주인공은 편평한 머리 위에 안테나처럼 남은 머리카락 한 올로 희로애락을 드러낸다",
+      "scope": {
+       "who": "이 만화의 주인공",
+       "limit": "이 만화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1958년 경무대 청소부를 그린 만화로 작가가 벌금을 물었고, 신문만화가가 법의 심판을 받은 첫 필화로 꼽힌다",
+      "scope": {
+       "who": "이 만화 1958년 1월 23일치",
+       "limit": "광복 후 한국 신문"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003581",
+      "quote": "희로애락의 감정은 편편한 머리 위에 안테나처럼 ㄱ자형으로 한 올 남아 있는 머리카락으로 표출되며"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003581",
+      "quote": "광복 후 한국신문사상 신문만화가가 법의 심판을 받은 최초의 필화사건"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고바우",
+      "바우",
+      "영감"
+     ],
+     "paraphrase": [
+      "할아버지 이름"
+     ],
+     "claims": [
+      "머리카락이 처음부터 한 올이었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 874,
+    "status": "written",
+    "hint": "주인공은 납작한 머리 위에 안테나처럼 남은 머리카락 한 올로 희로애락을 표현합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공은 납작한 머리 위에 안테나처럼 남은 머리카락 한 올로 희로애락을 표현합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4734,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4734,
+    "hash": "1a8717a4258233cd",
+    "grade": 5,
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "original": {
+     "question": "《화엄경》에서 선재동자가 포탈라카산에 가 관세음보살을 만나는 장면을 그린 불화를 무엇이라고 할까요?",
+     "answer": "수월관음도",
+     "also": [],
+     "hint": "그림 왼쪽 아래에 있는 조그만 인물이 선재동자입니다.",
+     "explain": "고려불화의 주요 도상으로 많은 사례가 남았지만 조선 시대에는 흔하지 않습니다. 호림박물관 소장 작품은 보물 제1903호입니다."
+    },
+    "answerScope": {
+     "kind": "고려 · 조선의 불화 도상 이름",
+     "mustDistinguish": [
+      "아미타내영도 · 지장보살도 — 다른 존상",
+      "백의관음도 — 흰옷 관음, 선재동자를 맞는 물가 장면으로 가른다"
+     ],
+     "finalAnswers": [
+      "수월관음도",
+      "수월관음보살도"
+     ]
+    },
+    "purpose": "이 답을 알면 버들가지 · 대나무가 그려진 고려 불화를 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "화엄경 · 선재동자가 포탈라카산에서 관세음보살을 만나는 장면의 불화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "그림 속 자리는 아는 사람의 확인일 뿐이다",
+      "direction": "F1의 속이 비치는 긴 베일과 F2의 버들가지 꽂은 병을 눈에 보이는 단서로 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "조선 시대에는 흔하지 않습니다",
+      "why": "조선에 드물다는 말은 틀렸다",
+      "direction": "F3의 조선에서도 이어져 후불도로 모셨다는 사실을 중심으로, F4의 고려 작품 해외 소장이나 F5의 자세 변화를 하나 덧붙인다",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "고려 후기의 전형은 보살이 머리부터 온몸을 감싸 흘러내리는 투명한 베일을 쓰고 바위에 걸터앉은 모습이다",
+      "scope": {
+       "who": "고려 후기의 이 그림",
+       "limit": "고려 후기 전형 — 조선에서는 달라짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "앞쪽 바위 끝에는 버드나무 가지를 꽂은 정병이, 뒤에는 대나무가 그려진다",
+      "scope": {
+       "who": "우학문화재단 소장 작품(고려 후기 전형)",
+       "limit": "전형 — 작품마다 조금 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "조선 시대에도 꾸준히 그려졌고, 후기에는 관음전 · 원통전의 후불도로 모신 것이 많다",
+      "scope": {
+       "who": "조선의 이 그림",
+       "limit": "조선 전 · 후기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "지금 알려진 고려 작품은 14세기의 46점이고 대부분 일본 등 해외에 있다",
+      "scope": {
+       "who": "고려의 현존작",
+       "limit": "백과 작성 시점"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "고려 때는 옆을 향한 반가좌가 기본이지만 조선 전기에는 정면을 보는 자세로 바뀐다",
+      "scope": {
+       "who": "고려와 조선 전기 작품",
+       "limit": "기본형 비교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0031614",
+      "quote": "관음보살은 머리에서부터 전신을 감싸고 흘러내리는 투명한 베일을 쓰고 바위 위에 걸터앉아 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0031614",
+      "quote": "버드나무 가지가 꽂힌 정병(淨甁) 이 놓여 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0069589",
+      "quote": "조선 시대에도 수월관음도는 여전히 지속적으로 조성되었는데"
+     },
+     {
+      "id": "S4",
+      "url": "https://encykorea.aks.ac.kr/Article/E0069589",
+      "quote": "고려 수월관음도의 현존 작품은 14세기에 제작된 46점이 알려져 있다"
+     },
+     {
+      "id": "S5",
+      "url": "https://encykorea.aks.ac.kr/Article/E0069589",
+      "quote": "도상적으로는 고려 때는 측면향에 반가좌한 자세가 기본이지만, 조선 전기에는 관음보살이 정면을 바라보면서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "수월",
+      "관음",
+      "水月"
+     ],
+     "paraphrase": [
+      "물에 비친 달",
+      "물속의 달",
+      "달빛"
+     ],
+     "claims": [
+      "조선에는 흔하지 않았다",
+      "호림 작품 이야기만으로 대표성 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4734,
+    "status": "written",
+    "hint": "고려 후기 그림에서 보살은 보통 머리부터 온몸을 감싸는 투명한 베일을 쓰고 바위에 걸터앉아 있습니다. 앞쪽 바위 끝에 버들가지를 꽂은 병이 보이기도 합니다.",
+    "explain": "수월관음도는 조선 시대에도 꾸준히 그려졌습니다. 고려 때는 보살이 주로 옆을 향했지만 조선 전기에는 정면을 바라보는 모습으로 바뀌었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "고려 후기 그림에서 보살은 보통 머리부터 온몸을 감싸는 투명한 베일을 쓰고 바위에 걸터앉아 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "앞쪽 바위 끝에 버들가지를 꽂은 병이 보이기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "수월관음도는 조선 시대에도 꾸준히 그려졌습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "고려 때는 보살이 주로 옆을 향했지만 조선 전기에는 정면을 바라보는 모습으로 바뀌었습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12263,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12263,
+    "hash": "a49f808f4027e24f",
+    "grade": 5,
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "original": {
+     "question": "붓을 쓰지 않고 손가락이나 손톱, 손바닥에 먹을 묻혀 그린 그림은 무엇일까요?",
+     "answer": "지두화",
+     "also": [
+      "지화",
+      "지묵"
+     ],
+     "hint": "조선 후기 문인화가들은 자유로운 화풍과 간결한 묘사에 주목했습니다.",
+     "explain": "지두화는 8세기 중국 당나라에서 시작됐다고 전해집니다. 후대에도 간간이 이 기법을 잇는 화가가 있었지만 점차 쇠퇴했습니다."
+    },
+    "answerScope": {
+     "kind": "도구로 이름 붙은 회화 기법",
+     "mustDistinguish": [
+      "수묵화 — 붓을 씀",
+      "탁본 · 판화 — 찍는 방식"
+     ],
+     "finalAnswers": [
+      "지두화",
+      "지화",
+      "지묵"
+     ]
+    },
+    "purpose": "이 답을 알면 붓 없이 그린 옛 그림을 부르는 말을 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "붓 없이 손가락 · 손톱 · 손바닥에 먹을 묻혀 그린 그림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "8세기 당나라에서 시작됐다고 전해지고 점차 쇠퇴"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "누가 주목했는지는 이름으로 이어지지 않는다",
+      "direction": "F1의 최북 《풍설야귀인도》처럼 작품 하나를 보기로 든다(소개된다는 말투). F2의 청나라 고기패는 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "최북의 《풍설야귀인도》(눈보라 치는 밤에 돌아오는 사람)가 이 방식의 그림으로 소개된다",
+      "scope": {
+       "who": "최북의 이 그림",
+       "limit": "한 신문 기사의 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "18세기 초 청나라 화가 고기패가 크게 유행시켰다",
+      "scope": {
+       "who": "청의 고기패",
+       "limit": "18세기 초 중국"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.kyeonggi.com/article/200803240274448",
+      "quote": "지두화(指頭畵)여서 더 억센 표현이 나타난 것 같다"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0054133",
+      "quote": "18세기 초에 청나라의 화가 고기패(高其佩)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "지두",
+      "지화",
+      "지묵"
+     ],
+     "paraphrase": [
+      "손가락 그림",
+      "손끝"
+     ],
+     "claims": [
+      "《풍설야귀인도》 전체가 손가락만으로 그려졌다고 단정"
+     ]
+    },
+    "short": [
+     "hint — 직접 단서가 대표 보기 하나뿐(작품 근거는 기사 하나)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12263,
+    "status": "written",
+    "hint": "한 신문 기사에서는 눈보라 치는 밤에 돌아오는 사람을 그린 최북의 《풍설야귀인도》를 이 기법의 예로 듭니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 신문 기사에서는 눈보라 치는 밤에 돌아오는 사람을 그린 최북의 《풍설야귀인도》를 이 기법의 예로 듭니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10996,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10996,
+    "hash": "80e0e2b04acf95d0",
+    "grade": 5,
+    "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+    "original": {
+     "question": "둘 이상의 글자나 글자 단위를 하나의 문자 모양으로 묶어 적은 것을 무엇이라고 할까요?",
+     "answer": "합자",
+     "also": [
+      "리거처",
+      "리게이처",
+      "리가처"
+     ],
+     "hint": "20세기에는 쓰임이 점차 줄어들었습니다.",
+     "explain": "합자의 흔적은 앤드 기호(&)에도 남아 있습니다. 손으로 쓴 라틴 글자 e와 t를 이어 붙인 모양에서 발전한 기호입니다."
+    },
+    "answerScope": {
+     "kind": "글자를 묶은 모양을 가리키는 용어",
+     "mustDistinguish": [
+      "약자 — 줄여 쓴 말",
+      "모노그램 — 이름 첫 글자를 겹친 도안"
+     ],
+     "finalAnswers": [
+      "합자",
+      "리거처",
+      "리게이처",
+      "리가처",
+      "합음자"
+     ]
+    },
+    "purpose": "이 답을 알면 글꼴에서 두 글자가 붙어 나오는 모양을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "둘 이상의 글자를 하나의 문자 모양으로 묶어 적은 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "&는 e와 t를 이어 붙인 모양에서 왔다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "쓰임이 줄었다는 이력은 이름으로 이어지지 않는다",
+      "direction": "F1의 영어 책에서 f 뒤 i의 점이 사라진 모양을 눈에 보이는 보기로 쓴다. F2는 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "많은 글꼴에서 f 옆의 i는 점이 f에 먹혀 둘이 한 모양이 된다",
+      "scope": {
+       "who": "f와 i를 붙인 활자꼴",
+       "limit": "많은 글꼴"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "a와 e를 붙인 æ 같은 꼴이 있다",
+      "scope": {
+       "who": "æ",
+       "limit": "영어 등의 표기 — 덴마크어 등에서는 별도 글자"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ligature_(writing)&action=raw",
+      "quote": "combined into a single glyph with the tittle absorbed into the"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ligature_(writing)&action=raw",
+      "quote": "Combining ''a'' and ''e'' into the ligature"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "합자",
+      "리거처",
+      "리게이처",
+      "리가처",
+      "합음",
+      "ligature"
+     ],
+     "paraphrase": [
+      "글자를 합친",
+      "합쳐 쓴",
+      "결합 문자"
+     ],
+     "claims": [
+      "모든 글꼴에서 f와 i가 붙는다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10996,
+    "status": "written",
+    "hint": "많은 글꼴에서 f 바로 뒤에 i를 쓰면 i의 점이 f에 붙어 따로 보이지 않습니다. 영어에서 a와 e를 붙인 æ도 한 예입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "많은 글꼴에서 f 바로 뒤에 i를 쓰면 i의 점이 f에 붙어 따로 보이지 않습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "영어에서 a와 e를 붙인 æ도 한 예입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11519,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11519,
+    "hash": "4b86519784ff87c4",
+    "grade": 4,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "《꺼벙이》와 《재동이》처럼 어린이를 비롯한 여러 연령대가 즐길 수 있도록 밝은 이야기와 웃음을 담은 한국 만화 갈래는 무엇일까요?",
+     "answer": "명랑만화",
+     "also": [],
+     "hint": "길창덕은 이 갈래의 한 작품을 1970년부터 6년 동안 연재했습니다.",
+     "explain": "명랑만화라는 이름은 1960년대부터 쓰였습니다. 그보다 앞선 1953년에 김성환이 내놓은 만화 《꺼꾸리군 장다리군》에서도 이 갈래의 뿌리를 찾아볼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "한국 만화의 갈래 이름",
+     "mustDistinguish": [
+      "순정만화 · 학습만화 · 극화 — 밝은 웃음 중심의 갈래로 가른다"
+     ],
+     "finalAnswers": [
+      "명랑만화"
+     ]
+    },
+    "purpose": "이 답을 알면 길창덕 · 신문수류의 웃음 만화를 한 갈래로 부를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "《꺼벙이》 《재동이》 · 여러 연령 · 밝은 이야기와 웃음의 한국 만화 갈래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1960년대부터 쓴 이름 · 1953년 김성환 《꺼꾸리군 장다리군》의 뿌리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "한 작품의 연재 기간은 갈래 이름으로 이어지지 않는다",
+      "direction": "F1 · F2의 추억 작품들을 나란히 들어 같은 갈래를 떠올리게 한다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "신문수의 《도깨비 감투》 《로봇 찌빠》가 대표작으로 꼽힌다",
+      "scope": {
+       "who": "신문수의 작품",
+       "limit": "대표작 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "윤승운의 《맹꽁이 서당》도 이 갈래 작가의 작품으로 꼽힌다",
+      "scope": {
+       "who": "윤승운의 작품",
+       "limit": "대표작 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%85%EB%9E%91%EB%A7%8C%ED%99%94&action=raw",
+      "quote": "신문수, 《로봇 찌빠》"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%85%EB%9E%91%EB%A7%8C%ED%99%94&action=raw",
+      "quote": "윤승운, 《[[맹꽁이 서당]]》"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "명랑"
+     ],
+     "paraphrase": [
+      "쾌활한 만화",
+      "밝고 유쾌",
+      "개그"
+     ],
+     "claims": [
+      "이 작품들이 갈래의 첫 작품이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11519,
+    "status": "written",
+    "hint": "《도깨비 감투》와 《로봇 찌빠》가 대표작으로 꼽힙니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《도깨비 감투》와 《로봇 찌빠》가 대표작으로 꼽힙니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5211,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5211,
+    "hash": "732253286d57fcb3",
+    "grade": 4,
+    "path": "문화·예술 > 미술·화가 > 조각",
+    "original": {
+     "question": "머리와 두 팔이 없고 날개가 달린 여인상이 뱃머리 모양 받침에 서 있습니다. 루브르 큰 계단 꼭대기에 전시된 이 승리의 여신상은 무엇일까요?",
+     "answer": "사모트라케의 니케",
+     "also": [
+      "사모트라케 니케",
+      "사모트라케의 니케상",
+      "사모트라케의 승리의 여신",
+      "사모트라케의 승리의 여신상"
+     ],
+     "hint": "1863년 샹푸아조가 몸통 일부를 발견했고, 1950년 장 샤르보노가 오른손 손바닥을 찾았습니다.",
+     "explain": "1939년 전쟁 때 다른 유물과 함께 발랑세 성으로 옮겨졌습니다."
+    },
+    "answerScope": {
+     "kind": "루브르의 고대 조각상 이름",
+     "mustDistinguish": [
+      "《밀로의 비너스》 — 날개 없음",
+      "파이오니오스의 니케 — 올림피아의 다른 승리상"
+     ],
+     "finalAnswers": [
+      "사모트라케의 니케",
+      "사모트라케 니케",
+      "사모트라케의 니케상",
+      "사모트라케의 승리의 여신",
+      "사모트라케의 승리의 여신상"
+     ]
+    },
+    "purpose": "이 답을 알면 루브르 큰 계단의 날개 조각이 어떤 작품인지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "머리 · 두 팔 없는 날개 여인상 · 뱃머리 받침 · 루브르 큰 계단 꼭대기 · 승리의 여신상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "발견자와 해는 이어지지 않는다",
+      "direction": "F1의 바람에 나부끼는 옷자락과 F2의 에게해 섬 발견(섬 이름은 빼고)을 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "전쟁 때 옮긴 곁가지뿐",
+      "direction": "F3의 헬레니즘 걸작과 F4의 오른날개가 석고라는 뜻밖의 사실을 \"이 조각상은\"을 주어로 쓴다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바람의 힘만으로 겉옷이 오른쪽 다리에 붙어 있는 것처럼 조각됐다",
+      "scope": {
+       "who": "이 조각의 옷자락",
+       "limit": "조각의 표현"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1863년 에게해 북동부의 한 섬 신전 터에서 발견됐다",
+      "scope": {
+       "who": "이 조각",
+       "limit": "1863년 발견"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "기원전 190년 무렵의 헬레니즘 시대 걸작이다",
+      "scope": {
+       "who": "이 조각",
+       "limit": "추정 연대"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "복원할 때 오른쪽 날개 전체는 석고 모형으로 바꿔 달았다",
+      "scope": {
+       "who": "오른쪽 날개",
+       "limit": "1880~1883년 복원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Winged_Victory_of_Samothrace&action=raw",
+      "quote": "The mantle is falling, and only the force of the wind holds it on her right leg"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Winged_Victory_of_Samothrace&action=raw",
+      "quote": "originally discovered on the island of [[Samothrace]] in the northeastern [[Aegean Sea]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Winged_Victory_of_Samothrace&action=raw",
+      "quote": "It is a masterpiece of [[Greek sculpture]] from the [[Hellenistic art|Hellenistic era]], dating from around 190 BC"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Winged_Victory_of_Samothrace&action=raw",
+      "quote": "replaced the entire right wing with a plaster model"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "니케",
+      "사모트라케",
+      "Nike",
+      "나이키"
+     ],
+     "paraphrase": [
+      "승리를 뜻하는 이름"
+     ],
+     "claims": [
+      "머리와 팔이 없어진 까닭",
+      "오른날개를 왼날개의 거울상으로 만들었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5211,
+    "status": "written",
+    "hint": "바람에 밀린 겉옷이 오른쪽 다리에 착 달라붙은 듯 보입니다. 에게해 북동부의 한 섬에 있는 신전 터에서 발견됐습니다.",
+    "explain": "《사모트라케의 니케》는 기원전 190년 무렵에 만들어진 것으로 추정되는 헬레니즘 시대의 걸작입니다. 1880~1883년 복원 당시 오른쪽 날개 전체를 석고 모형으로 바꿔 달았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바람에 밀린 겉옷이 오른쪽 다리에 착 달라붙은 듯 보입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "에게해 북동부의 한 섬에 있는 신전 터에서 발견됐습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "《사모트라케의 니케》는 기원전 190년 무렵에 만들어진 것으로 추정되는 헬레니즘 시대의 걸작입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "1880~1883년 복원 당시 오른쪽 날개 전체를 석고 모형으로 바꿔 달았습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}

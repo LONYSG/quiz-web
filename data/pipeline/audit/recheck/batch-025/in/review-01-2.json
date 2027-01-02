@@ -1,0 +1,3753 @@
+{
+ "rev": "r4",
+ "batch": "review-01-2",
+ "cards": [
+  {
+   "id": 12666,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12666,
+    "hash": "0271391e595857a7",
+    "grade": 4,
+    "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+    "original": {
+     "question": "성인의 화상 면적을 어림할 때 몸을 전체 피부의 9% 또는 18%에 해당하는 부위로 나눠 계산하는 방법은 무엇일까요?",
+     "answer": "9의 법칙",
+     "also": [
+      "구의 법칙",
+      "9의 원칙",
+      "나인의 법칙"
+     ],
+     "hint": "화상 면적은 의료진이 수액량을 어림하고 입원 여부를 판단하는 데 쓰는 정보입니다.",
+     "explain": "9의 법칙은 어린아이에게 그대로 적용하면 정확도가 떨어집니다. 아이는 성인과 비교할 때 머리가 상대적으로 크고 다리가 작기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "화상 면적 어림법 이름",
+     "mustDistinguish": [
+      "손바닥법(rule of palms) — 환자 손바닥을 약 1%로 치는 방식이라 부위별 계산이 아니다",
+      "런드·브라우더 표 — 나이별로 비율을 달리하는 표"
+     ],
+     "finalAnswers": [
+      "9의 법칙",
+      "구의 법칙",
+      "9의 원칙",
+      "나인의 법칙"
+     ]
+    },
+    "purpose": "화상 환자를 볼 때 다친 면적이 몸의 몇 %인지 빠르게 어림하는 방식을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "성인 화상 면적 어림, 몸을 9% 또는 18% 부위로 나눠 계산"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "어린아이에게 그대로 쓰면 부정확한 까닭(머리가 크고 다리가 작다)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "화상 면적은 의료진이 수액량을 어림하고…",
+      "why": "면적을 왜 재는지만 말한다",
+      "direction": "몸을 조각 퍼즐처럼 보는 장면으로: 머리나 팔 한쪽은 한 몫, 등이나 다리 한쪽은 두 몫으로 치고 남는 아주 작은 부위를 더해 100%를 맞춘다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "성인 계산에서 머리·목, 팔 한쪽은 같은 크기의 한 몫이고, 등 전체나 다리 한쪽은 그 두 배로 친다",
+      "scope": {
+       "who": "성인 화상 환자",
+       "limit": "어림 값"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "남은 1%는 생식기 부위에 주어 몸 전체 합이 100%가 된다",
+      "scope": {
+       "who": "성인",
+       "limit": "어림 값"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "병원 전 단계와 응급의료에서 화상 입은 전체 피부면적을 빠르게 어림하는 도구다",
+      "scope": {
+       "who": "응급 현장 의료진",
+       "limit": "어림 · 실제보다 크게 잡는 경향이 있다는 연구도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6584",
+      "quote": "머리/얼굴/목은 9%, 몸통은 앞뒤 각각 18%, 팔은 좌우 각각 9%, 다리는 좌우 각각 18%"
+     },
+     {
+      "id": "S2",
+      "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6584",
+      "quote": "생식기 부위는 1%로 피부면적을 부여하고"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wallace_rule_of_nines&action=raw",
+      "quote": "is a tool used in pre-hospital and emergency medicine to estimate the"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "9의",
+      "구의",
+      "나인",
+      "월리스"
+     ],
+     "paraphrase": [
+      "아홉의 배수",
+      "9의 배수"
+     ],
+     "claims": [
+      "모든 나이에 똑같이 정확하다"
+     ]
+    },
+    "short": [
+     "질문에 9%·18%가 이미 있어 이름의 숫자가 거의 드러나 있음 — 힌트는 몸 나누는 장면만 보탤 것"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12666,
+    "status": "written",
+    "hint": "머리와 목을 합친 면적을 팔 한쪽과 같게 보고, 다리 한쪽은 그 두 배로 칩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "머리와 목을 합친 면적을 팔 한쪽과 같게 보고, 다리 한쪽은 그 두 배로 칩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10730,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10730,
+    "hash": "3b3271d53831786b",
+    "grade": 5,
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "original": {
+     "question": "고속도로에 자동차가 한꺼번에 밀려들지 않도록 진입로 신호로 유입 속도를 조절하는 방식은 무엇일까요?",
+     "answer": "램프 미터링",
+     "also": [
+      "램프 계량",
+      "진입로 신호 조절"
+     ],
+     "hint": "1963년 미국 시카고의 아이젠하워 고속도로에서 처음 시행됐습니다.",
+     "explain": "램프 미터링의 영국 첫 시험은 1986년 월솔 인근의 M6 고속도로에서 이뤄졌습니다. 뉴욕 대도시권에서는 진입을 조절하는 장치를 ‘합류 신호등’이라고 부릅니다."
+    },
+    "answerScope": {
+     "kind": "고속도로 진입 교통 관리 방식 이름",
+     "mustDistinguish": [
+      "가변속도제 — 본선의 제한속도를 바꾸는 것이라 진입로 신호가 아니다",
+      "갓길차로제 — 차로를 늘리는 것"
+     ],
+     "finalAnswers": [
+      "램프 미터링",
+      "램프 계량",
+      "진입로 신호 조절"
+     ]
+    },
+    "purpose": "고속도로 진입로에 신호등이 서 있는 까닭과 그것이 정체를 어떻게 줄이는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고속도로에 차가 한꺼번에 밀려들지 않게 진입로 신호로 유입 속도 조절"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1963년 미국 시카고…",
+      "why": "연도와 장소는 이름으로 안 이어진다",
+      "direction": "진입로 끝 신호등 앞에 차들이 줄 섰다가 초록불마다 한 대씩 본선으로 나가는 눈에 보이는 장면",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "영국 첫 시험 장소와 뉴욕 별칭",
+      "why": "왜 조절하는지가 없다",
+      "direction": "뭉쳐 들어오면 본선이 느려지고, 흩어 보내면 합류가 부드러워진다는 원리를 두세 문장으로",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "진입로에 세운 신호등 앞에 차들이 줄을 서고, 초록불에 한 대씩 본선으로 내보내기도 한다",
+      "scope": {
+       "who": "이 방식의 신호등",
+       "limit": "설정에 따라 초록불 한 번에 두세 대를 보내는 곳도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "신호 없이 여러 대가 빽빽이 뭉쳐 합류하면 본선 차가 속도를 줄이거나 멈추게 된다",
+      "scope": {
+       "who": "고속도로 합류부",
+       "limit": "혼잡 시"
+      },
+      "certainty": "fact",
+      "causal": "여러 대가 뭉쳐 합류하기 때문에 본선 차가 감속·정지한다(문서)",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "뭉친 차량 무리를 흩어 놓아 부드럽게 끼어들게 하고, 그 결과 합류 충돌을 피하는 데도 도움이 된다",
+      "scope": {
+       "who": "고속도로 합류부",
+       "limit": "미 연방도로청 설명"
+      },
+      "certainty": "fact",
+      "causal": "부드러운 합류를 가능하게 해 충돌을 피할 수 있다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "significance",
+      "text": "진입 수요를 본선 용량에 가깝게 관리해 교통 흐름이 무너지는 것을 막는 데 쓴다",
+      "scope": {
+       "who": "고속도로",
+       "limit": "미 연방도로청 설명"
+      },
+      "certainty": "fact",
+      "causal": "진입 수요를 용량 가까이 관리해 흐름 붕괴를 막는다",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ops.fhwa.dot.gov/publications/fhwahop14020/sec1.htm",
+      "quote": "One vehicle per green (or single release metering)"
+     },
+     {
+      "id": "S2",
+      "url": "https://ops.fhwa.dot.gov/freewaymgmt/ramp_metering/about.htm",
+      "quote": "causing drivers on the mainline to slow down or even stop in order to allow vehicles to enter"
+     },
+     {
+      "id": "S3",
+      "url": "https://ops.fhwa.dot.gov/publications/fhwahop14020/sec1.htm",
+      "quote": "By allowing for smooth merging maneuvers, collisions on the freeway can be avoided."
+     },
+     {
+      "id": "S4",
+      "url": "https://ops.fhwa.dot.gov/publications/fhwahop14020/sec1.htm",
+      "quote": "help manage entrance demand at a level that is near the capacity of the freeway, which prevents traffic flow breakdowns"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "램프",
+      "미터링",
+      "계량",
+      "metering"
+     ],
+     "paraphrase": [
+      "경사로 계량"
+     ],
+     "claims": [
+      "모든 곳에서 한 대씩만 보낸다",
+      "정체를 완전히 없앤다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10730,
+    "status": "written",
+    "hint": "어떤 진입로에서는 줄지어 기다리던 차들이 초록불 한 번에 한 대씩만 본선으로 들어갑니다.",
+    "explain": "길이 붐빌 때 여러 대가 바짝 붙어 합류하면 본선을 달리던 차들이 속도를 줄이거나 멈추게 됩니다. 램프 미터링으로 차 사이에 간격을 두면 차들이 부드럽게 합류해 충돌을 피하는 데도 도움이 됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "어떤 진입로에서는 줄지어 기다리던 차들이 초록불 한 번에 한 대씩만 본선으로 들어갑니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "길이 붐빌 때 여러 대가 바짝 붙어 합류하면 본선을 달리던 차들이 속도를 줄이거나 멈추게 됩니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "램프 미터링으로 차 사이에 간격을 두면 차들이 부드럽게 합류해 충돌을 피하는 데도 도움이 됩니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10924,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10924,
+    "hash": "2970e2b4ca015b4e",
+    "grade": 4,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "자동차 엔진에 뿌릴 연료를 고압 펌프로 미리 압축해 한곳에 모아 두는 분사 방식은 무엇일까요?",
+     "answer": "커먼레일",
+     "also": [
+      "CRDi",
+      "커먼 레일 직분사"
+     ],
+     "hint": "압력은 보통 2,000바를 넘습니다.",
+     "explain": "자동차 엔진용 커먼레일 시제품은 스위스의 로베르트 후버가 1960년대 후반에 만들었습니다. 이 방식을 처음 적용한 승용차는 1997년의 알파 로메오 156이었습니다."
+    },
+    "answerScope": {
+     "kind": "디젤 등 연료 분사 방식 이름",
+     "mustDistinguish": [
+      "유닛 인젝터 — 기통마다 펌프와 분사기가 붙어 압력을 따로 만든다",
+      "분배형·열형 분사펌프 — 캠이 돌 때마다 압력을 만든다"
+     ],
+     "finalAnswers": [
+      "커먼레일",
+      "CRDi",
+      "커먼 레일 직분사",
+      "커먼레일 직접분사"
+     ]
+    },
+    "purpose": "디젤차 설명에서 조용해지고 연비가 좋아진 분사 기술을 알아들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고압 펌프로 연료를 미리 압축해 한곳에 모아 두는 분사 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "로베르트 후버의 시제품, 1997년 알파 로메오 156 첫 승용 적용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "압력은 보통 2,000바를 넘습니다.",
+      "why": "압력 수치는 이름을 떠올리게 하지 않는다",
+      "direction": "덜덜거리던 디젤 엔진을 조용하게 만든 방식이라는 장면: 본 분사 직전에 조금 먼저 뿜어 소음과 떨림을 줄인다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "오늘날 디젤 엔진에 널리 쓰인다",
+      "scope": {
+       "who": "디젤 엔진",
+       "limit": "가솔린 직분사의 바탕이기도 함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "전자제어 장치가 본 분사 바로 앞에 연료를 조금 먼저 뿜어 폭발을 누그러뜨리고 소음과 진동을 줄일 수 있다",
+      "scope": {
+       "who": "이 방식의 디젤 엔진",
+       "limit": "예비 분사를 쓰는 경우"
+      },
+      "certainty": "fact",
+      "causal": "예비 분사가 폭발력과 진동을 줄인다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "분사 밸브(인젝터)들이 고압 연료를 함께 받아 쓰며, 분사 시점과 양을 전자식으로 세밀하게 조절한다",
+      "scope": {
+       "who": "이 방식",
+       "limit": "솔레노이드나 압전 밸브 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Common_rail&action=raw",
+      "quote": "Common rail injection is widely used in [[diesel engine]]s."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Common_rail&action=raw",
+      "quote": "can inject a small amount of diesel just before the main injection event (\"pilot\" injection), thus reducing its explosiveness and vibration"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Common_rail&action=raw",
+      "quote": "make possible fine [[electronic control unit|electronic control]] over the fuel-injection time and quantity"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "커먼",
+      "레일",
+      "CRDi",
+      "common rail"
+     ],
+     "paraphrase": [
+      "공통 관",
+      "공통의 관",
+      "공용 관",
+      "하나의 관"
+     ],
+     "claims": [
+      "압력 수치만으로 이 방식이 특정된다",
+      "디젤에만 쓴다"
+     ]
+    },
+    "short": [
+     "원문 힌트보다 나은 길은 디젤·소음 장면 하나"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10924,
+    "status": "written",
+    "hint": "요즘 디젤 엔진에 널리 쓰입니다. 본 분사 직전에 연료를 조금 먼저 뿜어 엔진 소음과 떨림을 줄일 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "요즘 디젤 엔진에 널리 쓰입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "본 분사 직전에 연료를 조금 먼저 뿜어 엔진 소음과 떨림을 줄일 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9094,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9094,
+    "hash": "d39d62eda9aa222b",
+    "grade": 4,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "구동축을 공유하는 자동차의 두 바퀴를 각기 다른 속도로 돌게 하는 기계 장치는 무엇일까요?",
+     "answer": "차동기어",
+     "also": [
+      "차동 장치",
+      "디퍼렌셜"
+     ],
+     "hint": "커브에서 바깥 바퀴가 안쪽 바퀴보다 긴 길을 돌아야 할 때 쓰입니다.",
+     "explain": "옛 중국에는 어느 쪽으로 돌아도 한쪽 끝이 남쪽을 가리키는 지남거라는 수레가 있었습니다. 이 수레가 방향을 유지하도록 현대 자동차의 차동기어와 같은 장치를 썼다는 견해도 있습니다."
+    },
+    "answerScope": {
+     "kind": "자동차 동력 전달 장치 이름",
+     "mustDistinguish": [
+      "차동제한장치(LSD) — 두 바퀴 속도 차를 제한하는 장치",
+      "변속기 — 엔진과 바퀴 사이 기어비를 바꾼다",
+      "트랜스퍼 케이스 — 앞뒤 축에 동력을 나눈다"
+     ],
+     "finalAnswers": [
+      "차동기어",
+      "차동 장치",
+      "디퍼렌셜",
+      "디퍼렌셜 기어",
+      "차동 톱니바퀴",
+      "차동 치차",
+      "차동 기어 장치"
+     ]
+    },
+    "purpose": "커브에서 안쪽과 바깥쪽 바퀴가 다른 속도로 도는 원리를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "구동축을 공유하는 두 바퀴를 각기 다른 속도로 돌게 하는 장치"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "커브에서 바깥 바퀴가 더 긴 길을 돈다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "지남거 두 문장",
+      "why": "속도를 어떻게 나누는지가 없다",
+      "direction": "곧게 갈 땐 안의 작은 톱니가 멈춘 듯 함께 돌고, 꺾을 땐 제 축을 돌아 한쪽이 빨라진 만큼 다른 쪽이 느려진다는 원리(지남거 한 문장은 남겨도 됨)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "두 바퀴의 저항이 같으면(곧게 달릴 때) 안의 작은 유성 톱니는 제 축으로 돌지 않고 통째로 함께 돈다",
+      "scope": {
+       "who": "자동차 차동장치",
+       "limit": "개방형 링-피니언 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "한쪽 바퀴의 저항이 더 크면 작은 톱니가 제 축을 돌면서 한쪽은 느리게, 반대쪽은 빠르게 돌게 한다",
+      "scope": {
+       "who": "자동차 차동장치",
+       "limit": "커브를 돌 때"
+      },
+      "certainty": "fact",
+      "causal": "한쪽 저항이 커서 유성 톱니가 돌기 때문에 속도 차가 생긴다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "가운데 회전 속도는 양쪽 두 축 속도의 평균이 된다(한쪽이 빨라진 만큼 다른 쪽이 느려진다)",
+      "scope": {
+       "who": "축 세 개를 가진 차동장치",
+       "limit": "기하학적 성질"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Differential_(mechanical_device)&action=raw",
+      "quote": "When the resistance from both wheels is the same, the planet gear (green) doesn't rotate on its axis"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Differential_(mechanical_device)&action=raw",
+      "quote": "This produces slower rotation in the left sun gear and faster rotation in the right sun gear"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Differential_(mechanical_device)&action=raw",
+      "quote": "has the property that the [[rotational speed]] of one shaft is the average of the speeds of the others"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "차동",
+      "디퍼렌셜"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "지남거가 차동기어를 썼다는 것이 확인된 사실이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9094,
+    "status": "written",
+    "explain": "개방형 차동기어 안의 작은 톱니바퀴는 양쪽 바퀴의 저항이 같을 때 장치와 한 덩어리로 돕니다. 커브에서 한쪽의 저항이 커지면 작은 톱니바퀴가 제 축을 중심으로도 돕니다. 이때 한쪽 바퀴가 빨라진 만큼 다른 쪽 바퀴는 느려집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "개방형 차동기어 안의 작은 톱니바퀴는 양쪽 바퀴의 저항이 같을 때 장치와 한 덩어리로 돕니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "커브에서 한쪽의 저항이 커지면 작은 톱니바퀴가 제 축을 중심으로도 돕니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이때 한쪽 바퀴가 빨라진 만큼 다른 쪽 바퀴는 느려집니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9734,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9734,
+    "hash": "94caaa1fed34e6b5",
+    "grade": 4,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "빠르고 불규칙한 전기 신호 때문에 심장 아래쪽의 두 방이 떨려 피를 제대로 내보내지 못하는 부정맥은 무엇일까요?",
+     "answer": "심실세동",
+     "also": [
+      "VF",
+      "심실잔떨림",
+      "브이에프"
+     ],
+     "hint": "맥박이 사라지고 의식을 잃을 수 있는 상태입니다.",
+     "explain": "베크는 심전도에서 심실세동을 확인하고 전기 충격을 가했습니다. 첫 충격으로는 떨림이 멈추지 않았습니다. 베크가 처음으로 환자를 소생시키는 데 성공한 건 1947년입니다."
+    },
+    "answerScope": {
+     "kind": "심장 아래 두 방(심실)의 부정맥 이름",
+     "mustDistinguish": [
+      "심방세동 — 위쪽 두 방이 떨리며 대개 맥박이 있다",
+      "무맥성 심실빈맥 — 빠르지만 규칙적인 파형",
+      "무수축 — 전기 신호가 거의 없어 전기충격 대상이 아니다"
+     ],
+     "finalAnswers": [
+      "심실세동",
+      "VF",
+      "심실잔떨림",
+      "브이에프",
+      "V-fib"
+     ]
+    },
+    "purpose": "자동심장충격기가 왜 필요한지, 심정지 때 무엇을 해야 하는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "빠르고 불규칙한 신호로 심장 아래 두 방이 떨려 피를 못 내보내는 부정맥"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "맥박이 사라지고 의식을 잃을 수 있는 상태",
+      "why": "다른 심정지에도 맞는다",
+      "direction": "AED 가 스스로 알아채 전기충격을 권하는 리듬, 심전도에 규칙 없는 들쭉날쭉한 선이라는 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "베크 일화",
+      "why": "뜻·대처가 없다",
+      "direction": "피를 못 보내 바로 심정지가 되므로 심폐소생술과 전기충격이 필요하다는 대처를 먼저, 일화를 쓰려면 \"외과의사 클로드 베크\"로 소개",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "자동심장충격기(AED)가 알아서 찾아내 전기충격으로 멈추게 하는 대표적인 심장 리듬이다",
+      "scope": {
+       "who": "이 부정맥과 무맥성 심실빈맥",
+       "limit": "AED 가 충격 대상으로 삼는 두 리듬 중 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "심전도에는 알아볼 만한 규칙 없이 들쭉날쭉한 선이 나타난다",
+      "scope": {
+       "who": "이 부정맥",
+       "limit": "심전도 화면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "심실 근육이 제각각 움찔거려 피를 온몸으로 보내지 못하므로 심정지로 분류한다",
+      "scope": {
+       "who": "이 부정맥",
+       "limit": "의학 분류"
+      },
+      "certainty": "fact",
+      "causal": "피를 내보내지 못하기 때문에 심정지 리듬으로 분류한다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "치료는 심폐소생술과 제세동(전기충격)이며, 지침은 제세동을 다른 처치에 밀려 늦추지 말라고 한다",
+      "scope": {
+       "who": "이 부정맥 환자",
+       "limit": "전문 소생술 지침"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "외과의사 클로드 베크는 1947년 사람의 심장을 전기충격으로 되살리는 데 처음 성공했다",
+      "scope": {
+       "who": "클로드 베크",
+       "limit": "수술 중 직접 심장에 가한 충격"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "context",
+      "text": "그 첫 사례에서 심전도는 이 부정맥의 특징을 보였고, 심장에 직접 가한 첫 충격은 실패했다",
+      "scope": {
+       "who": "베크의 14세 환자",
+       "limit": "한 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Automated_external_defibrillator&action=raw",
+      "quote": "automatically diagnoses the life-threatening [[cardiac]] [[Heart arrhythmia|arrhythmia]]s of [[ventricular fibrillation]] (VF) and [[pulseless ventricular tachycardia]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ventricular_fibrillation&action=raw",
+      "quote": "It has an appearance on [[electrocardiography]] of irregular electrical activity with no discernable pattern."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ventricular_fibrillation&action=raw",
+      "quote": "fail to pump blood around the body – because of this, it is classified as a cardiac arrest rhythm"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ventricular_fibrillation&action=raw",
+      "quote": "they state first and foremost that defibrillation should not be delayed for any other intervention and that adequate cardiopulmonary resuscitation be delivered with minimal interruption."
+     },
+     {
+      "id": "S5",
+      "url": "https://case.edu/ech/articles/b/beck-claude-schaeffer",
+      "quote": "the first successful defibrillation of the human heart in 1947"
+     },
+     {
+      "id": "S6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3000920",
+      "quote": "A first electric shock applied directly to the heart was unsuccessful."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "심실세동",
+      "세동",
+      "VF",
+      "V-fib",
+      "잔떨림",
+      "브이에프"
+     ],
+     "paraphrase": [
+      "잘게 떨",
+      "잔 떨림"
+     ],
+     "claims": [
+      "전기충격 한 번이면 반드시 살아난다",
+      "AED 가 충격하는 리듬은 이것 하나뿐이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9734,
+    "status": "written",
+    "hint": "심전도에 일정한 모양 없이 들쭉날쭉한 선이 나타납니다. 자동심장충격기(AED)가 전기 충격이 필요하다고 판단하는 심장 리듬 중 하나입니다.",
+    "explain": "심실세동은 심정지의 한 형태입니다. 심폐소생술과 제세동(전기 충격)이 필요하며, 다른 처치를 하느라 제세동을 늦춰서는 안 됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "심전도에 일정한 모양 없이 들쭉날쭉한 선이 나타납니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "자동심장충격기(AED)가 전기 충격이 필요하다고 판단하는 심장 리듬 중 하나입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "심실세동은 심정지의 한 형태입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "심폐소생술과 제세동(전기 충격)이 필요하며, 다른 처치를 하느라 제세동을 늦춰서는 안 됩니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9733,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9733,
+    "hash": "6edce60696fa097b",
+    "grade": 5,
+    "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+    "original": {
+     "question": "심정지 환자를 살리기 위해 여러 응급처치 단계를 끊이지 않게 이어 가는 과정을 무엇이라고 할까요?",
+     "answer": "생존사슬",
+     "also": [
+      "생존의 사슬",
+      "심정지 생존사슬",
+      "심정지 생존의 사슬",
+      "생존 고리"
+     ],
+     "hint": "커민스 연구진이 1991년에 이 개념을 심폐소생술에 적용한 글을 발표했습니다.",
+     "explain": "심폐소생술에 적용된 생존사슬에는 시간이 지나면서 새 단계가 들어갔습니다. 미국심장협회가 2020년 지침에서 새로운 단계로 명시한 것은 환자의 회복이었습니다."
+    },
+    "answerScope": {
+     "kind": "심정지 대응 단계 연결을 가리키는 개념 이름",
+     "mustDistinguish": [
+      "심폐소생술 — 단계 가운데 하나",
+      "기본소생술 — 처치 묶음이지 전 과정의 연결 비유가 아니다"
+     ],
+     "finalAnswers": [
+      "생존사슬",
+      "생존의 사슬",
+      "심정지 생존사슬",
+      "심정지 생존의 사슬",
+      "생존 고리"
+     ]
+    },
+    "purpose": "심정지 때 신고·압박·충격·병원 치료가 왜 하나라도 빠지면 안 되는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "심정지 환자를 살리려 여러 응급처치 단계를 끊이지 않게 이어 가는 과정"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "시간이 지나며 새 단계가 추가, 2020년 지침의 환자 회복 단계"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "커민스 연구진 1991년 글",
+      "why": "연도·인물은 이어지지 않는다",
+      "direction": "신고·가슴압박·전기충격·병원 치료 그림이 차례로 이어져 있고, 하나만 약해도 전체가 약해진다는 비유 (앞 세 단계는 행인도 가능)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "빠른 알아차림과 신고, 이른 심폐소생술, 이른 전기충격, 전문 치료 순으로 이어지는 그림으로 설명한다",
+      "scope": {
+       "who": "병원 밖 심정지 대응",
+       "limit": "처음 네 단계(뒤에 두 단계 추가)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한 단계라도 약하면 전체의 힘이 그만큼 약해진다고 비유한다",
+      "scope": {
+       "who": "단계들 전체",
+       "limit": "개념 설명의 비유"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "앞의 세 단계는 곁에 있는 일반인도 할 수 있다",
+      "scope": {
+       "who": "병원 밖 목격자",
+       "limit": "뒤 단계는 의료진 몫"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chain_of_survival&action=raw",
+      "quote": "Originally, the chain consisted of four steps: early access to emergency medical care was the first link, the second link was early CPR, early defibrillation was the third link, and the final link was early advanced cardiac life support."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chain_of_survival&action=raw",
+      "quote": "is only as strong as its weakest link"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chain_of_survival&action=raw",
+      "quote": "The first three links in the chain can be performed by lay bystanders"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "생존",
+      "사슬",
+      "고리",
+      "chain"
+     ],
+     "paraphrase": [
+      "체인",
+      "연결고리",
+      "쇠줄"
+     ],
+     "claims": [
+      "4단계가 지금도 전부다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9733,
+    "status": "written",
+    "hint": "신고, 심폐소생술, 전기 충격, 전문 치료를 차례로 이어 그립니다. 가장 약한 단계가 전체의 힘을 결정한다는 비유입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "신고, 심폐소생술, 전기 충격, 전문 치료를 차례로 이어 그립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "가장 약한 단계가 전체의 힘을 결정한다는 비유입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1260,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1260,
+    "hash": "4a8f2e2bea5604cb",
+    "grade": 4,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "레일 사이 간격이 1,435mm로, 세계에서 가장 널리 쓰이는 철도 궤간 규격은 무엇일까요?",
+     "answer": "표준궤",
+     "also": [
+      "표준궤간",
+      "국제표준궤"
+     ],
+     "hint": "한국도 국가 기준으로 채택한 규격입니다.",
+     "explain": "영국 탄광 마차 궤도의 4피트 8인치에서 출발해 조지 스티븐슨이 1,435mm를 도입했습니다."
+    },
+    "answerScope": {
+     "kind": "철도 궤간 규격 이름",
+     "mustDistinguish": [
+      "광궤 — 1,435mm보다 넓다(러시아 1,520mm)",
+      "협궤 — 1,435mm보다 좁다"
+     ],
+     "finalAnswers": [
+      "표준궤",
+      "표준궤간",
+      "국제표준궤",
+      "스티븐슨 게이지"
+     ]
+    },
+    "purpose": "나라마다 다른 선로 폭 때문에 열차가 국경에서 바로 못 지나가는 이야기를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "레일 간격 1,435mm, 세계에서 가장 널리 쓰이는 궤간"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영국 탄광 마차 궤도 4피트 8인치에서 스티븐슨이 도입"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "한국도 국가 기준으로 채택한 규격",
+      "why": "어떤 규격에도 맞는다",
+      "direction": "협궤와 광궤를 가르는 기준선이라는 견줌: 이보다 좁으면 협궤, 넓으면 광궤",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "철도에서는 이 폭보다 좁으면 협궤, 넓으면 광궤라고 부른다",
+      "scope": {
+       "who": "철도 궤간 구분",
+       "limit": "국내 용어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "한국·유럽·북아메리카 등이 국가적인 기준으로 쓴다",
+      "scope": {
+       "who": "주요 국가",
+       "limit": "한 나라에 여러 궤간이 있는 경우도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%A4%EA%B0%84&action=raw",
+      "quote": "표준궤보다 넓은 궤간을 [[광궤]], 표준궤보다 좁은 궤간을 [[협궤]]라 부른다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%A4%EA%B0%84&action=raw",
+      "quote": "[[대한민국]]은 물론, [[유럽]], [[북아메리카]] 등 주요 국가들이 국가적인 기준으로서 사용하고 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "표준",
+      "standard",
+      "스티븐슨"
+     ],
+     "paraphrase": [
+      "기준 궤간",
+      "국제 규격 폭"
+     ],
+     "claims": [
+      "모든 나라 철도가 이 폭이다",
+      "비율 수치(60% · 70%)는 문서 안에서도 엇갈린다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1260,
+    "status": "written",
+    "hint": "두 레일 사이가 이보다 좁으면 협궤, 넓으면 광궤라고 부릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "두 레일 사이가 이보다 좁으면 협궤, 넓으면 광궤라고 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 685,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 685,
+    "hash": "417adc022ed1408c",
+    "grade": 4,
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "original": {
+     "question": "배 밑바닥에서 수면까지의 수직 거리로, 배가 안전하게 다닐 최소 수심을 정하는 값은 무엇일까요?",
+     "answer": "흘수",
+     "also": [],
+     "hint": "짐을 많이 실으면 깊어지며, 배의 앞뒤 양옆에 숫자 눈금으로 표시합니다.",
+     "explain": "미터식 눈금의 숫자는 높이 10cm, 간격 20cm로 표시하며 숫자의 밑변이 그 깊이를 가리킵니다."
+    },
+    "answerScope": {
+     "kind": "배의 치수(잠긴 깊이) 용어",
+     "mustDistinguish": [
+      "건현 — 수면에서 갑판까지의 높이",
+      "만재흘수선 — 실을 수 있는 한도를 표시한 선"
+     ],
+     "finalAnswers": [
+      "흘수",
+      "끽수"
+     ]
+    },
+    "purpose": "배가 항구나 수로를 지날 수 있는지, 짐을 얼마나 실었는지 판단하는 원리를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "배 밑바닥에서 수면까지 수직 거리, 안전 최소 수심을 정하는 값"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "짐을 실으면 깊어지며 앞뒤 양옆 숫자 눈금으로 표시"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "눈금 크기·읽는 법",
+      "why": "왜 중요한지가 없다",
+      "direction": "짐을 싣기 전후 눈금 차이로 화물 무게까지 알아낸다는 쓰임(아르키메데스 원리)을 중심으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "짐을 싣거나 내리기 전후의 이 값 변화를 재서 실린 화물의 무게를 계산할 수 있다",
+      "scope": {
+       "who": "선박 화물 검정",
+       "limit": "경사·물 밀도 등 보정이 필요"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "그 계산은 아르키메데스의 원리에 바탕을 둔다",
+      "scope": {
+       "who": "화물 검정",
+       "limit": "원리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "수로의 수심과 견줘 배 밑에 여유가 있는지 확인해 안전하게 항해하는지 판단한다",
+      "scope": {
+       "who": "항해사",
+       "limit": "여유 수심 계산"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Draft_survey&action=raw",
+      "quote": "is a calculation of the weight of cargo loaded or unloaded to or from a ship from measurements of changes in its"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Draft_survey&action=raw",
+      "quote": "The technique is based on [[Archimedes' principle]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Draft_(hull)&action=raw",
+      "quote": "Draft is used in [[under keel clearance]] calculations"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "흘수",
+      "끽수",
+      "draft"
+     ],
+     "paraphrase": [
+      "잠긴 깊이"
+     ],
+     "claims": [
+      "눈금만 읽으면 보정 없이 화물 무게가 나온다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 685,
+    "status": "written",
+    "explain": "짐을 싣기 전과 후의 흘수를 비교하면 화물의 무게도 계산할 수 있습니다. 아르키메데스의 원리를 이용해 계산할 때 배의 기울기와 물의 밀도도 고려합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "짐을 싣기 전과 후의 흘수를 비교하면 화물의 무게도 계산할 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "아르키메데스의 원리를 이용해 계산할 때 배의 기울기와 물의 밀도도 고려합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12643,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12643,
+    "hash": "bf94229df9210f9c",
+    "grade": 5,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "소화기관 안에서 미생물이 만든 에탄올이 몸에 흡수되는 드문 질환은 무엇일까요?",
+     "answer": "자동 양조 증후군",
+     "also": [
+      "장 발효 증후군",
+      "자가양조 증후군",
+      "장내 발효 증후군"
+     ],
+     "hint": "음식의 탄수화물이 미생물이 이용할 당을 공급합니다.",
+     "explain": "자동 양조 증후군은 술을 마시지 않고도 혈중알코올농도가 오를 수 있는 질환입니다."
+    },
+    "answerScope": {
+     "kind": "장내 미생물이 알코올을 만드는 희귀 질환 이름",
+     "mustDistinguish": [
+      "알코올성 지방간 — 마신 술 때문",
+      "덤핑 증후군 — 알코올과 무관"
+     ],
+     "finalAnswers": [
+      "자동 양조 증후군",
+      "장 발효 증후군",
+      "자가양조 증후군",
+      "장내 발효 증후군"
+     ]
+    },
+    "purpose": "술을 안 마셨는데도 취한 증상이 나타날 수 있음을 이해하고 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소화기관 안 미생물이 만든 에탄올이 흡수되는 드문 질환"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "음식의 탄수화물이 당을 공급",
+      "why": "질문의 원리를 되풀이",
+      "direction": "술을 한 방울도 안 마셨는데 말이 꼬이고 비틀거려 음주를 의심받을 수 있는 장면",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "술 없이 알코올농도가 오른다",
+      "why": "질문 되풀이",
+      "direction": "어떤 미생물이 원인으로 꼽히고 무엇이 관련 있다고 보는지, 어떻게 확인하는지",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "환자는 말이 어눌해지고 몸이 비틀거리거나 기억이 흐려지는 등 취한 증세를 흔히 겪는다",
+      "scope": {
+       "who": "이 질환 환자",
+       "limit": "드문 질환"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "음주운전 단속에서 이 질환을 항변으로 내세운 사례가 있고 일부는 받아들여졌으나, 연구로 충분히 뒷받침되지는 않는다",
+      "scope": {
+       "who": "음주운전 사건의 주장",
+       "limit": "일부 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "원인으로는 효모(사카로미세스·칸디다)와 일부 세균이 꼽힌다",
+      "scope": {
+       "who": "원인 미생물",
+       "limit": "여러 종"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "연구자들은 오랜 항생제 사용, 탄수화물이 많은 식사, 당뇨병 같은 기존 질환이 관련 있을 것으로 본다",
+      "scope": {
+       "who": "발병 배경",
+       "limit": "추정 단계"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "진단을 확인할 때 탄수화물을 먹이고 24시간 살피는 검사를 할 수 있다",
+      "scope": {
+       "who": "진단",
+       "limit": "확인 검사의 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auto-brewery_syndrome&action=raw",
+      "quote": "including slurring of speech, incoordination, memory loss, and cognitive disturbances unusual for them"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auto-brewery_syndrome&action=raw",
+      "quote": "Claims of endogenous fermentation have been attempted as a defense against drunk driving charges, some of which have been successful"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auto-brewery_syndrome&action=raw",
+      "quote": "The organisms responsible for ABS include various yeasts and bacteria"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auto-brewery_syndrome&action=raw",
+      "quote": "Researchers suggest the underlying causes of ABS are related to prolonged [[antibiotic]] use"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Auto-brewery_syndrome&action=raw",
+      "quote": "A 24-hour carbohydrate challenge test may be done to validate findings."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "양조",
+      "발효",
+      "brewery"
+     ],
+     "paraphrase": [
+      "술을 빚",
+      "술 공장",
+      "맥주 공장"
+     ],
+     "claims": [
+      "이 질환이면 음주운전이 면책된다",
+      "항생제가 원인으로 확정됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12643,
+    "status": "written",
+    "hint": "술에 취한 듯 말이 어눌해지고 몸이 비틀거리거나 기억이 흐려지기도 합니다.",
+    "explain": "자동 양조 증후군의 원인으로는 칸디다 같은 효모와 일부 세균이 꼽힙니다. 진단을 확인하려고 환자에게 탄수화물을 먹인 뒤 24시간 동안 상태를 살피기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "술에 취한 듯 말이 어눌해지고 몸이 비틀거리거나 기억이 흐려지기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "자동 양조 증후군의 원인으로는 칸디다 같은 효모와 일부 세균이 꼽힙니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "진단을 확인하려고 환자에게 탄수화물을 먹인 뒤 24시간 동안 상태를 살피기도 합니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10079,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10079,
+    "hash": "f0f4ecc8feeca3d5",
+    "grade": 5,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "철도에서 레일을 받치는 침목 둘레를 작은 돌로 채운 바닥층을 무엇이라고 할까요?",
+     "answer": "자갈 도상",
+     "also": [
+      "도상",
+      "도상 자갈"
+     ],
+     "hint": "경부고속철도 동대구에서 부산까지의 구간에는 이 방식 대신 콘크리트를 썼습니다.",
+     "explain": "1899년에 개통한 경인선에는 자갈 도상이 쓰였습니다. 고속철도에서는 열차가 시속 250킬로미터 이상으로 달릴 때 자갈이 튀어 바퀴나 차체를 때릴 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "선로 아래 구조 이름",
+     "mustDistinguish": [
+      "콘크리트 도상 — 돌 대신 콘크리트로 굳힌 바닥",
+      "노반 — 그 아래 흙 바닥",
+      "침목 — 레일을 받치는 가로 부재"
+     ],
+     "finalAnswers": [
+      "자갈 도상",
+      "도상"
+     ]
+    },
+    "purpose": "선로에 작은 돌을 깔아 두는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "침목 둘레를 작은 돌로 채운 바닥층"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "동대구-부산은 콘크리트",
+      "why": "새 단서가 없다",
+      "direction": "밑이 내려앉으면 큰 기계가 침목을 들고 갈퀴를 떨어 돌을 다시 다지는 보수 장면",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "경인선·고속철 튐",
+      "why": "까는 까닭이 없다",
+      "direction": "무게를 받고, 옆으로 밀리지 않게 잡고, 물을 빼 준다는 까닭을 앞에",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "선로가 울퉁불퉁 내려앉으면 전용 기계가 침목을 들어 올리고 진동하는 갈퀴로 밑을 다시 다져 높이를 맞춘다",
+      "scope": {
+       "who": "이 구조의 선로 보수",
+       "limit": "다짐 장비(탬퍼)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "레일·침목·열차의 무게를 받아 낸다",
+      "scope": {
+       "who": "이 층",
+       "limit": "일반 선로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "궤도가 옆으로 밀리지 않게 잡아 주고 물이 잘 빠지게 하며 풀이 자라는 것을 억제한다",
+      "scope": {
+       "who": "이 층",
+       "limit": "일반 선로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "모서리가 날카로운 불규칙한 돌이라야 서로 맞물려 움직이지 않는다",
+      "scope": {
+       "who": "쓰는 돌",
+       "limit": "부순 돌"
+      },
+      "certainty": "fact",
+      "causal": "맞물리게 하려고 날카로운 모서리가 필요하다",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "고속열차가 시속 250km 이상으로 달리면 돌이 튀어 차체를 때릴 수 있다",
+      "scope": {
+       "who": "고속철도",
+       "limit": "시속 250km 이상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tamping_machine&action=raw",
+      "quote": "The tamper lifts each sleeper and the rails up, and packs ballast underneath."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Track_ballast&action=raw",
+      "quote": "to bear the compression load of the railroad ties, rails, and [[rolling stock]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Track_ballast&action=raw",
+      "quote": "to stabilize and restrain lateral movement of the track; to facilitate [[drainage]]; and keep down [[vegetation]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Track_ballast&action=raw",
+      "quote": "Stones must be irregular, with sharp edges to ensure they properly interlock"
+     },
+     {
+      "id": "S5",
+      "url": "https://v.daum.net/v/jgrPQNojhG",
+      "quote": "시속 250㎞ 이상으로 달리면 자갈이 튀어 올라 바퀴나 차체를 때리는"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "도상",
+      "ballast",
+      "발라스트"
+     ],
+     "paraphrase": [
+      "자갈길 바닥",
+      "돌 침상"
+     ],
+     "claims": [
+      "고속철도에는 전혀 쓰지 않는다"
+     ]
+    },
+    "short": [
+     "힌트에 \"자갈\"은 답 이름의 반이라 쓰지 말 것"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10079,
+    "status": "written",
+    "hint": "선로가 내려앉으면 전용 기계가 침목을 들어 올리고 갈퀴를 진동시켜 그 밑을 다시 다집니다.",
+    "explain": "자갈 도상에는 돌끼리 잘 맞물리도록 모서리가 날카롭고 모양이 제각각인 돌을 씁니다. 이 층은 열차 무게를 받치고 선로가 옆으로 밀리지 않게 잡아 주며 물도 잘 빠지게 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "선로가 내려앉으면 전용 기계가 침목을 들어 올리고 갈퀴를 진동시켜 그 밑을 다시 다집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "자갈 도상에는 돌끼리 잘 맞물리도록 모서리가 날카롭고 모양이 제각각인 돌을 씁니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "이 층은 열차 무게를 받치고 선로가 옆으로 밀리지 않게 잡아 주며 물도 잘 빠지게 합니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12638,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12638,
+    "hash": "f88225d199d7b9a9",
+    "grade": 5,
+    "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+    "original": {
+     "question": "감염병 환자가 나오면 그 사람과 접촉한 이들을 중심으로 백신을 맞혀 확산을 막는 전략은 무엇일까요?",
+     "answer": "고리 접종",
+     "also": [
+      "포위 접종",
+      "링 백시네이션",
+      "링 백신 접종",
+      "링 접종",
+      "링 백신"
+     ],
+     "hint": "19세기 말 영국 레스터에서도 쓰인 적이 있습니다.",
+     "explain": "고리 접종은 환자와 접촉한 사람 가운데 이미 감염된 이가 있어도 그다음 사람에게 옮는 길을 끊는 데 목적이 있습니다. 천연두 박멸 사업에서 큰 성과를 거뒀습니다."
+    },
+    "answerScope": {
+     "kind": "감염병 백신 접종 전략 이름",
+     "mustDistinguish": [
+      "집단 접종(대량 접종) — 지역 인구 전체",
+      "코쿤 접종 — 신생아 등 취약한 사람 주변 가족을 접종"
+     ],
+     "finalAnswers": [
+      "고리 접종",
+      "포위 접종",
+      "링 백시네이션",
+      "링 백신 접종",
+      "링 접종",
+      "링 백신"
+     ]
+    },
+    "purpose": "유행 때 전 인구 대신 누구부터 맞히는지 판단하는 방식을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "환자 접촉자를 중심으로 백신을 맞혀 확산을 막는 전략"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이미 감염된 이가 있어도 다음 전파를 끊는 목적, 천연두 박멸 성과"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "19세기 말 레스터",
+      "why": "틀린 사실이며 이름으로 안 이어진다",
+      "direction": "환자가 나오면 접촉자, 그리고 그 접촉자의 접촉자까지 찾아 맞힌 방식이고 에볼라 시험에서도 썼다는 장면 (레스터 삭제)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "기니의 에볼라 백신 시험(2015년)이 이 방식을 썼다",
+      "scope": {
+       "who": "기니 해안 지역 에볼라 시험",
+       "limit": "11,841명 참여 시험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "접촉자뿐 아니라 그 접촉자의 접촉자까지 겹겹이 넓혀 맞힌다",
+      "scope": {
+       "who": "접종 대상",
+       "limit": "여러 겹까지 가능"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "이 방식은 환자를 빠르고 꼼꼼하게 찾아내는 감시와 역학조사가 필요하다",
+      "scope": {
+       "who": "이 전략",
+       "limit": "전제 조건"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.who.int/news/item/23-12-2016-final-trial-results-confirm-ebola-vaccine-provides-high-protection-against-disease",
+      "quote": "unvaccinated people in the rings were indirectly protected from Ebola virus through the ring vaccination approach"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ring_vaccination&action=raw",
+      "quote": "This strategy vaccinates the contacts of confirmed patients, and people who are in close contact with those contacts."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ring_vaccination&action=raw",
+      "quote": "requires thorough and rapid surveillance and"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고리",
+      "링",
+      "포위",
+      "ring"
+     ],
+     "paraphrase": [
+      "둘러싸",
+      "둥글게",
+      "에워"
+     ],
+     "claims": [
+      "19세기 말 레스터에서 접촉자 접종을 했다",
+      "에볼라를 이 방식만으로 끝냈다"
+     ]
+    },
+    "short": [
+     "방화선 같은 비유는 문서를 못 찾아 넣지 않음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12638,
+    "status": "written",
+    "hint": "기니의 에볼라 백신 시험에서는 환자의 접촉자뿐 아니라 그 접촉자와 가까이 지낸 사람까지 접종 대상에 넣었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "기니의 에볼라 백신 시험에서는 환자의 접촉자뿐 아니라 그 접촉자와 가까이 지낸 사람까지 접종 대상에 넣었습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 1264,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1264,
+    "hash": "bd56c1ab0f0a8251",
+    "grade": 2,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "철도에서 레일 아래에 가로로 놓여 두 레일의 간격을 유지하고 하중을 지면으로 전하는 부재는 무엇일까요?",
+     "answer": "침목",
+     "also": [],
+     "hint": "전통적으로 나무를 썼으며 방부제로 크레오소트를 많이 사용합니다.",
+     "explain": "1880년대부터는 철로 만든 것도 쓰였습니다. 콘크리트 제품에 밀렸다가 가벼운 무게를 장점으로 1980년대에 다시 쓰이기 시작했습니다."
+    },
+    "answerScope": {
+     "kind": "철도 선로 부재 이름",
+     "mustDistinguish": [
+      "도상 — 돌 바닥층",
+      "레일 — 바퀴가 구르는 강철 줄"
+     ],
+     "finalAnswers": [
+      "침목"
+     ]
+    },
+    "purpose": "선로에서 레일을 받치는 부재의 일과 이름 뜻을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "레일 아래 가로로 놓여 간격 유지와 하중 전달"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "전통적으로 나무, 방부제 크레오소트"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "철 제품 유행사",
+      "why": "하는 일·이름 뜻이 없다",
+      "direction": "한자가 베개와 나무라 레일이 베고 눕는 나무라는 이름 풀이, 지금은 콘크리트가 가장 흔해도 같은 이름을 쓴다는 점",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이름의 한자는 枕木으로, 베개(枕)와 나무(木)이며 북한 문화어로는 베개나무라 한다",
+      "scope": {
+       "who": "이 부재 이름",
+       "limit": "한자 표기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "국어사전에서 이 말은 길고 큰 물건을 괴는 데 쓰는 나무토막이라는 뜻이다",
+      "scope": {
+       "who": "낱말 뜻",
+       "limit": "표준국어대사전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "지금 가장 널리 쓰는 것은 나무가 아니라 프리스트레스트 콘크리트로 만든 것이다",
+      "scope": {
+       "who": "현재 철도",
+       "limit": "국어 위키백과 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A8%EB%AA%A9&action=raw",
+      "quote": "'''침목'''(枕木, {{문화어|베개나무}})"
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%A8%EB%AA%A9",
+      "quote": "길고 큰 물건을 괴는 데 쓰는 나무토막"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A8%EB%AA%A9&action=raw",
+      "quote": "가장 널리 쓰이는 침목으로 [[프리스트레스트 콘크리트]]로 만들어진다"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "모든 침목이 나무다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1264,
+    "status": "written",
+    "explain": "침목(枕木)의 ‘침’은 베개, ‘목’은 나무를 뜻합니다. 북한에서는 ‘베개나무’라고 부릅니다. 지금은 콘크리트로 만든 침목이 가장 널리 쓰입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "침목(枕木)의 ‘침’은 베개, ‘목’은 나무를 뜻합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "북한에서는 ‘베개나무’라고 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "지금은 콘크리트로 만든 침목이 가장 널리 쓰입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10904,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10904,
+    "hash": "fb830e630de5e915",
+    "grade": 5,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "몸이 저리거나 따끔거리고 통증이 나는 증상으로 시작할 수 있으며 1916년에 군인 두 명의 사례가 기록된 질환은 무엇일까요?",
+     "answer": "길랭·바레 증후군",
+     "also": [
+      "길랑-바레 증후군",
+      "기랑 바레 증후군",
+      "GBS",
+      "길랑바레"
+     ],
+     "hint": "회복에 몇 주에서 몇 년까지 걸리고 약 3분의 1에게는 근력 약화가 남습니다.",
+     "explain": "길랭·바레 증후군의 첫 기록은 병명에 이름이 들어간 두 사람의 진단보다 앞섭니다. 장 바티스트 오타브 랑드리가 1859년에 이 질환을 처음 기술했습니다."
+    },
+    "answerScope": {
+     "kind": "말초신경을 공격하는 급성 자가면역 질환 이름",
+     "mustDistinguish": [
+      "중증근무력증 — 신경과 근육 접합부 문제, 쓸수록 약해짐",
+      "다발성경화증 — 뇌·척수(중추신경) 질환",
+      "소아마비 — 바이러스가 척수를 직접 침범, 대칭이 아님",
+      "CIDP — 두 달 넘게 서서히 진행"
+     ],
+     "finalAnswers": [
+      "길랭·바레 증후군",
+      "길랑-바레 증후군",
+      "기랑 바레 증후군",
+      "GBS",
+      "길랑바레"
+     ]
+    },
+    "purpose": "감염 뒤 갑자기 다리 힘이 빠질 때 왜 서둘러 병원에 가야 하는지 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "이름에 든 두 사람보다 앞선 첫 기록, 랑드리 1859년"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "저림·1916년 군인",
+      "why": "대표 단서가 없다",
+      "direction": "감염을 앓은 뒤 면역계가 말초신경을 공격해 손발부터 힘이 빠지며 위로 번지는 질환으로 묻기 (연도·군인은 빼도 됨)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "회복 기간·근력 약화",
+      "why": "여러 신경 질환에 맞는다",
+      "direction": "심하면 숨 쉬는 근육까지 번져 인공호흡기가 필요하고, 면역글로불린이나 혈장교환으로 치료한다는 장면",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "면역계가 말초신경을 잘못 공격해 근력 약화가 빠르게 생기는 질환이다",
+      "scope": {
+       "who": "이 질환",
+       "limit": "자가면역 기전(원인은 미상)"
+      },
+      "certainty": "fact",
+      "causal": "면역계가 말초신경을 손상시켜 근력 약화가 생긴다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "힘 빠짐은 흔히 발과 손에서 시작해 팔과 상체로 번진다",
+      "scope": {
+       "who": "전형적 환자",
+       "limit": "양쪽에 대칭, 예외 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "많은 환자가 증상 3~6주 전에 호흡기나 장 감염을 겪는다",
+      "scope": {
+       "who": "환자 다수",
+       "limit": "전부는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "급성기에는 약 15%가 숨 쉬는 근육까지 약해져 인공호흡기가 필요하다",
+      "scope": {
+       "who": "급성기 환자",
+       "limit": "약 15%"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "근력 약화가 심한 환자는 빨리 정맥 면역글로불린이나 혈장교환 치료를 받는다",
+      "scope": {
+       "who": "중증 환자",
+       "limit": "치료로 다수가 잘 회복"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "context",
+      "text": "저림·따끔거림·통증이 첫 증상으로 나타날 수 있다",
+      "scope": {
+       "who": "환자",
+       "limit": "단독 또는 함께"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillain%E2%80%93Barr%C3%A9_syndrome&action=raw",
+      "quote": "rapid-onset [[Paralysis|muscle weakness]] caused by the [[immune system]] damaging the [[peripheral nervous system]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillain%E2%80%93Barr%C3%A9_syndrome&action=raw",
+      "quote": "beginning in the feet and hands, often spreading to the arms and upper body"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillain%E2%80%93Barr%C3%A9_syndrome&action=raw",
+      "quote": "Many people with Guillain–Barré syndrome have experienced the signs and symptoms of an infection in the 3–6 weeks before the onset"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillain%E2%80%93Barr%C3%A9_syndrome&action=raw",
+      "quote": "with about 15% of people developing [[respiratory system|respiratory muscle]] weakness requiring [[mechanical ventilation]]"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillain%E2%80%93Barr%C3%A9_syndrome&action=raw",
+      "quote": "prompt treatment with [[intravenous immunoglobulin]]s or [[plasmapheresis]], together with supportive care, leads to good recovery in the majority of cases"
+     },
+     {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillain%E2%80%93Barr%C3%A9_syndrome&action=raw",
+      "quote": "The first symptoms of Guillain–Barré syndrome are numbness, tingling, and pain, alone or in combination."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "길랭",
+      "길랑",
+      "기랑",
+      "바레",
+      "GBS",
+      "랑드리",
+      "스트롤"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "모든 환자가 감염 뒤에 생긴다",
+      "반드시 다리에서만 시작한다",
+      "백신이 원인이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10904,
+    "status": "written",
+    "question": "면역계가 말초신경을 잘못 공격해 근력이 빠르게 떨어지는 병입니다. 흔히 양쪽 손발부터 힘이 빠지고 그 증상이 팔과 상체로 번지는 이 질환은 무엇일까요?",
+    "hint": "증상이 나타나기 3~6주 전에 호흡기나 장에 감염이 있었던 환자가 많습니다. 심하면 숨 쉬는 근육까지 약해져 인공호흡기가 필요합니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "면역계가 말초신경을 잘못 공격해 근력이 빠르게 떨어지는 병입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "흔히 양쪽 손발부터 힘이 빠지고 그 증상이 팔과 상체로 번지는 이 질환은 무엇일까요?",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "증상이 나타나기 3~6주 전에 호흡기나 장에 감염이 있었던 환자가 많습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "심하면 숨 쉬는 근육까지 약해져 인공호흡기가 필요합니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1124,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1124,
+    "hash": "511e77fcea2578c9",
+    "grade": 4,
+    "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+    "original": {
+     "question": "의식은 없지만 숨은 쉬는 사람을 옆으로 눕혀 기도가 막히는 것을 줄이려는 응급처치 자세는 무엇일까요?",
+     "answer": "회복자세",
+     "also": [
+      "회복체위"
+     ],
+     "hint": "입을 아래로 향하게 해 기도에 고인 액체가 흘러나오게 합니다.",
+     "explain": "의식 잃은 사람을 옆으로 눕히면 기도 폐쇄를 막을 수 있음을 일찍 알아본 사람은 영국 의사 로버트 볼스였습니다."
+    },
+    "answerScope": {
+     "kind": "응급처치 자세 이름",
+     "mustDistinguish": [
+      "쇼크 자세 — 눕혀 다리를 높인다",
+      "반좌위 — 상체를 세워 숨 쉬기 돕는다",
+      "심폐소생술 자세 — 반듯이 눕힌다(숨이 없을 때)"
+     ],
+     "finalAnswers": [
+      "회복자세",
+      "회복체위",
+      "혼수 자세"
+     ]
+    },
+    "purpose": "쓰러졌지만 숨 쉬는 사람 곁에서 119를 기다릴 때 어떻게 눕힐지 알 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "의식은 없지만 숨 쉬는 사람을 옆으로 눕혀 기도 막힘을 줄이는 자세"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "입을 아래로…액체가 흘러",
+      "why": "질문 되풀이",
+      "direction": "팔과 다리를 구부려 받침처럼 괴어 몸이 앞뒤로 구르지 않게 하는 눈에 보이는 모양, 턱은 목에서 떼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "옆으로 눕히면 막지 않음 + 인명",
+      "why": "질문 되풀이",
+      "direction": "반듯이 누우면 혀와 토한 것이 숨길을 막을 수 있다는 까닭, 숨이 멎으면 심폐소생술",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "팔과 다리를 구부려 포개듯 괴어 몸이 굴러가지 않게 고정한다",
+      "scope": {
+       "who": "이 자세",
+       "limit": "여러 변형 공통"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "턱은 목에서 떨어뜨려 숨길이 열려 있게 한다",
+      "scope": {
+       "who": "이 자세",
+       "limit": "공통 원칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "등을 대고 반듯이 누운 채 의식이 없으면 기도를 스스로 열어 두지 못해 막힐 수 있다",
+      "scope": {
+       "who": "의식 없는 사람",
+       "limit": "누운 자세"
+      },
+      "certainty": "fact",
+      "causal": "의식이 없으면 스스로 기도를 유지하지 못해 막힐 수 있다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "힘이 풀린 혀가 뒤로 처지거나 위 내용물이 목으로 넘어와 숨길을 막을 수 있다",
+      "scope": {
+       "who": "의식 없는 사람",
+       "limit": "대표 원인"
+      },
+      "certainty": "fact",
+      "causal": "근육 힘이 풀려 혀·위 내용물이 목을 막는다",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "숨을 쉬지 않게 되면 심폐소생술을 시작해야 한다",
+      "scope": {
+       "who": "돌보는 사람",
+       "limit": "계속 호흡 확인"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recovery_position&action=raw",
+      "quote": "Arms and legs are nested to stabilize the position of the patient."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recovery_position&action=raw",
+      "quote": "the chin is well away from the throat to keep the [[epiglottis]] open"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recovery_position&action=raw",
+      "quote": "may not be able to [[airway management|maintain an open airway]] as a conscious person would"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recovery_position&action=raw",
+      "quote": "The loss of muscular control which causes the tongue to block the throat can also lead to the stomach contents flowing into the throat"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recovery_position&action=raw",
+      "quote": "If they do not start breathing, begin CPR."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "회복",
+      "혼수",
+      "recovery"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "척추를 다친 사람도 바로 옮긴다",
+      "이 자세로 두면 지켜볼 필요가 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1124,
+    "status": "written",
+    "hint": "팔과 다리를 구부려 몸이 앞뒤로 구르지 않게 받치고, 턱은 목에서 떨어지도록 들어 줍니다.",
+    "explain": "의식을 잃고 반듯이 누워 있으면 힘이 풀린 혀가 뒤로 처지거나 위 내용물이 목으로 넘어와 숨길을 막을 수 있습니다. 회복자세를 취한 뒤에도 호흡을 계속 살피고, 숨이 멎으면 심폐소생술을 시작해야 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "팔과 다리를 구부려 몸이 앞뒤로 구르지 않게 받치고, 턱은 목에서 떨어지도록 들어 줍니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "의식을 잃고 반듯이 누워 있으면 힘이 풀린 혀가 뒤로 처지거나 위 내용물이 목으로 넘어와 숨길을 막을 수 있습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "회복자세를 취한 뒤에도 호흡을 계속 살피고, 숨이 멎으면 심폐소생술을 시작해야 합니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1128,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1128,
+    "hash": "d3ca3581a5d481c8",
+    "grade": 4,
+    "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+    "original": {
+     "question": "삐거나 접질렸을 때 쓰는 안정·냉찜질·압박·다친 곳 높이 들기의 영어 머리글자를 딴 약자는 무엇일까요?",
+     "answer": "RICE",
+     "also": [
+      "RICE 요법",
+      "RICE 법칙",
+      "라이스",
+      "라이스 요법",
+      "라이스 법칙"
+     ],
+     "hint": "1978년 의사 게이브 머킨이 만들었습니다.",
+     "explain": "머킨은 2014년 연구를 검토한 뒤 일상적인 얼음찜질과 완전한 휴식에 대한 견해를 고쳤습니다. 오랜 냉찜질과 완전한 휴식이 회복을 늦출 수 있다고 말했습니다."
+    },
+    "answerScope": {
+     "kind": "연부조직 부상 초기 처치의 영어 머리글자 약자",
+     "mustDistinguish": [
+      "PRICE — 보호(P) 추가",
+      "POLICE — 적절한 부하 추가",
+      "PEACE & LOVE — 2019년 제안"
+     ],
+     "finalAnswers": [
+      "RICE",
+      "RICE 요법",
+      "RICE 법칙",
+      "라이스",
+      "라이스 요법",
+      "라이스 법칙",
+      "RICE 원칙"
+     ]
+    },
+    "purpose": "삐었을 때 흔히 듣는 처치 공식과 그 뒤 바뀐 견해를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "안정·냉찜질·압박·높이 들기의 영어 머리글자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "머킨이 2014년 견해를 고침, 긴 냉찜질·완전 휴식이 회복을 늦출 수 있음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1978년 머킨",
+      "why": "인물·연도는 안 이어진다",
+      "direction": "운동장에서 발목을 삔 선수에게 먼저 하던 네 가지 처치이며, 뒤에 POLICE·PEACE & LOVE 같은 새 약자가 나왔다는 계보",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "발목 염좌처럼 삐거나 결리거나 멍든 가벼운 연부조직 부상에 흔히 쓰던 처치 공식이다",
+      "scope": {
+       "who": "가벼운 연부조직 부상",
+       "limit": "효과는 근거가 부족하다는 연구도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 약자 뒤로 POLICE, 그리고 2019년 PEACE & LOVE 같은 새 약자들이 제안됐다",
+      "scope": {
+       "who": "스포츠의학의 처치 약자",
+       "limit": "제안·변형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=RICE_(medicine)&action=raw",
+      "quote": "a treatment commonly used to help pain and healing of [[soft tissue injury|soft tissue injuries]], like sprains, strains, cuts, bruises"
+     },
+     {
+      "id": "S2",
+      "url": "https://blogs.bmj.com/bjsm/2019/04/26/soft-tissue-injuries-simply-need-peace-love/",
+      "quote": "to PRICE [ 2 ] and POLICE [ 3 ]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "RICE",
+      "라이스",
+      "PRICE",
+      "머킨"
+     ],
+     "paraphrase": [
+      "쌀"
+     ],
+     "claims": [
+      "지금도 모든 지침이 이 방식을 권한다"
+     ]
+    },
+    "short": [
+     "PRICE 는 답 글자를 품어 힌트에 쓰지 말 것"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1128,
+    "status": "written",
+    "hint": "발목을 삐거나 가볍게 멍이 들었을 때 흔히 쓰던 처치법입니다. 이후 스포츠의학에서 POLICE나 PEACE & LOVE 같은 새 약자도 나왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "발목을 삐거나 가볍게 멍이 들었을 때 흔히 쓰던 처치법입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이후 스포츠의학에서 POLICE나 PEACE & LOVE 같은 새 약자도 나왔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4568,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4568,
+    "hash": "38c77f0703d5bfe7",
+    "grade": 4,
+    "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+    "original": {
+     "question": "1957년 서독에서 진정제로 출시돼 임신부의 입덧에도 쓰였던 약입니다. 복용 뒤 팔다리 기형을 지닌 아기들이 태어나 1961년 회수된 이 약은 무엇일까요?",
+     "answer": "탈리도마이드",
+     "also": [
+      "탈리도미드"
+     ],
+     "hint": "비극을 계기로 여러 나라의 약품 허가가 엄격해졌으며, 이후 다발골수종 치료에도 쓰이게 됐습니다.",
+     "explain": "미국 식품의약국 심사관 프랜시스 켈시가 자료가 부족하다며 승인을 거부해 미국은 피해를 크게 피했습니다."
+    },
+    "answerScope": {
+     "kind": "약 성분 이름",
+     "mustDistinguish": [
+      "DES(디에틸스틸베스트롤) — 유산 방지용, 자녀의 생식기 암",
+      "이소트레티노인 — 여드름 약, 기형 유발"
+     ],
+     "finalAnswers": [
+      "탈리도마이드",
+      "탈리도미드"
+     ]
+    },
+    "purpose": "약의 거울상 구조와 태아 안전성 심사가 왜 중요한지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1957년 서독 진정제, 입덧, 팔다리 기형 아기, 1961년 회수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "FDA 심사관 프랜시스 켈시의 승인 거부"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "허가 강화·다발골수종",
+      "why": "이름으로 안 이어진다",
+      "direction": "화학 시간에 거울상 분자를 말할 때 드는 약(한쪽은 잠 오게, 다른 쪽은 기형), 또는 바다표범손발증이라는 대표 후유증",
+      "uses": [
+       "F1",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "거울에 비친 모양처럼 생긴 두 형태가 있어 거울상 이성질체를 이야기할 때 드는 약이다: 한쪽은 진정 작용, 다른 쪽은 기형 유발",
+      "scope": {
+       "who": "이 약 분자",
+       "limit": "몸 안에서 두 형태가 서로 바뀌므로 한쪽만 써도 안전하지 않음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "두 형태는 몸 안에서 서로 바뀌어 안전한 쪽만 골라 써도 위험이 없어지지 않는다",
+      "scope": {
+       "who": "이 약",
+       "limit": "생체 내"
+      },
+      "certainty": "fact",
+      "causal": "몸 안에서 서로 바뀌기 때문에 위험이 남는다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "대표 기형은 손발이 몸통 가까이 붙는 바다표범손발증이다",
+      "scope": {
+       "who": "이 약의 피해 아기",
+       "limit": "다른 기형도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "바다표범손발증은 팔다리 뼈가 없거나 극히 짧아 손발이 몸통에 붙은 기형이다",
+      "scope": {
+       "who": "용어 뜻",
+       "limit": "표준국어대사전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thalidomide&action=raw",
+      "quote": "The (R)-enantiomer has the desired sedative effect while the (S)-enantiomer harbors embryo-toxic and teratogenic effects."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thalidomide&action=raw",
+      "quote": "The use of ''R''-thalidomide does not remove the risk of birth defects"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thalidomide&action=raw",
+      "quote": "[[phocomelia]] (malformation of the limbs)"
+     },
+     {
+      "id": "S4",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%94%EB%8B%A4%ED%91%9C%EB%B2%94%EC%86%90%EB%B0%9C%EC%A6%9D",
+      "quote": "팔다리의 뼈가 없거나 극단적으로 짧아 손발이 몸통에 붙어 있는 기형"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "탈리도",
+      "콘테르간",
+      "thalidomide"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "R형만 쓰면 안전하다",
+      "콘테르간 같은 상품명"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4568,
+    "status": "written",
+    "hint": "화학에서 거울상 이성질체를 설명할 때 예로 드는 약입니다. 몸속에서 두 형태가 서로 바뀌기 때문에 진정 작용을 하는 쪽만 골라 써도 기형을 일으킬 위험이 남습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "화학에서 거울상 이성질체를 설명할 때 예로 드는 약입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "몸속에서 두 형태가 서로 바뀌기 때문에 진정 작용을 하는 쪽만 골라 써도 기형을 일으킬 위험이 남습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9495,
+   "newIs": {
+    "hint": "X",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9495,
+    "hash": "cd1fcf7e3634c2eb",
+    "grade": 5,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "피스톤을 앞뒤로 왕복시키지 않고 내부 압력을 곧바로 회전 운동으로 바꾸는 내연 기관은 무엇일까요?",
+     "answer": "방켈 엔진",
+     "also": [
+      "방켈 기관",
+      "로터리 엔진",
+      "반켈 엔진"
+     ],
+     "hint": "독일의 NSU가 개발을 이어 가며 여러 회사에 설계 사용권을 줬습니다.",
+     "explain": "펠릭스 방켈은 독일 NSU에서 회전식 엔진 개발에 착수했습니다. 1957년에는 시제품이 시험대에서 실제로 작동했습니다."
+    },
+    "answerScope": {
+     "kind": "내연 기관 구조 종류",
+     "mustDistinguish": [
+      "가스 터빈 — 날개(터빈)가 가스 흐름으로 돈다, 삼각 피스톤 없음",
+      "별형 엔진(항공용 rotary) — 왕복 피스톤이 있고 기통 전체가 회전",
+      "왕복 피스톤 엔진 — 피스톤이 위아래로 움직인다"
+     ],
+     "finalAnswers": [
+      "로터리 엔진",
+      "방켈 기관",
+      "반켈 엔진",
+      "로터리 기관",
+      "방켈 엔진"
+     ]
+    },
+    "purpose": "피스톤이 왕복하지 않고 삼각형 부품이 돌며 힘을 내는 엔진 구조를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "펠릭스 방켈이 NSU에서 개발 착수, 1957년 시제품 작동"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "가스 터빈도 맞는다",
+      "direction": "모서리가 둥근 삼각형 모양 피스톤이 타원형 방 안에서 돈다는 구조를 넣어 묻기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "NSU 사용권",
+      "why": "낯선 회사 이야기",
+      "direction": "일본 마쓰다가 이 엔진 경주차로 1991년 르망 24시에서 우승했다는 장면",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "모서리가 둥근 삼각형 모양의 회전 피스톤이 8자를 닮은 타원형 방(에피트로코이드) 안에서 돌며 압력을 회전으로 바꾼다",
+      "scope": {
+       "who": "이 엔진",
+       "limit": "KKM 형(현대식)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "그 회전 피스톤의 모양은 삼각형에 가깝다",
+      "scope": {
+       "who": "이 엔진",
+       "limit": "옆면이 덜 휜 뢸로 삼각형 비슷"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "일본 마쓰다가 이 엔진을 얹은 경주차로 1991년 르망 24시에서 우승했다",
+      "scope": {
+       "who": "마쓰다",
+       "limit": "일본 회사 첫 르망 종합 우승"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "왕복 피스톤이 아닌 엔진으로 르망에서 우승한 것은 그 경주차가 유일하다",
+      "scope": {
+       "who": "르망 24시",
+       "limit": "문서 서술 시점까지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wankel_engine&action=raw",
+      "quote": "the rotor spins inside a figure-eight-like [[epitrochoid]]al housing around a fixed gear"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wankel_engine&action=raw",
+      "quote": "the inner triangular rotor"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wankel_engine&action=raw",
+      "quote": "Mazda was the first Japanese automaker to win Le Mans outright in"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wankel_engine&action=raw",
+      "quote": "is also the only non-piston-engined car to have won Le Mans"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로터",
+      "방켈",
+      "반켈",
+      "Wankel",
+      "787"
+     ],
+     "paraphrase": [
+      "회전자"
+     ],
+     "claims": [
+      "마쓰다 말고는 만든 회사가 없다"
+     ]
+    },
+    "short": [
+     "정답(로터리 엔진)이 바뀜 — 해설의 \"회전식 엔진\"·\"방켈\"은 잠긴 칸"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9495,
+    "status": "written",
+    "question": "모서리가 둥근 삼각형 모양의 피스톤이 8자를 닮은 공간 안에서 회전합니다. 이렇게 압력을 회전 운동으로 바꾸는 내연 기관은 무엇일까요?",
+    "hint": "일본 마쓰다가 이 엔진을 단 경주차로 1991년 르망 24시에서 우승했습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "모서리가 둥근 삼각형 모양의 피스톤이 8자를 닮은 공간 안에서 회전합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "이렇게 압력을 회전 운동으로 바꾸는 내연 기관은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "일본 마쓰다가 이 엔진을 단 경주차로 1991년 르망 24시에서 우승했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 12314,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12314,
+    "hash": "c828c17d6a108c6a",
+    "grade": 5,
+    "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+    "original": {
+     "question": "1933년 효모가 자라는 데 필요하다는 사실이 밝혀졌고 거의 모든 식품에 조금씩 들어 있는 비타민은 무엇일까요?",
+     "answer": "판토텐산",
+     "also": [
+      "비타민 B5"
+     ],
+     "hint": "사람에게서 결핍은 매우 드뭅니다.",
+     "explain": "판토텐산의 역할은 효모에 이어 닭을 대상으로 한 실험에서도 확인됐습니다. 효모 연구 결과가 나온 지 3년 뒤에는 이 성분이 닭의 성장과 피부염 방지에 관여한다는 사실이 밝혀졌습니다."
+    },
+    "answerScope": {
+     "kind": "비타민 B군의 한 가지",
+     "mustDistinguish": [
+      "비오틴(B7) — 달걀흰자 아비딘과 결합, 조효소 A 재료 아님",
+      "리보플라빈(B2) — 노란색, FAD 재료",
+      "나이아신(B3) — NAD 재료"
+     ],
+     "finalAnswers": [
+      "판토텐산",
+      "비타민 B5"
+     ]
+    },
+    "purpose": "음식 속 이 비타민이 몸에서 에너지를 만드는 조효소의 재료라는 것을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1+Q4",
+      "text": "1933년 효모",
+      "why": "연도·효모를 가리면 알 수 없다",
+      "direction": "조효소 A의 재료가 되는 B군 비타민이며 그리스어 \"어디에서나\"에서 이름이 왔다는 것으로 묻기",
+      "uses": [
+       "F1",
+       "F2",
+       "F7"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "결핍은 매우 드물다",
+      "why": "여러 비타민에 맞는다",
+      "direction": "상처 연고나 샴푸에 든 보습 성분이 몸에 들어가 이 비타민으로 바뀐다 (성분 이름은 말하지 않기)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "3년 뒤 닭 피부염",
+      "why": "틀린 연도, 몸에서 하는 일이 없다",
+      "direction": "조효소 A로 밥·지방·단백질에서 에너지를 얻는 데 쓰인다는 역할을 앞에, 역사를 쓰려면 1939년",
+      "uses": [
+       "F5",
+       "F6"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "몸에서 조효소 A를 만드는 재료가 되는 비타민 B군의 하나다",
+      "scope": {
+       "who": "모든 동물",
+       "limit": "필수 영양소"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "이름은 그리스어 pantothen(\"어디에서나\")에서 왔는데, 적게라도 거의 모든 식품에 들어 있기 때문이다",
+      "scope": {
+       "who": "이름 유래",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "거의 모든 식품에 조금씩 있어서 그 이름이 붙었다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "샴푸·연고의 보습 성분인 판테놀은 피부 등으로 스며들어 곧 이 비타민으로 바뀐다",
+      "scope": {
+       "who": "판테놀",
+       "limit": "의약품·보습제 성분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "판테놀은 보습제로, 또 상처 아무는 것을 돕는 데 쓰인다",
+      "scope": {
+       "who": "판테놀",
+       "limit": "의약품·어린이용 제품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "조효소 A는 탄수화물·지방·단백질을 만들고 분해하며 에너지를 얻는 데 꼭 필요하다",
+      "scope": {
+       "who": "세포 대사",
+       "limit": "조효소 A 의 역할"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "context",
+      "text": "닭의 피부염을 막는 여과액 인자가 이 비타민이라는 보고는 1939년에 나왔다",
+      "scope": {
+       "who": "주크스의 닭 실험",
+       "limit": "학술지 논문 제목·연도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     },
+     {
+      "id": "F7",
+      "role": "core",
+      "text": "비타민 B군에 속하는 수용성 필수 영양소다",
+      "scope": {
+       "who": "이 비타민",
+       "limit": "분류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S7"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pantothenic_acid&action=raw",
+      "quote": "All animals need pantothenic acid in order to synthesize [[coenzyme A]] (CoA)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pantothenic_acid&action=raw",
+      "quote": "meaning \"from everywhere\", because pantothenic acid, at least in small amounts, is in almost all foods"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Panthenol&action=raw",
+      "quote": "Panthenol readily penetrates into the skin and [[mucous membrane]]s (including the [[intestinal mucosa]]), where it is quickly oxidized to pantothenic acid."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Panthenol&action=raw",
+      "quote": "Panthenol is used in pharmaceutical and children's products as a [[moisturizer]] and to hasten [[wound healing]]."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pantothenic_acid&action=raw",
+      "quote": "which is essential for cellular energy production and for the synthesis and degradation of [[protein]]s, [[carbohydrate]]s, and [[fat]]s"
+     },
+     {
+      "id": "S6",
+      "url": "https://api.crossref.org/works/10.1021/ja01873a515",
+      "quote": "PANTOTHENIC ACID AND THE FILTRATE (CHICK ANTI-DERMATITIS) FACTOR"
+     },
+     {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pantothenic_acid&action=raw",
+      "quote": "is a [[B vitamin]] and an [[essential nutrient]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "판토",
+      "판테",
+      "pantothen",
+      "B5",
+      "비타민B5"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "효모 연구 3년 뒤 확인",
+      "결핍이 절대 생기지 않는다"
+     ]
+    },
+    "short": [
+     "힌트에 \"판테놀\"이라는 이름은 답 글자가 겹쳐 새므로 쓰지 말 것"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12314,
+    "status": "written",
+    "question": "거의 모든 식품에 조금씩 들어 있는 수용성 비타민입니다. 비타민 B군 가운데 우리 몸이 조효소 A를 만드는 데 쓰는 것은 무엇일까요?",
+    "hint": "샴푸와 상처 연고에 쓰이는 보습 성분 중에는 피부에 스며들면 곧 이 비타민으로 바뀌는 것이 있습니다.",
+    "explain": "판토텐산으로 만든 조효소 A는 세포가 에너지를 얻고 탄수화물과 지방, 단백질을 만들거나 분해하는 데 꼭 필요합니다. 판토텐산이라는 이름은 ‘어디에서나’라는 뜻의 그리스어에서 왔습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "거의 모든 식품에 조금씩 들어 있는 수용성 비타민입니다.",
+       "f": [
+        "F2",
+        "F7"
+       ]
+      },
+      {
+       "s": "비타민 B군 가운데 우리 몸이 조효소 A를 만드는 데 쓰는 것은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "샴푸와 상처 연고에 쓰이는 보습 성분 중에는 피부에 스며들면 곧 이 비타민으로 바뀌는 것이 있습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "판토텐산으로 만든 조효소 A는 세포가 에너지를 얻고 탄수화물과 지방, 단백질을 만들거나 분해하는 데 꼭 필요합니다.",
+       "f": [
+        "F1",
+        "F5"
+       ]
+      },
+      {
+       "s": "판토텐산이라는 이름은 ‘어디에서나’라는 뜻의 그리스어에서 왔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12941,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12941,
+    "hash": "15f6bc8eca25e1a2",
+    "grade": 4,
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "original": {
+     "question": "재료 과학에서 고체에 힘을 계속 가했을 때 시간이 흐르면서 그 모양이 서서히 달라지는 현상을 무엇이라고 할까요?",
+     "answer": "크리프",
+     "also": [
+      "냉간 유동",
+      "시간 의존 변형",
+      "점변",
+      "크리프 현상"
+     ],
+     "hint": "플라스틱이나 녹는점이 낮은 금속에서는 실온에서도 시작될 수 있습니다.",
+     "explain": "크리프는 콘크리트에서 적당히 일어나면 도움이 되기도 합니다. 재료를 잡아당기는 힘이 일부 풀리면서 그 힘 때문에 갈라질 가능성이 줄어들기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "재료의 시간에 따른 변형 현상 이름",
+     "mustDistinguish": [
+      "피로 — 반복 하중으로 금이 간다",
+      "응력 이완 — 변형을 고정했을 때 힘이 줄어든다",
+      "탄성 변형 — 힘을 빼면 되돌아온다"
+     ],
+     "finalAnswers": [
+      "크리프",
+      "냉간 유동",
+      "점변",
+      "크리프 현상",
+      "크리프 변형",
+      "크립"
+     ]
+    },
+    "purpose": "오래 힘을 받는 부품이나 구조물이 서서히 늘어나는 것을 설계에서 왜 따지는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고체에 힘을 계속 가할 때 시간이 지나며 모양이 서서히 달라지는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "콘크리트에서는 당기는 힘을 풀어 균열 가능성을 줄여 도움"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "녹는점 낮은 재료",
+      "why": "장면이 없다",
+      "direction": "단단한 얼음인 빙하가 천천히 움직이는 것, 뜨거운 터빈 날개가 조금씩 늘어나 덮개에 닿는 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "빙하의 얼음이 서서히 움직이는 것이 고체에서 이 현상이 일어나는 한 예다",
+      "scope": {
+       "who": "빙하",
+       "limit": "예시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "터빈 날개가 높은 온도에서 오래 힘을 받으면 늘어나 덮개에 닿아 고장 날 수 있다",
+      "scope": {
+       "who": "터빈 날개",
+       "limit": "고온·장시간"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Creep_(deformation)&action=raw",
+      "quote": "The movement of ice in a [[glacier]] is an example of creeping in solids"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Creep_(deformation)&action=raw",
+      "quote": "creep of a turbine blade could cause the blade to contact the casing"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "크리프",
+      "크립",
+      "creep",
+      "점변"
+     ],
+     "paraphrase": [
+      "기어가",
+      "기어 가",
+      "천천히 흐",
+      "냉간"
+     ],
+     "claims": [
+      "빙하 이동이 전부 이 현상 하나 때문이다",
+      "제트 엔진 날개가 라고 문서가 말하지 않음 — \"터빈 날개\"까지만"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12941,
+    "status": "written",
+    "hint": "빙하의 얼음이 서서히 움직이는 게 한 예입니다. 높은 온도에서 오래 힘을 받은 터빈 날개가 늘어나 덮개에 닿기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "빙하의 얼음이 서서히 움직이는 게 한 예입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "높은 온도에서 오래 힘을 받은 터빈 날개가 늘어나 덮개에 닿기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4242,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4242,
+    "hash": "d3e262aa6b3f12ce",
+    "grade": 4,
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "original": {
+     "question": "거친 노출 콘크리트 건물로 잘 알려져 있고, 1950년대 영국의 전후 재건 속에서 나타난 건축 양식은 무엇일까요?",
+     "answer": "브루탈리즘",
+     "also": [
+      "브루털리즘",
+      "브루탈리즘 건축",
+      "뉴 브루탈리즘"
+     ],
+     "hint": "르 코르뷔지에의 마르세유 위니테 다비타시옹과 보스턴 시청이 이 양식의 예로 거론됩니다.",
+     "explain": "이름은 스웨덴어에서 왔습니다. 비평가 레이너 배넘이 1955년 이 말을 날것의 콘크리트라는 뜻의 베통 브뤼와 연결했습니다."
+    },
+    "answerScope": {
+     "kind": "건축 양식 이름",
+     "mustDistinguish": [
+      "모더니즘(국제주의 양식) — 매끈한 흰 벽과 유리",
+      "해체주의 — 비틀린 형태",
+      "메타볼리즘 — 일본의 캡슐 증식 구조"
+     ],
+     "finalAnswers": [
+      "브루탈리즘",
+      "브루털리즘",
+      "브루탈리즘 건축",
+      "뉴 브루탈리즘"
+     ]
+    },
+    "purpose": "거친 콘크리트 건물을 두고 왜 찬반이 갈리는지 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "거친 노출 콘크리트, 1950년대 영국 전후 재건 속의 양식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "스웨덴어에서 온 이름, 배넘이 베통 브뤼와 연결"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "마르세유·보스턴 시청",
+      "why": "이미 아는 사람만 이어진다",
+      "direction": "벽에 널빤지 나뭇결이 찍힌 채 묵직한 덩어리처럼 서 있고, 흉물이라며 헐자는 목소리가 자주 나오는 모습",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "콘크리트 벽에 거푸집으로 쓴 널빤지의 나뭇결이 그대로 남아 있는 경우가 많다",
+      "scope": {
+       "who": "이 양식 건물의 표면",
+       "limit": "현장 타설 콘크리트"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "크지 않은 건물도 묵직한 덩어리처럼 보이는 일이 잦다",
+      "scope": {
+       "who": "이 양식 건물",
+       "limit": "흔한 특징"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "철거하자는 시민 운동이 자주 벌어질 만큼 호불호가 갈린다",
+      "scope": {
+       "who": "대중 반응",
+       "limit": "영국 잡지 관찰 등"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brutalist_architecture&action=raw",
+      "quote": "rough surfaces featuring wood \"shuttering\" produced when the forms were cast"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brutalist_architecture&action=raw",
+      "quote": "Examples are frequently massive in character (even when not large)"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brutalist_architecture&action=raw",
+      "quote": "There are often public-led campaigns to demolish brutalist buildings."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브루탈",
+      "브루털",
+      "brutal"
+     ],
+     "paraphrase": [
+      "야수",
+      "짐승",
+      "잔혹",
+      "베통 브뤼"
+     ],
+     "claims": [
+      "모든 건물이 콘크리트다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4242,
+    "status": "written",
+    "hint": "건물이 작아도 묵직한 덩어리처럼 보일 때가 많습니다. 벽을 가까이서 보면 거푸집으로 쓴 널빤지의 나뭇결이 그대로 찍혀 있기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "건물이 작아도 묵직한 덩어리처럼 보일 때가 많습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "벽을 가까이서 보면 거푸집으로 쓴 널빤지의 나뭇결이 그대로 찍혀 있기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}
