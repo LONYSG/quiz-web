@@ -346,14 +346,18 @@ describe('아껴 부르기', () => {
     start(r, '1');
     const no = r.game.draw.cur.no, n = () => looks.filter((l) => l.kind === 'draw.fresh').length;
     draw.drawStroke(r, '1', { ...line('a'), round: no });
+    await run(r, 2_000);
+    expect(n()).toBe(0); // 첫 획만 보고 찍지 않는다
     await run(r, 1_000);
     expect(n()).toBe(1);
     for (let i = 0; i < 7; i += 1) { draw.drawStroke(r, '1', { ...line(`b${i}`), pts: [1, 1, 3, 3], round: no }); await run(r, 1_000); }
     expect(n()).toBe(1);
     await run(r, 4_000);
     expect(n()).toBe(2);
-    await run(r, 10_000);
-    expect(n()).toBe(2);
+    await run(r, 9_000);
+    expect(n()).toBe(3); // 못 맞힌 채 멎은 그림은 새 눈으로 다시
+    await run(r, 60_000);
+    expect(n()).toBe(6); // 네 번까지
   });
   it('끄면 전처럼 말 머리가 본다', async () => expect((await play(brain)).kinds).toContain('look'));
 });

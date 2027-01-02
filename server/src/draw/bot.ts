@@ -68,7 +68,7 @@ export const BOT_PLAY = {
   /** 새 눈: 두 번 틀린 뒤 · 그림이 달라졌을 때 · 15초 간격 · 그림 하나에 네 번 */
   FRESH: { MISS: 2, GAP_MS: 15_000, MAX: 4 },
   /** ★ R188 아껴 부르기: 눈이 그림이 바뀔 때마다(5초 간격) 본다 · 그림 하나에 이만큼 · 아무도 안 받은 혼잣말 뒤에는 이 배로 더 기다린다 */
-  LEAN: { GAP_MS: 5_000, MAX: 20, IDLE_GROW: 1.6, QUIET_MS: [5_000, 9_000], /** 선이 이만큼(지금까지의 비율) 늘어야 다시 본다 · 펜이 이만큼 멎으면 조금 바뀐 것도 본다 · 말 머리가 지금 그림을 보러 가면 눈은 이만큼 미룬다 */ INK: 0.12, REST_MS: 2_500, YIELD_MS: 2_500 },
+  LEAN: { GAP_MS: 5_000, MAX: 20, IDLE_GROW: 1.6, QUIET_MS: [5_000, 9_000], /** 선이 이만큼(지금까지의 비율) 늘어야 다시 본다 · 펜이 이만큼 멎으면 조금 바뀐 것도 본다 · 말 머리가 지금 그림을 보러 가면 눈은 이만큼 미룬다 */ INK: 0.2, /** 첫 획만 보고 찍지 않게 */ FIRST_MS: 2_500, REST_MS: 2_500, YIELD_MS: 2_500, /** 다 그려 멎은 그림도 못 맞혔으면 이만큼마다 다시(틀린 답을 뺀 새 눈으로) */ AGAIN_MS: 8_000, AGAIN: 4 },
   /** 답이 비쳐 막힌 말을 다시 받아칠 기회(그림 하나에) */
   REDO: 6,
   /** 저장하는 그림의 끝(JSON 글자 수) */
@@ -131,6 +131,9 @@ export class DrawBot {
   /** ★ R188 — 눈이 마지막으로 본 선의 길이 · 그림이 마지막으로 바뀐 때 */
   private ink = 0;
   private moved = { sig: '', at: 0 };
+  /** ★ R188 — 첫 획이 온 때 · 멎은 그림을 다시 본 횟수 */
+  private firstInk: number | null = null;
+  private still = 0;
   private eyes = { n: 0, at: 0, sig: '' };
   private people = new Map<string, string>();
   private pen: Pen | null = null;
@@ -226,6 +229,8 @@ export class DrawBot {
     this.alone = 0;
     this.talked = [];
     this.ink = 0;
+    this.firstInk = null;
+    this.still = 0;
     this.moved = { sig: '', at: now };
     this.quietFor = some(r.drawer === BOT_ID ? BOT_PLAY.QUIET_MINE_MS : this.mind.lean ? BOT_PLAY.LEAN.QUIET_MS : BOT_PLAY.QUIET_MS);
   }
@@ -430,7 +435,7 @@ export class DrawBot {
     ear.tick(now, { word: mine ? this.word : null, drawer: mine ? BOT_NAME : (room.players.get(r.drawer)?.nickname ?? ''), answering: this.answering() });
     const sig = `${r.pointsIn}:${r.strokes.length}:${r.undone.size}:${Object.keys(r.hints).length}`;
     const lean = this.mind.lean === true, look = lean ? { MISS: 0, ...BOT_PLAY.LEAN } : BOT_PLAY.FRESH;
-    if (!mine && !r.botNoticed && this.misses.length >= look.MISS && r.strokes.length > 0 && sig !== this.eyes.sig && this.eyes.n < look.MAX && now - this.eyes.at >= look.GAP_MS && (!this.eye || this.eye.over) && (!lean || this.changed(r, sig, now, ear))) {
+    if (!mine && !r.botNoticed && this.misses.length >= look.MISS && r.strokes.length > 0 && (sig !== this.eyes.sig || (lean && this.still < BOT_PLAY.LEAN.AGAIN && now - this.eyes.at >= BOT_PLAY.LEAN.AGAIN_MS)) && this.eyes.n < look.MAX && now - this.eyes.at >= look.GAP_MS && (!this.eye || this.eye.over) && (!lean || this.changed(r, sig, now, ear))) {
       this.eyes = { n: this.eyes.n + 1, at: now, sig };
       const turn = this.turn, rerolls = r.rerolls;
       this.eye = think(this.mind, freshLook(room, this.misses, lean ? this.talked : undefined), {
@@ -485,6 +490,8 @@ export class DrawBot {
   private changed(r: DrawRound, sig: string, now: number, ear: Ear): boolean {
     if (this.moved.sig !== sig) this.moved = { sig, at: now };
     if (ear.mail.length && (!this.job || this.job.over) && this.calls < BOT_PLAY.CALLS) return false; // 곧바로 말 머리가 이 그림을 본다
+    if (!this.eyes.sig && now - (this.firstInk ??= now) < BOT_PLAY.LEAN.FIRST_MS) return false;
+    if (sig === this.eyes.sig) this.still += 1;
     let n = 0;
     for (const s of r.strokes) if (!r.undone.has(s.id)) for (let i = 2; i < s.pts.length; i += 2) n += Math.hypot(s.pts[i]! - s.pts[i - 2]!, s.pts[i + 1]! - s.pts[i - 1]!);
     const extra = (x: string) => x.split(':').slice(2).join(':');
