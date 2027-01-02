@@ -318,3 +318,26 @@ describe('시계 · 멈춤 · 값', () => {
     expect(r.paid).toEqual([0]);
   });
 });
+
+// ★★★ R188 — 아껴 부르기: 그림만 바뀐 것은 눈이 · 말 머리는 말을 걸었거나 오래 조용할 때만
+describe('아껴 부르기', () => {
+  const lean = { ...brain, open: (info: any) => ({ ...brain.open(info), lean: true }) };
+  const play = async (b: any) => {
+    setBotBrain(b);
+    say = (look, act) => { if (look.kind === 'draw.fresh') act({ t: 'guess', x: `찍기${looks.length}` }); };
+    const r = game();
+    start(r, '1');
+    for (let i = 0; i < 6; i += 1) { draw.drawStroke(r, '1', { ...line(`s${i}`), round: r.game.draw.cur.no }); await run(r, 5_000); }
+    return { r, kinds: looks.map((l) => (l.kind === 'draw.guess' ? l.call.why : l.kind)) };
+  };
+  it('그림이 바뀌면 눈만 부르고 · 혼잣말은 뜸하게', async () => {
+    const { r, kinds } = await play(lean);
+    expect(kinds.filter((k) => k === 'draw.fresh').length).toBeGreaterThanOrEqual(5);
+    expect(kinds).not.toContain('look');
+    const idle = kinds.filter((k) => k === 'idle').length;
+    expect(idle).toBeGreaterThanOrEqual(1);
+    expect(idle).toBeLessThanOrEqual(2);
+    expect(said(r).some((x: string) => x.startsWith('찍기'))).toBe(true);
+  });
+  it('끄면 전처럼 말 머리가 본다', async () => expect((await play(brain)).kinds).toContain('look'));
+});

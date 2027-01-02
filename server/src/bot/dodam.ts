@@ -6,7 +6,7 @@
 //   ★ 닉네임 · 채팅 · 주문은 남이 쓴 글이다: 꺾쇠와 줄바꿈을 없앤 뒤 <채팅> · <방장의 주문> 안에만 넣는다(안에서 자리를 닫고 나올 수 없다).
 // =============================================================================
 
-import { BOT_NAME, DRAW, stripEmojiTokens } from '@quiz/shared';
+import { BOT_NAME, botTalkModel, DRAW, stripEmojiTokens } from '@quiz/shared';
 import { logLine } from '../log.js';
 import type { DrawLook, FreshLook, GuessLook, MoreLook, RateLook, StartLook, TableLook } from '../draw/botLook.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotMind } from './brain.js';
@@ -40,7 +40,11 @@ const LIMIT = {
   KEEP: 20_000,
   /** ★ R185 9초 → 5초: 실제 게임 232번에서 가장 긴 듣기가 3.8초였다. 끊기면 귀가 한 번 더 듣는다 */
   EAR_MS: 5_000,
+  /** ★ R188 — 아껴 부르기: 문제가 바뀔 때 TALK_MAX · 문제 도중에도 HARD_MAX 를 넘으면 새로 연다. 건네는 것 = 최근 말 KEEP 글자 + 그보다 앞 문제는 결과 줄만 */
+  LEAN: { TALK_MAX: 13_000, HARD_MAX: 18_000, KEEP: 3_000, PIC: 336 },
 };
+/** 오래된 문제에서 남기는 줄 — "누구 정답. 답은 …"(draw/bot.ts close) · 문제 번호 */
+const RESULT = /^\[(\d+번째 문제|.*답은 ".*")\]$/;
 
 export function makeDodam(api: Api): BotBrain {
   const once = onceWith(api);
@@ -53,7 +57,11 @@ export function makeDodam(api: Api): BotBrain {
   };
 }
 class Dodam implements BotMind<DrawLook> {
-  private models = { ...botSettings().models };
+  private models = { ...botSettings().models, talk: botTalkModel(botSettings(), 'draw') };
+  /** ★ R188 — 두 눈이 번갈아 본다(모델마다 잘 보는 그림이 달랐다: 덜 그린 것은 Opus · 친구들의 실제 그림은 Sonnet) */
+  private eye = botTalkModel(botSettings(), 'eye');
+  private looked = 0;
+  readonly lean = botSettings().lean;
   private mood = DAY.map((l) => l[Math.floor(Math.random() * l.length)]!).join('. ');
   private order: string;
   private names: string;
@@ -240,6 +248,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
     if (no === this.no) return;
     this.no = no;
     this.full.push(`[${no}번째 문제]`);
+    this.looked = 0;
     this.told = '';
   }
   /** 지난번 뒤의 말 · 소식을 건넬 것에 넣는다(기억에도) */
@@ -260,8 +269,8 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
   }
   private recall(): string {
     let n = 0, i = this.full.length;
-    while (i > 0 && (n += this.full[i - 1]!.length + 1) <= LIMIT.KEEP) i -= 1;
-    const L = this.full.slice(i);
+    while (i > 0 && (n += this.full[i - 1]!.length + 1) <= (this.lean ? LIMIT.LEAN.KEEP : LIMIT.KEEP)) i -= 1;
+    const L = this.lean ? [...this.full.slice(0, i).filter((x) => RESULT.test(x)), ...this.full.slice(i)] : this.full.slice(i);
     return L.length ? `이 게임의 앞 문제들에서 나눈 말${i ? '(오래된 앞부분은 빠졌다)' : ''}:\n<채팅>\n${L.join('\n')}\n</채팅>\n\n` : '';
   }
 
@@ -277,7 +286,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
     this.turn = me;
     const { talk } = await this.ready;
     if (me.dead || signal.aborted) return;
-    if (look.no !== this.talkNo && talk.size > LIMIT.TALK_MAX) {
+    if (this.lean ? talk.size > (look.no !== this.talkNo ? LIMIT.LEAN.TALK_MAX : LIMIT.LEAN.HARD_MAX) : look.no !== this.talkNo && talk.size > LIMIT.TALK_MAX) {
       talk.reset();
       this.seen = null;
       this.blank = true;
@@ -313,8 +322,8 @@ ${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : toss ? ''
       text = `[${look.no}번째 문제가 끝났다 · 답은 "${look.word}"(모두에게 공개됨) · ${look.king ? '그림왕 투표 중' : look.no < look.total ? '곧 다음 문제' : '곧 게임이 끝난다'}]${chat}
 ${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : '')}`;
     } else {
-      const h = look.hints, hints = [h.topic && `주제 ${h.topic}`, h.length && `글자 수 ${h.length}`, h.initial && `초성 ${h.initial}`].filter(Boolean).join(' · ');
-      text = `[${look.no}번째 문제 · ${safeName(look.drawer)}이(가) 그리는 중 · ${when} · 남은 ${left}초${call?.spokeAgo != null ? ` · 네가 말한 지 ${Math.round(call.spokeAgo / 1000)}초` : ''}]${chat}${hints ? `\n[게임 힌트] ${hints}` : ''}
+      const hints = hintsOf(look.hints);
+      text = `[${look.no}번째 문제 · ${safeName(look.drawer)}이(가) 그리는 중 · ${when} · 남은 ${left}초${call?.spokeAgo != null ? ` · 네가 말한 지 ${Math.round(call.spokeAgo / 1000)}초` : ''}]${chat}${hints && `\n${hints}`}
 ${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 맞혔다. 답을 흘리지 말고 말만 한다.\n') : look.misses.length ? `아직 못 맞혔다. 틀린 답: ${look.misses.join(', ')}\n` : ''}${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : toss || call?.cheer ? '' : call?.why === 'idle' ? '방이 조용하다. 네 눈에 걸린 걸 툭 꺼내도 좋다. 지난 대화는 다시 꺼내지 않는다.' : '그림이 바뀌었다.')}${!look.noticed && call?.guessAgo != null && call.guessAgo > 20_000 ? ` 마지막으로 찍은 지 ${Math.round(call.guessAgo / 1000)}초 됐다. 앞의 답은 잊고 지금 그림 전체를 처음 보는 눈으로 다시 보고 guess 를 하나 낸다.` : ''}`;
     }
     const did: string[] = [];
@@ -332,7 +341,7 @@ ${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 
       this.told = told;
       restore();
     };
-    const pic = look.kind === 'draw.table' ? null : await look.picture();
+    const pic = look.kind === 'draw.table' ? null : await look.picture(this.lean ? LIMIT.LEAN.PIC : undefined);
     if (me.dead) return;
     // 그림이 그대로면 사진을 다시 보내지 않는다
     const img = !pic || this.seen?.equals(pic) ? null : pic;
@@ -357,7 +366,7 @@ ${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 
   /** 첫인상에 갇혔을 때 — 앞의 대화를 모르는 눈으로 그림만 새로 본다 */
   private async fresh(look: FreshLook, act: (a: BotAct) => void, signal: AbortSignal): Promise<void> {
     let done = false;
-    await this.once('새 눈', this.models.sketch, '친구가 마우스로 그리고 있는 그림을 보고 무엇인지 맞힌다. 답은 한국어 낱말(사물 · 동물 · 음식 · 행동 · 직업 · 장소 · 탈것 · 개념 · 속담 등)이다. 떨어진 선도 한 물건의 부분일 수 있으니 전체를 하나로 본다. 한 줄만 낸다: {"t":"guess","x":"답 낱말만"}', `아닌 것으로 밝혀진 답: ${look.misses.join(', ')}`, (j) => {
+    await this.once('새 눈', this.lean && (this.looked += 1) % 2 === 1 ? this.eye : this.models.sketch, '친구가 마우스로 그리고 있는 그림을 보고 무엇인지 맞힌다. 답은 한국어 낱말(사물 · 동물 · 음식 · 행동 · 직업 · 장소 · 탈것 · 개념 · 속담 등)이다. 떨어진 선도 한 물건의 부분일 수 있으니 전체를 하나로 본다. 한 줄만 낸다: {"t":"guess","x":"답 낱말만"}', [look.misses.length || !this.lean ? `아닌 것으로 밝혀진 답: ${look.misses.join(', ')}` : '지금까지 그린 그림이다.', hintsOf(look.hints)].filter(Boolean).join('\n'), (j) => {
       if (j.t !== 'guess' || done) return;
       done = true;
       act({ t: 'guess', x: j.x });
@@ -372,6 +381,12 @@ ${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 
     this.end(a, signal);
   }
 }
+
+/** 열린 게임 힌트 한 줄(없으면 빈 글) */
+const hintsOf = (h: GuessLook['hints'] | undefined): string => {
+  const s = [h?.topic && `주제 ${h.topic}`, h?.length && `글자 수 ${h.length}`, h?.initial && `초성 ${h.initial}`].filter(Boolean).join(' · ');
+  return s && `[게임 힌트] ${s}`;
+};
 
 /** 솜씨로 나눈 사람 그림 — 주문에 그림 이야기가 있으면 셋을 하나씩, 아니면 보통 셋 */
 const TIER: Record<string, PeopleDrawing[]> = { '서툰 사람': PEOPLE.filter((p) => p.q <= 2), '보통 사람': PEOPLE.filter((p) => p.q >= 4 && p.q < 6), '잘 그리는 사람': PEOPLE.filter((p) => p.q >= 6) };

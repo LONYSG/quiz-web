@@ -28,6 +28,9 @@ const CALLED = /^도담(?![가-힣])|도담(아|이야)(?![가-힣])/;
 export const calledBy = (x: string, calls: readonly string[], people: readonly string[]): boolean =>
   calls.some((c) => c && x.startsWith(c) && !/^[가-힣A-Za-z0-9]/.test(x.slice(c.length)) && !people.some((p) => p && (p.includes(c) || c.includes(p))));
 
+/** ★ R188 — 이름을 부르고 할 말까지 한 줄에 다 한 것("도담 넌"처럼 뒤가 더 올 말은 아니다) */
+const whole = (x: string): boolean => CALLED.test(x) && x.replace(/도담(아|이야)?/, '').replace(/[^가-힣A-Za-z0-9]/g, '').length >= 5;
+
 /** 한 사람이 이어 친 말 한 덩어리 */
 interface Said {
   who: string;
@@ -91,6 +94,8 @@ export class Ear {
         if (this.groups.length > 40) this.groups.shift();
       }
       this.group.set(l, this.open);
+      // ★ R188 — 어차피 도담에게 온 말이다: 앞 말을 듣는 중이어도 줄 세우지 않는다(실측 3.4초를 기다렸다). 듣기는 그대로 하고, 건넨 말은 다시 안 건넨다
+      if (this.mind.lean && whole(l.x)) this.mail.push(l);
     } else this.open = null;
     this.pending.push(l);
     if (this.pending.length > 60) this.pending.shift();

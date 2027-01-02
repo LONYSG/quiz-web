@@ -1,0 +1,119 @@
+// ★★★ R188 — 아껴 부르기(설정 lean) · 곳마다의 말 모델(talkBy) · 꺼져 있으면 전과 같다
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { botTalkModel, checkBotSettings, DEFAULT_BOT_SETTINGS as D } from '@quiz/shared';
+
+vi.mock('../db/pool.js', () => ({ query: async () => ({ rows: [{}] }), getPool: () => { throw new Error('안 씀'); } }));
+// @ts-expect-error — mjs(형 없음)
+const { fakeClaude } = await import('../../../scripts/fake-claude.mjs');
+const { makeApi } = await import('./claude.js');
+const { makeDodam } = await import('./dodam.js');
+const { Ear } = await import('./ear.js');
+const { withLounge } = await import('./loungeMind.js');
+const { makeLiarDodam } = await import('../liar/mind.js');
+const { setMoneyForTest } = await import('./money.js');
+const { setBotSettingsForTest } = await import('./settings.js');
+const { settlePersists } = await import('../db/retry.js');
+
+const O = D.models.talk, N = D.models.sketch, never = new AbortController().signal, nop = () => undefined;
+let api: any, usage: any;
+beforeEach(async () => {
+  setBotSettingsForTest({});
+  setMoneyForTest({ spent: 0, shut: null });
+  usage = { input_tokens: 100, output_tokens: 20 };
+  api = await fakeClaude(() => ({ lines: [{ t: 'say', x: '음' }], usage }));
+});
+afterEach(async () => { await settlePersists(2_000); await api.close(); });
+const call = { why: 'mail', mail: [], again: [], room: [], heart: '궁금', cheer: false, spokeAgo: null, guessAgo: null };
+const look = (no: number, o: object = {}): any => ({ kind: 'draw.guess', no, total: 20, leftMs: 90_000, people: ['준'], lines: [], drawer: '준', hints: {}, misses: [], noticed: false, picture: async () => Buffer.from('p'), call, ...o });
+const open = () => makeDodam(makeApi('k', api.url)).open({ roomId: 'r', gameId: null, mode: 'draw', people: ['준'] });
+const textOf = (b: any) => b.messages.at(-1).content.map((x: any) => x.text ?? '').join('');
+
+describe('설정', () => {
+  it('R188 전에 저장한 줄 = 모두 빈칸 · 끔', () => {
+    const { talkBy: _t, lean: _l, ...old } = D;
+    expect(checkBotSettings(old)).toMatchObject({ ok: true, value: { talkBy: { draw: '', liar: '', lounge: '', eye: '' }, lean: false } });
+  });
+  it.each([['모델에 빈칸', { talkBy: { draw: 'a b' } }], ['꼴', { talkBy: [] }], ['켬끔', { lean: 1 }]])('거절 — %s', (_n, p) => expect(checkBotSettings({ ...D, ...p }).ok).toBe(false));
+  it('빈칸이면 같이 쓰는 모델', () => {
+    expect(botTalkModel(D, 'draw')).toBe(O);
+    expect(botTalkModel(D, 'eye')).toBe(N);
+    expect(botTalkModel({ ...D, talkBy: { ...D.talkBy, liar: N } }, 'liar')).toBe(N);
+  });
+  it('곳마다 제 모델로 부른다', async () => {
+    setBotSettingsForTest({ talkBy: { draw: 'm-draw', liar: 'm-liar', lounge: 'm-lounge', eye: '' } });
+    const a = makeApi('k', api.url), info = { roomId: 'r', gameId: null, people: ['준'] };
+    await open().think(look(1), nop, never);
+    const now = { round: 1, rounds: 3, mode: 'basic', topic: '과일', phase: 'discuss', bout: 1, bouts: 3, laps: 1, lap: 1, leftMs: 9000, seats: [], order: [], says: [], defenses: [], amLiar: false, word: '배' };
+    await makeLiarDodam(a).open({ ...info, mode: 'liar' }).think({ kind: 'liar.idle', now } as any, nop, never);
+    await withLounge(a, makeLiarDodam(a), 'liar').lounge!({ ...info, onSpend: nop }).think({ kind: 'lounge.talk', scene: '로비', no: 1, call: { mail: [], again: [], room: [], play: [], heart: null } } as any, nop, never);
+    expect(api.calls.map((c: any) => c.body.model)).toEqual(['m-draw', 'm-liar', 'm-lounge']);
+  });
+});
+
+describe('일찍 접기', () => {
+  const run = async (lean: boolean) => {
+    setBotSettingsForTest({ lean });
+    const m = open();
+    const say = (x: string) => ({ who: '준', x });
+    await m.think(look(1, { lines: [say('약속은 콜라'), { who: '', x: '준 정답. 답은 "배"' }, ...Array.from({ length: 300 }, () => say('아무 말이나 길게 한다'))] }), nop, never);
+    usage = { input_tokens: 15_000, output_tokens: 20 };
+    await m.think(look(2), nop, never);
+    await m.think(look(2, { lines: [say('도중')] }), nop, never);
+    await m.think(look(3, { lines: [say('새 문제')] }), nop, never);
+    return api.calls.map((c: any) => c.body);
+  };
+  it('켜면 문제가 바뀔 때 새로 열고 · 결과 줄은 남고 · 오래된 말은 빠지고 · 사진을 다시 보낸다', async () => {
+    const b = await run(true);
+    expect(b.map((x: any) => x.messages.length)).toEqual([1, 3, 5, 1]);
+    const t = textOf(b[3]);
+    expect(t).toContain('답은 "배"');
+    expect(t).not.toContain('약속은 콜라');
+    expect(t).toContain('도중');
+    expect(t.match(/새 문제/g)).toHaveLength(1);
+    expect(t.length).toBeLessThan(4_500);
+    expect(b[3].messages[0].content[0].type).toBe('image');
+  });
+  it('끄면 그대로 이어진다', async () => expect((await run(false)).map((x: any) => x.messages.length)).toEqual([1, 3, 5, 7]));
+  it('문제 도중에도 많이 넘치면 연다', async () => {
+    setBotSettingsForTest({ lean: true });
+    usage = { input_tokens: 19_000, output_tokens: 20 };
+    const m = open();
+    await m.think(look(1), nop, never);
+    await m.think(look(1), nop, never);
+    expect(api.calls.map((c: any) => c.body.messages.length)).toEqual([1, 1]);
+  });
+});
+
+describe('눈', () => {
+  it('두 모델이 번갈아 · 열린 힌트를 같이 본다', async () => {
+    setBotSettingsForTest({ lean: true, talkBy: { draw: '', liar: '', lounge: '', eye: O } });
+    const m = open(), eye = (misses: string[], hints = {}): any => ({ kind: 'draw.fresh', misses, hints, picture: async () => Buffer.from('p') });
+    await m.think(eye([]), nop, never);
+    await m.think(eye(['감'], { length: '두 글자' }), nop, never);
+    expect(api.calls.map((c: any) => c.body.model)).toEqual([O, N]);
+    expect(textOf(api.calls[0].body)).toBe('지금까지 그린 그림이다.');
+    expect(textOf(api.calls[1].body)).toBe('아닌 것으로 밝혀진 답: 감\n[게임 힌트] 글자 수 두 글자');
+  });
+});
+
+describe('이름 부른 말은 듣기를 안 기다린다', () => {
+  const ears = (lean: boolean) => {
+    const heard: string[] = [];
+    const e = new Ear('r', { lean, think: async () => undefined, close: nop, listen: async (x, first) => { heard.push(...x.lines.map((l) => l.x)); await new Promise((r) => setTimeout(r, 30)); first({ me: x.lines.map((_, i) => i + 1), all: [] }); return null; } }, nop);
+    return { e, heard };
+  };
+  it.each([[true, '도담아 밥은 먹었어?', 1], [true, '도담 넌', 0], [true, '나 도담이 좋아', 0], [false, '도담아 밥은 먹었어?', 0]])('아껴 부르기 %s · %s → 바로 %i', (lean, x, n) => {
+    const { e } = ears(lean);
+    e.note({ who: '준', x });
+    expect(e.mail.length).toBe(n);
+  });
+  it('건넨 뒤에 듣기가 끝나도 다시 안 건넨다', async () => {
+    const { e, heard } = ears(true);
+    e.note({ who: '준', x: '도담아 밥은 먹었어?' });
+    expect(e.take(Date.now()).mail).toHaveLength(1);
+    e.tick(Date.now() + 1_000, { word: null, drawer: '' });
+    await new Promise((r) => setTimeout(r, 80));
+    expect(heard).toHaveLength(1);
+    expect(e.mail).toHaveLength(0);
+  });
+});

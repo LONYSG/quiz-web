@@ -82,6 +82,8 @@ export interface BotMind<L extends BotLook = BotLook> {
   chatty?(): number;
   /** ★ R184 — 주문한 인물을 부르는 호칭(선장님 · 할머니). 이것으로 시작하는 말은 도담에게 온 말이다 */
   calls?(): string[];
+  /** ★ R188 — 아껴 부르는 머리: 그림만 바뀐 것은 새 눈(draw.fresh)에 맡기고 · 이름 부른 온전한 말은 듣기를 기다리지 않는다 */
+  lean?: boolean;
   /** ★ R184 — 놀자는 말(play)을 따로 듣는 글인가 */
   playful?: boolean;
   /** ★ R184 — 방에 보인 줄 · 소식 하나(차례대로 한 번씩). 머리가 지녔다가 다음에 부를 때 건넨다 */

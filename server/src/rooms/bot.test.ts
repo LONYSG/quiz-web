@@ -233,7 +233,7 @@ describe('막힘 · 주문 · 값', () => {
       expect(bot.botViewFor(r, '1')!.canAdd).toBe(true);
       expect(bot.addBot(r, '1')).toBe('dev');
     }
-    setMoneyForTest({ spent: 80, shut: null });
+    setMoneyForTest({ spent: 100, shut: null });
     expect(bot.addBot(r, '1')).toBe('dev');
     const { BOT_REFUSE_TEXT } = await import('@quiz/shared');
     expect(BOT_REFUSE_TEXT.dev).toBe('현재 개발중인 모드입니다');

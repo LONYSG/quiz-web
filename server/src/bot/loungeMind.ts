@@ -40,7 +40,7 @@ export const withLounge = (api: Api, brain: BotBrain, mode: BotMode): BotBrain =
 });
 function openLounge(api: Api, o: Info): BotMind {
   const once = onceWith(api, o.onSpend), info = { roomId: o.roomId, gameId: null, people: o.people, order: o.order };
-  return new LoungeDodam(api, once, cardOf(once, { ...o.card, rules: o.P['속사정 떼기']! }, o.order), info, { P: o.P, playful: o.playful, onSpend: o.onSpend, label: { talk: '로비 말', ear: '로비 듣기', gab: '로비 말수' } } satisfies DodamKit);
+  return new LoungeDodam(api, once, cardOf(once, { ...o.card, rules: o.P['속사정 떼기']! }, o.order), info, { P: o.P, playful: o.playful, onSpend: o.onSpend, at: 'lounge', label: { talk: '로비 말', ear: '로비 듣기', gab: '로비 말수' } } satisfies DodamKit);
 }
 
 class LoungeDodam extends LiarDodam {

@@ -97,6 +97,10 @@ export interface BotSettings {
   orders: boolean;
   /** 모델 이름 — 말 · 밑그림 · 듣기 */
   models: { talk: string; sketch: string; listen: string };
+  /** ★ R188 — 말 모델을 곳마다 따로(빈칸 = 위의 말 모델) · eye = 아껴 부르기에서 그림을 먼저 보는 눈(밑그림 모델과 번갈아 본다 · 빈칸 = 밑그림 모델만) */
+  talkBy: { draw: string; liar: string; lounge: string; eye: string };
+  /** ★ R188 — 아껴 부르기: 대화를 일찍 접고 · 그림만 바뀐 것은 눈이 보고 · 이름 부른 말은 듣기를 안 기다린다 */
+  lean: boolean;
   /** ★ R183 — 라이어 게임은 여는 범위 · 값이 따로(계정 · 월 한도 · 시작일 · 주문 칸 · 모델은 위의 것을 같이 쓴다) */
   liar: BotModeSettings & { /** ★ R184 — 어느 글로 노나(게임을 시작할 때 읽고 그 게임 내내) */ voice: BotVoice; /** ★ R187 — 설명 · 변론 · 마지막 추측만 한 단계 더 생각하나 */ deep: boolean };
 }
@@ -109,12 +113,16 @@ export const DEFAULT_BOT_SETTINGS: BotSettings = {
   price: 5,
   priceUnit: 'question',
   orderPrice: 0,
-  monthlyUsd: 80,
+  monthlyUsd: 100,
   cycleDay: 1,
   orders: true,
   models: { talk: 'claude-opus-5-6', sketch: 'claude-sonnet-5-6', listen: 'claude-haiku-5-5' },
+  talkBy: { draw: '', liar: '', lounge: '', eye: '' },
+  lean: false,
   liar: { open: 'off', price: 5, priceUnit: 'question', orderPrice: 0, voice: 'A', deep: false },
 };
+/** ★ R188 — 이곳의 말 모델(eye = 그림을 맞히는 눈) */
+export const botTalkModel = (s: Pick<BotSettings, 'models' | 'talkBy'>, at: keyof BotSettings['talkBy']): string => s.talkBy[at] || (at === 'eye' ? s.models.sketch : s.models.talk);
 /** ★ R183 — 이 방식의 여는 범위 · 값(방식이 아니면 꺼짐) */
 export function botSettingsFor(s: BotSettings, mode: RoomMode | undefined): BotModeSettings & Pick<BotSettings, 'ownerId'> {
   const own = mode === 'liar' ? s.liar : s;
@@ -160,6 +168,17 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
     if (typeof v !== 'string' || !MODEL_RE.test(v)) return bad(`${label} 모델 이름을 바르게 넣어 주세요`);
     models[k] = v;
   }
+  // R188 전에 저장한 줄에는 없다 = 모두 빈칸 · 끔
+  const by = (o.talkBy === undefined ? {} : o.talkBy) as Record<string, unknown> | null;
+  if (!by || typeof by !== 'object' || Array.isArray(by)) return bad('곳마다의 말 모델 꼴이 아니에요');
+  const talkBy = { ...DEFAULT_BOT_SETTINGS.talkBy };
+  for (const [k, label] of [['draw', '캐치마인드 말'], ['liar', '라이어 말'], ['lounge', '로비 말'], ['eye', '그림 맞히는 눈']] as const) {
+    const v = by[k] ?? '';
+    if (typeof v !== 'string' || (v !== '' && !MODEL_RE.test(v))) return bad(`${label} 모델 이름을 바르게 넣거나 비워 주세요`);
+    talkBy[k] = v;
+  }
+  const lean = o.lean === undefined ? DEFAULT_BOT_SETTINGS.lean : o.lean;
+  if (typeof lean !== 'boolean') return bad('아껴 부르기를 켤지 골라 주세요');
   return {
     ok: true,
     value: {
@@ -172,6 +191,8 @@ export function checkBotSettings(raw: unknown): { ok: true; value: BotSettings }
       cycleDay,
       orders,
       models,
+      talkBy,
+      lean,
       liar: { open: l.open as BotOpen, price: l.price, priceUnit: l.priceUnit as BotPriceUnit, orderPrice: l.orderPrice, voice: voice as BotVoice, deep },
     },
   };

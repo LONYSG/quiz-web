@@ -133,6 +133,7 @@ export function BotSettings() {
       ))}
     </Seg>
   );
+  const talkBy = (k: keyof Settings['talkBy'], label: string) => field(label, v.talkBy[k], (s) => set({ talkBy: { ...v.talkBy, [k]: s } }), `by-${k}`);
   const model = (k: keyof Settings['models'], label: string) => field(label, v.models[k], (s) => set({ models: { ...v.models, [k]: s } }), k);
   return (
     <div className="qa-detail qa-bot" data-qa-bot-page>
@@ -204,6 +205,24 @@ export function BotSettings() {
           {model('talk', '말')}
           {model('sketch', '밑그림')}
           {model('listen', '듣기')}
+        </div>
+      </Sec>
+      <Sec title="게임마다 말 모델(비우면 위의 말 모델)" box={false}>
+        <div className="qa-box pad">
+          {talkBy('draw', '캐치마인드')}
+          {talkBy('liar', '라이어 게임')}
+          {talkBy('lounge', '로비')}
+          {talkBy('eye', '그림 맞히는 눈 — 밑그림 모델과 번갈아 봐요')}
+          <div className="qa-field">
+            <span>아껴 부르기</span>
+            <Seg label="아껴 부르기">
+              {[true, false].map((k) => (
+                <button key={String(k)} type="button" className={v.lean === k ? 'seg-btn active' : 'seg-btn'} aria-pressed={v.lean === k} onClick={() => set({ lean: k })} data-qa-bot-lean={k}>
+                  {k ? '켜기' : '끄기'}
+                </button>
+              ))}
+            </Seg>
+          </div>
         </div>
       </Sec>
       <div className="qa-bot-end">

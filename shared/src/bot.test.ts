@@ -3,8 +3,8 @@ import { DEFAULT_BOT_SETTINGS as D, botCost, botHostOk, checkBotSettings } from 
 import { canEnter, rankQuickJoin, quickJoinTier, DEFAULT_QUICK_JOIN_OPTS, type RoomListItem } from './gongbang.js';
 
 describe('R178 봇 설정 검사', () => {
-  it('기본값 = 꺼짐 · 문제당 5P · 주문 0P · 80달러 · 그대로 통과', () => {
-    expect(D).toMatchObject({ open: 'off', price: 5, priceUnit: 'question', orderPrice: 0, monthlyUsd: 80 });
+  it('기본값 = 꺼짐 · 문제당 5P · 주문 0P · 100달러 · 그대로 통과', () => {
+    expect(D).toMatchObject({ open: 'off', price: 5, priceUnit: 'question', orderPrice: 0, monthlyUsd: 100 });
     expect(checkBotSettings(JSON.parse(JSON.stringify(D)))).toEqual({ ok: true, value: D });
   });
   it.each([

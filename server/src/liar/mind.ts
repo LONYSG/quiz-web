@@ -9,7 +9,7 @@
 //   ★ 닉네임 · 채팅 · 설명 · 주문은 남이 쓴 글이다: 꺾쇠와 줄바꿈을 없앤 뒤 <채팅> · <방장의 주문> 안에만 넣는다.
 //   ★ 받은 글 · 낸 글을 기록(trace · 로그 · 장부)에 남기지 않는다 — 제시어가 들어 있다.
 // =============================================================================
-import { BOT_NAME, stripEmojiTokens, type BotVoice } from '@quiz/shared';
+import { BOT_NAME, botTalkModel, stripEmojiTokens, type BotVoice } from '@quiz/shared';
 import { logLine } from '../log.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotLook, type BotMind } from '../bot/brain.js';
 import { agoOf, answeringOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from '../bot/card.js';
@@ -33,6 +33,8 @@ export const LIAR_LIMIT = {
   FULL: 4_000,
   /** ★ R185 9초 → 5초: 실제 게임 232번에서 가장 긴 듣기가 3.8초였다. 끊기면 귀가 한 번 더 듣는다 */
   EAR_MS: 5_000,
+  /** ★ R188 — 아껴 부르기: 더 일찍 접고 · 설명 · 변론 · 결과 말고 채팅은 최근 것만 */
+  LEAN: { TALK_MAX: 16_000, KEEP: 4_000 },
 };
 /** 장부의 갈래(그림 쪽 이름과 안 겹치게) */
 const KIND: Record<LiarAsk, string> = { 'liar.say': '라이어 설명', 'liar.talk': '라이어 채팅', 'liar.idle': '라이어 채팅', 'liar.vote': '라이어 표', 'liar.final': '라이어 표', 'liar.appealVote': '라이어 표', 'liar.defense': '라이어 변론', 'liar.guess': '라이어 추측', 'liar.appeal': '라이어 추측' };
@@ -43,7 +45,7 @@ export function makeLiarDodam(api: Api): BotBrain {
   return {
     name: 'claude-liar',
     warm: (order, voice) => void card(order, voice ?? 'A'),
-    open: (info) => new LiarDodam(api, once, card(info.order, info.voice ?? 'A'), info, { P: LIAR_PROMPT[info.voice ?? 'A'], playful: (info.voice ?? 'A') !== 'A', show: info.voice === 'S', label: { talk: '라이어 채팅', ear: '라이어 듣기', gab: '라이어 말수' } }),
+    open: (info) => new LiarDodam(api, once, card(info.order, info.voice ?? 'A'), info, { P: LIAR_PROMPT[info.voice ?? 'A'], playful: (info.voice ?? 'A') !== 'A', show: info.voice === 'S', at: 'liar', label: { talk: '라이어 채팅', ear: '라이어 듣기', gab: '라이어 말수' } }),
   };
 }
 
@@ -71,12 +73,16 @@ export interface DodamKit {
   /** ★ R187 — 잘 논 장면을 보여 준다(글 S) */
   show?: boolean;
   label: { talk: string; ear: string; gab: string };
+  /** ★ R188 — 어디의 말 모델인가 */
+  at: 'liar' | 'lounge';
   onSpend?: (usd: number) => void;
 }
 export class LiarDodam implements BotMind {
   readonly playful: boolean;
   protected P: Record<string, string>;
   private models = { ...botSettings().models };
+  readonly lean = botSettings().lean;
+  private talkModel: string;
   private deep = botSettings().liar.deep;
   private mood = DAY.map((l) => l[Math.floor(Math.random() * l.length)]!).join('. ');
   protected order: string;
@@ -105,12 +111,13 @@ export class LiarDodam implements BotMind {
     private kit: DodamKit,
   ) {
     this.P = kit.P;
+    this.talkModel = botTalkModel(botSettings(), kit.at);
     this.playful = kit.playful;
     this.order = safe(info.order ?? '');
     this.names = (info.people ?? []).join(' · ') || '친구';
     this.ready = card.then((c) => {
       this.called = c?.call ?? [];
-      this.talk = new Convo(api, { kind: kit.label.talk, gameId: info.gameId, model: this.models.talk, maxTokens: 6_000, onSpend: kit.onSpend }, this.talkRules(c));
+      this.talk = new Convo(api, { kind: kit.label.talk, gameId: info.gameId, model: this.talkModel, maxTokens: 6_000, onSpend: kit.onSpend }, this.talkRules(c));
       return { card: c, talk: this.talk, ear: new Convo(api, { kind: kit.label.ear, gameId: info.gameId, model: this.models.listen, maxTokens: 1_500, onSpend: kit.onSpend }, this.earRules(c)) };
     });
     if (this.order) void this.askGab();
@@ -202,7 +209,7 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     const wait = new Set(this.pend), all = this.full.filter((r) => !wait.has(r)), out: string[] = [];
     let n = 0, cut = false;
     for (const r of all.reverse()) {
-      if (!r.fact && (n += r.s.length + 1) > LIAR_LIMIT.KEEP) cut = true;
+      if (!r.fact && (n += r.s.length + 1) > (this.lean ? LIAR_LIMIT.LEAN.KEEP : LIAR_LIMIT.KEEP)) cut = true;
       else out.push(r.s);
     }
     return out.length ? `이 게임의 앞 문제들에서 있었던 일과 나눈 말${cut ? '(오래된 채팅은 빠졌다)' : ''}:\n<채팅>\n${out.reverse().join('\n')}\n</채팅>\n\n` : '';
@@ -246,7 +253,7 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
     const round = this.roundOf(look);
     if (round !== this.round) {
       this.round = round;
-      if (talk.size > LIAR_LIMIT.TALK_MAX) {
+      if (talk.size > (this.lean ? LIAR_LIMIT.LEAN.TALK_MAX : LIAR_LIMIT.TALK_MAX)) {
         logLine('bot', '라이어 대화를 새로 엶', { room: this.info.roomId, round: this.round, size: talk.size });
         trace(this.info.roomId, 'fresh', { round: this.round, size: talk.size });
         talk.reset();
