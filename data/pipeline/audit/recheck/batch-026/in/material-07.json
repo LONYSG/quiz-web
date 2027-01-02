@@ -1,0 +1,2089 @@
+{
+ "rev": "r4",
+ "batch": "material-07",
+ "cards": [
+  {
+   "id": 10689,
+   "hash": "dfc0a0ede73761c6",
+   "card": {
+    "question": "남자 배드민턴 국가대표 단체전인 토마스컵에 대응하는 여자 국가대표 단체전은 무엇일까요?",
+    "answer": "우버컵",
+    "also": [
+     "여자 월드 팀 챔피언십"
+    ],
+    "hint": "두 대회는 경기 운영 방식도 비슷합니다.",
+    "explain": "우버컵은 배드민턴 선수 베티 우버가 여자 단체전도 만들자고 제안한 데서 시작해 그 이름을 땄습니다. 1984년부터 토마스컵과 함께 열리면서 개최 주기가 3년에서 2년으로 바뀌었습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 탁구·배드민턴",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"토마스컵에 대응하는\"을 다시 말한 것이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "우버컵",
+    "여자 월드 팀 챔피언십"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1984년부터 함께 열리며 3년에서 2년 주기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1984년부터 함께 열리며 3년에서 2년 주기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Uber_Cup&action=raw",
+       "quote": "it has been contested every two years since 1984"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Cup&action=raw",
+      "quote": "Since 1984, the two Cups have been held jointly",
+      "gist": "같은 문서: 3년 주기에서 2년 주기로 바뀜"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1984년 통합 개최로 2년 주기",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1984년 통합 개최로 2년 주기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%EB%B2%84%EC%BB%B5&action=raw",
+       "quote": "통합 개최되기 시작하면서 개최 주기가 2년으로 변경되었다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Cup&action=raw",
+      "quote": "Since 1984, the two Cups have been held jointly",
+      "gist": "같은 문서: 3년 주기에서 2년 주기로 바뀜"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11628,
+   "hash": "2936e4bb9b15e611",
+   "card": {
+    "question": "야구에서 한 이닝의 아웃 셋이 나온 뒤에도 앞서 들어온 득점을 막으려고 수비가 요구해 얻는 아웃은 무엇일까요?",
+    "answer": "제4아웃",
+    "also": [
+     "제4의 아웃",
+     "네 번째 아웃",
+     "포스 아웃 어필",
+     "4번째 아웃",
+     "4아웃"
+    ],
+    "hint": "1989년 밀워키 브루어스는 이닝이 끝난 줄 알고 그대로 더그아웃에 들어가 상대의 득점을 내줬습니다.",
+    "explain": "제4아웃이 인정되면 기록상 그 이닝의 세 번째 아웃을 대신합니다. 세 번째 아웃이 나와도 규칙상 공이 살아 있어서 가능한 일입니다.",
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "1989년 한 경기의 실수는 답을 모르는 사람에게 \"네 번째\"라는 이름을 떠올려 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "어필이라는 방법이 아니라 그 이닝에서 셋을 넘겨 추가로 잡은 아웃을 차례로 세어 부르는 이름을 묻는다는 것, 기록에서는 이미 나온 셋째 아웃과 바뀐다는 것"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "제4아웃",
+    "제4의 아웃",
+    "네 번째 아웃",
+    "4번째 아웃",
+    "4아웃"
+   ],
+   "values": {
+    "removeAlso": [
+     "포스 아웃 어필"
+    ]
+   },
+   "known": [
+    {
+     "at": "rel",
+     "text": "그 아웃이 제4아웃",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 아웃이 제4아웃",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fourth_out&action=raw",
+       "quote": "a '''fourth out''' is a legal [[out (baseball)|out]] made by the defense after three outs in a half-inning have already been made"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "그 아웃이 제4아웃",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fourth_out&action=raw",
+       "quote": "a '''fourth out''' is a legal [[out (baseball)|out]] made by the defense after three outs"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://sabr.org/journal/article/the-elusive-fourth-out-what-teams-dont-know-will-bite-them/",
+      "quote": "If the third out is made during a play in which an appeal play is sustained on another runner, the appeal play decision takes precedence in determining the out.",
+      "gist": "SABR 은 이것을 fourth-out play 라고 부른다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1989년 브루어스가 이닝이 끝난 줄 알고 들어가 실점",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1989년 브루어스가 이닝이 끝난 줄 알고 들어가 실점",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fourth_out&action=raw",
+       "quote": "the Brewers left the field, thinking the inning was over and the run did not count"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1989년 브루어스가 끝난 줄 알고 들어감",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fourth_out&action=raw",
+       "quote": "the Brewers left the field, thinking the inning was over and the run did not count"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://sabr.org/journal/article/the-elusive-fourth-out-what-teams-dont-know-will-bite-them/",
+      "quote": "In addition to the Brewers not being aware of the situation",
+      "gist": "1989-07-01 브루어스가 상황을 몰라 어필하지 않아 양키스 득점이 남았다. 더그아웃으로 들어갔다는 표현 자체는 SABR 에 없음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5234,
+   "hash": "b9417453d44e98fd",
+   "card": {
+    "question": "1992년 바르셀로나와 1996년 애틀랜타 올림픽에서 여자 탁구 단식·복식을 모두 석권한 중국 선수는 누구일까요?",
+    "answer": "덩야핑",
+    "also": [
+     "등아평"
+    ],
+    "hint": "은퇴 뒤 케임브리지 대학에서 토지경제학 박사 학위를 받고 검색 엔진 '지커'의 최고경영자도 지냈습니다.",
+    "explain": "키가 너무 작다는 이유로 처음에는 국가대표에 뽑히지 못했습니다. 1997년 시즌을 끝으로 은퇴한 뒤 IOC 윤리위원회와 선수위원회에서 일했습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 탁구·배드민턴",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "은퇴 뒤 학위와 직함은 한 사람의 이력이라 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "덩야핑",
+    "등아평"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1992·1996 올림픽 단·복식 석권",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1992·1996 올림픽 단·복식 석권",
+       "url": "https://en.wikipedia.org/w/index.php?title=Deng_Yaping&action=raw",
+       "quote": "she won a gold medal in both the singles and doubles competitions and repeated the feat at the [[1996 Olympics]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1992·1996 단식·복식 석권",
+       "url": "https://en.wikipedia.org/w/index.php?title=Deng_Yaping&action=raw",
+       "quote": "she won a gold medal in both the singles and doubles competitions and repeated the feat at the [[1996 Olympics]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.olympedia.org/athletes/781",
+      "quote": "At the 1992 and 1996 Olympics, she won both the singles and the doubles events"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "키 때문에 처음 국가대표에서 제외",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "키 때문에 처음 국가대표에서 제외",
+       "url": "https://en.wikipedia.org/w/index.php?title=Deng_Yaping&action=raw",
+       "quote": "she was initially denied a spot on the national team because she was so short"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "키 때문에 처음 대표 탈락",
+       "url": "https://en.wikipedia.org/w/index.php?title=Deng_Yaping&action=raw",
+       "quote": "denied a spot on the national team because she was so short"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.olympedia.org/athletes/781",
+      "quote": "being denied access because she was too short",
+      "gist": "성(省) 또는 국가대표팀에 들기 어려웠다고 적음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1997 시즌 뒤 은퇴, IOC 윤리·선수위원회",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1997 시즌 뒤 은퇴, IOC 윤리·선수위원회",
+       "url": "https://en.wikipedia.org/w/index.php?title=Deng_Yaping&action=raw",
+       "quote": "After retiring at the end of the 1997 season, Deng served on the [[International Olympic Committee]]'s ethics and athletes commissions."
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.laureus.com/world-sports-academy/members/deng-yaping",
+      "quote": "she decided to retire from competition … International Olympic Committee commissions",
+      "gist": "1997년 은퇴 · IOC 윤리 · 선수 · 스포츠환경 위원회"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1997 은퇴 뒤 IOC 위원회",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1997 은퇴 뒤 IOC 위원회",
+       "url": "https://en.wikipedia.org/w/index.php?title=Deng_Yaping&action=raw",
+       "quote": "After retiring at the end of the 1997 season, Deng served on the [[International Olympic Committee]]"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://www.laureus.com/world-sports-academy/members/deng-yaping",
+      "quote": "she decided to retire from competition … International Olympic Committee commissions",
+      "gist": "1997년 은퇴 뒤 IOC 위원회"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4333,
+   "hash": "b8594c92fa97cf6b",
+   "card": {
+    "question": "택견에서 영감을 받아 '태권도'라는 이름을 만들고 1966년 국제태권도연맹 ITF를 세운 군인 출신 무술가는 누구일까요?",
+    "answer": "최홍희",
+    "also": [],
+    "hint": "육군 장성 출신이며, 1980년대 북한을 여러 차례 방문해 ITF 태권도를 보급했습니다.",
+    "explain": "한국 정부가 북한에서 태권도를 가르치는 것을 허락하지 않자 1972년 캐나다로 망명했습니다. 2002년 평양에서 암으로 세상을 떠났습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 태권도·유도·씨름",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "장성 출신은 질문의 \"군인 출신\"을 다시 말하고 북한 방문은 한 사람의 이력이다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "북한 지도를 허락하지 않자 1972년 캐나다 망명",
+       "why": "맞는 사실: 박정희 정부와 갈등을 빚다가 1972년 캐나다로 망명했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "최홍희"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "1966년 ITF 창립",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1966년 ITF 창립",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%ED%99%8D%ED%9D%AC&action=raw",
+       "quote": "창립하고 총재로 취임하였다."
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Taekwon-Do_Federation&action=raw",
+      "quote": "organization founded on March 22, 1966, by [[Choi Hong Hi]]"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1980년대 북한 방문해 ITF 태권도 보급",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1980년대 북한 방문해 ITF 태권도 보급",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%ED%99%8D%ED%9D%AC&action=raw",
+       "quote": "북한)을 몇 차례 방문해 ITF 태권도를 보급했다."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1980년대 북한 방문·보급",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%ED%99%8D%ED%9D%AC&action=raw",
+       "quote": "몇 차례 방문해 ITF 태권도를 보급했다"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://mookas.com/news/6019",
+      "quote": "1980년 북한에 ITF 태권도를 보급하게 되는데"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "북한 지도를 허락하지 않자 1972년 캐나다 망명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "북한 지도를 허락하지 않자 1972년 캐나다 망명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Choi_Hong-hi&action=raw",
+       "quote": "In 1972, Choi went into exile in Canada after the South Korean government refused to allow his organisation to teach the ITF-style taekwondo in North Korea"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "북한 지도 불허 뒤 1972년 캐나다 망명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Choi_Hong-hi&action=raw",
+       "quote": "refused to allow his organisation to teach the ITF-style taekwondo in North Korea"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "differ",
+      "url": "https://www.tkdnews.com/news/articleView.html?idxno=2831",
+      "quote": "1972년 3월 캐나다로 망명지를 선택하고 고국을 탈출했다",
+      "gist": "태권도신문 · 국문 위키 · 무카스는 망명 까닭을 박정희 정권과의 갈등(3선 개헌 반대 · 활동 제약)으로 적고, 북한에서 가르치는 것을 허락하지 않아서라는 말은 없다. 첫 방북은 1980년(1979년 말부터 추진). 까닭은 영문 위키 Choi Hong-hi 한 곳의 서술"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2002년 평양에서 암으로 사망",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2002년 평양에서 암으로 사망",
+       "url": "https://en.wikipedia.org/w/index.php?title=Choi_Hong-hi&action=raw",
+       "quote": "Choi died of cancer on 15 June 2002 in Pyongyang, North Korea"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2002년 평양에서 암으로 사망",
+       "url": "https://en.wikipedia.org/w/index.php?title=Choi_Hong-hi&action=raw",
+       "quote": "Choi died of cancer on 15 June 2002 in Pyongyang"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%ED%99%8D%ED%9D%AC&action=raw",
+      "quote": "평양에서 사망한 뒤",
+      "gist": "같은 문장: 2002년 6월 15일 · 위암 치료"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1966년 ITF 창립",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1966년 ITF 창립",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%ED%99%8D%ED%9D%AC&action=raw",
+       "quote": "[[국제태권도연맹]](ITF)를 창립하고 총재로 취임하였다"
+      }
+     ],
+     "line": {
+      "key": "q8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Taekwon-Do_Federation&action=raw",
+      "quote": "organization founded on March 22, 1966, by [[Choi Hong Hi]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10504,
+   "hash": "11d9df4d43b2343b",
+   "card": {
+    "question": "야구에서 포수가 투구를 치려는 타자의 정상적인 스윙을 몸이나 장비로 가로막았을 때 내리는 판정은 무엇일까요?",
+    "answer": "포수 타격 방해",
+    "also": [
+     "포수 방해",
+     "캐처스 인터피어런스",
+     "타격 방해"
+    ],
+    "hint": "이 판정이 나오면 타자는 그 기회가 타수에 들어가지 않습니다.",
+    "explain": "포수 타격 방해가 선언되면 타자 쪽 타격 기록과 달리 포수에게는 실책이 하나 기록됩니다.",
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "타수에 들어가지 않는 것은 볼넷·몸에 맞는 공·희생타에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "타자 쪽 타격 기록과 달리 포수에게는 실책이 하나 기록됩니다",
+       "why": "무엇과 무엇이 다른지 읽히지 않는 번역 투 문장",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "포수 타격 방해",
+    "포수 방해",
+    "캐처스 인터피어런스",
+    "타격 방해"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10873,
+   "hash": "dc2a1f2c1555c51a",
+   "card": {
+    "question": "한국의 공식 씨름 경기에서 채택한 방식으로 1994년 대한씨름협회가 전국 단일 방식으로 쓰자고 제안한 것은 무엇일까요?",
+    "answer": "왼씨름",
+    "also": [],
+    "hint": "허리와 허벅지에 두르는 띠를 어떻게 매느냐에 따라 전통 방식이 나뉩니다.",
+    "explain": "왼씨름이 공식 경기에 자리 잡기 전에는 지역마다 규칙이 조금씩 달랐습니다. 경기도 일부 지역에서는 반대쪽 방식인 오른씨름을 주로 했습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 태권도·유도·씨름",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q5",
+       "text": "",
+       "why": "\"방식\"이 무엇의 방식인지 보이지 않고 왼씨름의 대표 특징(왼손 다리샅바·오른 어깨 맞대기)이 없다. 두 가림 답이 모두 모름 / 모자란 단서: 샅바를 어느 쪽 손·다리로 잡고 어느 어깨를 맞대는지 — 무엇을 나누는 방식인지",
+       "by": "AB"
+      },
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "\"방식\"이 무엇의 방식인지 보이지 않고 왼씨름의 대표 특징(왼손 다리샅바·오른 어깨 맞대기)이 없다. 두 가림 답이 모두 모름 / 모자란 단서: 샅바를 어느 쪽 손·다리로 잡고 어느 어깨를 맞대는지 — 무엇을 나누는 방식인지",
+       "by": "AB"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "샅바를 오른쪽 허벅다리에 끼고 오른쪽 어깨를 맞대는 방식이라는 것처럼 오른씨름 · 띠씨름과 갈리는 생김새"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1994년 협회가 왼쪽 방식 하나로 통일하자고 제안",
+       "why": "맞는 사실: 1972년에 대한씨름협회가 왼씨름 한 가지로 통일했다"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "띠 매는 법으로 나뉜다는 말은 오른씨름·띠씨름에도 똑같이 맞는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "왼씨름"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1994년 협회가 왼쪽 방식 하나로 통일하자고 제안",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1994년 협회가 왼쪽 방식 하나로 통일하자고 제안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Ssireum&action=raw",
+       "quote": "In 1994, the Korean Ssireum Federation proposed the unification of ''ssireum'' into a single left-sided style"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1994년 협회의 단일 방식 제안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Ssireum&action=raw",
+       "quote": "In 1994, the Korean Ssireum Federation proposed the unification"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "differ",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034198",
+      "quote": "1972년에 대한씨름협회가 ‘왼씨름’ 한 가지로 통일",
+      "gist": "민족문화대백과는 1972년에 이미 왼씨름 하나로 통일했다고 적음. 1994년 제안은 영문 위키 Ssireum 말고는 국문 위키 · 대백과 · 검색에서 확인 못 함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10867,
+   "hash": "62c1d34e1d9e5fea",
+   "card": {
+    "question": "스키 점프에서 한쪽 발을 앞으로 내밀고 무릎을 굽혀 내려앉는 동작을 무엇이라고 할까요?",
+    "answer": "텔레마크 착지",
+    "also": [
+     "텔레마크",
+     "텔레마크 랜딩"
+    ],
+    "hint": "이 동작을 제대로 못 하면 심판이 자세 점수를 깎습니다.",
+    "explain": "텔레마크 착지에서는 상체를 세우고 무릎을 살짝 굽혀 충격을 흡수합니다. 심판이 착지 동작 구간 전체에서 깎을 수 있는 점수는 최대 5점입니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 동계 종목",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "못 하면 자세 점수가 깎이는 것은 스키 점프의 다른 자세에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "텔레마크 착지",
+    "텔레마크",
+    "텔레마크 랜딩"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "동작 구간 전체 최대 감점 5점",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "동작 구간 전체 최대 감점 5점",
+       "url": "https://en.wikipedia.org/w/index.php?title=Telemark_landing&action=raw",
+       "quote": "Maximum deduction of 5.0 points for the whole movement section"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://assets.fis-ski.com/f/252177/x/727b866905/judgingguidelines-2024-09-26.pdf",
+      "loc": "FIS 2024 채점 지침 PDF · 착지(Landing) 감점 항목",
+      "gist": "Max. 5.0 Landing Deduction — 착지 감점은 최대 5점"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "착지 구간 최대 5점 감점",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "착지 구간 최대 5점 감점",
+       "url": "https://en.wikipedia.org/w/index.php?title=Telemark_landing&action=raw",
+       "quote": "Maximum deduction of 5.0 points for the whole movement section"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://assets.fis-ski.com/f/252177/x/727b866905/judgingguidelines-2024-09-26.pdf",
+      "loc": "FIS 2024 채점 지침 PDF · 착지(Landing) 감점 항목",
+      "gist": "Max. 5.0 Landing Deduction — 착지 감점은 최대 5점"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4266,
+   "hash": "ffd7122d06c802bf",
+   "card": {
+    "question": "윌리엄 모건이 1895년 YMCA에서 고안한 운동으로, 이듬해 시범 경기 뒤 배구라는 새 이름을 얻기 전에 쓰던 첫 이름은 무엇일까요?",
+    "answer": "민토네트",
+    "also": [
+     "민토넷"
+    ],
+    "hint": "농구보다 덜 격렬해서 나이 든 회원들도 즐길 수 있는 운동으로 만들었습니다.",
+    "explain": "첫 규칙에서는 네트 높이가 약 1.98미터였고, 선수 수에도 제한이 없었습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"YMCA에서 고안한 운동\"에 만든 뜻을 붙였을 뿐 이름으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "만든 취지는 이름 글자를 떠올리게 하지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "민토네트",
+    "민토넷"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "모건이 1895년 YMCA에서 고안 · 첫 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "모건이 1895년 YMCA에서 고안 · 첫 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=William_G._Morgan&action=raw",
+       "quote": "Morgan invented \"Mintonette\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1895년 YMCA에서 고안 · 첫 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=William_G._Morgan&action=raw",
+       "quote": "originally called \"Mintonette\""
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.fivb.com/volleyball/the-game/history/",
+      "quote": "to which he originally gave the name",
+      "gist": "FIVB 역사: 모건이 1895년 고안, 첫 이름 Mintonette(홀리오크 YMCA)"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1896년 시범 경기 뒤 배구라는 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1896년 시범 경기 뒤 배구라는 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "at its first exhibition match in 1896"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1896년 시범 경기 뒤 volleyball",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "at its first exhibition match in 1896"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://www.fivb.com/volleyball/the-game/history/",
+      "quote": "Early in 1896 a conference was organized at the YMCA College in Springfield",
+      "gist": "그 자리의 시범 뒤 Mintonette 를 Volley Ball 로 바꿈"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "네트 6피트 6인치(약 1.98m) · 선수 수 제한 없음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "네트 6피트 6인치(약 1.98m) · 선수 수 제한 없음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "called for a net {{convert|6|ft|6|in|m|abbr=on}} high"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "네트 약 1.98m · 선수 수 제한 없음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "court, and any number of players"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.fivb.com/volleyball/the-game/history/",
+      "quote": "An unlimited number of players could participate",
+      "gist": "같은 문서: 네트 높이 6피트 6인치(1.98m)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5242,
+   "hash": "ce5373414497082c",
+   "card": {
+    "question": "메이저리그에서 새 공의 광택과 미끄러움을 줄이려고 문지르는 재료로, 델라웨어강 뉴저지 쪽에서 떠 오는 것은 무엇일까요?",
+    "answer": "진흙",
+    "also": [
+     "머드",
+     "러빙 머드"
+    ],
+    "hint": "레나 블랙번이 찾아낸 재료로, 30개 구단이 시즌마다 10파운드씩 받습니다.",
+    "explain": "블랙번은 회사를 친구 존 하스에게 남겼고, 하스는 사위 번스 빈틀리프에게 넘겼습니다. 지금은 짐 빈틀리프가 해마다 재료를 떠 옵니다.",
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "찾아낸 사람과 배급량은 답을 모르는 사람에게 진흙을 떠올려 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "회사를 누가 누구에게 물려줬는지가 해설 대부분이라 정답에 대해 새로 얻는 것이 없다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "진흙",
+    "머드",
+    "러빙 머드"
+   ],
+   "values": {
+    "grade": 3
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "30개 구단이 시즌마다 10파운드",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "30개 구단이 시즌마다 10파운드",
+       "url": "https://en.wikipedia.org/w/index.php?title=Baseball_rubbing_mud&action=raw",
+       "quote": "Each of the 30 MLB teams receives {{Convert|10|lb|kg}} of the mud at the start of each season."
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://amp.newser.com/story/323429/every-mlb-ball-has-top-secret-mud-rubbed-on-it.html",
+      "quote": "each of the 30 MLB teams get 10 pounds of mud a year"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "30개 구단 10파운드",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "30개 구단 10파운드",
+       "url": "https://en.wikipedia.org/w/index.php?title=Baseball_rubbing_mud&action=raw",
+       "quote": "Each of the 30 MLB teams receives {{Convert|10|lb|kg}}"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://amp.newser.com/story/323429/every-mlb-ball-has-top-secret-mud-rubbed-on-it.html",
+      "quote": "each of the 30 MLB teams get 10 pounds of mud a year"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4267,
+   "hash": "b17831146766e2eb",
+   "card": {
+    "question": "테니스 4대 메이저 단식 우승과 올림픽 금메달을 모두 차지하는 업적으로, 독일 선수 그라프가 1988년 한 해에 이룬 기록을 무엇이라고 할까요?",
+    "answer": "골든 슬램",
+    "also": [
+     "골든 그랜드슬램"
+    ],
+    "hint": "선수 생활 전체로 넓힌 기록은 애거시·나달·조코비치·세레나 윌리엄스도 이뤘습니다.",
+    "explain": "그라프는 서울 올림픽 결승에서 사바티니를 6-3, 6-3으로 이겨 금메달을 땄습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "이룬 선수 명단은 이름을 새로 떠올리게 하는 장면이 아니다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "골든 슬램",
+    "골든 그랜드슬램",
+    "캘린더 골든 슬램"
+   ],
+   "values": {
+    "addAlso": [
+     "캘린더 골든 슬램"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "4대 메이저 + 올림픽 금 · 그라프가 1988년 한 해에 달성",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "4대 메이저 + 올림픽 금 · 그라프가 1988년 한 해에 달성",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%85%8C%ED%94%BC_%EA%B7%B8%EB%9D%BC%ED%94%84&action=raw",
+       "quote": "올림픽 테니스 여자 단식 금메달까지 획득하여 테니스 역사상 유일하게 한 해에"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Steffi_Graf&action=raw",
+      "quote": "by winning all four major titles and Olympic gold"
+     }
+    },
+    {
+     "at": "q",
+     "text": "메이저 4개와 올림픽 금, 1988 그라프",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "메이저 4개와 올림픽 금, 1988 그라프",
+       "url": "https://en.wikipedia.org/w/index.php?title=Steffi_Graf&action=raw",
+       "quote": "by winning all four major titles and Olympic gold"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%85%8C%ED%94%BC_%EA%B7%B8%EB%9D%BC%ED%94%84&action=raw",
+      "quote": "1988년에는 4개의 그랜드 슬램 대회에 더해 올림픽 테니스 여자 단식 금메달까지 획득"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11793,
+   "hash": "94dfdd443992e52e",
+   "card": {
+    "question": "골프 디 오픈 챔피언십의 우승 트로피로 1873년 스코틀랜드 선수 톰 키드가 처음 직접 건네받은 것은 무엇일까요?",
+    "answer": "클라레 저그",
+    "also": [
+     "클라렛 저그"
+    ],
+    "hint": "이전 상품인 챌린지 벨트를 영 톰 모리스가 차지한 뒤 새 트로피가 필요했습니다.",
+    "explain": "디 오픈 우승자는 다음 대회 전에 클라레 저그 진품을 돌려주고 대신 복제품을 받습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "이전 상품이 벨트였다는 사연은 답을 모르는 사람에게 트로피 이름을 떠올려 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "클라레 저그",
+    "클라렛 저그"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1873년 톰 키드가 처음 직접 받음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1873년 톰 키드가 처음 직접 받음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Claret_Jug&action=raw",
+       "quote": "In 1873 [[Tom Kidd (golfer)|Tom Kidd]] became the first winner to be actually presented with the Claret Jug"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1873년 톰 키드가 처음 받음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Claret_Jug&action=raw",
+       "quote": "became the first winner to be actually presented with the Claret Jug"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tom_Kidd_(golfer)&action=raw",
+      "quote": "was also the first player to be awarded the [[Claret Jug]]",
+      "gist": "1873년 디 오픈 우승"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2732,
+   "hash": "ba580d8056d2964e",
+   "card": {
+    "question": "배구의 1~4세트에서 상대보다 두 점 이상 앞선 팀이 세트를 따내려면 최소 몇 점을 얻어야 할까요?",
+    "answer": "25",
+    "also": [
+     "25점",
+     "이십오",
+     "이십오점",
+     "스물다섯",
+     "스물다섯 점"
+    ],
+    "hint": "1999년 국제배구연맹이 랠리마다 점수를 주는 방식으로 바꾸며 1~4세트의 승리 점수로 정한 수입니다.",
+    "explain": "마지막 5세트에서는 승리에 필요한 기준 점수가 15점으로 줄어듭니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "규칙을 바꾼 해와 계기는 25라는 수로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "25",
+    "25점",
+    "이십오",
+    "이십오점",
+    "스물다섯",
+    "스물다섯 점"
+   ],
+   "values": {
+    "grade": 3
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1~4세트는 두 점 차로 25점",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1~4세트는 두 점 차로 25점",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "The game continues, with the first team to score 25 points by a two-point margin awarded the set."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "두 점 차로 25점 선취",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "the first team to score 25 points by a two-point margin awarded the set"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%EA%B5%AC&action=raw",
+      "quote": "2점 이상의 점수차로 25점에 도달하는 팀이 세트에서 승리"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 점수가 25",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 점수가 25",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "the first team to score 25 points"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%EA%B5%AC&action=raw",
+      "quote": "2점 이상의 점수차로 25점에 도달하는 팀이 세트에서 승리"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1999년 FIVB 가 랠리 득점제로 바꿈(그 전은 15점)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1999년 FIVB 가 랠리 득점제로 바꿈(그 전은 15점)",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "The FIVB changed the rules in 1999 (with the changes being compulsory in 2000) to use the current scoring system"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://www.fivb.com/volleyball/the-game/",
+      "quote": "At its World Congress in October 1998, the FIVB ratified the",
+      "gist": "FIVB 공식 소개는 랠리 포인트를 1998년 10월 총회에서 승인했다고 적음(첫 국제대회 적용은 1999년이라는 자료도 있음). 영문 위키는 1999년 개정 · 2000년 의무화"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "5세트는 15점",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "5세트는 15점",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "Matches are best-of-five sets and the fifth set, if necessary, is usually played to 15 points."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "5세트는 15점",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "the fifth set, if necessary, is usually played to 15 points"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%EA%B5%AC&action=raw",
+      "quote": "5세트는 2점 이상의 점수차로 15점에 먼저 도달하는 팀이 승리"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "답 25",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "답 25",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "first team to score 25 points"
+      }
+     ],
+     "line": {
+      "key": "rel5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%EA%B5%AC&action=raw",
+      "quote": "2점 이상의 점수차로 25점에 도달하는 팀이 세트에서 승리"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1999년 랠리 점수제로 변경",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1999년 랠리 점수제로 변경",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "The FIVB changed the rules in 1999 (with the changes being compulsory in 2000)"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "differ",
+      "url": "https://www.fivb.com/volleyball/the-game/",
+      "quote": "At its World Congress in October 1998, the FIVB ratified the",
+      "gist": "FIVB 공식 소개는 랠리 포인트를 1998년 10월 총회에서 승인했다고 적음(첫 국제대회 적용은 1999년이라는 자료도 있음). 영문 위키는 1999년 개정 · 2000년 의무화"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13091,
+   "hash": "c418eb99ca07947b",
+   "card": {
+    "question": "골프 대회에서 각 조가 서로 다른 홀에 흩어져 동시에 첫 공을 치는 방식은 무엇일까요?",
+    "answer": "샷건 스타트",
+    "also": [
+     "총 쏘듯 출발",
+     "샷건 방식"
+    ],
+    "hint": "참가자들이 경기를 함께 마칠 수 있어 자선 행사에서 인기입니다.",
+    "explain": "샷건 스타트에는 1956년 5월 미국 워싱턴주의 한 골프장에서 수석 프로가 산탄총을 쏴 경기 시작을 알렸다는 이야기가 있습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "함께 끝나는 것은 동시 출발의 결과를 다시 말한 것이고 자선 행사는 이름으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "함께 마친다는 말은 동시에 시작한다는 질문을 뒤집어 말한 것",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "샷건 스타트",
+    "총 쏘듯 출발",
+    "샷건 방식",
+    "샷건 티오프"
+   ],
+   "values": {
+    "addAlso": [
+     "샷건 티오프"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1956년 5월 워싱턴주 골프장 수석 프로가 산탄총을 쐈다는 이야기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1956년 5월 워싱턴주 골프장 수석 프로가 산탄총을 쐈다는 이야기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Shotgun_start&action=raw",
+       "quote": "in May 1956, Jim Russell, the head pro at Walla Walla Country Club"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1956년 5월 워싱턴주 산탄총 이야기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Shotgun_start&action=raw",
+       "quote": "fired a shotgun to sound the start of play"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "영문 위키 Shotgun start 의 골프 다이제스트 인용 말고는 못 찾음: 웹 검색 2회, Walla Walla CC 연혁 PDF(해당 대목 없음), wagolf.org 클럽 글(없음). 검색에 나온 다른 곳은 위키를 옮긴 글"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2731,
+   "hash": "8ea89b3a25c9fa59",
+   "card": {
+    "question": "배구에서 서브권과 관계없이 한 번의 공 주고받기에서 이긴 팀이 곧바로 점수를 얻는 득점 방식은 무엇일까요?",
+    "answer": "랠리 포인트",
+    "also": [
+     "랠리 포인트 제도",
+     "랠리포인트제",
+     "랠리 포인트 시스템"
+    ],
+    "hint": "예전 사이드아웃 방식에서는 서브권을 가진 팀만 점수를 얻었습니다.",
+    "explain": "FIVB가 1999년 규칙을 바꾸고 2000년부터 의무화한 방식입니다. 경기 길이를 더 예측하기 쉽게 하고 관중과 방송에 알맞게 하려는 뜻이었습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "서브권 팀만 득점했다는 말은 질문의 \"서브권과 관계없이\"를 뒤집어 말한 것이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "랠리 포인트",
+    "랠리 포인트 제도",
+    "랠리포인트제",
+    "랠리 포인트 시스템"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1999년 개정 · 2000년 의무화",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1999년 개정 · 2000년 의무화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "The FIVB changed the rules in 1999 (with the changes being compulsory in 2000)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1999년 변경 · 2000년 의무화 · 길이 예측과 중계",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "primarily to make the length of the match more predictable"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "url": "https://www.fivb.com/volleyball/the-game/",
+      "quote": "At its World Congress in October 1998, the FIVB ratified the",
+      "gist": "FIVB 공식 소개는 랠리 포인트를 1998년 10월 총회에서 승인했다고 적음(첫 국제대회 적용은 1999년이라는 자료도 있음). 영문 위키는 1999년 개정 · 2000년 의무화"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4779,
+   "hash": "15eab28fb7d0b344",
+   "card": {
+    "question": "파나마 출신의 메이저리그 투수 리베라가 유명하게 만든 구종으로, 투수의 글러브 쪽으로 꺾이며 슬라이더와 포심 사이의 성격을 띠는 구종은 무엇일까요?",
+    "answer": "커터",
+    "also": [
+     "컷 패스트볼",
+     "커트 패스트볼"
+    ],
+    "hint": "미네소타 구단이 은퇴를 앞둔 리베라에게 부러진 방망이로 만든 흔들의자를 선물했습니다.",
+    "explain": "1999년 월드시리즈에서 라이언 클레스코는 리베라를 상대하던 한 타석에 방망이 세 개를 부러뜨렸습니다.",
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "리베라 한 사람의 은퇴 선물 일화라 커터를 모르는 사람에게는 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "커터가 어떤 공이고 왜 방망이가 부러지는지 말이 없이 타석 일화만 있다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "커터",
+    "컷 패스트볼",
+    "커트 패스트볼"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1999 월드시리즈 클레스코 방망이 세 개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1999 월드시리즈 클레스코 방망이 세 개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cut_fastball&action=raw",
+       "quote": "broke three bats in a single plate appearance during the [[1999 World Series]] while facing Rivera"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mariano_Rivera&action=raw",
+      "quote": "[[Ryan Klesko]] break three bats in a [[plate appearance]] against Rivera in the 1999 World Series"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1999년 월드시리즈에서 클레스코가 한 타석에 방망이 세 개를 부러뜨림",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1999년 월드시리즈에서 클레스코가 한 타석에 방망이 세 개를 부러뜨림",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cut_fastball&action=raw",
+       "quote": "broke three bats in a single plate appearance during the [[1999 World Series]]"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mariano_Rivera&action=raw",
+      "quote": "[[Ryan Klesko]] break three bats in a [[plate appearance]] against Rivera in the 1999 World Series"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5638,
+   "hash": "a7ac222d69d471bf",
+   "card": {
+    "question": "1767년 버마군의 공격으로 함락된 태국의 옛 왕도로, '동양의 베니스'라 불렸으며 옛 도심이 세계유산인 도시는 어디일까요?",
+    "answer": "아유타야",
+    "also": [],
+    "hint": "1351년부터 이어진 같은 이름의 왕국이 이 도시의 함락과 함께 끝났습니다.",
+    "explain": "이 도시에는 일본인 마을 '반 이푼'도 있었습니다. 야마다 나가마사는 1617년부터 마을을 이끌며 송탐 왕의 원정을 일본인 부대로 도왔습니다.",
+    "path": "인문·사회 > 동양사 > 인도·동남아",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "건국 연도와 같은 이름의 왕국이라는 것, 질문의 함락을 다시 말한 것뿐이라 이름으로 가는 새 장면이 없다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "연도와 같은 이름의 왕국이라는 말은 이름을 이미 아는 사람에게만 이어진다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "일본인 마을과 한 일본인의 행적이 해설 전부라 도시보다 곁가지가 길다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "아유타야",
+    "프라나콘시아유타야"
+   ],
+   "values": {
+    "addAlso": [
+     "프라나콘시아유타야"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1767년 버마군에 함락, 동양의 베니스, 세계유산",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1767년 버마군에 함락, 동양의 베니스, 세계유산",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%84%EB%9D%BC%EB%82%98%EC%BD%98%EC%8B%9C%EC%95%84%EC%9C%A0%ED%83%80%EC%95%BC&action=raw",
+       "quote": "도시는 한 때 '동양의 베니스'로 불렸다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1767년 버마군에 함락 · 동양의 베니스",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%84%EB%9D%BC%EB%82%98%EC%BD%98%EC%8B%9C%EC%95%84%EC%9C%A0%ED%83%80%EC%95%BC&action=raw",
+       "quote": "도시는 한 때 '동양의 베니스'로 불렸다."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Phra_Nakhon_Si_Ayutthaya_(city)&action=raw",
+      "quote": "In 1767, the city was [[Burmese–Siamese War (1765–1767)|destroyed by the Burmese army]] … the city was sometimes known as the \"[[Venice of the East]]\"",
+      "gist": "옛 도심은 아유타야 역사공원 · 유네스코 세계유산"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1351년부터 이어진 왕국이 함락과 함께 끝남",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1351년부터 이어진 왕국이 함락과 함께 끝남",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9C%A0%ED%83%80%EC%95%BC_%EC%99%95%EA%B5%AD&action=raw",
+       "quote": "[[1351년]]에서 [[1767년]]까지 존재했고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1351년부터 1767년까지의 아유타야 왕국",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9C%A0%ED%83%80%EC%95%BC_%EC%99%95%EA%B5%AD&action=raw",
+       "quote": "[[1351년]]에서 [[1767년]]까지 존재했고"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ayutthaya_Kingdom&action=raw",
+      "quote": "Siamese kingdom in Southeast Asia (1351–1767)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "야마다 나가마사 1617년부터 이끌고 송탐 왕 원정 도움",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "야마다 나가마사 1617년부터 이끌고 송탐 왕 원정 도움",
+       "url": "https://en.wikipedia.org/w/index.php?title=Yamada_Nagamasa&action=raw",
+       "quote": "supported the military campaigns of King [[Songtham]], at the head of a Japanese army"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "야마다 나가마사가 송탐 왕의 원정을 일본인 부대로 도움",
+       "url": "https://en.wikipedia.org/w/index.php?title=Yamada_Nagamasa&action=raw",
+       "quote": "supported the military campaigns of King [[Songtham]], at the head of a Japanese army"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "1617년부터 마을을 이끌었다는 대목을 영문 위키 밖에서 못 찾음: 일문 위키 山田長政 · アユタヤ日本人町, UT 연표, Nation Thailand 에 1617 없음(일문 위키는 송탐 왕 때 일본인 부대로 스페인 함대를 물리쳤다고만 적음). faroutliers 는 영문 위키와 같은 글"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3321,
+   "hash": "891740a2439aa219",
+   "card": {
+    "question": "1400년 무렵 파라메스와라가 세웠고, 인도 옷감·중국 도자기·말레이 향신료 무역의 중심이 된 왕국은 어디일까요?",
+    "answer": "믈라카 왕국",
+    "also": [
+     "말라카 왕국",
+     "믈라카",
+     "말라카",
+     "말라카 술탄국",
+     "믈라카 술탄국",
+     "말라카 왕조"
+    ],
+    "hint": "1511년 포르투갈에 함락됐으며, 해양 동남아에 이슬람을 퍼뜨린 중심지였습니다.",
+    "explain": "1411년 파라메스와라는 540명을 이끌고 정화 제독과 함께 명나라 조정을 찾았습니다.",
+    "path": "인문·사회 > 동양사 > 인도·동남아",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "명나라 방문 인원수 한 가지만 있어 이 왕국이 왜 중요한지를 알게 하지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "믈라카 왕국",
+    "말라카 왕국",
+    "믈라카",
+    "말라카",
+    "말라카 술탄국",
+    "믈라카 술탄국",
+    "말라카 왕조",
+    "믈라카 왕조"
+   ],
+   "values": {
+    "addAlso": [
+     "믈라카 왕조"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1511년 포르투갈에 함락",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1511년 포르투갈에 함락",
+       "url": "https://en.wikipedia.org/w/index.php?title=Malacca_Sultanate&action=raw",
+       "quote": "In 1511, the capital of Malacca fell to the [[Portuguese Empire]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1511년 포르투갈에 함락",
+       "url": "https://en.wikipedia.org/w/index.php?title=Malacca_Sultanate&action=raw",
+       "quote": "In 1511, the capital of Malacca fell to the [[Portuguese Empire]]"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%88%EB%9D%BC%EC%B9%B4_%EC%88%A0%ED%83%84%EA%B5%AD&action=raw",
+      "quote": "수 개월의 공방전을 벌인 뒤 마침내 믈라카를 함락했다",
+      "gist": "앞 문장: 1511년 7월 알부케르크"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1411년 540명과 정화 제독과 명 조정 방문",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1411년 540명과 정화 제독과 명 조정 방문",
+       "url": "https://en.wikipedia.org/w/index.php?title=Malacca_Sultanate&action=raw",
+       "quote": "In 1411, Parameswara headed a royal party of 540 people and left for China with Admiral Zheng He"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1411년 540명을 이끌고 정화와 함께 명 조정 방문",
+       "url": "https://en.wikipedia.org/w/index.php?title=Malacca_Sultanate&action=raw",
+       "quote": "In 1411, Parameswara headed a royal party of 540 people"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.newworldencyclopedia.org/entry/Malacca_Sultanate",
+      "quote": "In 1411, Admiral Zheng He brought Parameswara, his wife, and 540 officials to China",
+      "gist": "명실록 번역(NUS)도 1411년 540여 명의 입조를 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4639,
+   "hash": "c2b860992796ca80",
+   "card": {
+    "question": "루돌프 슈타이너가 시작해 예술 활동과 오랜 담임 지도를 중시하는 교육으로, 담배 회사 이름이 붙은 것은 무엇일까요?",
+    "answer": "발도르프 교육",
+    "also": [
+     "발도르프",
+     "슈타이너 교육",
+     "발도르프식 교육",
+     "발도르프 학교",
+     "발도르프 교육법",
+     "슈타이너 학교"
+    ],
+    "hint": "말과 음악에 맞춘 움직임 예술인 오이리트미를 가르칩니다.",
+    "explain": "1919년 슈투트가르트에서 담배 회사 사장 에밀 몰트가 직원들의 아이들을 가르칠 학교를 요청한 것이 시작입니다.",
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "오이리트미는 답을 아는 사람만 아는 말이라 모르는 사람은 답으로 못 간다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "발도르프 교육",
+    "발도르프",
+    "슈타이너 교육",
+    "발도르프식 교육",
+    "발도르프 학교",
+    "발도르프 교육법",
+    "슈타이너 학교"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1919년 몰트의 요청, 직원 아이들 학교",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1919년 몰트의 요청, 직원 아이들 학교",
+       "url": "https://en.wikipedia.org/w/index.php?title=Waldorf_education&action=raw",
+       "quote": "was opened in 1919 in response to a request from [[Emil Molt]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%9C%EB%8F%84%EB%A5%B4%ED%94%84_%EA%B5%90%EC%9C%A1&action=raw",
+      "quote": "에밀 몰트로부터의 요구에 따라서 1919년에 문을 열었는데"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1919년 슈투트가르트에서 담배 회사 경영자 몰트의 요청으로 시작",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1919년 슈투트가르트에서 담배 회사 경영자 몰트의 요청으로 시작",
+       "url": "https://en.wikipedia.org/w/index.php?title=Waldorf_education&action=raw",
+       "quote": "was opened in 1919 in response to a request from [[Emil Molt]]"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%9C%EB%8F%84%EB%A5%B4%ED%94%84_%EA%B5%90%EC%9C%A1&action=raw",
+      "quote": "에밀 몰트로부터의 요구에 따라서 1919년에 문을 열었는데, 그는 독일 슈투트가르트의 발도르프-아스토리아 담배 회사의 소유자"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5180,
+   "hash": "7f67369430823236",
+   "card": {
+    "question": "인도와 파키스탄 등이 반환을 요구해 온 영국 왕실의 다이아몬드입니다. 1849년 열한 살 둘리프 싱이 빅토리아 여왕에게 넘긴 이 보석은 무엇일까요?",
+    "answer": "코이누르",
+    "also": [
+     "코이누르 다이아몬드",
+     "코히누르"
+    ],
+    "hint": "런던탑 주얼 하우스에 전시돼 있으며, 1937년부터 엘리자베스 왕대비의 왕관에 박혀 있습니다.",
+    "explain": "영국에 온 뒤 왕실 여성들만 몸에 지녔습니다. 이 보석의 저주가 남자 지배자에게만 따른다는 이야기가 전합니다.",
+    "path": "인문·사회 > 동양사 > 인도·동남아",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "전시 장소와 왕관 내력이라 이름을 모르는 사람에게는 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "남자 지배자에게만 따른다는 이야기가 전합니다",
+       "why": "널리 도는 설이므로 \"~라는 이야기도 있습니다\"가 맞음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1849년 11살 둘리프 싱이 여왕에게",
+       "why": "맞는 사실: 코이누르를 넘길 때 둘리프 싱은 만 열 살이었다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [],
+   "finalAnswers": [
+    "코이누르",
+    "코이누르 다이아몬드",
+    "코히누르",
+    "코이누르 다이아"
+   ],
+   "values": {
+    "addAlso": [
+     "코이누르 다이아"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1849년 11살 둘리프 싱이 여왕에게",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1849년 11살 둘리프 싱이 여왕에게",
+       "url": "https://en.wikipedia.org/w/index.php?title=Koh-i-Noor&action=raw",
+       "quote": "being surrendered to Queen Victoria in 1849 by the then-11-year-old [[maharaja]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1849년 열한 살 둘리프 싱이 빅토리아 여왕에게 넘김",
+       "url": "https://en.wikipedia.org/w/index.php?title=Koh-i-Noor&action=raw",
+       "quote": "surrendered to Queen Victoria in 1849 by the then-11-year-old [[maharaja]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "wrong",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duleep_Singh&action=raw",
+      "quote": "he was deposed at the age of ten",
+      "gist": "둘리프 싱은 1838년 9월 6일생이고 펀자브 병합 · 코이누르 양도는 1849년 3월 29일이라 만 10세였다(세는 나이로도 12세). 영문 Koh-i-Noor 문서의 11세가 어긋남"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1937년부터 왕대비의 왕관",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1937년부터 왕대비의 왕관",
+       "url": "https://en.wikipedia.org/w/index.php?title=Koh-i-Noor&action=raw",
+       "quote": "[[Crown of Queen Elizabeth the Queen Mother]] in 1937"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crown_of_Queen_Elizabeth_the_Queen_Mother&action=raw",
+      "quote": "[[Koh-i-Noor]] in the middle of the front cross",
+      "gist": "1937년 대관식을 위해 만든 왕대비 왕관"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1937년 엘리자베스 왕대비 왕관으로 옮김",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1937년 엘리자베스 왕대비 왕관으로 옮김",
+       "url": "https://en.wikipedia.org/w/index.php?title=Koh-i-Noor&action=raw",
+       "quote": "to the [[Crown of Queen Elizabeth the Queen Mother]] in 1937"
+      }
+     ],
+     "line": {
+      "key": "hint9",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crown_of_Queen_Elizabeth_the_Queen_Mother&action=raw",
+      "quote": "[[Koh-i-Noor]] in the middle of the front cross",
+      "gist": "1937년 대관식을 위해 만든 왕대비 왕관"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10353,
+   "hash": "b01d7b5967b2dc2c",
+   "card": {
+    "question": "야구에서 두 명 이상을 한꺼번에 교체하면서 새로 들어온 선수들을 교체 대상과 다른 타순에 넣는 방식은 무엇일까요?",
+    "answer": "더블 스위치",
+    "also": [],
+    "hint": "대타를 써서 해결하는 방식보다 선수 소모를 줄일 수 있습니다.",
+    "explain": "더블 스위치를 쓰면 새로 등판한 투수의 타석이 바로 돌아오는 일을 피할 수 있었습니다. 내셔널리그가 2022년에 지명타자를 도입해 투수가 타순에 들지 않게 되면서 이 용도로 쓸 일도 거의 사라졌습니다.",
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "대타보다 선수를 아낀다는 장점만 말해 이름이 떠오를 새 장면이 없다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "더블 스위치"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2022년 NL 지명타자로 거의 불필요",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2022년 NL 지명타자로 거의 불필요",
+       "url": "https://en.wikipedia.org/w/index.php?title=Double_switch_(baseball)&action=raw",
+       "quote": "With the National League having utilized the [[designated hitter]] since 2022"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2022년 내셔널리그 지명타자로 거의 필요 없어짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Double_switch_(baseball)&action=raw",
+       "quote": "With the National League having utilized the [[designated hitter]] since 2022"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Designated_hitter&action=raw",
+      "quote": "eliminates the principal utility of the double switch entirely",
+      "gist": "같은 문서 · MLB 용어집: 내셔널리그도 2022년부터 지명타자"
+     }
+    }
+   ]
+  }
+ ]
+}

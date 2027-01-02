@@ -1,0 +1,1763 @@
+{
+ "rev": "r4",
+ "batch": "material-13",
+ "cards": [
+  {
+   "id": 6696,
+   "hash": "34e2d24c450e52bd",
+   "card": {
+    "question": "삼성 이병철이 최대 주주였으며, 1980년 언론 통폐합으로 KBS에 통합돼 KBS 2TV가 된 민영 방송사는 무엇일까요?",
+    "answer": "동양방송",
+    "also": [
+     "TBC",
+     "TBC 동양방송"
+    ],
+    "hint": "1966년 8월 15일 한국에서 처음으로 FM 방송을 시작했습니다.",
+    "explain": "여의도의 옛 사옥은 지금 KBS 별관으로 쓰입니다.",
+    "path": "한국 > 한국 방송·예능 > 라디오 방송",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "한국 첫 FM은 1965년의 서울FM이고 동양방송은 1966년에 이를 이어 FM을 냈다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1966년 8월 15일 한국에서 처음으로 FM 방송",
+       "why": "맞는 사실: 한국 최초의 FM 방송은 1965년 6월 26일 서울FM이며, 동양방송은 이를 인수해 1966년 8월 15일 동양FM으로 이름을 바꿨다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "동양 FM은 먼저 있던 서울FM을 인수한 것",
+       "why": "맞는 사실: 먼저 있던 서울FM(서울에프엠방송주식회사)을 1966년에 인수해 동양FM으로 이어 갔다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "동양방송",
+    "TBC",
+    "TBC 동양방송"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "이병철 최대 주주 1980 통폐합 KBS 2TV",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "이병철 최대 주주 1980 통폐합 KBS 2TV",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EC%96%91%EB%B0%A9%EC%86%A1&action=raw",
+       "quote": "[[KBS 2TV]]로 개국하게 된 이후"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0016659",
+      "quote": "동양텔레비전은 KBS 제2텔레비전으로 개편되었다",
+      "gist": "이병철 쪽은 경남신문(1965년 8월 이후 이병철 단독 경영)"
+     }
+    },
+    {
+     "at": "q",
+     "text": "이병철이 최대 주주",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "이병철이 최대 주주"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EC%96%91%EB%B0%A9%EC%86%A1&action=raw",
+      "quote": "최고 지주는 [[삼성 그룹|삼성그룹]]의 회장 호암 [[이병철]]이었다"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "통폐합으로 KBS 2TV가 됨",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "통폐합으로 KBS 2TV가 됨",
+       "url": "https://encykorea.aks.ac.kr/Article/E0016659",
+       "quote": "동양텔레비전은 KBS 제2텔레비전으로 개편되었다"
+      }
+     ],
+     "line": {
+      "key": "rel7",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EC%96%91%EB%B0%A9%EC%86%A1&action=raw",
+      "quote": "[[KBS 2TV]]로 개국하게 된 이후"
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "1966년 8월 15일 한국에서 처음으로 FM 방송",
+       "url": "https://www.khan.co.kr/article/200506130813221",
+       "quote": "1965년 6월26일, 기존 AM과는 다르게 깨끗한 음질을 들려준 최초의 FM 주파수가 발사"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "1966-08-15 한국에서 처음 FM 방송",
+       "url": "https://ko.wikipedia.org/w/index.php?title=KBS_%EC%A0%9C2FM&action=raw",
+       "quote": "한국 최초의 FM방송인 서울FM 방송 개국",
+       "gist": "한국 최초 FM은 1965년 6월 26일 서울FM. 동양방송은 이를 인수해 1966년에 이름을 바꿨다"
+      }
+     ],
+     "arb": {
+      "n": "g72",
+      "v": "wrong",
+      "why": "한국 최초의 FM 방송은 1965년 6월 26일 개국한 서울FM이다. 1966년 8월 15일은 동양방송이 이를 이어받아 동양FM으로 이름을 바꾼 날이다.",
+      "right": "한국 최초의 FM 방송은 1965년 6월 26일 서울FM이며, 동양방송은 이를 인수해 1966년 8월 15일 동양FM으로 이름을 바꿨다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=KBS_%EC%A0%9C2FM&action=raw",
+      "quote": "한국 최초의 FM방송인 서울FM 방송 개국"
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "동양 FM은 먼저 있던 서울FM을 인수한 것",
+       "url": "https://encykorea.aks.ac.kr/Article/E0016659",
+       "quote": "‘서울에프엠방송주식회사(FBS)’를 중앙방송이 인수, 합병"
+      }
+     ],
+     "arb": {
+      "n": "g73",
+      "v": "wrong",
+      "why": "동양FM은 새로 시작한 첫 FM이 아니라 먼저 있던 서울에프엠방송을 인수 · 합병한 것이다.",
+      "right": "먼저 있던 서울FM(서울에프엠방송주식회사)을 1966년에 인수해 동양FM으로 이어 갔다",
+      "url": "https://encykorea.aks.ac.kr/Article/E0016659",
+      "quote": "‘서울에프엠방송주식회사(FBS)’를 중앙방송이 인수, 합병"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11911,
+   "hash": "8b4cce1ba81fce6b",
+   "card": {
+    "question": "단파를 타고 흘러나오는 숫자나 문자 배열에 암호를 실어 보내는 정체불명의 송신을 무엇이라 부를까요?",
+    "answer": "난수 방송",
+    "also": [
+     "넘버스 스테이션",
+     "넘버스테이션",
+     "암호방송"
+    ],
+    "hint": "관련 기록은 적어도 1차 세계대전까지 거슬러 올라가며 냉전기에 특히 활발했습니다.",
+    "explain": "북한의 난수 방송은 소설 《나는 너에게 장미의 화원을 약속하지 않았다》를 암호 해독에 쓰는 책으로 삼았다는 이야기가 있습니다.",
+    "path": "한국 > 한국 방송·예능 > 라디오 방송",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "연도와 냉전은 여러 첩보 통신에 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "난수 방송",
+    "넘버스 스테이션",
+    "넘버스테이션",
+    "암호방송",
+    "숫자 방송"
+   ],
+   "values": {
+    "addAlso": [
+     "숫자 방송"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1차 대전부터 · 냉전기 활발",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1차 대전부터 · 냉전기 활발",
+       "url": "https://en.wikipedia.org/w/index.php?title=Numbers_station&action=raw",
+       "quote": "documented since at least [[World War I]] and reached peak activity during the [[Cold War]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1차 대전부터, 냉전기 활발",
+       "url": "https://en.wikipedia.org/w/index.php?title=Numbers_station&action=raw",
+       "quote": "documented since at least [[World War I]] and reached peak activity during the [[Cold War]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://warontherocks.com/explaining-the-mystery-of-numbers-stations/",
+      "quote": "Numbers stations have been in existence since World War I",
+      "gist": "같은 글이 냉전 유물만은 아니라고 적어 냉전기 사용을 전제함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5443,
+   "hash": "c54716a8694aa8bf",
+   "card": {
+    "question": "송순이 벼슬에서 잠시 물러나 담양에 지은 정자에서 산수와 계절의 아름다움을 즐기는 삶을 노래한 가사는 무엇일까요?",
+    "answer": "면앙정가",
+    "also": [],
+    "hint": "1533년 무렵 지은 것으로 추정되며, 정철의 '성산별곡'에 직접 영향을 주었습니다.",
+    "explain": "송순의 회방연 때 정철 등 후학들이 그를 대나무 가마에 태워 정자에서 메고 내려왔다고 합니다.",
+    "path": "한국 > 한국 문학 > 고전 시가",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "연도와 영향 관계는 작품 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "면앙정가",
+    "면앙정장가",
+    "무등곡"
+   ],
+   "values": {
+    "addAlso": [
+     "면앙정장가",
+     "무등곡"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1533년 무렵 · 성산별곡 영향",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1533년 무렵 · 성산별곡 영향",
+       "url": "https://encykorea.aks.ac.kr/Article/E0018158",
+       "quote": "1533년(중종 28)경에 지은 것으로 추정된다."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1533년 무렵 · 성산별곡에 영향",
+       "url": "https://encykorea.aks.ac.kr/Article/E0018158",
+       "quote": "＜성산별곡 星山別曲＞에 직접 영향을 미치고"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "1533년 무렵은 이투데이 브라보 글도 같음. 성산별곡에 직접 영향을 줬다는 말은 다른 문서에서 못 찾음: 국문 위키(성산별곡 · 면앙정가단 · 정철) · 한경 생글생글 · 위키문헌 대백과 · KCI 논문(비교연구 제목만)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6695,
+   "hash": "f568e45454d8ce6a",
+   "card": {
+    "question": "1964년 첫 방송을 시작해 KBS 해피FM으로 이어진 최장수 심야 대중음악 라디오 프로그램은 무엇일까요?",
+    "answer": "밤을 잊은 그대에게",
+    "also": [],
+    "hint": "1991년 송승환이 진행할 때 폐지됐다가 이듬해 가을 노영심의 진행으로 돌아왔습니다.",
+    "explain": "1980년 11월 30일 TBC의 마지막 방송에서 진행자 황인용은 울먹이며 고별 인사를 했습니다. 방송이 끝나기 5분 전에는 ‘남은 5분이 너무 야속합니다’라고 말했습니다.",
+    "path": "한국 > 한국 방송·예능 > 라디오 방송",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "진행자 교체 이력은 프로그램 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "TBC 마지막 방송 일화만 길고 그 방송이 이 프로그램이었다는 말이 없어 정답과 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "밤을 잊은 그대에게"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1964 첫 방송 최장수 심야 음악 프로",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1964 첫 방송 최장수 심야 음악 프로",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A4%EC%9D%84_%EC%9E%8A%EC%9D%80_%EA%B7%B8%EB%8C%80%EC%97%90%EA%B2%8C&action=raw",
+       "quote": "가장 현존하고 있는 최장수 라디오 심야 대중 음악 프로그램"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1964년 첫 방송, 해피FM 최장수 심야 음악",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A4%EC%9D%84_%EC%9E%8A%EC%9D%80_%EA%B7%B8%EB%8C%80%EC%97%90%EA%B2%8C&action=raw",
+       "quote": "가장 현존하고 있는 최장수 라디오 심야 대중 음악 프로그램"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.seoul.co.kr/news/entertainment/2014/08/25/20140825018009",
+      "quote": "1964년 5월 9일 첫 전파를 내보낸 이후 반세기를 이어 온 ‘밤그대’는 TV와 라디오를 통틀어 현존하는 최장수 프로그램이다"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "1964년 첫 방송",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1964년 첫 방송",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A4%EC%9D%84_%EC%9E%8A%EC%9D%80_%EA%B7%B8%EB%8C%80%EC%97%90%EA%B2%8C&action=raw",
+       "quote": "1964년 5월에 [[동양방송|라디오 서울(RSB)]]에서 첫방송"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://www.seoul.co.kr/news/entertainment/2014/08/25/20140825018009",
+      "quote": "1964년 5월 9일 첫 전파를 내보낸 이후"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1991 송승환 때 폐지 · 노영심으로 재개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1991 송승환 때 폐지 · 노영심으로 재개",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A4%EC%9D%84_%EC%9E%8A%EC%9D%80_%EA%B7%B8%EB%8C%80%EC%97%90%EA%B2%8C&action=raw",
+       "quote": "[[노영심]]이 진행하는 것으로 다시 시작을 하였다."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "서울신문 2014·송승환/노영심/유열 위키·국민일보·씨네21 검색에서 1991년 폐지와 노영심 재개를 말하는 다른 문서를 못 찾음(위키 베낀 곳만, 나무위키는 못 엶)"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1991 폐지, 이듬해 가을 노영심",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1991 폐지, 이듬해 가을 노영심",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A4%EC%9D%84_%EC%9E%8A%EC%9D%80_%EA%B7%B8%EB%8C%80%EC%97%90%EA%B2%8C&action=raw",
+       "quote": "노영심]]이 진행하는 것으로 다시 시작을 하였다"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "single",
+      "gist": "위키 「밤을 잊은 그대에게」와 그 베낀 글 말고는 1991년 폐지·1992년 가을 노영심 재개를 확인할 문서를 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12143,
+   "hash": "3a329d67d6ee85bd",
+   "card": {
+    "question": "돼지 앞다리와 몸통 사이의 첫째부터 셋째 갈비를 쓰고 메밀가루를 풀어 끓이는 제주 음식은 무엇일까요?",
+    "answer": "접짝뼈국",
+    "also": [
+     "접짝뼛국",
+     "좁짝뼈국"
+    ],
+    "hint": "제주에서는 깊고 진하면서도 담백한 기름진 맛을 ‘베지근하다’고 합니다.",
+    "explain": "접짝뼈국에 쓰는 고기가 귀해 혼례 때 신부에게만 돌아갔습니다. 제주 향토음식을 연구한 양용진은 신부가 손으로 뼈를 발라 먹지 않아도 되게 손질했다고 설명했습니다.",
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "‘베지근하다’는 제주의 여러 기름진 국에 두루 쓰는 맛 말이라 접짝뼈국으로 좁혀지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "접짝뼈국",
+    "접짝뼛국",
+    "좁짝뼈국",
+    "접작뼈국"
+   ],
+   "values": {
+    "addAlso": [
+     "접작뼈국"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "앞다리와 몸통 사이 1~3번 갈비, 메밀가루, 제주 음식",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "앞다리와 몸통 사이 1~3번 갈비, 메밀가루, 제주 음식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%91%EC%A7%9D%EB%BC%88%EA%B5%AD&action=raw",
+       "quote": "돼지의 앞다리와 몸통 사이 1∼3번 갈비뼈의 특수부위"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "앞다리와 몸통 사이 1~3번 갈비·메밀가루·제주 음식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%91%EC%A7%9D%EB%BC%88%EA%B5%AD&action=raw",
+       "quote": "돼지의 앞다리와 몸통 사이 1∼3번 갈비뼈의 특수부위"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.nongmin.com/article/20231016500592",
+      "quote": "돼지 앞다리와 몸통 사이 1∼3번 갈비뼈를 이른다",
+      "gist": "같은 기사: 메밀가루를 풀어 끓이는 제주 향토음식"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4940,
+   "hash": "3c410fafa96967c7",
+   "card": {
+    "question": "경북 동북부 태백산맥 내륙에 있으며, 울릉군을 제외하면 전국에서 인구가 가장 적은 기초자치단체인 군은 어디일까요?",
+    "answer": "영양",
+    "also": [
+     "영양군",
+     "경북 영양"
+    ],
+    "hint": "고추·잎담배·천궁·천마 등이 특산물입니다.",
+    "explain": "석보면 두들마을은 이문열의 고향이며, 이곳에서 태어난 조지훈을 기리는 문학관도 있습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "이곳(두들마을)에서 태어난 조지훈 — 조지훈 생가는 일월면 주실마을",
+       "why": "맞는 사실: 조지훈은 영양군 일월면 주실마을에서 태어났고 조지훈 문학관도 주실마을에 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "영양",
+    "영양군",
+    "경북 영양"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "이곳(두들마을)에서 태어난 조지훈 — 조지훈 생가는 일월면 주실마을",
+       "url": "https://www.imaeil.com/page/view/2016081904234678181",
+       "quote": "주실마을 중앙에 있는 호은종택(壺隱宗宅)이 바로 조지훈 생가다"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "두들마을에서 태어난 조지훈을 기리는 문학관",
+       "url": "https://m.seoul.co.kr/news/2012/08/22/20120822021001",
+       "quote": "영양 북단 일월면에 있는 주실마을"
+      }
+     ],
+     "arb": {
+      "n": "g76",
+      "v": "wrong",
+      "why": "문장의 \"이곳\"은 앞의 석보면 두들마을로 읽힌다. 조지훈 생가와 문학관은 일월면 주실마을에 있다.",
+      "right": "조지훈은 영양군 일월면 주실마을에서 태어났고 조지훈 문학관도 주실마을에 있다",
+      "url": "https://www.imaeil.com/page/view/2016081904234678181",
+      "quote": "주실마을 중앙에 있는 호은종택(壺隱宗宅)이 바로 조지훈 생가다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10550,
+   "hash": "dc34565c8e9ab7f9",
+   "card": {
+    "question": "동으로 나뉜 도시 구역과 읍·면으로 나뉜 농촌 구역을 한 지방자치단체 안에 둔 시를 무엇이라고 부를까요?",
+    "answer": "도농복합시",
+    "also": [
+     "도농통합시",
+     "도농복합형태의 시"
+    ],
+    "hint": "남양주시가 1995년 도시 지역인 미금시와 농촌 지역인 남양주군을 합쳐 출범한 사례입니다.",
+    "explain": "남양주를 도농복합시로 만들 때 정부는 미금시였던 곳은 동으로, 남양주군이었던 곳은 읍과 면으로 두기로 했습니다. 시가 하나로 합쳐져도 안쪽 구역의 형태는 이어졌습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "도시 지역과 농촌 지역을 합쳤다는 말은 질문의 정의를 사례로 되풀이한 것",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "도농복합시",
+    "도농통합시",
+    "도농복합형태의 시",
+    "도농복합도시"
+   ],
+   "values": {
+    "addAlso": [
+     "도농복합도시"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1995년 미금시+남양주군",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1995년 미금시+남양주군",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C&action=raw",
+       "quote": "남양주군이 통합되어 [[도농복합시]]가 되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1995년 미금시+남양주군",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C&action=raw",
+       "quote": "미금시와 남양주군 일원을 관할로 도농복합형태의"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://theme.archives.go.kr/next/organ/organBasicInfo.do?code=OG0009944",
+      "quote": "1995년 1월 1일 미금시와 남양주군이 통합하며 설치되었다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5419,
+   "hash": "f04a51ec2f82b9c3",
+   "card": {
+    "question": "6·25 전쟁 중 간부들이 식량과 겨울옷 값을 빼돌려, 징집된 장정들이 이동 중 굶거나 얼어 죽은 사건은 무엇일까요?",
+    "answer": "국민방위군 사건",
+    "also": [
+     "국민방위군"
+    ],
+    "hint": "이철승 의원이 부산에서 아사 직전인 친구의 사연을 듣고 조사에 나서 의혹을 제기했습니다.",
+    "explain": "1951년 8월 사령관 김윤근과 부사령관 윤익헌 등 5명이 공개 총살되었습니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "한 의원의 조사 일화라 사건 이름을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "국민방위군 사건",
+    "국민방위군"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1951년 8월 5명 공개 총살",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1951년 8월 5명 공개 총살",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EB%AF%BC%EB%B0%A9%EC%9C%84%EA%B5%B0%20%EC%82%AC%EA%B1%B4&action=raw",
+       "quote": "공개총살형이 집행되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1951년 8월 5명 공개 총살",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EB%AF%BC%EB%B0%A9%EC%9C%84%EA%B5%B0%20%EC%82%AC%EA%B1%B4&action=raw",
+       "quote": "[[8월 12일]] 야산에서"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.imaeil.com/page/view/2006101608303350578",
+      "quote": "8월13일 서둘러 사형집행을 하게 되며, 언론, 문화계인사들과, 일반에게도 칠곡군 신동골짜기에서 있은 총살집행과정을 공개했다",
+      "gist": "날짜는 8월 12일로 적는 곳도 있으나 \"1951년 8월\"은 같음. 5명은 같은 사건을 다룬 뉴스토마토(784789)에서도 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11423,
+   "hash": "a437e06662e0412d",
+   "card": {
+    "question": "삼양식품을 비롯한 다섯 회사가 미국산 공업용 지방을 식품에 썼다는 혐의를 받았다가 대법원에서 무죄가 확정된 사건은 무엇일까요?",
+    "answer": "우지 파동",
+    "also": [
+     "공업용 우지 파동",
+     "우지 라면 사건",
+     "우지 사건",
+     "삼양 우지 파동"
+    ],
+    "hint": "이 일이 벌어진 직후 삼양식품의 시장 점유율은 10퍼센트 아래로 떨어졌습니다.",
+    "explain": "우지 파동으로 삼양식품은 제품 100만 상자 이상을 폐기했습니다. 국립보건원이 우지를 사용한 제품이 인체에 해롭지 않다고 발표하면서 파동은 잦아들었습니다.",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "점유율 하락은 사건 뒷이야기라 이름을 떠올리게 하지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "우지 파동",
+    "공업용 우지 파동",
+    "우지 라면 사건",
+    "우지 사건",
+    "삼양 우지 파동"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "삼양 등 5개 회사, 공업용 우지 혐의",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "삼양 등 5개 회사, 공업용 우지 혐의",
+       "url": "https://encykorea.aks.ac.kr/Article/E0079957",
+       "quote": "5개 식품 회사가 미국산 ‘공업용 우지’를 수입, 사용하여 제품을 생산, 판매한 혐의로 구속된 사건이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20251116090224067",
+      "quote": "삼양식품과 삼립유지, 서울하인즈, 오뚜기식품, 부산유지 등 5개 업체 대표와 관계자 10명을 식품위생법 위반 혐의로 구속했다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "점유율 10퍼센트 아래",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "점유율 10퍼센트 아래"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079957",
+      "quote": "이 사건 직후 시장 점유율이 10% 이하로 급락하였고",
+      "gist": "백과사전은 \"이 사건 직후 10% 이하로 급락\". 다만 다른 글들은 10%대(컨슈머뉴스: 1990년 15.1%, 블로그: 14.4%, 비즈워치·중앙: 10%대)라 하여 서로 어긋남"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "100만 상자 폐기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "100만 상자 폐기",
+       "url": "https://encykorea.aks.ac.kr/Article/E0079957",
+       "quote": "삼양식품은 100만 박스 이상을 폐기하고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "100만 상자 이상 폐기",
+       "url": "https://encykorea.aks.ac.kr/Article/E0079957",
+       "quote": "삼양식품은 100만 박스 이상을 폐기하고"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20251116090224067",
+      "quote": "100만 박스가 넘는 라면을 폐기했으며"
+     }
+    },
+    {
+     "at": "q",
+     "text": "삼양 등 5개 업체 우지 혐의",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "삼양 등 5개 업체 우지 혐의",
+       "url": "https://www.heraldk.com/article/2026053106200069068",
+       "quote": "검찰은 삼양식품을 비롯한 5개 식품업체 대표와 실무자를"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://economist.co.kr/article/view/ecn202310040001",
+      "quote": "삼양·오뚜기식품·서울하인즈·삼립유지·부산유지 등 5개 업체를 적발하고"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "점유율 10% 아래",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "점유율 10% 아래"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079957",
+      "quote": "이 사건 직후 시장 점유율이 10% 이하로 급락하였고",
+      "gist": "다른 글들은 10%대(1990년 14~15%)라 적어 서로 어긋남"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10254,
+   "hash": "594974eb3e872f37",
+   "card": {
+    "question": "쇠고기를 익히지 않고 썰어 내되 써는 방식과 두께가 육회나 육사시미와 다른 대구 음식은 무엇일까요?",
+    "answer": "뭉티기",
+    "also": [
+     "대구 뭉티기",
+     "뭉텅이고기"
+    ],
+    "hint": "대구를 대표하는 열 가지 향토 음식 가운데 하나입니다.",
+    "explain": "뭉티기는 고기를 두툼하게 썰어 낸 데서 이름이 붙었다는 이야기가 있습니다. 한국전쟁 뒤 대구 향촌동의 고깃집 주인이 갓 도축한 쇠고기를 썰어 내면서 유명해졌다는 설도 있습니다.",
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "써는 방식과 두께가 \"다르다\"고만 하고 어떤 모양인지 말하지 않아 대표 단서가 없음 / 모자란 단서: 어떻게 다른지(뭉텅뭉텅 두툼하게 썬 덩어리, 참기름·마늘·고춧가루 양념장)",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "대구10미는 열 가지라 어느 음식인지 좁혀지지 않고 대구는 질문에 이미 있음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "뭉티기",
+    "대구 뭉티기",
+    "뭉텅이고기",
+    "뭉테기"
+   ],
+   "values": {
+    "addAlso": [
+     "뭉테기"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 11906,
+   "hash": "d575f04f506d3d0d",
+   "card": {
+    "question": "조선의 3첩 반상에는 김치용으로 하나 놓고 5첩부터는 찌개용을 더하던 그릇은 무엇일까요?",
+    "answer": "보시기",
+    "also": [],
+    "hint": "김치를 담는 것은 다른 반찬 그릇과 같은 모양이면서 용량은 두 배쯤 됐습니다.",
+    "explain": "보시기는 놋쇠나 사기로 만들었고 뚜껑이 있는 것과 없는 것이 있습니다. 다른 반찬을 담는 얕은 그릇은 쟁첩이라고 따로 불렀습니다.",
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "반찬 그릇의 두 배라는 크기는 이름을 모르는 사람을 답으로 데려가지 않음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "보시기",
+    "소완"
+   ],
+   "values": {
+    "addAlso": [
+     "소완"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "3첩은 김치용, 5첩부터 찌개용 추가",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "3첩은 김치용, 5첩부터 찌개용 추가",
+       "url": "https://encykorea.aks.ac.kr/Article/E0023443",
+       "quote": "3첩 반상기에는 김치보시기, 5첩에는 김치보시기와 조치보(찌개를 담는 보시기)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "3첩에 김치용, 5첩부터 찌개용 추가",
+       "url": "https://encykorea.aks.ac.kr/Article/E0023443",
+       "quote": "3첩 반상기에는 김치보시기, 5첩에는 김치보시기와 조치보"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0021491",
+      "quote": "5첩에서는 3첩의 반찬에다 전과 마른반찬이나 젓갈을 더하고 국 이외에 찌개를 더한다",
+      "gist": "같은 글: 반찬은 김치를 기본으로 함(3첩에도 김치). 그릇 이름(김치보·조치보 = 김치 보시기와 같은 모양)은 E0021492"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4454,
+   "hash": "d8166d6d1f78d5da",
+   "card": {
+    "question": "정선에서 골지천과 송천이 합쳐지는 곳으로, 정선아리랑 가사에 뱃사공의 나루로 등장하는 명소는 어디일까요?",
+    "answer": "아우라지",
+    "also": [
+     "아우라지 나루"
+    ],
+    "hint": "강을 사이에 둔 처녀와 총각이 큰물 때문에 만나지 못했다는 이야기가 전합니다.",
+    "explain": "이곳의 이름은 두 물줄기가 어우러진다는 뜻에서 나왔다고 합니다. 여량역도 2000년 1월 1일 이 명소의 이름을 따서 역명을 바꿨습니다.",
+    "path": "한국 > 한국 지리 > 산·강·호수",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이야기가 전합니다",
+       "why": "전승이므로 \"전해집니다\"가 맞음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아우라지",
+    "아우라지 나루",
+    "아우라지 나루터"
+   ],
+   "values": {
+    "addAlso": [
+     "아우라지 나루터"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "여량역이 2000년 1월 1일 역명 변경",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "여량역이 2000년 1월 1일 역명 변경"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2000년 1월 1일 역명 변경",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9A%B0%EB%9D%BC%EC%A7%80%EC%97%AD&action=raw",
+       "quote": "'''아우라지역'''으로 역명 변경"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%95%EC%84%A0%EC%84%A0&action=raw",
+      "quote": "[[2000년]] [[1월 1일]]: 여량역을 아우라지역으로 개명"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11502,
+   "hash": "e1fae71fc791850d",
+   "card": {
+    "question": "남은 밥에 김치와 콩나물 등을 넣고 물을 넉넉히 부어 묽게 끓이는 경북 등 남부 지방의 음식은 무엇일까요?",
+    "answer": "갱죽",
+    "also": [
+     "갱시기",
+     "갱식이",
+     "김치죽",
+     "국시기"
+    ],
+    "hint": "칠곡에서는 맹물 대신 멸치를 우린 국물에 김치를 넣어 끓입니다.",
+    "explain": "갱죽은 먹을 것이 부족한 겨울과 봄에 보리밥과 무청 김치를 넣어 끼니를 때울 때도 끓였습니다. 오늘날에는 별미나 해장 음식으로도 먹습니다.",
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "칠곡의 멸치 국물 김치 요리라는 말은 김치국밥에도 맞아 이름을 좁히지 못함",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "칠곡의 조리법 차이는 이름을 떠올리게 하지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "갱죽",
+    "갱시기",
+    "갱식이",
+    "김치죽",
+    "국시기",
+    "갱시기죽",
+    "갱식"
+   ],
+   "values": {
+    "addAlso": [
+     "갱시기죽",
+     "갱식"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 10402,
+   "hash": "136fbcb6a0d5e16a",
+   "card": {
+    "question": "강의 중상류에서 구불구불한 물길 모양이 그대로 남은 채 강바닥이 깊게 파인 지형은 무엇일까요?",
+    "answer": "감입곡류",
+    "also": [
+     "감입곡류하천"
+    ],
+    "hint": "한강과 금강, 낙동강의 중상류에서 흔히 볼 수 있습니다.",
+    "explain": "감입곡류는 높은 곳에 남은 평탄한 지형과 함께 한반도 땅이 휘어 올라가기 전에 전체적으로 깎여 낮아졌다는 증거로 쓰입니다.",
+    "path": "한국 > 한국 지리 > 산·강·호수",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "세 강의 중상류는 다른 하천 지형에도 맞고 새로 떠오르는 모양이 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "감입곡류",
+    "감입곡류하천",
+    "감입곡류천",
+    "감입사행천",
+    "감입사행",
+    "천입사행"
+   ],
+   "values": {
+    "addAlso": [
+     "감입곡류천",
+     "감입사행천",
+     "감입사행",
+     "천입사행"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 11422,
+   "hash": "293d4b7a133021cd",
+   "card": {
+    "question": "일본에서 1973년부터 1975년 사이에 개발된 모조 게살 제품의 재료로 쓰인 반죽은 무엇일까요?",
+    "answer": "수리미",
+    "also": [
+     "연육",
+     "생선연육",
+     "어육연육",
+     "스리미"
+    ],
+    "hint": "게뿐 아니라 바닷가재 살의 식감과 색을 흉내 내는 데에도 쓰입니다.",
+    "explain": "일본에서는 1115년에 어묵의 일종인 가마보코에 쓸 수리미를 만들었습니다. 수리미를 얼리면 반죽이 탄력 있게 굳는 성질이 약해져 완성품에도 영향을 줬습니다.",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "바닷가재 흉내는 게살 흉내의 연장이라 반죽의 정체를 알려 주지 않음",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "게살을 흉내 낸다는 말의 되풀이",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q1+Q3",
+       "by": "arb",
+       "text": "모조 게살 제품의 재료로 쓰인 반죽",
+       "why": "무엇으로 만든 반죽인지가 없어 정답의 대표 특징이 빠졌다. \"반죽\"만 보면 밀 글루텐도 떠오르고 가림 답도 둘 다 글루텐이었다. / 보탤 것: 생선 살을 으깨 만든다는 단서를 보태 밀 반죽과 가른다."
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "수리미",
+    "연육",
+    "생선연육",
+    "어육연육",
+    "스리미",
+    "고기풀"
+   ],
+   "values": {
+    "addAlso": [
+     "고기풀"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1973~1975년 일본 모조 게살",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1973~1975년 일본 모조 게살",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surimi&action=raw",
+       "quote": "Imitation crab products were developed in Japan between 1973 and 1975"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1973~1975년 일본의 모조 게살 재료",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surimi&action=raw",
+       "quote": "Imitation crab products were developed in Japan between 1973 and 1975"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encyclopedia.com/manufacturing/news-wires-white-papers-and-books/imitation-crab-meat",
+      "quote": "First invented in the mid 1970s",
+      "gist": "영문 위키 「Crab stick」은 1974년(조각형)·1975년(막대형)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1115년 가마보코",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1115년 가마보코",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surimi&action=raw",
+       "quote": "the earliest surimi production was in 1115 for making ''[[kamaboko]]''"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1115년 가마보코용 수리미",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surimi&action=raw",
+       "quote": "the earliest surimi production was in 1115"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kamaboko&action=raw",
+      "quote": "It was initially made in the year 1115."
+     }
+    }
+   ]
+  },
+  {
+   "id": 4936,
+   "hash": "0d16fcbdfe7348c3",
+   "card": {
+    "question": "일연이 인각사에 머물며 『삼국유사』를 저술한 곳으로, 2023년 경상북도에서 대구광역시로 편입된 군은 어디일까요?",
+    "answer": "군위",
+    "also": [
+     "군위군"
+    ],
+    "hint": "김수환 추기경의 생가가 보존되어 있고, 남동쪽에는 팔공산이 솟아 있습니다.",
+    "explain": "이곳의 고로면은 2021년 삼국유사면으로 이름을 바꾸었습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "추기경의 집과 팔공산은 답을 모르는 사람을 군 이름으로 데려가지 않음",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "김수환 추기경의 생가",
+       "why": "맞는 사실: 김수환 추기경은 대구 남산동에서 태어났고, 군위에는 어린 시절을 보낸 집이 복원돼 있다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "군위",
+    "군위군"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "인각사에서 삼국유사, 2023년 대구 편입",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "인각사에서 삼국유사, 2023년 대구 편입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%B0%EC%9C%84%EA%B5%B0&action=raw",
+       "quote": "군위군 전역을 대구광역시로 편입하였다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EA%B0%81%EC%82%AC&action=raw",
+      "quote": "[[일연]]이 머물면서 [[삼국유사]]를 저술한",
+      "gist": "2023년 7월 1일 대구 편입은 위키 「대구광역시」에서 확인"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "김수환 추기경의 생가",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "김수환 추기경의 생가"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "wrong",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%ED%99%98&action=raw",
+      "quote": "김수환은 [[대구광역시|대구]] 도심인 남산동에서 5남 3녀 중 막내로 태어났다",
+      "gist": "태어난 곳은 대구 남산동. 군위에는 4세 때 이사해 어린 시절을 보낸 옛집이 있음(흔히 \"군위 생가\"라 부르나 태어난 집은 아님)"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "2023년 대구 편입 군위",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2023년 대구 편입 군위",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%B0%EC%9C%84%EA%B5%B0&action=raw",
+       "quote": "군위군 전역을 대구광역시로 편입하였다"
+      }
+     ],
+     "line": {
+      "key": "rel7",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C&action=raw",
+      "quote": "2023년 7월 1일에 군위군이 대구광역시로 편입되면서"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2021년 고로면 개칭",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2021년 고로면 개칭",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%B0%EC%9C%84%EA%B5%B0&action=raw",
+       "quote": "고로면을 [[삼국유사면]]으로 개칭하였다"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC%EB%A9%B4&action=raw",
+      "quote": "[[2021년]] [[1월 1일]]: 고로면을 삼국유사면으로 개칭."
+     }
+    }
+   ]
+  },
+  {
+   "id": 10576,
+   "hash": "7b822d0380c60e92",
+   "card": {
+    "question": "고려 충선왕이 원나라 수도 대도에 세운 독서당은 어디일까요?",
+    "answer": "만권당",
+    "also": [],
+    "hint": "옛날부터 당대까지의 귀한 책을 모아 학문을 연구하던 곳입니다.",
+    "explain": "만권당이 세워지면서 고려와 원나라 사이에 문학과 예술 교류가 활발해졌습니다.",
+    "path": "한국 > 한국사 > 고려",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "책을 모아 연구하는 곳은 질문의 독서당을 풀어 쓴 말",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "만권당"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 11904,
+   "hash": "16b74d0e79189789",
+   "card": {
+    "question": "1954년 미국에서 제정돼 한국에 들어온 밀가루 음식의 대중화에도 영향을 준 농산물 원조법은 무엇일까요?",
+    "answer": "PL480",
+    "also": [
+     "미국 공법 480호",
+     "공법 480호",
+     "농산물 교역발전 및 지원법",
+     "미공법 480호"
+    ],
+    "hint": "냉전기에 잉여 생산물을 우방국에 보낼 수 있는 통로가 됐습니다.",
+    "explain": "PL480에 따른 1955년 한미 협정으로 도입한 농산물 가운데 밀이 40%를 차지했습니다. 이 법에 따른 원조가 국내 농산물 가격을 떨어뜨려 농민의 생산 의욕을 꺾었다는 평가도 있습니다.",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "남는 농산물을 원조한다는 말은 질문의 원조법을 풀어 쓴 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "PL480",
+    "미국 공법 480호",
+    "공법 480호",
+    "농산물 교역발전 및 지원법",
+    "미공법 480호",
+    "잉여농산물 원조법",
+    "농업수출진흥 및 원조법"
+   ],
+   "values": {
+    "cat": "한국 > 한국사 > 대한민국 현대",
+    "addAlso": [
+     "잉여농산물 원조법",
+     "농업수출진흥 및 원조법"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1954년 제정 농산물 원조법",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1954년 제정 농산물 원조법",
+       "url": "https://encykorea.aks.ac.kr/Article/E0075718",
+       "quote": "이 법은 미국 공법(Public Law) 480호이기 때문에 PL480으로 약칭된다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=003692&sitePage=1-2-1",
+      "quote": "1954년 「농업교역발전 및 원조법」을 제정"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 법이 PL480",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 법이 PL480",
+       "url": "https://encykorea.aks.ac.kr/Article/E0075718",
+       "quote": "(Agricultural Trade Development and Assistance Act of 1954)｣을 제정하여 농산물 원조를 제도화하였다"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=003692&sitePage=1-2-1",
+      "quote": "일반적으로「PL(Public Law/ 미공법) 480호」라고 불리는 법률"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "냉전기 우방국 통로",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "냉전기 우방국 통로"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079984",
+      "quote": "냉전 시대 미국 우방국의 농산물 원조를 통해 미국 내 잉여 농산물을 소비하는 출구가 되었다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "밀 40%",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "밀 40%",
+       "url": "https://encykorea.aks.ac.kr/Article/E0075718",
+       "quote": "도입된 농산물은 밀이 40%였고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1955년 협정 도입 농산물 중 밀 40%",
+       "url": "https://encykorea.aks.ac.kr/Article/E0075718",
+       "quote": "도입된 농산물은 밀이 40%였고"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "국가기록원은 1955~60년 무상원조분의 밀 36%처럼 기간·기준이 다른 수치만 있고, 1955년 협정분 40%를 말하는 다른 문서를 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "농민의 생산 의욕을 꺾었다",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "농민의 생산 의욕을 꺾었다"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "가격 하락으로 생산 의욕을 꺾었다는 평가"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079984",
+      "quote": "농산물 가격을 폭락시켜 농민들의 생산 의욕을 저하시키는 결과를 초래하였다"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1954년 미국 제정 원조법",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1954년 미국 제정 원조법",
+       "url": "https://en.wikipedia.org/w/index.php?title=Food_for_Peace&action=raw",
+       "quote": "On July 10, 1954"
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=003692&sitePage=1-2-1",
+      "quote": "1954년 「농업교역발전 및 원조법」을 제정"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "PL480으로 밀이 들어옴",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "PL480으로 밀이 들어옴",
+       "url": "https://encykorea.aks.ac.kr/Article/E0075718",
+       "quote": "도입된 농산물은 밀이 40%였고"
+      }
+     ],
+     "line": {
+      "key": "rel8",
+      "v": "ok",
+      "url": "https://weekly.khan.co.kr/article/18015",
+      "quote": "‘PL480’에 의해 미국에서 잉여 생산된 밀이 물밀듯 쏟아졌기 때문이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9365,
+   "hash": "9996559b26856b40",
+   "card": {
+    "question": "여러 재료를 썰어 한데 섞은 다음 젓국으로 버무려 담는 김치는 무엇일까요?",
+    "answer": "섞박지",
+    "also": [],
+    "hint": "궁중에서 담그던 김치 가운데 하나입니다.",
+    "explain": "이 김치의 이름은 조선 중기의 《산림경제》에 나오지만 오늘날과 같은 형태는 《규합총서》에서 볼 수 있습니다. 주로 소금에만 절이던 것에 여러 젓갈을 쓰고 낙지나 전복, 소라 같은 해산물도 넣었습니다.",
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "궁중 김치는 여러 가지라 섞박지로 좁혀지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "주로 소금에만 절이던 것에 여러 젓갈을 쓰고",
+       "why": "\"그 전까지는\"이 빠지고 주어가 없어 문장이 앞과 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "섞박지",
+    "석박지"
+   ],
+   "values": {
+    "addAlso": [
+     "석박지"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 11901,
+   "hash": "d593e166352d86d9",
+   "card": {
+    "question": "고려와 조선에서 옛 도읍이나 임금이 행차한 곳과 같은 요지에 둔 관청은 무엇일까요?",
+    "answer": "유수부",
+    "also": [],
+    "hint": "지방에 있었지만 맡은 사람의 자리는 중앙 관직이었습니다.",
+    "explain": "조선 후기에는 수도 외곽을 지키려고 강화·광주·수원에도 유수부를 두었습니다. 광주와 수원의 책임자에는 삼정승을 지낸 인물이 임명되기도 했습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "관직 분류는 제도를 모르는 사람에게 이름으로 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "유수부"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}

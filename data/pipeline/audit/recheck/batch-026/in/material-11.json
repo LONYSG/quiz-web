@@ -1,0 +1,1727 @@
+{
+ "rev": "r4",
+ "batch": "material-11",
+ "cards": [
+  {
+   "id": 10117,
+   "hash": "9490abfcc5cd457f",
+   "card": {
+    "question": "열을 새로 생기거나 사라지지 않는 물질로 보았던 옛 과학 이론은 무엇일까요?",
+    "answer": "칼로릭 이론",
+    "also": [
+     "열소설",
+     "열소 이론",
+     "열소",
+     "칼로릭설"
+    ],
+    "hint": "18세기 후반부터 19세기 전반까지 널리 받아들여졌습니다.",
+    "explain": "칼로릭 이론의 가정을 흔든 건 대포를 깎는 작업이었습니다. 럼퍼드는 뮌헨에서 대포의 포신을 깎는 동안 마찰열이 계속 나오는 것을 보았습니다. 포신을 물에 담근 상태에서 깎는 실험을 하자 세 시간도 안 돼 물이 끓었죠. 열이 새로 생길 수 없다는 가정으로는 깎는 내내 열이 나오는 현상을 설명하기 어려웠습니다.",
+    "path": "자연과학 > 물리 > 열·에너지",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "시대만 알려 주어 같은 때의 다른 이론에도 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "열소설",
+    "열소 이론",
+    "칼로릭설",
+    "칼로릭 이론"
+   ],
+   "values": {
+    "answer": "열소설",
+    "addAlso": [
+     "칼로릭 이론"
+    ],
+    "removeAlso": [
+     "열소"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "18세기 후반~19세기 전반에 널리 받아들여짐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "18세기 후반~19세기 전반에 널리 받아들여짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Caloric_theory&action=raw",
+       "quote": "The caloric theory was superseded by the mid-19th century"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "18세기 후반~19세기 전반",
+       "url": "https://en.wikipedia.org/w/index.php?title=Caloric_theory&action=raw",
+       "quote": "The caloric theory was superseded by the mid-19th century"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=History_of_thermodynamics&action=raw",
+      "quote": "In the mid- to late 18th century, [[heat]] was thought to be a measurement of an invisible fluid",
+      "gist": "같은 문서: \"In the 19th century, scientists abandoned the idea of a physical caloric.\" — 19세기 전반까지는 쓰였다는 흐름과 맞음(켈빈이 1850년까지 칼로릭 틀 사용)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9920,
+   "hash": "af8996fdf6936388",
+   "card": {
+    "question": "0과 1이 끝없이 이어진 수열은 자연수로 하나씩 번호를 매겨 모두 나열할 수 없음을 보이는 증명법은 무엇일까요?",
+    "answer": "칸토어의 대각선 논법",
+    "also": [
+     "대각선 논법",
+     "대각선 논증법"
+    ],
+    "hint": "프로그램이 실행을 끝낼지 일반적으로 판정할 수 없다는 정지 문제의 증명에도 쓰입니다.",
+    "explain": "칸토어는 이 증명을 1891년에 발표했습니다. 여기서 쓰인 방법은 무한의 크기를 비교하는 데 그치지 않고 여러 종류의 증명에 활용됐습니다.",
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "정지 문제 증명은 전공 지식이라 답을 모르는 사람에게 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "칸토어의 대각선 논법",
+    "대각선 논법",
+    "대각선 논증법"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "0 · 1 무한 수열은 다 나열할 수 없음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "0 · 1 무한 수열은 다 나열할 수 없음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cantor's_diagonal_argument&action=raw",
+       "quote": "there are actually ''more'' infinite sequences of ones and zeros than there are natural numbers"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/CantorDiagonalMethod.html",
+      "quote": "the rows form a proposed list of all infinite binary sequences",
+      "gist": "대각선을 뒤집은 수열은 목록의 어느 행과도 다름(\"so no row equals\")"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1891년 발표",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1891년 발표",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cantor's_diagonal_argument&action=raw",
+       "quote": "published this proof in 1891"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1891년 발표",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cantor's_diagonal_argument&action=raw",
+       "quote": "published this proof in 1891"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/CantorDiagonalMethod.html",
+      "quote": "symbols at the 1891 meeting of the Deutsche Mathematiker-Vereinigung",
+      "gist": "한국어 위키 대각선 논법도 1891년 재증명이라 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10011,
+   "hash": "bdb3ac28348a8d24",
+   "card": {
+    "question": "벡터 미적분에서 꼭짓점이 아래를 향한 삼각형처럼 생긴 연산 기호를 무엇이라고 할까요?",
+    "answer": "나블라",
+    "also": [
+     "델",
+     "del",
+     "∇",
+     "나블라 기호"
+    ],
+    "hint": "기호의 모양이 페니키아의 하프와 닮아 악기 이름을 따왔습니다.",
+    "explain": "나블라라는 기호 이름을 두고 ‘아직도 그 나블라 타령인가?’라는 말도 남아 있습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "고대 악기를 아는 사람이 거의 없어 하프 이야기가 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "누가 왜 한 말인지 없는 인용 한 줄뿐이라 정답에 대해 새로 얻는 것이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "나블라",
+    "델",
+    "del",
+    "∇",
+    "나블라 기호",
+    "나블라 연산자",
+    "델 연산자"
+   ],
+   "values": {
+    "addAlso": [
+     "나블라 연산자",
+     "델 연산자"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "\"아직도 그 나블라 타령인가?\"라는 말",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "\"아직도 그 나블라 타령인가?\"라는 말"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "‘아직도 그 나블라 타령인가?’라는 말"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://mathshistory.st-andrews.ac.uk/Miller/mathword/n/",
+      "quote": "Still harping on that Nabla?",
+      "gist": "1871년 1월 23일 맥스웰이 테이트에게 보낸 편지 첫머리"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12199,
+   "hash": "43e3edc3e2dd9b98",
+   "card": {
+    "question": "근대 이전 동아시아에서 수에 따라 도구를 늘어놓되 하나를 직각으로 놓아 5를 표시하기도 한 셈 도구는 무엇일까요?",
+    "answer": "산가지",
+    "also": [
+     "산목",
+     "산대"
+    ],
+    "hint": "고대 중국에서는 0을 별도 기호로 쓰지 않고 빈칸으로 두었습니다.",
+    "explain": "산가지에서는 색으로 양수와 음수를 구별했습니다. 양수는 붉은색, 음수는 검은색으로 나타냈습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수와 연산",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "0을 비워 둔 기수법 이야기라 도구 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "산가지",
+    "산목",
+    "산대"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "직각으로 놓아 5를 표시한 셈 도구",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "직각으로 놓아 5를 표시한 셈 도구",
+       "url": "https://en.wikipedia.org/w/index.php?title=Counting_rods&action=raw",
+       "quote": "the [[perpendicular]] rod represents five"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rod_calculus&action=raw",
+      "quote": "a horizontal bar on top of the vertical bars represent 5"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "0은 빈칸",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "0은 빈칸",
+       "url": "https://en.wikipedia.org/w/index.php?title=Counting_rods&action=raw",
+       "quote": "leaving a blank space for it), though they had no symbol for the latter"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "0은 빈칸",
+       "url": "https://en.wikipedia.org/w/index.php?title=Counting_rods&action=raw",
+       "quote": "(leaving a blank space for it), though they had no symbol"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rod_calculus&action=raw",
+      "quote": "zeroes are represented by a space"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "직각 막대가 5",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "직각 막대가 5",
+       "url": "https://en.wikipedia.org/w/index.php?title=Counting_rods&action=raw",
+       "quote": "rod represents five"
+      }
+     ],
+     "line": {
+      "key": "rel6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rod_calculus&action=raw",
+      "quote": "a horizontal bar on top of the vertical bars represent 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11388,
+   "hash": "ee5f93113f5ba74f",
+   "card": {
+    "question": "독일의 상징 중 하나였으며 1969년에 에스토니아의 국화가 된 파란 꽃은 무엇일까요?",
+    "answer": "수레국화",
+    "also": [
+     "콘플라워"
+    ],
+    "hint": "꽃의 파란빛을 내는 프로토시아닌은 장미에서는 붉은빛을 띱니다.",
+    "explain": "수레국화가 독일의 상징이 된 배경에는 프로이센 왕비 루이제가 나폴레옹 군대를 피해 달아나며 이 꽃으로 화환을 엮어 아이들을 달랬다는 이야기도 있습니다. 프랑스에서는 1918년 11월 11일 정전과 참전 용사를 기리는 상징으로 쓰입니다.",
+    "path": "자연과학 > 식물 > 꽃·꽃말",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "색소 화학 이야기는 답을 모르는 사람을 꽃 이름으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "수레국화",
+    "콘플라워",
+    "시차국",
+    "센토레아",
+    "센타우레아",
+    "시차화"
+   ],
+   "values": {
+    "addAlso": [
+     "시차국",
+     "센토레아",
+     "센타우레아",
+     "시차화"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "독일의 상징 중 하나, 1969년부터 에스토니아 국화",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "독일의 상징 중 하나, 1969년부터 에스토니아 국화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centaurea_cyanus&action=raw",
+       "quote": "The blue cornflower has been the national flower of [[Estonia]] since 1969"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1969년 에스토니아 국화 · 독일 상징",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centaurea_cyanus&action=raw",
+       "quote": "has been the national flower of [[Estonia]] since 1969"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://et.wikipedia.org/w/index.php?title=Rukkilill&action=raw",
+      "quote": "Rukkilill on [[1969]]. aastast [[Eesti rahvuslill]].",
+      "gist": "에스토니아어 위키: 1969년부터 국화. 독일 상징은 독일어 위키 Kornblume \"preußischen Blume\" 대목"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "프랑스 1918년 11월 11일 정전 · 참전 용사 상징",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "프랑스 1918년 11월 11일 정전 · 참전 용사 상징",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centaurea_cyanus&action=raw",
+       "quote": "is the symbol of the [[Armistice with Germany (Compiègne)|11 November 1918]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "프랑스의 11월 11일 정전 상징",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centaurea_cyanus&action=raw",
+       "quote": "11 November 1918]] [[armistice]]"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Bleuet_de_France&action=raw",
+      "quote": "La vente de bleuets les [[Armistice de 1918|11 novembre]]",
+      "gist": "같은 문서: 참전 용사(anciens combattants) 등을 향한 기억과 연대의 상징"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9498,
+   "hash": "28424506dd8f06b2",
+   "card": {
+    "question": "자연로그의 밑과 허수 단위, 원주율을 한 줄에 엮어 세상에서 가장 아름답다고도 불리는 등식은 무엇일까요?",
+    "answer": "오일러 항등식",
+    "also": [
+     "오일러의 항등식",
+     "오일러 등식",
+     "오일러의 등식"
+    ],
+    "hint": "1748년에 출판된 해석학 저서의 공식에서 직접 나오는 결과입니다.",
+    "explain": "하버드의 수학자 벤저민 퍼스는 강의 중 이 등식을 증명했습니다. 그는 직관으로 뜻을 받아들이기 어려울 만큼 역설적으로 보인다고 했습니다. 그래도 증명을 마쳤으니 참이라는 점은 안다고 덧붙였습니다.",
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "출판 연도와 저서는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "오일러 항등식",
+    "오일러의 항등식",
+    "오일러 등식",
+    "오일러의 등식"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "e · i · π를 엮은 가장 아름답다는 등식",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "e · i · π를 엮은 가장 아름답다는 등식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EC%9D%BC%EB%9F%AC_%ED%95%AD%EB%93%B1%EC%8B%9D&action=raw",
+       "quote": "\"세상에서 가장 아름다운 등식\"으로 알려져 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "e · i · π 를 엮은 가장 아름다운 등식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EC%9D%BC%EB%9F%AC_%ED%95%AD%EB%93%B1%EC%8B%9D&action=raw",
+       "quote": "\"세상에서 가장 아름다운 등식\"으로 알려져 있다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Euler's_identity&action=raw",
+      "quote": "named Euler's identity the \"most beautiful theorem in mathematics\""
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1748년 저서의 공식에서 직접 나옴",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1748년 저서의 공식에서 직접 나옴",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euler's_identity&action=raw",
+       "quote": "first published in his monumental 1748 work of mathematical analysis"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1748년 저서의 공식에서 나옴",
+       "url": "https://en.wikipedia.org/w/index.php?title=Euler's_identity&action=raw",
+       "quote": "first published in his monumental 1748 work"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Introductio_in_analysin_infinitorum&action=raw",
+      "quote": "published in 1748, the ''Introductio'' contains 18 chapters",
+      "gist": "같은 문서: 이 책이 Euler's formula 를 제시함(x=π 이면 항등식)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12297,
+   "hash": "8525e6e71ed7f282",
+   "card": {
+    "question": "수학 증명에서 이미 제시한 근거로부터 얻은 결론 앞에 놓으며 점 하나가 위에, 나머지가 아래에 자리하는 표시는 무엇일까요?",
+    "answer": "그러므로 기호",
+    "also": [
+     "따라서 기호",
+     "삼점 기호",
+     "∴",
+     "그러므로"
+    ],
+    "hint": "20세기 유럽 대륙에서는 쓰임이 크게 줄었지만 영어권에서는 계속 널리 쓰였습니다.",
+    "explain": "그러므로 기호는 예전부터 꼭 한 방향으로만 적었던 건 아닙니다. 수학 표기의 역사를 다룬 기록에 따르면 스위스 수학자 요한 란은 점으로 만든 삼각형을 위로 두든 아래로 두든 같은 뜻으로 썼습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "지역별 쓰임의 변화는 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "그러므로 기호",
+    "따라서 기호",
+    "∴",
+    "그러므로",
+    "따라서"
+   ],
+   "values": {
+    "grade": 3,
+    "addAlso": [
+     "따라서"
+    ],
+    "removeAlso": [
+     "삼점 기호"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "20세기 대륙에서는 드물고 영어권에서 씀",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "20세기 대륙에서는 드물고 영어권에서 씀",
+       "url": "https://en.wikipedia.org/w/index.php?title=Therefore_sign&action=raw",
+       "quote": "became very rare in continental Europe, but it remains popular in [[Anglophone]] countries"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "20세기 대륙에서 줄고 영어권에 남음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Therefore_sign&action=raw",
+       "quote": "the three-dot notation for 'therefore' became very rare in continental Europe"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "MathWorld ThereforeSign · MacTutor 연산 기호 쪽에 20세기 쓰임 변화가 없음. HandWiki 는 영어 위키를 옮긴 글이라 다른 문서가 아님"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8749,
+   "hash": "f011dd988a5e5933",
+   "card": {
+    "question": "모든 양의 정수에 두 가지 간단한 계산을 반복하면 결국 1에 도달한다고 보는 수학의 추측은 무엇일까요?",
+    "answer": "콜라츠 추측",
+    "also": [
+     "콜라츠 추정",
+     "3n+1 문제",
+     "우박 수열",
+     "콜라츠 문제",
+     "울람 추측"
+    ],
+    "hint": "아주 큰 수까지 성립을 확인했지만 모든 양의 정수에 대한 증명은 아직 없습니다.",
+    "explain": "계산을 거듭할 때 나오는 수는 곧바로 작아지기만 하지 않습니다. 구름 속의 우박이 오르내리듯 수가 여러 번 커졌다 작아졌다 해서 ‘우박 수열’이라는 이름도 붙었습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수와 연산",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "큰 수까지 확인했지만 증명이 없는 것은 여러 추측에 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "콜라츠 추측",
+    "콜라츠 추정",
+    "3n+1 문제",
+    "콜라츠 문제",
+    "울람 추측",
+    "3x+1 문제",
+    "시러큐스 문제",
+    "가쿠타니 문제",
+    "스웨이츠 추측"
+   ],
+   "values": {
+    "addAlso": [
+     "3x+1 문제",
+     "시러큐스 문제",
+     "가쿠타니 문제",
+     "스웨이츠 추측"
+    ],
+    "removeAlso": [
+     "우박 수열"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "두 계산을 반복하면 1에 도달",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "두 계산을 반복하면 1에 도달",
+       "url": "https://en.wikipedia.org/w/index.php?title=Collatz_conjecture&action=raw",
+       "quote": "The [[conjecture]] asks whether repeating two simple arithmetic operations will eventually transform every [[positive integer]] into 1"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "두 계산을 반복하면 1에 도달한다는 추측",
+       "url": "https://en.wikipedia.org/w/index.php?title=Collatz_conjecture&action=raw",
+       "quote": "do all positive integers converge to 1?"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%9C%EB%9D%BC%EC%B8%A0_%EC%B6%94%EC%B8%A1&action=raw",
+      "quote": "두 가지 간단한 산술 연산을 반복하면 모든 [[양의 정수]]가 결국 1로 변환되는지에 관한 것이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11602,
+   "hash": "4a15849124e3d206",
+   "card": {
+    "question": "멕시코에서 니카라과에 이르는 지역이 원산지인 선인장으로 밤에 꽃이 피었다가 동트기 전에 시드는 것은 무엇일까요?",
+    "answer": "월하미인",
+    "also": [],
+    "hint": "밤에 피는 다른 선인장들과 같은 통칭으로 부르기도 하지만 그 식물들과 가까운 갈래는 아닙니다.",
+    "explain": "월하미인은 중국어로 담화라고도 합니다. 영화 「크레이지 리치 아시안」에서는 등장인물들이 이 꽃이 잠깐 피는 모습을 보려고 모임을 엽니다.",
+    "path": "자연과학 > 식물 > 꽃·꽃말",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q3",
+       "text": "",
+       "why": "밤에 피고 새벽에 지는 선인장은 여럿이고(용과 선인장 등) 가름이 원산 범위 끝 나라에만 기대 있다. 가림 답도 용과 / 모자란 단서: 크고 흰 꽃 · 짙은 향 · 하룻밤만 핀다는 대표 특징",
+       "by": "AB"
+      },
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "원산지와 밤에 핀다는 것만 있어 다른 밤꽃 선인장과 갈리지 않는다 / 모자란 단서: 크고 향기 짙은 흰 꽃, 밤의 여왕이라는 별명 같은 대표 특징",
+       "by": "B"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "잎처럼 넓고 납작한 줄기에 크고 향기 짙은 흰 꽃이 핀다는 특징을 넣어 줄기가 모난 다른 밤 선인장을 막는다"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "\"밤에 피는 다른 선인장과 같은 통칭\"은 그 통칭을 말하지 않아 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "월하미인"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 1120,
+   "hash": "2f721d24a4a2512d",
+   "card": {
+    "question": "충분한 산술을 담은 모순 없는 공리계에도 증명할 수 없는 참인 명제가 있음을 보인 괴델의 정리는 무엇일까요?",
+    "answer": "불완전성 정리",
+    "also": [
+     "괴델의 불완전성 정리",
+     "불완전성 원리",
+     "괴델의 불완전성 원리"
+    ],
+    "hint": "둘째 정리는 그런 체계가 자기 자신의 무모순성을 증명할 수 없음을 보입니다.",
+    "explain": "괴델은 1930년 8월 26일 카르나프·파이글·바이스만에게 첫째 정리를 알렸고, 1931년에 발표했습니다.",
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "둘째 정리의 내용은 정리 이름을 모르는 사람에게 이름을 떠올리게 하지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 말한 증명할 수 없음을 둘째 정리의 내용으로 다시 말한다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "누구에게 언제 알리고 발표했는지만 있어 정리에 대해 새로 얻는 것이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "불완전성 정리",
+    "괴델의 불완전성 정리",
+    "불완전성 원리",
+    "괴델의 불완전성 원리"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1930-08-26 알림",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1930-08-26 알림",
+       "url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6del's_incompleteness_theorems&action=raw",
+       "quote": "on August 26, 1930"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://plato.stanford.edu/entries/goedel-incompleteness/",
+      "quote": "revealed his results to Carnap in Vienna on 26 August 1930"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1931년 발표",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1931년 발표",
+       "url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6del's_incompleteness_theorems&action=raw",
+       "quote": "published by [[Kurt Gödel]] in 1931"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1931년 발표",
+       "url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6del's_incompleteness_theorems&action=raw",
+       "quote": "published by [[Kurt Gödel]] in 1931"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%B4%EB%8D%B8%EC%9D%98_%EB%B6%88%EC%99%84%EC%A0%84%EC%84%B1_%EC%A0%95%EB%A6%AC&action=raw",
+      "quote": "[[쿠르트 괴델]]은 1931년에 논문"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1930년 8월 26일 세 사람에게 알림",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1930년 8월 26일 세 사람에게 알림",
+       "url": "https://en.wikipedia.org/w/index.php?title=G%C3%B6del's_incompleteness_theorems&action=raw",
+       "quote": "on August 26, 1930"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://praymont.blogspot.com/2014/08/cafes-reichsrat-and-arkaden.html",
+      "quote": "Kurt Gödel presented some of his incompleteness results there in 1930 (to Carnap",
+      "gist": "카페 라이히스라트에서 카르나프·파이글·바이스만에게(Feigl , and Waismann). 날짜 8월 26일은 SEP incompleteness \"revealed his results to Carnap in Vienna on 26 August 1930\""
+     }
+    }
+   ]
+  },
+  {
+   "id": 11818,
+   "hash": "859f2a85c8b4a3b9",
+   "card": {
+    "question": "카나리아 제도의 식물로 어린 시절 줄기 하나로 자라다 10~15년쯤 지나 꽃대를 내고 나서 가지가 갈라지는 것은 무엇일까요?",
+    "answer": "용혈수",
+    "also": [
+     "드래곤 트리"
+    ],
+    "hint": "외떡잎식물인데도 해마다 나이테가 생깁니다.",
+    "explain": "용혈수의 껍질이나 잎을 베면 붉은 수지가 나옵니다. 이 수지가 ‘용의 피’라 불리며, 용혈수는 그 물질을 얻는 식물 가운데 하나입니다.",
+    "path": "자연과학 > 식물 > 나무",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "자라는 순서만 말하고 이 나무 하면 떠오를 특징이 없다 / 모자란 단서: 붉은 수지(용의 피) · 우산 모양 수관",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "나이테 이야기는 나무 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "용혈수",
+    "드래곤 트리",
+    "드라세나 드라코"
+   ],
+   "values": {
+    "addAlso": [
+     "드라세나 드라코"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "10~15년쯤 꽃대를 낸 뒤 갈라짐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "10~15년쯤 꽃대를 낸 뒤 갈라짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dracaena_draco&action=raw",
+       "quote": "stem stops growing and produces a flower spike"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "10~15년쯤 꽃대를 내고 가지가 갈라짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dracaena_draco&action=raw",
+       "quote": "the stem stops growing and produces a flower spike"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://marimurtra.cat/en/museu/34-dracaena-draco/",
+      "quote": "They flower and branch for the first time 14-15 years after planting.",
+      "gist": "마리무르트라 식물원. 독일어 위키는 8~11년으로 더 이르게 적음 — 어림 범위 차이"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7374,
+   "hash": "80a3c9e53b2268b0",
+   "card": {
+    "question": "시어머니가 미운 며느리에게 가시 있는 풀로 뒤를 닦게 했다는 이름 이야기가 전합니다. 줄기와 잎자루에 갈고리 가시가 난 이 덩굴풀은 무엇일까요?",
+    "answer": "며느리밑씻개",
+    "also": [
+     "사광이아재비"
+    ],
+    "hint": "네모진 줄기가 1~2m쯤 자라고, 7~8월에 줄기 끝에 꽃이 모여 핍니다.",
+    "explain": "일제강점기 이전에는 ‘사광이아재비’라 불렀습니다. ‘사광이’는 살쾡이를 뜻하며, 어린잎은 나물로 먹습니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이름 이야기가 전합니다",
+       "why": "널리 도는 설이므로 \"~라는 이야기도 있습니다\" 꼴이 맞고 \"이름 이야기\"도 어색함",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "네모진 줄기 · 길이 · 꽃 피는 달은 여러 풀에 맞는 생태 정보라 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "며느리밑씻개",
+    "사광이아재비",
+    "가시덩굴여뀌",
+    "며누리밑씻개"
+   ],
+   "values": {
+    "addAlso": [
+     "가시덩굴여뀌",
+     "며누리밑씻개"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "네모진 줄기 1~2m · 7~8월 줄기 끝 꽃",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "네모진 줄기 1~2m · 7~8월 줄기 끝 꽃",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%B0%EB%8A%90%EB%A6%AC%EB%B0%91%EC%94%BB%EA%B0%9C&action=raw",
+       "quote": "꽃은 7~8월에 줄기 끝에 모여 핀다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "네모진 줄기 1~2m, 7~8월 줄기 끝에 꽃",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%B0%EB%8A%90%EB%A6%AC%EB%B0%91%EC%94%BB%EA%B0%9C&action=raw",
+       "quote": "길이 1-2m쯤 되며 가지가 많이 갈라지고 줄기는 네모진다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A9%B0%EB%8A%90%EB%A6%AC%EB%B0%91%EC%94%BB%EA%B0%9C",
+      "quote": "7~8월에 담홍색 꽃이 줄기 끝에 둥글게 모여 피고",
+      "gist": "네모진 줄기와 약 2m 는 서울신문 2010-10-10 기사(\"길이 약 2m\" · \"네모지며\")"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "7~8월 개화",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "7~8월 개화",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%B0%EB%8A%90%EB%A6%AC%EB%B0%91%EC%94%BB%EA%B0%9C&action=raw",
+       "quote": "꽃은 7~8월에 줄기 끝에 모여 핀다"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A9%B0%EB%8A%90%EB%A6%AC%EB%B0%91%EC%94%BB%EA%B0%9C",
+      "quote": "7~8월에 담홍색 꽃이 줄기 끝에 둥글게 모여 피고"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9773,
+   "hash": "ee2c15dfc415704f",
+   "card": {
+    "question": "약 1만 2,900년 전 따뜻해지던 기후가 다시 차가워져 약 1,200년 동안 이어진 시기를 무엇이라고 할까요?",
+    "answer": "영거 드라이아스",
+    "also": [
+     "신드리아스기",
+     "영 드라이어스",
+     "영거 드라이아스기",
+     "신드라이아스기"
+    ],
+    "hint": "그린란드에서는 기후가 차가워지는 변화가 3년 이내에 일어났습니다.",
+    "explain": "영거 드라이아스의 이름은 담자리꽃나무에서 왔습니다. 이 야생꽃은 고산이나 툰드라처럼 추운 곳에서 자랍니다. 스칸디나비아 등지에 남은 이 꽃의 흔적이 그 시기의 추운 기후를 잘 보여 줍니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "그린란드에서 3년 안에 바뀌었다는 사실은 이름을 모르는 사람을 이름으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "영거 드라이아스",
+    "신드리아스기",
+    "영 드라이어스",
+    "영거 드라이아스기",
+    "신드라이아스기"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "그린란드 냉각이 3년 이내",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그린란드 냉각이 3년 이내",
+       "url": "https://en.wikipedia.org/w/index.php?title=Younger_Dryas&action=raw",
+       "quote": "Cooling in Greenland was particularly rapid, taking place over just 3 years or less."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:18566247&resultType=core&format=json",
+      "quote": "switched mode within 1 to 3 years over these transitions and initiated a more gradual change (over 50 years) of the Greenland air temperature",
+      "gist": "근거 논문(Steffensen 2008) 초록: 1~3년에 바뀐 것은 강수 수증기원 지표(중수소 과잉)이고 기온 변화는 더 느렸음(초록의 50년은 두 번의 온난화 설명). \"냉각이 3년 이내\"와 다르게 읽힘"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "그린란드에서 3년 이내 냉각",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "그린란드에서 3년 이내 냉각",
+       "url": "https://en.wikipedia.org/w/index.php?title=Younger_Dryas&action=raw",
+       "quote": "Cooling in Greenland was particularly rapid, taking place over just 3 years or less."
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "differ",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:18566247&resultType=core&format=json",
+      "quote": "switched mode within 1 to 3 years over these transitions and initiated a more gradual change (over 50 years) of the Greenland air temperature",
+      "gist": "근거 논문(Steffensen 2008) 초록: 1~3년에 바뀐 것은 강수 수증기원 지표(중수소 과잉)이고 기온 변화는 더 느렸음(초록의 50년은 두 번의 온난화 설명). \"냉각이 3년 이내\"와 다르게 읽힘"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12891,
+   "hash": "740504a3ed24235b",
+   "card": {
+    "question": "솔방울이 익은 뒤에도 닫힌 채로 있다가 불이 지나가는 등 특정 자극을 받은 뒤에야 씨앗을 내보내는 성질은 무엇일까요?",
+    "answer": "세로티니",
+    "also": [
+     "산불 발아",
+     "늦열림"
+    ],
+    "hint": "북반구의 소나무속과 측백나무류에서 찾아볼 수 있습니다.",
+    "explain": "세로티니는 불이 되풀이되는 곳에서 번식하기에 유리한 성질로 해석됩니다. 산불이 지나간 뒤의 환경이 싹이 트고 어린나무가 살아남기에 가장 좋을 수 있기 때문입니다.",
+    "path": "자연과학 > 식물 > 나무",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "어떤 나무 무리에 있는지만 알려 준다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "세로티니",
+    "늦열림"
+   ],
+   "values": {
+    "removeAlso": [
+     "산불 발아"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "불 난 뒤 환경이 발아와 생존에 가장 좋음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "불 난 뒤 환경이 발아와 생존에 가장 좋음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Serotiny&action=raw",
+       "quote": "post-fire environments offer the best [[germination]] and seedling survival rates"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "불 뒤 환경이 발아 · 어린나무 생존에 가장 좋아 유리",
+       "url": "https://en.wikipedia.org/w/index.php?title=Serotiny&action=raw",
+       "quote": "post-fire environments offer the best [[germination]] and seedling survival rates"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=serotiny+AND+%22seedling+establishment%22+AND+%22post-fire%22&resultType=core&format=json&pageSize=20",
+      "quote": "higher rates of germination, lower seedling mortality and better seedling growth in the post-fire environments than in unburnt sites",
+      "gist": "서호주 세로티니 5종 실험(Europe PMC 초록)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12584,
+   "hash": "4090694c9a31a3e9",
+   "card": {
+    "question": "큰 지진이 난 적이 있는 활동 단층에서 같은 단층의 다른 구간보다 유난히 오랫동안 어긋나는 움직임이 없었던 구간을 무엇이라고 할까요?",
+    "answer": "지진 공백",
+    "also": [
+     "지진 공백역",
+     "지진 갭",
+     "지진 공백대"
+    ],
+    "hint": "오랜 세월이 지나면 같은 단층의 각 구간이 비슷한 양만큼 어긋난다는 가설과 관련 있습니다.",
+    "explain": "지진 공백에서는 앞으로 큰 지진이 일어날 가능성이 높다는 가설이 있습니다. 미리 지목된 구간에서 실제로 지진이 일어난 경우도 있지만 이 방법을 적용할 수 있는지를 두고 지진학자들 사이에서 비판이 나왔습니다.",
+    "path": "자연과학 > 지구과학·기상 > 화산·지진",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "이론의 배경일 뿐 질문이 이미 말한 \"움직이지 않은 구간\"에 새 장면을 더하지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 말한 \"다른 구간만큼 어긋나지 않음\"을 가설 꼴로 다시 말함",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "지진 공백",
+    "지진 공백역",
+    "지진 갭",
+    "지진 공백대"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 12249,
+   "hash": "c3779cfcadb3de11",
+   "card": {
+    "question": "꽃이 돌고래를 닮아서 이름이 붙었다고 알려진 식물의 속은 무엇일까요?",
+    "answer": "델피니움",
+    "also": [
+     "제비고깔"
+    ],
+    "hint": "미국 서부 목초지에서 소가 중독되는 주요 원인 가운데 하나입니다.",
+    "explain": "다년생인 델피니움과 한해살이인 콘솔리다 식물에는 영어에서 같은 보통 이름인 ‘라크스퍼’를 쓰기도 합니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 5
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "소 중독 이야기는 이름을 모르는 사람에게 꽃을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "델피니움",
+    "제비고깔",
+    "제비고깔속",
+    "델피늄"
+   ],
+   "values": {
+    "addAlso": [
+     "제비고깔속",
+     "델피늄"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 12585,
+   "hash": "d9eba1977e52ddd5",
+   "card": {
+    "question": "화산 지대에서 액체나 돌은 나오지 않고 수증기와 기체만 빠져나오는 지각의 틈을 무엇이라고 할까요?",
+    "answer": "분기공",
+    "also": [
+     "푸마롤",
+     "화산 분기공",
+     "수증기 분출구"
+    ],
+    "hint": "밖으로 나오는 기체의 온도는 약 100도부터 1,000도까지 이릅니다.",
+    "explain": "분기공에서 황산화물 배출이 늘면 새 마그마가 깊은 곳에서 올라오고 있다는 신호일 수 있습니다. 이 변화는 분화하기 수개월에서 수년 전에도 감지될 수 있습니다.",
+    "path": "자연과학 > 지구과학·기상 > 화산·지진",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "뜨거운 기체라는 일반 정보라 새 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "분기공",
+    "푸마롤",
+    "화산 분기공",
+    "수증기 분출구"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "기체 온도 약 100~1,000도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "기체 온도 약 100~1,000도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fumarole&action=raw",
+       "quote": "The temperature of the gases leaving the vent ranges from about"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "기체 온도 약 100~1000도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fumarole&action=raw",
+       "quote": "The temperature of the gases leaving the vent ranges from about"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.futura-sciences.com/planete/definitions/volcanologie-fumerolles-456/",
+      "quote": "La température peut ainsi atteindre 300 °C, voire plus de 1.000 °C.",
+      "gist": "같은 문서: 솔파타라 100~300 · 건식 분기공 500~1,000 °C. USGS 는 수백 도(약 400 °C)까지로만 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7366,
+   "hash": "bbd72e0c6eddb2d6",
+   "card": {
+    "question": "「이웃집 토토로」에서 토토로가 사는 거대한 나무입니다. 줄기와 뿌리에서 장뇌를 얻는 이 나무는 무엇일까요?",
+    "answer": "녹나무",
+    "also": [
+     "장뇌목"
+    ],
+    "hint": "우리나라에서는 제주도 삼성혈 부근 숲에 자생합니다.",
+    "explain": "일본 가야시마역 한가운데에는 약 700년 된 나무가 있습니다. 역을 넓힐 때 주민들이 옮기는 데 반대해 나무 둘레에 역을 지었습니다.",
+    "path": "자연과학 > 식물 > 나무",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "삼성혈 부근 자생이라는 사실은 나무 이름으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "제주 자생지라는 분포는 다른 남쪽 나무에도 맞음",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "주민들이 옮기는 데 반대 — 문서는 옮기기가 아니라 베어 낼 예정이던 것을 보존하자는 목소리",
+       "why": "맞는 사실: 역을 고가로 고칠 때 베어 낼 예정이던 나무를 보존해 달라는 목소리가 나와 남겨 두었다(옮기는 데 반대한 것이 아님)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "녹나무",
+    "장뇌목",
+    "장뇌수"
+   ],
+   "values": {
+    "addAlso": [
+     "장뇌수"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "가야시마역 약 700년 나무",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "가야시마역 약 700년 나무",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kayashima_Station&action=raw",
+       "quote": "The tree is estimated to be around 700 years old"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E8%90%B1%E5%B3%B6%E9%A7%85&action=raw",
+      "quote": "推定[[樹齢]]700年の[[クスノキ]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "약 700년 된 나무",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "약 700년 된 나무",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kayashima_Station&action=raw",
+       "quote": "The tree is estimated to be around 700 years old"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E8%90%B1%E5%B3%B6%E9%A7%85&action=raw",
+      "quote": "樹齢700年と言われる古木"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "주민들이 옮기는 데 반대 — 문서는 옮기기가 아니라 베어 낼 예정이던 것을 보존하자는 목소리",
+       "url": "https://ja.wikipedia.org/wiki/%E8%90%B1%E5%B3%B6%E9%A7%85",
+       "quote": "伐採される予定だったが"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "주민들이 \"옮기는 데\" 반대해 — 문서는 베어 낼 예정이던 나무를 보존해 달라는 목소리",
+       "url": "https://ja.wikipedia.org/w/index.php?title=%E8%90%B1%E5%B3%B6%E9%A7%85&action=raw",
+       "quote": "高架化工事に際し伐採される予定だったが"
+      }
+     ],
+     "arb": {
+      "n": "g65",
+      "v": "wrong",
+      "right": "역을 고가로 고칠 때 베어 낼 예정이던 나무를 보존해 달라는 목소리가 나와 남겨 두었다(옮기는 데 반대한 것이 아님)",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E8%90%B1%E5%B3%B6%E9%A7%85&action=raw",
+      "quote": "保存を望む声が上がり、残されることになったものである",
+      "why": "같은 문장 앞쪽이 고가화 공사 때 伐採(벌채)될 예정이었다고 적음. 옮기려 했다는 말은 없음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9776,
+   "hash": "9499d533aee5e187",
+   "card": {
+    "question": "서기 950년 무렵부터 1250년 무렵까지 북대서양 지역의 기후가 따뜻했던 시기는 무엇일까요?",
+    "answer": "중세 온난기",
+    "also": [
+     "MWP",
+     "중세 기후 최적기",
+     "중세 기후 이상"
+    ],
+    "hint": "이 무렵 바이킹은 뉴펀들랜드에 건너가 짧은 기간 전초 기지를 두었습니다.",
+    "explain": "985년 무렵 바이킹은 그린란드 남쪽 끝 근처에 동쪽과 서쪽 두 정착지를 세웠습니다. 어떻게 그 먼 곳까지 건너가 정착했을까요? 중세의 따뜻한 기후 덕분에 노르드인이 얼음 없는 바닷길을 이용할 수 있었다는 설명이 널리 알려져 있습니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "바이킹의 전초 기지 일화는 따뜻했다는 질문의 말에 새 갈래를 더하지 않음",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "두 정착지가 남쪽 끝 근처 — 서쪽 정착지는 서해안을 약 500km 올라간 곳",
+       "why": "맞는 사실: 동쪽 정착지는 그린란드 남서쪽 끝에, 서쪽 정착지는 서해안을 따라 약 500km 올라간 오늘날의 누크 근처에 있었다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "중세 온난기",
+    "MWP",
+    "중세 기후 최적기",
+    "중세 기후 이상"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "950~1250년 북대서양의 따뜻한 시기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "950~1250년 북대서양의 따뜻한 시기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Medieval_Warm_Period&action=raw",
+       "quote": "was a time of warm [[climate]] in the [[North Atlantic]] region that lasted from about"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "약 950~1250년 북대서양의 따뜻한 시기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Medieval_Warm_Period&action=raw",
+       "quote": "The MWP is generally thought to have occurred from about {{CE|950}} to about {{CE|1250}}"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://news.climate.columbia.edu/2015/12/04/study-undercuts-idea-that-medieval-warm-period-was-global",
+      "quote": "generally dated from about 950-1250"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "두 정착지가 남쪽 끝 근처 — 서쪽 정착지는 서해안을 약 500km 올라간 곳",
+       "url": "https://en.wikipedia.org/w/index.php?title=Norse_settlement_of_North_America&action=raw",
+       "quote": "near present-day [[Nuuk]]"
+      }
+     ],
+     "arb": {
+      "n": "g66",
+      "v": "wrong",
+      "right": "동쪽 정착지는 그린란드 남서쪽 끝에, 서쪽 정착지는 서해안을 따라 약 500km 올라간 오늘날의 누크 근처에 있었다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Norse_settlement_of_North_America&action=raw",
+      "quote": "Norse Greenland consisted of two main settlements: the [[Eastern Settlement]] at the southwestern tip of Greenland",
+      "why": "카드는 두 정착지를 모두 남쪽 끝 근처라 하지만, 같은 문장이 서쪽 정착지는 서해안을 약 500km 올라간 누크 근처라고 이어 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6042,
+   "hash": "b22d496eb9b73f5b",
+   "card": {
+    "question": "잎의 왼쪽과 오른쪽 크기가 대개 서로 달라 비대칭을 이루며, 화분과 화단에서 흔히 기르는 꽃은 무엇일까요?",
+    "answer": "베고니아",
+    "also": [],
+    "hint": "샤를 플뤼미에가 앤틸리스 제도에서 여섯 종을 발견하고 전 총독 미셸 베공의 이름을 따 명명했습니다.",
+    "explain": "'스타워즈'의 다스 베이더에서 이름을 딴 종도 있습니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 4
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "\"베공의 이름을 따\" 명명했다는 말이 답의 앞 글자를 만들어 준다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "베고니아"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}
