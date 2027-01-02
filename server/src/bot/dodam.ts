@@ -56,6 +56,8 @@ export function makeDodam(api: Api): BotBrain {
     open: (info) => new Dodam(api, once, card(info.order), info),
   };
 }
+/** ★ R188 — 맞힌 뒤에도 "맞히는 중"이라고만 했더니 친구가 찍는 답("오케스트라" · "덧셈" · "?")을 제게 온 말로 듣고 줄마다 답했다(눈가림 채점에서 가장 큰 흠) */
+const SOLVED = (drawer: string): string => `${drawer}이(가) 그리고, 도담은 벌써 맞혀서 구경하는 중. 친구들은 아직 답을 찾고 있다. 그러니 낱말만 툭 치거나(예: "기차" "역인가" "?" "ㄱㅊ?") 모르겠다고 하는 것은 답을 찾느라 하는 말이지 도담에게 한 말이 아니다. 도담을 부르거나, 도담을 두고 말하거나, 도담이 방금 한 말에 대꾸하거나, 먼저 맞힌 도담에게 묻는 말(예: "뭔데" "어떻게 알았어")만 도담에게 온 말이다.`;
 class Dodam implements BotMind<DrawLook> {
   private models = { ...botSettings().models, talk: botTalkModel(botSettings(), 'draw') };
   /** ★ R188 — 두 눈이 번갈아 본다(모델마다 잘 보는 그림이 달랐다: 덜 그린 것은 Opus · 친구들의 실제 그림은 Sonnet) */
@@ -176,7 +178,7 @@ ${card?.call.length ? `친구들은 도담을 이렇게도 부른다: ${card.cal
     }
     if (this.lean) this.heard = [...this.heard, ...ear.lines.map((l) => this.line(l))].slice(-LIMIT.LEAN.EAR_KEEP);
     let n = 0;
-    const text = `${past}${ear.word !== null ? `도담이 "${ear.word}"을(를) 그리는 중. 그림, 힌트, 답을 두고 한 부탁과 불평과 감상은 이름이 없어도 도담에게 온 말이다.` : `${safeName(ear.drawer)}이(가) 그리고 도담은 맞히는 중. 도담에게 건 말과 도담 말에 이어진 말은 이름이 없어도 도담에게 온 말이다.`}${answeringOf(ear.answering)}
+    const text = `${past}${ear.word !== null ? `도담이 "${ear.word}"을(를) 그리는 중. 그림, 힌트, 답을 두고 한 부탁과 불평과 감상은 이름이 없어도 도담에게 온 말이다.` : ear.solved ? SOLVED(safeName(ear.drawer)) : `${safeName(ear.drawer)}이(가) 그리고 도담은 맞히는 중. 도담에게 건 말과 도담 말에 이어진 말은 이름이 없어도 도담에게 온 말이다.`}${answeringOf(ear.answering)}
 <채팅>
 ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.line(l))).join('\n')}
 </채팅>`;
@@ -345,7 +347,7 @@ ${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : '')}`;
     } else {
       const hints = hintsOf(look.hints);
       text = `[${look.no}번째 문제 · ${safeName(look.drawer)}이(가) 그리는 중 · ${when} · 남은 ${left}초${call?.spokeAgo != null ? ` · 네가 말한 지 ${Math.round(call.spokeAgo / 1000)}초` : ''}]${chat}${hints && `\n${hints}`}
-${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 맞혔다. 답을 흘리지 말고 말만 한다.\n') : look.misses.length ? `아직 못 맞혔다. 틀린 답: ${look.misses.join(', ')}\n` : ''}${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : toss || call?.cheer ? '' : call?.why === 'idle' ? '방이 조용하다. 네 눈에 걸린 걸 툭 꺼내도 좋다. 지난 대화는 다시 꺼내지 않는다.' : '그림이 바뀌었다.')}${!look.noticed && call?.guessAgo != null && call.guessAgo > 20_000 ? ` 마지막으로 찍은 지 ${Math.round(call.guessAgo / 1000)}초 됐다. 앞의 답은 잊고 지금 그림 전체를 처음 보는 눈으로 다시 보고 guess 를 하나 낸다.` : ''}`;
+${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : `너는 이미 맞혔다.${this.lean ? ' 친구들은 아직 답을 찾고 있다. 구경하는 티는 한 번 냈으면 됐다.' : ''} 답을 흘리지 말고 말만 한다.\n`) : look.misses.length ? `아직 못 맞혔다. 틀린 답: ${look.misses.join(', ')}\n` : ''}${toss}${due || (call?.heart ? `끼고 싶은 까닭: ${call.heart}` : toss || call?.cheer ? '' : call?.why === 'idle' ? '방이 조용하다. 네 눈에 걸린 걸 툭 꺼내도 좋다. 지난 대화는 다시 꺼내지 않는다.' : '그림이 바뀌었다.')}${!look.noticed && call?.guessAgo != null && call.guessAgo > 20_000 ? ` 마지막으로 찍은 지 ${Math.round(call.guessAgo / 1000)}초 됐다. 앞의 답은 잊고 지금 그림 전체를 처음 보는 눈으로 다시 보고 guess 를 하나 낸다.` : ''}`;
     }
     const did: string[] = [];
     let a: Answer;

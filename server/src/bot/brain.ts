@@ -41,6 +41,8 @@ export interface BotEar {
   /** 도담이 그리는 중이면 낱말, 아니면 null */
   word: string | null;
   drawer: string;
+  /** ★ R188 — 도담은 이미 맞혔고 친구들은 아직 찾는 중(아껴 부르기에서만) */
+  solved?: boolean;
   /** ★ R184 — 라이어: 지금 장면 한 줄(위 둘 대신) */
   scene?: string;
   /** ★ R186 — 도담이 지금 답하고 있는 말(그 답은 아직 방에 안 떴다) — 이어 묻는 말이 누구에게 하는 말인지 알 수 있게 */

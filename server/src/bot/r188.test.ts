@@ -87,6 +87,26 @@ describe('일찍 접기', () => {
   });
 });
 
+describe('맞힌 뒤', () => {
+  const ear = async (lean: boolean, solved?: true) => {
+    setBotSettingsForTest({ lean });
+    api.calls.length = 0;
+    await open().listen!({ word: null, drawer: '준', lines: [{ who: '민', x: '기차역' }], ...(solved ? { solved } : {}) }, nop, never).catch(nop);
+    return textOf(api.calls[0].body);
+  };
+  it('듣는 머리가 안다 — 친구가 찍는 답을 제게 온 말로 듣지 않게', async () => {
+    expect(await ear(true)).toContain('도담은 맞히는 중');
+    const t = await ear(true, true);
+    expect(t).toContain('도담은 벌써 맞혀서');
+    expect(t).not.toContain('도담은 맞히는 중');
+  });
+  it.each([[true, 1], [false, 0]])('말 머리도 — 아껴 부르기 %s', async (lean, n) => {
+    setBotSettingsForTest({ lean });
+    await open().think(look(1, { noticed: true }), nop, never);
+    expect(textOf(api.calls[0].body).split('친구들은 아직 답을 찾고 있다').length - 1).toBe(n);
+  });
+});
+
 describe('듣기를 일찍 접기', () => {
   it('켜면 방금까지의 말을 앞에 붙여 새로 연다 · 번호는 새 말만', async () => {
     setBotSettingsForTest({ lean: true });

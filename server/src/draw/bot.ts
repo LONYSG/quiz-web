@@ -432,7 +432,7 @@ export class DrawBot {
     }
     // 그리는 낱말을 정하기 전에는 듣지도 말하지도 않는다(무엇을 숨길지 모른다)
     if (mine && this.word === null) return;
-    ear.tick(now, { word: mine ? this.word : null, drawer: mine ? BOT_NAME : (room.players.get(r.drawer)?.nickname ?? ''), answering: this.answering() });
+    ear.tick(now, { word: mine ? this.word : null, drawer: mine ? BOT_NAME : (room.players.get(r.drawer)?.nickname ?? ''), answering: this.answering(), ...(this.mind.lean && !mine && r.botNoticed ? { solved: true } : {}) });
     const sig = `${r.pointsIn}:${r.strokes.length}:${r.undone.size}:${Object.keys(r.hints).length}`;
     const lean = this.mind.lean === true, look = lean ? { MISS: 0, ...BOT_PLAY.LEAN } : BOT_PLAY.FRESH;
     if (!mine && !r.botNoticed && this.misses.length >= look.MISS && r.strokes.length > 0 && (sig !== this.eyes.sig || (lean && this.still < BOT_PLAY.LEAN.AGAIN && now - this.eyes.at >= BOT_PLAY.LEAN.AGAIN_MS)) && this.eyes.n < look.MAX && now - this.eyes.at >= look.GAP_MS && (!this.eye || this.eye.over) && (!lean || this.changed(r, sig, now, ear))) {
