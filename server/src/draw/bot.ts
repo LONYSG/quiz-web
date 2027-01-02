@@ -10,7 +10,7 @@
 import { BOT_ID, BOT_NAME, DRAW, drawInitials, drawLengthHint, drawThumb, isDrawHintKind, normalizeAnswer } from '@quiz/shared';
 import type { BotAct, BotLine, BotMind } from '../bot/brain.js';
 import { botBrain } from '../bot/brain.js';
-import { answeredBy, Ear } from '../bot/ear.js';
+import { answeredAll, answeredBy, Ear } from '../bot/ear.js';
 import { trace } from '../bot/trace.js';
 import { think, type ThinkEnd, type ThinkJob } from '../bot/think.js';
 import { chatContext, noteBotChat, type ChatKind } from '../chatlog/log.js';
@@ -68,7 +68,7 @@ export const BOT_PLAY = {
   /** 새 눈: 두 번 틀린 뒤 · 그림이 달라졌을 때 · 15초 간격 · 그림 하나에 네 번 */
   FRESH: { MISS: 2, GAP_MS: 15_000, MAX: 4 },
   /** ★ R188 아껴 부르기: 눈이 그림이 바뀔 때마다(5초 간격) 본다 · 그림 하나에 이만큼 · 아무도 안 받은 혼잣말 뒤에는 이 배로 더 기다린다 */
-  LEAN: { GAP_MS: 5_000, MAX: 20, IDLE_GROW: 1.6 },
+  LEAN: { GAP_MS: 5_000, MAX: 20, IDLE_GROW: 1.6, QUIET_MS: [5_000, 9_000], /** 선이 이만큼(지금까지의 비율) 늘어야 다시 본다 · 펜이 이만큼 멎으면 조금 바뀐 것도 본다 · 말 머리가 지금 그림을 보러 가면 눈은 이만큼 미룬다 */ INK: 0.12, REST_MS: 2_500, YIELD_MS: 2_500 },
   /** 답이 비쳐 막힌 말을 다시 받아칠 기회(그림 하나에) */
   REDO: 6,
   /** 저장하는 그림의 끝(JSON 글자 수) */
@@ -126,6 +126,11 @@ export class DrawBot {
   /** ★ R188 — 말 모델이 마지막으로 말한 때(눈이 찍은 것은 안 센다) · 이 그림에서 아무도 안 받은 혼잣말 수 */
   private chatAt = 0;
   private alone = 0;
+  /** ★ R188 — 이 그림에서 친구들이 친 말(눈에게) */
+  private talked: BotLine[] = [];
+  /** ★ R188 — 눈이 마지막으로 본 선의 길이 · 그림이 마지막으로 바뀐 때 */
+  private ink = 0;
+  private moved = { sig: '', at: 0 };
   private eyes = { n: 0, at: 0, sig: '' };
   private people = new Map<string, string>();
   private pen: Pen | null = null;
@@ -186,6 +191,7 @@ export class DrawBot {
     if (who) {
       this.said += ` ${x}`;
       this.alone = 0;
+      this.talked.push({ who, x });
     }
     this.quietAt = Date.now();
   }
@@ -218,7 +224,10 @@ export class DrawBot {
     this.eyes = { n: this.eyes.n, at: this.mind.lean ? 0 : now, sig: '' };
     this.chatAt = 0;
     this.alone = 0;
-    this.quietFor = some(r.drawer === BOT_ID ? BOT_PLAY.QUIET_MINE_MS : BOT_PLAY.QUIET_MS);
+    this.talked = [];
+    this.ink = 0;
+    this.moved = { sig: '', at: now };
+    this.quietFor = some(r.drawer === BOT_ID ? BOT_PLAY.QUIET_MINE_MS : this.mind.lean ? BOT_PLAY.LEAN.QUIET_MS : BOT_PLAY.QUIET_MS);
   }
   /** ★ R181 — 그리는 사람이 제시어를 바꿨다: 앞 제시어의 오답 · 기다리던 추측 · 알아챔은 새 그림과 상관없다 */
   reworded(r: DrawRound): void {
@@ -421,17 +430,17 @@ export class DrawBot {
     ear.tick(now, { word: mine ? this.word : null, drawer: mine ? BOT_NAME : (room.players.get(r.drawer)?.nickname ?? ''), answering: this.answering() });
     const sig = `${r.pointsIn}:${r.strokes.length}:${r.undone.size}:${Object.keys(r.hints).length}`;
     const lean = this.mind.lean === true, look = lean ? { MISS: 0, ...BOT_PLAY.LEAN } : BOT_PLAY.FRESH;
-    if (!mine && !r.botNoticed && this.misses.length >= look.MISS && r.strokes.length > 0 && sig !== this.eyes.sig && this.eyes.n < look.MAX && now - this.eyes.at >= look.GAP_MS && (!this.eye || this.eye.over)) {
+    if (!mine && !r.botNoticed && this.misses.length >= look.MISS && r.strokes.length > 0 && sig !== this.eyes.sig && this.eyes.n < look.MAX && now - this.eyes.at >= look.GAP_MS && (!this.eye || this.eye.over) && (!lean || this.changed(r, sig, now, ear))) {
       this.eyes = { n: this.eyes.n + 1, at: now, sig };
       const turn = this.turn, rerolls = r.rerolls;
-      this.eye = think(this.mind, freshLook(room, this.misses, lean), {
+      this.eye = think(this.mind, freshLook(room, this.misses, lean ? this.talked : undefined), {
         valid: () => this.same(turn, rerolls) && !r.botNoticed,
         timeoutMs: BOT_PLAY.THINK_MS,
         onAct: (a) => {
           if (a.t !== 'guess') return;
           // 아껴 부르기에서는 눈이 찍는 것이 보통 일이라 말 대화에는 틀린 답 목록으로만 건넨다
           if (!lean) this.lines.push({ who: '', x: `너는 그림을 새로 보고 "${tidy(a.x).slice(0, 20)}"(이)라고 찍었다` });
-          this.guess(a, r);
+          this.guess(lean ? { ...a, eye: true } : a, r);
         },
         onEnd: (why) => {
           if (why === 'stop') this.die('막힘');
@@ -456,6 +465,9 @@ export class DrawBot {
       }
     }
     if (!why || (want !== 'mail' && now < this.nextAt)) return;
+    // ★ R188 — 혼잣말은 방금 온 말을 듣고 나서 정한다(불러 놓고 거두는 일이 잦았다)
+    if (lean && why === 'idle' && ear.unheard !== null) return;
+    if (lean && !mine) this.eyes.at = Math.max(this.eyes.at, now - BOT_PLAY.LEAN.GAP_MS + BOT_PLAY.LEAN.YIELD_MS);
     const { play: _play, ...got } = ear.take(now), cheer = this.cheer;
     this.cheer = false;
     if (why === 'idle') {
@@ -468,6 +480,17 @@ export class DrawBot {
     trace(room.id, 'call', { why, mail: got.mail.map((l) => `${l.who}: ${l.x}`), room: got.room.map((l) => `${l.who}: ${l.x}`), heart: got.heart });
     const lines = this.take();
     this.talk(mine ? moreLook(room, lines, this.pen!, call) : guessLook(room, lines, this.misses, call), call, r);
+  }
+  /** ★ R188 — 눈으로 다시 볼 만큼 달라졌나: 처음 · 지우거나 칠함 · 힌트 · 선이 꽤 늘었음 · 펜이 멎었음(작은 글씨 하나가 결정적일 수 있어 멎은 그림은 꼭 본다) */
+  private changed(r: DrawRound, sig: string, now: number, ear: Ear): boolean {
+    if (this.moved.sig !== sig) this.moved = { sig, at: now };
+    if (ear.mail.length && (!this.job || this.job.over) && this.calls < BOT_PLAY.CALLS) return false; // 곧바로 말 머리가 이 그림을 본다
+    let n = 0;
+    for (const s of r.strokes) if (!r.undone.has(s.id)) for (let i = 2; i < s.pts.length; i += 2) n += Math.hypot(s.pts[i]! - s.pts[i - 2]!, s.pts[i + 1]! - s.pts[i - 1]!);
+    const extra = (x: string) => x.split(':').slice(2).join(':');
+    if (this.eyes.sig && extra(sig) === extra(this.eyes.sig) && n >= this.ink && n - this.ink < this.ink * BOT_PLAY.LEAN.INK && now - this.moved.at < BOT_PLAY.LEAN.REST_MS) return false;
+    this.ink = n;
+    return true;
   }
   private talk(look: Parameters<BotMind['think']>[0], call: BotCall, r: DrawRound): void {
     const names = new Set(call.mail.map((l) => l.who)), max = Math.min(3, Math.max(1, names.size + call.room.length));
@@ -485,14 +508,14 @@ export class DrawBot {
         else if (why !== 'stop') this.ear?.back(left);
       },
       (a) => {
-        const to = typeof a.to === 'string' ? a.to : names.size === 1 ? [...names][0]! : null, who = answeredBy(a.to, call.mail);
+        const to = typeof a.to === 'string' ? a.to : names.size === 1 ? [...names][0]! : null, who = answeredBy(a.to, call.mail), all = this.mind.lean ? answeredAll(a.to, call.mail) : who ? [who] : [];
         if (a.t !== 'none') work.did = true;
         if (a.t === 'say') {
           if (mute || (says += 1) > max) return;
           // 맞힌 줄 모르고 이어서 낸 말(생김새 풀이가 많다)은 버린다
           if (!knew && r.botNoticed !== undefined && typeof a.to !== 'string') return;
-          if (who) work.told.add(who);
-          const mail = who ? call.mail.filter((l) => l.who === who) : [];
+          for (const n of all) work.told.add(n);
+          const mail = call.mail.filter((l) => all.includes(l.who));
           this.ear?.answered(mail, work.t0);
           this.queue(call.mail.length || (to && call.room.some((l) => l.who === to)) ? a : { ...a, hold: true, seen: work.t0 }, r, mail);
         } else if (a.t === 'guess') this.guess(a, r);
@@ -618,7 +641,7 @@ export class DrawBot {
   private toward: { to: string; seen: number } | null = null;
   private lastSay = { x: '', at: 0 };
 
-  private post(x: string, kind: ChatKind): void {
+  private post(x: string, kind: ChatKind, tried?: BotLine['tried']): void {
     const b = this.room.bot;
     noteBotChat(chatContext(this.room), x, kind);
     trace(this.room.id, kind === 'chat' ? 'say' : 'blocked', { x });
@@ -633,7 +656,7 @@ export class DrawBot {
     this.toward = null;
     this.lastSay = { x, at: Date.now() };
     this.said += ` ${x}`;
-    this.add({ who: BOT_NAME, x, own: true });
+    this.add({ who: BOT_NAME, x, own: true, ...(tried ? { tried } : {}) });
   }
   private speak(a: BotAct, r: DrawRound, mail: BotLine[] = []): void {
     const x = tidy(a.x);
@@ -685,7 +708,7 @@ export class DrawBot {
       // ★ R185 — 방금 한 말에 이미 든 답이면 또 치지 않는다(맞았으면 그 말에서 알아챘다)
       if (Date.now() - this.lastSay.at < 3_000 && normalizeAnswer(this.lastSay.x).includes(n)) return;
     }
-    this.post(x, 'chat');
+    this.post(x, 'chat', a.t === 'guess' ? (a.eye === true ? 'eye' : 'mouth') : undefined);
     if (a.t === 'say') this.chatAt = Date.now();
   }
 

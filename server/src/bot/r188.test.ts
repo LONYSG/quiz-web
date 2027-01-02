@@ -54,8 +54,8 @@ describe('일찍 접기', () => {
   const run = async (lean: boolean) => {
     setBotSettingsForTest({ lean });
     const m = open();
-    const say = (x: string) => ({ who: '준', x });
-    await m.think(look(1, { lines: [say('약속은 콜라'), { who: '', x: '준 정답. 답은 "배"' }, ...Array.from({ length: 300 }, () => say('아무 말이나 길게 한다'))] }), nop, never);
+    const say = (x: string) => ({ who: '준', x }), asked = say('도담아 벌칙은 네가 정해');
+    await m.think(look(1, { call: { ...call, mail: [asked] }, lines: [asked, say('약속은 콜라'), { who: '도담', x: '기린', own: true, tried: 'eye' }, { who: '', x: '준 정답. 답은 "배"' }, ...Array.from({ length: 300 }, () => say('아무 말이나 길게 한다'))] }), nop, never);
     usage = { input_tokens: 15_000, output_tokens: 20 };
     await m.think(look(2), nop, never);
     await m.think(look(2, { lines: [say('도중')] }), nop, never);
@@ -67,20 +67,38 @@ describe('일찍 접기', () => {
     expect(b.map((x: any) => x.messages.length)).toEqual([1, 3, 5, 1]);
     const t = textOf(b[3]);
     expect(t).toContain('답은 "배"');
+    expect(t).toContain('도담아 벌칙은 네가 정해'); // 도담이 주고받은 말은 오래돼도 남는다
     expect(t).not.toContain('약속은 콜라');
+    expect(t).not.toContain('기린');
+    expect(textOf(b[0])).toContain('도담: 기린  ← 네가 찍은 답');
     expect(t).toContain('도중');
     expect(t.match(/새 문제/g)).toHaveLength(1);
     expect(t.length).toBeLessThan(4_500);
     expect(b[3].messages[0].content[0].type).toBe('image');
   });
   it('끄면 그대로 이어진다', async () => expect((await run(false)).map((x: any) => x.messages.length)).toEqual([1, 3, 5, 7]));
-  it('문제 도중에도 많이 넘치면 연다', async () => {
+  it('문제 도중에는 넘쳐도 안 연다(그 문제의 답 · 금지한 말을 잃는다)', async () => {
     setBotSettingsForTest({ lean: true });
     usage = { input_tokens: 19_000, output_tokens: 20 };
     const m = open();
     await m.think(look(1), nop, never);
     await m.think(look(1), nop, never);
-    expect(api.calls.map((c: any) => c.body.messages.length)).toEqual([1, 1]);
+    expect(api.calls.map((c: any) => c.body.messages.length)).toEqual([1, 3]);
+  });
+});
+
+describe('듣기를 일찍 접기', () => {
+  it('켜면 방금까지의 말을 앞에 붙여 새로 연다 · 번호는 새 말만', async () => {
+    setBotSettingsForTest({ lean: true });
+    usage = { input_tokens: 8_000, output_tokens: 20 };
+    api.close();
+    api = await fakeClaude(() => ({ lines: [{ me: [], all: [] }, { heart: '', itch: 0 }], usage }));
+    const m = open(), ear = (x: string): any => ({ word: null, drawer: '준', lines: [{ who: '준', x }] });
+    await m.listen!(ear('하나'), nop, never);
+    await m.listen!(ear('둘'), nop, never);
+    const b = api.calls.map((c: any) => c.body);
+    expect(b.map((x: any) => x.messages.length)).toEqual([1, 1]);
+    expect(textOf(b[1])).toMatch(/앞에서 오간 말[^]*\n준: 하나\n[^]*\n1\) 준: 둘\n/);
   });
 });
 
@@ -89,10 +107,10 @@ describe('눈', () => {
     setBotSettingsForTest({ lean: true, talkBy: { draw: '', liar: '', lounge: '', eye: O } });
     const m = open(), eye = (misses: string[], hints = {}): any => ({ kind: 'draw.fresh', misses, hints, picture: async () => Buffer.from('p') });
     await m.think(eye([]), nop, never);
-    await m.think(eye(['감'], { length: '두 글자' }), nop, never);
+    await m.think({ ...eye(['감'], { length: '두 글자' }), talk: [{ who: '준', x: '귤' }] }, nop, never);
     expect(api.calls.map((c: any) => c.body.model)).toEqual([O, N]);
     expect(textOf(api.calls[0].body)).toBe('지금까지 그린 그림이다.');
-    expect(textOf(api.calls[1].body)).toBe('아닌 것으로 밝혀진 답: 감\n[게임 힌트] 글자 수 두 글자');
+    expect(textOf(api.calls[1].body)).toBe('아닌 것으로 밝혀진 답: 감\n[게임 힌트] 글자 수 두 글자\n친구들이 한 말(답으로 찍은 말은 틀린 답이다):\n<채팅>\n준: 귤\n</채팅>');
   });
 });
 
@@ -102,7 +120,7 @@ describe('이름 부른 말은 듣기를 안 기다린다', () => {
     const e = new Ear('r', { lean, think: async () => undefined, close: nop, listen: async (x, first) => { heard.push(...x.lines.map((l) => l.x)); await new Promise((r) => setTimeout(r, 30)); first({ me: x.lines.map((_, i) => i + 1), all: [] }); return null; } }, nop);
     return { e, heard };
   };
-  it.each([[true, '도담아 밥은 먹었어?', 1], [true, '도담 넌', 0], [true, '나 도담이 좋아', 0], [false, '도담아 밥은 먹었어?', 0]])('아껴 부르기 %s · %s → 바로 %i', (lean, x, n) => {
+  it.each([[true, '도담아 밥은 먹었어?', 1], [true, '도담 넌', 0], [true, '도담아', 0], [true, '도담 네가', 0], [true, '도담 하이', 1], [true, '도담아 느리다', 1], [true, '나 도담이 좋아', 0], [false, '도담아 밥은 먹었어?', 0]])('아껴 부르기 %s · %s → 바로 %i', (lean, x, n) => {
     const { e } = ears(lean);
     e.note({ who: '준', x });
     expect(e.mail.length).toBe(n);

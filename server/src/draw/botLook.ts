@@ -74,8 +74,9 @@ export interface TableLook extends Base {
 export interface FreshLook {
   kind: 'draw.fresh';
   misses: string[];
-  /** ★ R188 — 아껴 부르기에서만: 열린 게임 힌트 */
+  /** ★ R188 — 아껴 부르기에서만: 열린 게임 힌트 · 이 그림에서 친구들이 친 말(틀린 답이 들어 있다) */
   hints?: GuessLook['hints'];
+  talk?: BotLine[];
   picture: Picture;
 }
 /** 그림왕 한 표({t:'vote',no}) · 혼자 하기의 한마디({t:'pick',no,x}) — ★ 앞에서 나눈 말을 섞지 말고 이것만 보고 고른다 */
@@ -104,9 +105,9 @@ export function moreLook(room: Room, lines: BotLine[], pen: { drawn: string[]; w
 export function tableLook(room: Room, lines: BotLine[], king: boolean, call: BotCall): TableLook {
   return { kind: 'draw.table', ...base(room, lines), word: drawView(room, BOT_ID)!.keyword ?? '', king, call };
 }
-export function freshLook(room: Room, misses: string[], hinted = false): FreshLook {
+export function freshLook(room: Room, misses: string[], talk?: BotLine[]): FreshLook {
   const { length, initial, topic } = drawView(room, BOT_ID)!.hints;
-  return { kind: 'draw.fresh', misses: [...misses], ...(hinted ? { hints: { length, initial, topic } } : {}), picture: board(room) };
+  return { kind: 'draw.fresh', misses: [...misses], ...(talk ? { hints: { length, initial, topic }, talk: talk.slice(-12) } : {}), picture: board(room) };
 }
 export function guessLook(room: Room, lines: BotLine[], misses: string[], call?: BotCall): GuessLook {
   const v = drawView(room, BOT_ID)!;

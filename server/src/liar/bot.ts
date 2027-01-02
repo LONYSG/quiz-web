@@ -544,6 +544,8 @@ export class LiarBot implements PlayingBot {
       const { mail, room, play, heart } = ear.take(now);
       return this.start('liar.talk', v, r, now, { mail, room, play, heart });
     }
+    // ★ R188 — 혼잣말은 방금 온 말을 듣고 나서 정한다(R187 에서 여섯 번 불러 다섯 번을 거뒀다)
+    if (this.mind.lean && ear.unheard !== null) return;
     if (v.phase === 'discuss' && !this.idled && now - Math.max(v.phaseStartedAt, this.quietAt) >= LIAR_BOT.QUIET_MS && now - (ear.spokeAt ?? 0) > LIAR_BOT.SPOKE_MS) {
       this.idled = true;
       this.start('liar.idle', v, r, now, NO_CALL);

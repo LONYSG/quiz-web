@@ -12,7 +12,7 @@
 import { BOT_NAME, botTalkModel, stripEmojiTokens, type BotVoice } from '@quiz/shared';
 import { logLine } from '../log.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotLook, type BotMind } from '../bot/brain.js';
-import { agoOf, answeringOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from '../bot/card.js';
+import { agoOf, answeringOf, beforeOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from '../bot/card.js';
 import { Convo, type Api, type Effort } from '../bot/claude.js';
 import { LIAR_PROMPT, LIAR_SHOW, type LiarPromptKey } from '../bot/liarPrompts.js';
 import { botSettings } from '../bot/settings.js';
@@ -34,7 +34,7 @@ export const LIAR_LIMIT = {
   /** ★ R185 9초 → 5초: 실제 게임 232번에서 가장 긴 듣기가 3.8초였다. 끊기면 귀가 한 번 더 듣는다 */
   EAR_MS: 5_000,
   /** ★ R188 — 아껴 부르기: 더 일찍 접고 · 설명 · 변론 · 결과 말고 채팅은 최근 것만 */
-  LEAN: { TALK_MAX: 16_000, KEEP: 4_000 },
+  LEAN: { TALK_MAX: 16_000, KEEP: 4_000, EAR_MAX: 7_000, EAR_KEEP: 12 },
 };
 /** 장부의 갈래(그림 쪽 이름과 안 겹치게) */
 const KIND: Record<LiarAsk, string> = { 'liar.say': '라이어 설명', 'liar.talk': '라이어 채팅', 'liar.idle': '라이어 채팅', 'liar.vote': '라이어 표', 'liar.final': '라이어 표', 'liar.appealVote': '라이어 표', 'liar.defense': '라이어 변론', 'liar.guess': '라이어 추측', 'liar.appeal': '라이어 추측' };
@@ -218,10 +218,14 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
   // ── 듣기 ───────────────────────────────────────────────────────────────────
   async listen(ear: BotEar, first: (h: BotHeard) => void, signal: AbortSignal): Promise<{ heart: string; itch: number } | null> {
     const { ear: talk, card } = await this.ready;
-    if (talk.size > LIAR_LIMIT.EAR_MAX) talk.reset();
+    let past = '';
+    if (talk.size > (this.lean ? LIAR_LIMIT.LEAN.EAR_MAX : LIAR_LIMIT.EAR_MAX)) {
+      talk.reset();
+      if (this.lean) past = beforeOf(this.full.filter((r) => !r.l || !ear.lines.includes(r.l)).slice(-LIAR_LIMIT.LEAN.EAR_KEEP).map((r) => r.s));
+    }
     let n = 0;
     // 도담이 누구에게 한 말인지도 — 그 사람의 다음 말이 대꾸인지 알 수 있게
-    const text = `${ear.scene ?? ''}${answeringOf(ear.answering)}\n<채팅>\n${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : l.own && l.to ? this.line(l).replace(':', `(${safeName(l.to)}에게):`) : this.line(l))).join('\n')}\n</채팅>`;
+    const text = `${past}${ear.scene ?? ''}${answeringOf(ear.answering)}\n<채팅>\n${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : l.own && l.to ? this.line(l).replace(':', `(${safeName(l.to)}에게):`) : this.line(l))).join('\n')}\n</채팅>`;
     const nums = (v: unknown): number[] => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x) && x >= 1 && x <= n) : []);
     let mind: { heart: string; itch: number } | null = null, heard = false;
     const a = await talk.ask(text, null, lines((j) => {

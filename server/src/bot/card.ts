@@ -42,6 +42,8 @@ export const sinceOf = (l: { at?: number; passed?: number }, now = Date.now()): 
 };
 /** ★★ R186 — 듣기에 알린다: 도담이 지금 답하는 중인 말. 이것이 없으면 도담의 답이 뜨기 전에 이어 물은 말("아까 준한테 맞춘 거 아냐 그거")을 도담에게 한 말로 못 알아듣는다(같은 대화 32번에 4번 → 25번 · scripts/r186-ear.mjs) */
 export const answeringOf = (l: readonly { who: string; x: string }[] | undefined): string => (l?.length ? `\n<채팅>\n도담이 지금 답하고 있는 말 — ${l.map((x) => `${safeName(x.who)}: ${safe(x.x)}`).join(' / ')}\n</채팅>` : '');
+/** ★ R188 — 듣기 대화를 새로 열 때 앞에 붙이는 방금까지의 말(다시 가릴 것은 아니다) */
+export const beforeOf = (l: readonly string[]): string => (l.length ? `앞에서 오간 말(가릴 것은 아니다):\n<채팅>\n${l.join('\n')}\n</채팅>\n` : '');
 /** 속사정 목록에 붙이는 글자 */
 export const MARK = '가나다라마바';
 const CARD_MS = 9_000;

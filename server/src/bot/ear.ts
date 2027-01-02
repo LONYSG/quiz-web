@@ -28,8 +28,11 @@ const CALLED = /^도담(?![가-힣])|도담(아|이야)(?![가-힣])/;
 export const calledBy = (x: string, calls: readonly string[], people: readonly string[]): boolean =>
   calls.some((c) => c && x.startsWith(c) && !/^[가-힣A-Za-z0-9]/.test(x.slice(c.length)) && !people.some((p) => p && (p.includes(c) || c.includes(p))));
 
-/** ★ R188 — 이름을 부르고 할 말까지 한 줄에 다 한 것("도담 넌"처럼 뒤가 더 올 말은 아니다) */
-const whole = (x: string): boolean => CALLED.test(x) && x.replace(/도담(아|이야)?/, '').replace(/[^가-힣A-Za-z0-9]/g, '').length >= 5;
+/** ★ R188 — 이름을 부르고 할 말까지 한 줄에 다 한 것("도담아" · "도담 넌" · "도담 네가"처럼 뒤가 더 올 말은 듣기에 맡긴다) */
+const whole = (x: string): boolean => {
+  const rest = x.replace(/도담(아|이야)?/, '').replace(/[^가-힣A-Za-z0-9]/g, '');
+  return CALLED.test(x) && rest.length >= 2 && !/^(너|넌|너는|네가|니가|근데|그거|이거|그럼|그리고|나는|내가)$/.test(rest);
+};
 
 /** 한 사람이 이어 친 말 한 덩어리 */
 interface Said {
@@ -190,7 +193,7 @@ export class Ear {
         logLine('bot', '듣기 실패', { why: bareError(err).message });
         if (told) return;
         // 못 들었다 — 이름을 부른 말은 바로 챙기고 · 나머지는 한 번만 다시 듣는다
-        const named = fresh.filter((l) => /도담/.test(l.x)), again = fresh.filter((l) => !named.includes(l) && !this.missed.has(l));
+        const named = fresh.filter((l) => /도담/.test(l.x) && !this.given.has(l)), again = fresh.filter((l) => !/도담/.test(l.x) && !this.missed.has(l));
         this.mail.push(...named.filter((l) => !this.mail.includes(l)));
         for (const l of again) this.missed.add(l);
         this.pending.unshift(...again);

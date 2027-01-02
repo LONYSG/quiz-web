@@ -339,5 +339,21 @@ describe('아껴 부르기', () => {
     expect(idle).toBeLessThanOrEqual(2);
     expect(said(r).some((x: string) => x.startsWith('찍기'))).toBe(true);
   });
+  it('거의 안 바뀐 그림은 펜이 멎은 뒤에 한 번만 다시 본다 · 온 말이 있으면 말 머리가 먼저', async () => {
+    setBotBrain(lean);
+    say = () => undefined;
+    const r = game();
+    start(r, '1');
+    const no = r.game.draw.cur.no, n = () => looks.filter((l) => l.kind === 'draw.fresh').length;
+    draw.drawStroke(r, '1', { ...line('a'), round: no });
+    await run(r, 1_000);
+    expect(n()).toBe(1);
+    for (let i = 0; i < 7; i += 1) { draw.drawStroke(r, '1', { ...line(`b${i}`), pts: [1, 1, 3, 3], round: no }); await run(r, 1_000); }
+    expect(n()).toBe(1);
+    await run(r, 4_000);
+    expect(n()).toBe(2);
+    await run(r, 10_000);
+    expect(n()).toBe(2);
+  });
   it('끄면 전처럼 말 머리가 본다', async () => expect((await play(brain)).kinds).toContain('look'));
 });

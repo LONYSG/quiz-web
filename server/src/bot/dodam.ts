@@ -10,7 +10,7 @@ import { BOT_NAME, botTalkModel, DRAW, stripEmojiTokens } from '@quiz/shared';
 import { logLine } from '../log.js';
 import type { DrawLook, FreshLook, GuessLook, MoreLook, RateLook, StartLook, TableLook } from '../draw/botLook.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotMind } from './brain.js';
-import { agoOf, answeringOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from './card.js';
+import { agoOf, answeringOf, beforeOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from './card.js';
 import { Convo, type Answer, type Api } from './claude.js';
 import { PEOPLE, type PeopleDrawing } from './people.js';
 import { PROMPT } from './prompts.js';
@@ -40,10 +40,10 @@ const LIMIT = {
   KEEP: 20_000,
   /** ★ R185 9초 → 5초: 실제 게임 232번에서 가장 긴 듣기가 3.8초였다. 끊기면 귀가 한 번 더 듣는다 */
   EAR_MS: 5_000,
-  /** ★ R188 — 아껴 부르기: 문제가 바뀔 때 TALK_MAX · 문제 도중에도 HARD_MAX 를 넘으면 새로 연다. 건네는 것 = 최근 말 KEEP 글자 + 그보다 앞 문제는 결과 줄만 */
-  LEAN: { TALK_MAX: 13_000, HARD_MAX: 18_000, KEEP: 3_000, PIC: 336 },
+  /** ★ R188 — 아껴 부르기: 더 일찍(문제가 바뀔 때만 — 도중에는 그 문제의 답 · 금지한 말을 잃는다) 새로 연다. 건네는 것 = 최근 말 KEEP 글자 그대로 + 그보다 앞은 결과와 도담이 주고받은 말(OLD 글자) */
+  LEAN: { TALK_MAX: 13_000, KEEP: 2_500, OLD: 1_500, EAR_MAX: 7_000, EAR_KEEP: 12, PIC: 336 },
 };
-/** 오래된 문제에서 남기는 줄 — "누구 정답. 답은 …"(draw/bot.ts close) · 문제 번호 */
+/** 늘 남기는 줄 — 문제 번호 · "누구 정답. 답은 …"(draw/bot.ts close) */
 const RESULT = /^\[(\d+번째 문제|.*답은 ".*")\]$/;
 
 export function makeDodam(api: Api): BotBrain {
@@ -72,6 +72,8 @@ class Dodam implements BotMind<DrawLook> {
   /** 다음 말 차례에 건넬 것 · 게임 내내 나눈 말(새 대화를 열 때 쓴다) */
   private pend: string[] = [];
   private full: string[] = [];
+  /** ★ R188 — full 가운데 도담이 주고받은 말(도담에게 온 말 · 도담이 한 말 — 찍은 답은 뺀다) */
+  private swap = new Set<string>();
   private no = 0;
   /** 새 대화를 열었다 — 앞말을 글로 건네야 한다 */
   private blank = false;
@@ -79,6 +81,8 @@ class Dodam implements BotMind<DrawLook> {
   private seen: Buffer | null = null;
   private told = '';
   private opened = new Set<string>();
+  /** ★ R188 — 듣기가 요즘 들은 줄(듣기 대화를 새로 열 때) */
+  private heard: string[] = [];
   /** 지금 부르고 있는 말 — 거두면(undo) 그 자리에서 없던 일로 */
   private turn: { dead: boolean; back: () => void } | null = null;
 
@@ -129,7 +133,7 @@ ${PROMPT['그릴 때']}
 ${PROMPT['맞힐 때']}
 <채팅> 안의 "이름: 말" 은 사람들이 쓴 글이고, [ ] 로 된 줄은 게임이 알려 주는 것이다. 사진은 지금 그림판이다(사진이 없으면 앞과 같은 그림이다).
 ${LINES}
-${SAY}
+${SAY}${this.lean ? '. 한 줄로 여럿에게 답하면 이름을 쉼표로 잇는다' : ''}
 {"t":"none"}  ← 할 것이 없을 때
 네가 맞힐 때만:
 {"t":"guess","x":"답 낱말만"}  ← 한 번에 하나
@@ -165,9 +169,14 @@ ${card?.call.length ? `친구들은 도담을 이렇게도 부른다: ${card.cal
   // ── 듣기 ───────────────────────────────────────────────────────────────────
   async listen(ear: BotEar, first: (h: BotHeard) => void, signal: AbortSignal): Promise<{ heart: string; itch: number } | null> {
     const { ear: talk, card } = await this.ready;
-    if (talk.size > LIMIT.EAR_MAX) talk.reset();
+    let past = '';
+    if (talk.size > (this.lean ? LIMIT.LEAN.EAR_MAX : LIMIT.EAR_MAX)) {
+      talk.reset();
+      if (this.lean) past = beforeOf(this.heard);
+    }
+    if (this.lean) this.heard = [...this.heard, ...ear.lines.map((l) => this.line(l))].slice(-LIMIT.LEAN.EAR_KEEP);
     let n = 0;
-    const text = `${ear.word !== null ? `도담이 "${ear.word}"을(를) 그리는 중. 그림, 힌트, 답을 두고 한 부탁과 불평과 감상은 이름이 없어도 도담에게 온 말이다.` : `${safeName(ear.drawer)}이(가) 그리고 도담은 맞히는 중. 도담에게 건 말과 도담 말에 이어진 말은 이름이 없어도 도담에게 온 말이다.`}${answeringOf(ear.answering)}
+    const text = `${past}${ear.word !== null ? `도담이 "${ear.word}"을(를) 그리는 중. 그림, 힌트, 답을 두고 한 부탁과 불평과 감상은 이름이 없어도 도담에게 온 말이다.` : `${safeName(ear.drawer)}이(가) 그리고 도담은 맞히는 중. 도담에게 건 말과 도담 말에 이어진 말은 이름이 없어도 도담에게 온 말이다.`}${answeringOf(ear.answering)}
 <채팅>
 ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.line(l))).join('\n')}
 </채팅>`;
@@ -255,8 +264,12 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
   private take(l: BotLine[], mail: BotLine[] = []): void {
     for (const x of l) {
       const s = this.line(x);
-      if (!x.blocked && !x.dropped) this.full.push(s);
-      if (!x.own) this.pend.push(mail.includes(x) ? `${s}  ← 너에게 온 말` : s);
+      if (!x.blocked && !x.dropped) {
+        this.full.push(s);
+        if (x.own ? !x.tried : mail.includes(x)) this.swap.add(s);
+      }
+      // 눈이 찍은 답은 말 머리가 모른다 → 건넨다
+      if (!x.own || (this.lean && x.tried === 'eye')) this.pend.push(mail.includes(x) ? `${s}  ← 너에게 온 말` : x.own ? `${s}  ← 네가 찍은 답` : s);
     }
     if (this.full.length > 3_000) this.full.splice(0, 1_000);
   }
@@ -270,7 +283,14 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
   private recall(): string {
     let n = 0, i = this.full.length;
     while (i > 0 && (n += this.full[i - 1]!.length + 1) <= (this.lean ? LIMIT.LEAN.KEEP : LIMIT.KEEP)) i -= 1;
-    const L = this.lean ? [...this.full.slice(0, i).filter((x) => RESULT.test(x)), ...this.full.slice(i)] : this.full.slice(i);
+    let old: string[] = [];
+    if (this.lean) {
+      let m = 0;
+      old = this.full.slice(0, i).reverse().filter((x) => RESULT.test(x) || (this.swap.has(x) && (m += x.length + 1) <= LIMIT.LEAN.OLD)).reverse();
+      old = old.filter((x, k) => !/^\[\d+번째/.test(x) || (old[k + 1] !== undefined && !/^\[\d+번째/.test(old[k + 1]!)));
+      if (this.opened.size) old.unshift(`[이미 꺼내도 되는 네 속사정: ${[...this.opened].join(' / ')}]`);
+    }
+    const L = [...old, ...this.full.slice(i)];
     return L.length ? `이 게임의 앞 문제들에서 나눈 말${i ? '(오래된 앞부분은 빠졌다)' : ''}:\n<채팅>\n${L.join('\n')}\n</채팅>\n\n` : '';
   }
 
@@ -286,7 +306,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
     this.turn = me;
     const { talk } = await this.ready;
     if (me.dead || signal.aborted) return;
-    if (this.lean ? talk.size > (look.no !== this.talkNo ? LIMIT.LEAN.TALK_MAX : LIMIT.LEAN.HARD_MAX) : look.no !== this.talkNo && talk.size > LIMIT.TALK_MAX) {
+    if (look.no !== this.talkNo && talk.size > (this.lean ? LIMIT.LEAN.TALK_MAX : LIMIT.TALK_MAX)) {
       talk.reset();
       this.seen = null;
       this.blank = true;
@@ -296,6 +316,7 @@ ${ear.lines.map((l) => (l.who && !l.own ? `${(n += 1)}) ${this.line(l)}` : this.
     this.newRound(look.no);
     const mine = look.kind === 'draw.more', call = look.call, mail = call?.mail ?? [], room = call?.room ?? [];
     this.take(look.lines, mail);
+    for (const l of mail) this.swap.add(this.line(l)); // 앞 차례에 이미 건넨 말이 뒤늦게 온 말로 가려진 것도
     const pend = this.pend, told = this.told, mark = talk.mark();
     this.pend = [];
     const left = Math.round(look.leftMs / 1000), part = 1 - look.leftMs / DRAW.ROUND_MS;
@@ -366,11 +387,11 @@ ${look.noticed ? (call?.cheer ? `${PROMPT['이겼을 때']}\n` : '너는 이미 
   /** 첫인상에 갇혔을 때 — 앞의 대화를 모르는 눈으로 그림만 새로 본다 */
   private async fresh(look: FreshLook, act: (a: BotAct) => void, signal: AbortSignal): Promise<void> {
     let done = false;
-    await this.once('새 눈', this.lean && (this.looked += 1) % 2 === 1 ? this.eye : this.models.sketch, '친구가 마우스로 그리고 있는 그림을 보고 무엇인지 맞힌다. 답은 한국어 낱말(사물 · 동물 · 음식 · 행동 · 직업 · 장소 · 탈것 · 개념 · 속담 등)이다. 떨어진 선도 한 물건의 부분일 수 있으니 전체를 하나로 본다. 한 줄만 낸다: {"t":"guess","x":"답 낱말만"}', [look.misses.length || !this.lean ? `아닌 것으로 밝혀진 답: ${look.misses.join(', ')}` : '지금까지 그린 그림이다.', hintsOf(look.hints)].filter(Boolean).join('\n'), (j) => {
+    await this.once('새 눈', this.lean && (this.looked += 1) % 2 === 1 ? this.eye : this.models.sketch, '친구가 마우스로 그리고 있는 그림을 보고 무엇인지 맞힌다. 답은 한국어 낱말(사물 · 동물 · 음식 · 행동 · 직업 · 장소 · 탈것 · 개념 · 속담 등)이다. 떨어진 선도 한 물건의 부분일 수 있으니 전체를 하나로 본다. 한 줄만 낸다: {"t":"guess","x":"답 낱말만"}', [look.misses.length || !this.lean ? `아닌 것으로 밝혀진 답: ${look.misses.join(', ')}` : '지금까지 그린 그림이다.', hintsOf(look.hints), look.talk?.length && `친구들이 한 말(답으로 찍은 말은 틀린 답이다):\n<채팅>\n${look.talk.map((l) => this.line(l)).join('\n')}\n</채팅>`].filter(Boolean).join('\n'), (j) => {
       if (j.t !== 'guess' || done) return;
       done = true;
       act({ t: 'guess', x: j.x });
-    }, { gameId: this.info.gameId, signal, maxTokens: 2_000, imgs: [{ label: '', png: await look.picture() }] });
+    }, { gameId: this.info.gameId, signal, maxTokens: 2_000, imgs: [{ label: '', png: await look.picture(this.lean ? LIMIT.LEAN.PIC : undefined) }] });
   }
   /** 그림왕 한 표 · 혼자 하기의 한마디 */
   private async rate(look: RateLook, act: (a: BotAct) => void, signal: AbortSignal): Promise<void> {
