@@ -12,7 +12,7 @@
 import { BOT_NAME, botTalkModel, stripEmojiTokens, type BotVoice } from '@quiz/shared';
 import { logLine } from '../log.js';
 import { BotFault, type BotAct, type BotBrain, type BotEar, type BotHeard, type BotLine, type BotLook, type BotMind } from '../bot/brain.js';
-import { agoOf, answeringOf, beforeOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, sinceOf, type Card, type Once } from '../bot/card.js';
+import { agoOf, answeringOf, beforeOf, cardOf, JOINED, lines, MARK, num, onceWith, safe, safeName, shapeOf, sinceOf, type Card, type Once } from '../bot/card.js';
 import { Convo, type Api, type Effort } from '../bot/claude.js';
 import { LIAR_PROMPT, LIAR_SHOW, type LiarPromptKey } from '../bot/liarPrompts.js';
 import { botSettings } from '../bot/settings.js';
@@ -242,8 +242,9 @@ ${this.playful ? `{"me":[],"play":[],"all":[]${s.length ? ',"open":[]' : ''}}  �
         first({ me, play, all: nums(j.all).filter((k) => !me.includes(k) && !play.includes(k)) });
       }
       if ('itch' in j) mind ??= { heart: safe(String(j.heart ?? '')).slice(0, 80), itch: num(j.itch) ? Math.max(0, Math.min(10, j.itch)) : 0 };
-    }), AbortSignal.any([signal, this.gone.signal, AbortSignal.timeout(LIAR_LIMIT.EAR_MS)]));
-    if (!heard && a.end !== 'refusal') throw new BotFault(`듣기 ${a.end}`);
+    }), AbortSignal.any([signal, this.gone.signal, AbortSignal.timeout(LIAR_LIMIT.EAR_MS)]), { keep: () => heard });
+    // ★ R188 — 못 읽은 답은 대화에 남기지 않는다: 남기면 다음 답이 그 꼴을 따라 해 문제가 끝날 때까지 귀먹는다(실제 판에서 11번 연달아)
+    if (!heard && a.end !== 'refusal') throw new BotFault(`듣기 ${a.end} ${shapeOf(a.content.map((b) => (b.type === 'text' ? b.text : '')).join(''))}`);
     if (!heard) first({ me: [], all: [] });
     return mind;
   }

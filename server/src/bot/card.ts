@@ -31,6 +31,8 @@ export const lines = (on: (j: BotAct) => void) => (line: string): void => {
   }
   if (j && typeof j === 'object' && !Array.isArray(j)) on(unquote(j as BotAct));
 };
+/** ★ R188 — 듣기가 못 읽을 답을 냈을 때 로그에 남기는 꼴(글은 가리고 괄호 · 숫자 · 칸 이름만 — 채팅과 제시어가 들어 있다) */
+export const shapeOf = (s: string): string => s.slice(0, 160).replace(/\b(me|play|all|open|heart|itch|json)\b|[{}[\]",:`\d\s]|./gu, (c, k: string | undefined) => (k ? c : /[{}[\]",:`\d\s]/.test(c) ? c : '·')).replace(/\s+/g, ' ').replace(/·+/g, '·');
 /** ★ R185 — 듣기에 알리는 줄의 꼴: 이어 친 줄은 한 말로 묶여 온다(bot/ear.ts) */
 export const JOINED = ' / 로 이은 줄은 한 사람이 끊어 친 한 말이다. 앞에서 본 말이 뒤에 더 이어져 다시 오면 이어진 말 전체로 새로 가린다';
 /** ★ R185 — 이만큼 넘게 기다린 말은 얼마나 됐는지 붙인다(때를 놓친 답을 그대로 내지 않게) */

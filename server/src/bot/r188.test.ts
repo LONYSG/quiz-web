@@ -122,6 +122,24 @@ describe('듣기를 일찍 접기', () => {
   });
 });
 
+describe('못 읽을 듣기 답', () => {
+  it.each(['draw', 'liar'])('대화에 안 남긴다 — 다음 답이 그 꼴을 따라 하지 않게 · 로그에는 꼴만(%s)', async (k) => {
+    let bad = true;
+    api.close();
+    api = await fakeClaude(() => ({ lines: bad ? [{ 온말: [1], heart: '비밀 사과' }] : [{ me: [1], all: [] }, { heart: '', itch: 0 }], usage }));
+    const m = k === 'draw' ? open() : makeLiarDodam(makeApi('k', api.url)).open({ roomId: 'r', gameId: null, mode: 'liar', people: ['준'] });
+    const ear = (x: string): any => ({ word: null, drawer: '준', lines: [{ who: '준', x }] });
+    const err = await m.listen!(ear('하나'), nop, never).catch((e: Error) => e.message);
+    expect(err).toContain('"heart":');
+    expect(err).not.toMatch(/비밀|사과|온말/);
+    bad = false;
+    const got: number[] = [];
+    await m.listen!(ear('둘'), (h) => void got.push(...h.me), never);
+    expect(got).toEqual([1]);
+    expect(api.calls.at(-1).body.messages).toHaveLength(1);
+  });
+});
+
 describe('눈', () => {
   it('두 모델이 번갈아 · 열린 힌트를 같이 본다', async () => {
     setBotSettingsForTest({ lean: true, talkBy: { draw: '', liar: '', lounge: '', eye: O } });
